@@ -59,37 +59,3 @@ jobs:
             npm ci --no-audit --no-fund
             npm run export:step -w st-36
           '
-      - name: Build site for GitHub Pages
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        run: |
-          # This fork publishes its own watch only. The other two carry third-party photographs.
-          nix build --no-update-lock-file --print-build-logs .#vc57260
-          mkdir _site
-          cp -RL result _site/vc57260
-          chmod -R u+w _site
-          echo '<!doctype html><meta charset="utf-8"><title>57260</title><meta http-equiv="refresh" content="0; url=./vc57260/"><a href="./vc57260/">57260</a>' > _site/index.html
-          test "$(ls _site | tr '\n' ' ')" = "index.html vc57260 "
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: _site
-
-  deploy:
-    name: Deploy to GitHub Pages
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
