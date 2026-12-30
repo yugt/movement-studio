@@ -13,6 +13,11 @@ VALUES = [('case diameter 98 mm, 2826 components', 'published by the maker', '')
  ('tooth numbers', 'counted where a photo shows the whole wheel, otherwise inferred from the speed and the distance of the axles', 'they are consistent with each other (checks/audit.py), not known to be the maker’s'),
  ('tourbillon cage speeds and order of axes', 'inferred', ''), ('escapement: 15 club teeth, lock 1.9°, lift 26° each side, amplitude 210°', 'inferred', 'ordinary values for a Swiss lever; solved by contact'),
  ('layout of the calendar plates', 'inferred', 'no published picture shows them in place'), ('materials and densities', 'inferred', ''), ('sound', 'synthetic', 'no recording of the watch was used')]
+LISTING = 'https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html'
+S = json.loads((R/'params.json').read_text())['chrono_scale']
+VALUES += [(f"chronograph scales: {S['divisions']} divisions in 60 s (fifths of a second)", 'seen in photographs', f'the [listing]({LISTING}) they were taken from calls it a retrograde fifths of a second chronograph'),
+ (f"chronograph scales: sweep {S['sweep']}°, 0 at {S['zero']}° (right) and {360-S['zero']}° (left)", 'estimated', 'ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here'),
+ ('week ring of the back dial: 52 divisions, every fourth heavier', 'seen in photographs', f'[listing]({LISTING})')]
 def tables():
     rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
     s = io.StringIO(); w = csv.writer(s, lineterminator='\n'); w.writerow(['part', 'group', 'name', 'evidence', 'source', 'remark']); w.writerows(rows)

@@ -39,6 +39,9 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | layout of the calendar plates | inferred | no published picture shows them in place |
 | materials and densities | inferred |  |
 | sound | synthetic | no recording of the watch was used |
+| chronograph scales: 300 divisions in 60 s (fifths of a second) | seen in photographs | the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) they were taken from calls it a retrograde fifths of a second chronograph |
+| chronograph scales: sweep 138.5°, 0 at 159° (right) and 201° (left) | estimated | ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here |
+| week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
 
 ## What moves the hands
 
@@ -46,7 +49,7 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 |---|---|
 | driven by modelled gears | 12 h; 60 min; 60 s; 60 min, second time zone |
 | set by hand, stands still | alarm time; C mode; M mode |
-| flies back; the mechanism is not modelled | 60 s over 136 deg; 60 s over 136 deg; date 1-31 |
+| flies back; the mechanism is not modelled | 60 s on a retrograde scale; 60 s on a retrograde scale; date 1-31 |
 | turns evenly; its train is not modelled | 29.53 days; 12 h counter; 1 year; 12 h, second time zone |
 | jumps; the mechanism is not modelled | Hebrew date; 60 min counter; 12 or 13 months; year in the 19-year cycle; date of Yom Kippur; weekday; ISO week; month, two-year ring |
 | follows a cam that is not modelled | equation of time; day length; sunrise; night length; sunset |

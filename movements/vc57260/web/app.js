@@ -39,7 +39,6 @@ function word(t, font, x, y, z, cap, wide) {                              // t f
 // the back dial is written as seen from the back and then turned over
 const flat = (l, m) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(l.map(q => new THREE.Vector2(...q))), 1), m); o.userData.quick = 0; return o; };
 const rear = new THREE.Group(); rear.rotation.y = Math.PI; face1.add(rear); const lines = (cx, cy, r0, r1, list) => { for (const [a, w, r = r0] of list) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), h = w * .625, at = (q, v) => [cx + s * q + c * v, cy + c * q - s * v], o = flat([at(r, h), at(r, -h), at(r1, -h), at(r1, h)], ink); o.position.z = 17.66; rear.add(o); } };
-lines(20, 0, 8.65, 9.45, Array.from({ length: 52 }, (_, i) => [360 * i / 52, i % 4 ? .13 : .26]));
 for (const sx of [-1, 1]) { const m = a => sx > 0 ? a : 360 - a; lines(11 * sx, -10.5, 12.33, 13.34, Array.from({ length: 38 }, (_, i) => [m(95 + 1.6 * i), i % 6 ? .09 : .16])); lines(11 * sx, -10.5, 6.6, 7.36, Array.from({ length: 23 }, (_, i) => [m(97 + 2.5 * i), i % 6 ? .09 : .16])); }
 let shade = null, shaded = -1; const night = mats[J.mats.findIndex(m => m.name === 'navy')];
 function daylight(h) {                                                    // gold by day, dark by night, the edge crossing the round window from 5 to 7 and from 17 to 19

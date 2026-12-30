@@ -54,7 +54,41 @@ def check(M):
         if len(ink) > 500: found.append(R(f'dial E:{pid}: {len(ink)} extruded ink prisms'))
     return found
 
-def audit(): return check(load('E_case'))
+MEASURED = dict(right=(158.4, 20.0), left=(200.3, 338.8))        # 0 s and 60 s marks, degrees, estimated from a press photograph
+
+def marks(prims, c, r1, mirror=False):
+    """radial ink strokes ending r1 from c -> [(clockwise angle seen from that face, inner radius, width)]"""
+    out = []
+    for q in prims:
+        if q['k'] != 'prism' or q['mat'] != 'ink' or len(q['ext']) != 4: continue
+        e = [((-x if mirror else x)-c[0], y-c[1]) for x, y in q['ext']]
+        a, b = [((e[i][0]+e[i+1][0])/2, (e[i][1]+e[i+1][1])/2) for i in (0, 2)]
+        if abs(math.hypot(*b)-r1) < .01 and abs(a[0]*b[1]-a[1]*b[0]) < .01: out.append((math.degrees(math.atan2(*b)) % 360, math.hypot(*a), math.dist(e[0], e[1])))
+    return sorted(out)
+
+def scales(M):
+    """the chronograph scales (300 fifths, 13 figures, ends as measured) and the week ring (52) against the minute ring beside it"""
+    found = []; front = M.parts['dial_front'].prims; ticks = marks(front, (0, 0), 39.3)
+    figures = [(math.degrees(math.atan2(*q['xy'])) % 360, int(q['s'])) for q in front if q['k'] == 'text' and q['s'].isdigit() and abs(math.hypot(*q['xy'])-36.3) < .01]
+    for side, (zero, full) in MEASURED.items():
+        t = [x for x in ticks if (x[0] < 180) == (side == 'right')]
+        if zero > full: t = t[::-1]                  # in the order of the seconds
+        if len(t) != 301: found.append(F(f'dial E:dial_front: {side} chronograph scale has {len(t)-1} divisions, not 300')); continue
+        step = (t[-1][0]-t[0][0])/300
+        if abs(t[0][0]-zero) > 1 or abs(t[-1][0]-full) > 1: found.append(F(f'dial E:dial_front: {side} chronograph scale runs {t[0][0]:.1f}..{t[-1][0]:.1f}, measured {zero}..{full}'))
+        if any(abs(x[0]-t[0][0]-i*step) > .01 for i, x in enumerate(t)): found.append(F(f'dial E:dial_front: {side} chronograph scale is unevenly divided'))
+        if not max(x[1] for x in t[::25]) < min(x[1] for i, x in enumerate(t) if i % 5 == 0 and i % 25) < min(x[1] for i, x in enumerate(t) if i % 5): found.append(F(f'dial E:dial_front: {side} chronograph scale: 5 s, 1 s and 1/5 s marks not told apart'))
+        got = sorted((v, a) for a, v in figures if (a < 180) == (side == 'right'))
+        if [v for v, _ in got] != list(range(0, 61, 5)) or any(abs(a-t[5*v][0]) > .01 for v, a in got): found.append(F(f'dial E:dial_front: {side} chronograph scale: the 13 figures 0..60 are not at their marks'))
+    back = M.parts['dial_back'].prims
+    for name, x, n, every in (('week', 20, 52, 4), ('minute', -20, 60, 0)):
+        t = marks(back, (x, 0), 9.45, mirror=True)
+        if len(t) != n or any(abs(a-360*i/n) > .01 for i, (a, _, _) in enumerate(t)): found.append(F(f'dial E:dial_back: {name} ring has {len(t)} divisions, not {n} even ones'))
+        elif every and not min(w for _, _, w in t[::every]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % every): found.append(F(f'dial E:dial_back: {name} ring: every {every}th mark is not heavier'))
+    return found
+
+def audit():
+    M = load('E_case'); return check(M)+scales(M)
 
 def selftest():
     for wrong in (False, True):
@@ -67,5 +101,9 @@ def selftest():
     for i, v in enumerate((500, 400, 300, 240, 200, 160, 120, 100, 80, 60)):     # reciprocal scale: never a FAIL
         a = math.radians(200-22*i); M.parts['dial_front'].text(str(v), (30*math.cos(a), 30*math.sin(a)), 2, 0, .1)
     assert any('non-linear' in x[1] for x in check(M))
+    assert not scales(load('E_case')), scales(load('E_case'))
+    for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (20, 0), 9.45, True, 'week')):     # one mark missing
+        E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
+        assert any(needle in x[1] for x in scales(E)), needle
 
 if __name__ == '__main__': main(audit, selftest)

@@ -6,5 +6,6 @@
 - Dial lettering: outlines taken from Liberation Serif (SIL Open Font License 1.1) and Droid Sans Hebrew (Apache License 2.0).
 - Idea of keeping parameters, evidence, exact-solid clearance checks and a fingerprint in one place: [seiko-7009](https://github.com/Arkham/seiko-7009) and [movement-studio](https://github.com/Arkham/movement-studio) by Arkham (MIT). This folder is an independent movement inside a fork of movement-studio; the running page uses the collection's gallery and build only, the parts viewer also its shared Elm and renderer code.
 - Photographs, films and patents were used for measuring only and are not included; see docs/EVIDENCE.md.
+- The chronograph scales and the week ring were compared with the photographs in [this listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html). Angles measured there are estimates.
 
 The watch, its name and its design belong to Vacheron Constantin. This is an independent study, not made, checked or approved by the maker. The model carries no maker's logo or engraving.

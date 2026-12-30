@@ -19,12 +19,14 @@ def run(name, extra, code, needle=''):
 try:
     run('untouched copy', site('same'), 0)
     run('minute hand 5 % slow', site('minute', 'hand_minute: day / 10,', 'hand_minute: day / 10.5,'), 1, 'hand_minute')
-    run('flyback hand with a shorter sweep', site('chrono', '158 - 136 * s / 60', '158 - 130 * s / 60'), 2, 'hand_chrono')
+    run('flyback hand with a shorter sweep', site('chrono', 'CHRONO.zero - CHRONO.sweep * s / 60', 'CHRONO.zero - 130 * s / 60'), 1, 'hand_chrono')
+    run('flyback hand a degree off its scale', site('offset', 'hand_split: 360 - CHRONO.zero', 'hand_split: 361 - CHRONO.zero'), 1, 'scale: hand_split')
     run('date hand one day off', site('date', '173 * (d.getDate() - 1) / 30', '173 * d.getDate() / 30'), 1, 'date off scale')
     run('week number one too high', site('week', '/ 6048e5) + 1 }', '/ 6048e5) + 2 }'), 1, 'week 53')
     run('weekday hand missing', site('drop', drop='hand_back_day'), 1, 'hand_back_day')
     run('arbor no longer follows its hand', site('shaft', 'h = SHAFT[p.id] ?? p.id', 'h = p.id'), 1, 'drive_back_star')
     run('untouched model copy', source('model', 'A_movement/module.py', 'rim=.82', 'rim=.82'), 0)
+    run('chronograph scale printed askew', source('askew', 'E_case/dials.py', 'F1.tick(O, r0, 39.3, a, w)', 'F1.tick(O, r0, 39.3, a+.5, w)'), 1, 'scale: hand_chrono')
     run('one wheel with one tooth too many', source('teeth', 'A_movement/module.py', 'p.gear(n, m, z0, z1, spokes, mat, xy=xy, rim=.82', "p.gear(n+(p.id == 'third_wheel'), m, z0, z1, spokes, mat, xy=xy, rim=.82"), 1, 'gears:')
 finally: shutil.rmtree(tmp)
 subprocess.run([sys.executable, '-B', str(here/'audit.py')], stdout=subprocess.DEVNULL)      # leave the tables of the real state behind

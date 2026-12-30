@@ -77,10 +77,10 @@ class Face:
 ROMAN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
-def track(F, c, r0, r1, n, w=.13, mid=True):
-    """a chapter ring: two circles and n divisions"""
+def track(F, c, r0, r1, n, w=.13, every=0):
+    """a chapter ring: two circles and n divisions, each every-th one twice as heavy"""
     F.ring(c, r1, .17); F.ring(c, r0, .13)
-    for i in range(n): F.tick(c, r0, r1, 360*i/n, w)
+    for i in range(n): F.tick(c, r0, r1, 360*i/n, 2*w if every and i % every == 0 else w)
 
 # ============================================================ front dial
 HOUR, LEFT, RIGHT, SIX = AX['hour'], AX['left'], AX['right'], AX['six']
@@ -92,14 +92,15 @@ O = (0., 0.)
 # outer railway minute track
 F1.ring(O, 40.9, .18); F1.ring(O, 39.55, .16)
 for i in range(60): F1.tick(O, 39.55, 40.9, 6*i, .28 if i % 5 == 0 else .15)
-# the two retrograde 0-60 scales, left clockwise from 202 to 338 deg, right counter-clockwise from 158 to 22
-for a0, sg in ((202., 1), (158., -1)):
-    for i in range(121):
-        a = a0+sg*136*i/120
-        r0, w = (37.45, .2) if i % 10 == 0 else (38.05, .14) if i % 5 == 0 else (38.4, .1)
+# the two retrograde 0-60 scales in fifths of a second, the left one clockwise, the right one its mirror image (angles: params.json)
+ZERO, SWEEP, DIV = (CHRONO_SCALE[k] for k in ('zero', 'sweep', 'divisions'))
+for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
+    for i in range(DIV+1):
+        a = a0+sg*SWEEP*i/DIV
+        r0, w = (37.55, .18) if i % 25 == 0 else (38.0, .13) if i % 5 == 0 else (38.55, .095)      # 5 s, 1 s, 1/5 s
         F1.tick(O, r0, 39.3, a, w)
     for k in range(13):
-        a = a0+sg*136*k/12; F1.curved(str(5*k), O, 36.3, a, 1.25)
+        a = a0+sg*SWEEP*k/12; F1.curved(str(5*k), O, 36.3, a, 1.25)
 # makers' line replaced by a plain divider
 F1.arc(O, 38.3, 170, 190, .14)
 
@@ -308,9 +309,8 @@ for t, a, r in (('N', 0, 6.95), ('E', 270, 9.7), ('W', 90, 9.7)): F2.text(t, Q(V
 for a, r in ((0, 5.45), (270, 8.3), (90, 8.3)):
     F2.outline([Q(Q(V_STAR, r, a), .7, a+180), Q(Q(V_STAR, r, a), .65, a+60), Q(Q(V_STAR, r, a), .65, a-60)], .17, h=.31, h0=.26)
 # ---- side dials
-def side(F, c):
-    track(F, c, 8.65, 9.45, 60)
-side(F2, V_L); side(F2, V_R)
+track(F2, V_L, 8.65, 9.45, 60)                                   # minutes of the second time zone
+track(F2, V_R, 8.65, 9.45, 52, every=4)                          # ISO weeks, a heavier mark at every numeral
 for i, t in enumerate(ROMAN):
     F2.curved('IIII' if i == 4 else t, V_L, 7.4, 30*i, 1.65)
 F2.ring(V_L, 6.25, .12)

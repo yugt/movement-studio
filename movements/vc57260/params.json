@@ -1,12 +1,13 @@
 {
- "about": "One table for the model and the page. drawn: clockwise angle at which the hand is modelled, seen from its own side. law: gear = straight from the train; steady = even, train not modelled; flyback, jump, cam = the wheel under the hand runs on, the hand is moved by a mechanism that is not modelled; set = moved by hand. speed: deg/s clockwise. shaft: parts that turn with the hand.",
+ "about": "One table for the model and the page. drawn: clockwise angle at which the hand is modelled, seen from its own side. law: gear = straight from the train; steady = even, train not modelled; flyback, jump, cam = the wheel under the hand runs on, the hand is moved by a mechanism that is not modelled; set = moved by hand. speed: deg/s clockwise. shaft: parts that turn with the hand. chrono_scale: the two retrograde scales of hand_chrono and hand_split; zero = clockwise angle of the 0 mark on the right, from there sweep degrees counter-clockwise to 60 s; the left scale is its mirror image; divisions = printed marks (fifths of a second).",
+ "chrono_scale": { "zero": 159, "sweep": 138.5, "divisions": 300 },
  "hands": {
   "hand_hour": { "drawn": 307, "back": false, "law": "gear", "shows": "12 h", "speed": 0.008333333333333333, "shaft": [ "drive_hour", "stub_hour" ] },
   "hand_hour_zone": { "drawn": 281, "back": false, "law": "set", "shows": "alarm time", "speed": null, "shaft": [] },
   "hand_minute": { "drawn": 41, "back": false, "law": "gear", "shows": "60 min", "speed": 0.1, "shaft": [ "centre_arbor", "centre_cap" ] },
   "hand_seconds": { "drawn": 36, "back": false, "law": "gear", "shows": "60 s", "speed": 6, "shaft": [ "drive_six", "stub_six" ] },
-  "hand_chrono": { "drawn": 124.6, "back": false, "law": "flyback", "shows": "60 s over 136 deg", "speed": null, "shaft": [ "chrono_tube" ] },
-  "hand_split": { "drawn": 235.4, "back": false, "law": "flyback", "shows": "60 s over 136 deg", "speed": null, "shaft": [ "split_tube" ] },
+  "hand_chrono": { "drawn": 124.6, "back": false, "law": "flyback", "shows": "60 s on a retrograde scale", "speed": null, "shaft": [ "chrono_tube" ] },
+  "hand_split": { "drawn": 235.4, "back": false, "law": "flyback", "shows": "60 s on a retrograde scale", "speed": null, "shaft": [ "split_tube" ] },
   "hand_moon": { "drawn": 185, "back": false, "law": "steady", "shows": "29.53 days", "speed": 0.00014109663260244038, "shaft": [] },
   "hand_date": { "drawn": 275, "back": false, "law": "jump", "shows": "Hebrew date", "speed": null, "shaft": [] },
   "hand_left_long": { "drawn": 319, "back": false, "law": "set", "shows": "C mode", "speed": null, "shaft": [ "drive_left", "stub_left" ] },
