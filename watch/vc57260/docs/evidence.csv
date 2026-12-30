@@ -458,7 +458,7 @@ D:pillar_back_screw_6,calendars,立柱螺钉,photo,S3,"shape from the photo, pla
 D:back_input,calendars,背面输入轴,inferred,,"needed for the watch to work or hold together, not seen"
 D:back_wheel_a,calendars,背面一轮,inferred,,"needed for the watch to work or hold together, not seen"
 D:drive_back_star,calendars,背面星盘驱动轴,inferred,,"needed for the watch to work or hold together, not seen"
-D:star_dial_wheel,calendars,星盘程序轮（松套）,inferred,,"needed for the watch to work or hold together, not seen"
+D:back_date_wheel,calendars,星盘程序轮（松套）,inferred,,"needed for the watch to work or hold together, not seen"
 D:back_idler_left,calendars,背面左过轮,inferred,,"needed for the watch to work or hold together, not seen"
 D:drive_back_left,calendars,背面左盘驱动轴,inferred,,"needed for the watch to work or hold together, not seen"
 D:week_dial_wheel,calendars,周数程序轮（松套）,inferred,,"needed for the watch to work or hold together, not seen"

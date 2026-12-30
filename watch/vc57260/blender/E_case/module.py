@@ -41,6 +41,7 @@ def post(n, zh, a, z, src='photo'):
     p = M.part(n, zh, src)
     for r0, r1, rr in ((38.2, 39.9, 1.15), (39.9, 40.5, .6), (40.5, 43.6, .85), (43.6, 44.96, 1.35)):
         p.tube([(*P2(r0, a), z), (*P2(r1, a), z)], rr, 'polish' if rr < 1.2 else 'steel')
+    M.fits(n, 'case_middle')
 for i, (x, y) in enumerate(((18, 28), (30.5, 12.6), (20.2, -26), (5.8, -32), (-5, -32), (-21, -25.4), (-29.3, -15), (-32, -2))):
     post(f'post_back_{i+1}', f'后侧圆柱{i+1}', math.degrees(math.atan2(y, -x)), -11.2)
 for i, a in enumerate((38., 152., 217., 303., 344.)): post(f'post_front_{i+1}', f'前侧圆柱{i+1}', a, 11.2)
@@ -94,7 +95,7 @@ for r0, r1, rr, m in ((49.0, 49.55, 2.9, 'polish'), (49.55, 50.4, 1.6, 'steel'),
     kn.tube([rad(r0), rad(r1)], rr, m)
 for k in range(18):
     t = RAD(20*k); kn.tube([rad(50.45, 2.6*math.cos(t), 2.6*math.sin(t)), rad(52.65, 2.6*math.cos(t), 2.6*math.sin(t))], .36, 'polish')
-M.fits('knob_setting', 'case_band')
+M.fits('knob_setting', 'case_band'); M.fits('knob_setting', 'case_middle'); M.fits('winding_stem', 'A:stem_coupling')
 for i, (a, z) in enumerate(((12, -9), (160, 9), (200, -9), (222, 9), (250, 4), (305, -8), (352, 9))):
     p = M.part(f'corrector_{i+1}', f'调校孔钉{i+1}', 'photo'); r = rband(z)
     p.tube([(*P2(r-.7, a), z), (*P2(r+.1, a), z)], 1.15, 'polish'); p.tube([(*P2(r+.1, a), z), (*P2(r+.14, a), z)], .72, 'dark'); p.tube([(*P2(r+.14, a), z), (*P2(r+.3, a), z)], .45, 'polish')
@@ -163,7 +164,7 @@ ONION = [(57.0, 4.2), (57.4, 5.5), (58.3, 6.5), (59.4, 7.1), (60.4, 7.2), (61.4,
 rev(cr, [(0, 57.0)]+[(R-.95, y) for y, R in ONION]+[(0, 64.25)], 'steel', 104)
 for k in range(26):                                                              # deep round gadroons
     t = RAD(360*(k+.5)/26); rr = lambda R: min(.78, R*.13)
-    cr.revs.append(dict(k='tube', pts=[((R-rr(R))*math.cos(t), y, ZS+(R-rr(R))*math.sin(t)) for y, R in ONION], r=.74, mat='polish', closed=False))
+    cr.revs.append(dict(k='tube', pts=[((R-rr(R))*math.cos(t), y, ZS+(R-rr(R))*math.sin(t)) for y, R in ONION[2:]], r=.74, mat='polish', closed=False))
 rev(cr, [(0, 64.1), (3.55, 64.1), (3.65, 64.35), (3.4, 64.6), (3.3, 65.6), (2.9, 66.15), (2.0, 66.55), (0, 66.75)], 'polish', 72)
 for y0, y1, r in ((57.25, 58.0, 4.0), (58.0, 63.0, 6.6), (63.0, 64.2, 4.2), (64.2, 66.7, 3.4)): yt(cr, y0, y1, r, 'polish')
 M.fits('crown', 'winding_stem')

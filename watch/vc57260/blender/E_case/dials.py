@@ -107,7 +107,7 @@ F1.arc(O, 38.3, 170, 190, .14)
 for i, t in enumerate(ROMAN):
     t = 'IIII' if i == 4 else t
     F1.curved(t, (HOUR[0]+.16, HOUR[1]-.2), 14.45, 30*i, 3.05, 'ink', 'B', .06, 0.)          # shadow edge: applied gold reads on white
-    F1.curved(t, HOUR, 14.45, 30*i, 3.05, 'gold', 'B', .45, .08)
+    F1.curved(t, HOUR, 14.45, 30*i, 3.05, 'gold', 'B', .19, .08)      # flat enough for the hour hand to pass over
 F1.ring(HOUR, 11.55, .18); F1.ring(HOUR, 10.6, .11); F1.ring(HOUR, 6.85, .16)
 for i in range(59): F1.tick(HOUR, 10.6, 11.55, 360*i/59, .11)
 for t, d in (('29½', 0), ('5', 5), ('10', 10), ('15', 15), ('20', 20), ('25', 25)):
@@ -196,9 +196,9 @@ class Hand:
         s.p.prism([s.T(*q) for q in pts], s.z[0]+dz, s.z[1]-dz, [[s.T(*q) for q in h] for h in holes], s.mat, .05); return s
     def sym(s, half): return s.poly(half+[(u, -v) for u, v in half[::-1]])
     def bar(s, u0, u1, w): return s.poly([(u0, w/2), (u0, -w/2), (u1, -w/2), (u1, w/2)])
-def stub(n, zh, q, z0, z1, s=1, r=.75, mat='gold'):
+def stub(n, zh, q, z0, z1, s=1, r=.75, mat='gold', cap=.22):
     p = M.part(n, zh, 'inferred'); p.disc(q, STUB, z0, z1, 0, 'steel', .03)
-    cz = sorted((z1 if s > 0 else z0, (z1+.22) if s > 0 else (z0-.22))); p.disc(q, r, cz[0], cz[1], 0, mat, .08)
+    cz = sorted((z1 if s > 0 else z0, (z1+cap) if s > 0 else (z0-cap))); p.disc(q, r, cz[0], cz[1], 0, mat, .08)
     return p
 for n, zh, q in (('stub_hour', '时盘针轴', HOUR), ('stub_left', '左盘针轴', LEFT), ('stub_right', '右盘针轴', RIGHT), ('stub_six', '下盘针轴', SIX)):
     stub(n, zh, q, 17.0, 18.45)
@@ -380,12 +380,12 @@ for i, (t, a) in enumerate(zip(['MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP',
     for j in range(1, 6): FS.tick(V_STAR, 10.35, 10.85, a+15+5*j, .09, 'sky', .04)
 
 # back stubs and hands: every hand warm gold
-for n, zh, q, z in (('stub_back_star', '星盘针轴', STAR, -18.45), ('stub_back_left', '背左针轴', BL, -18.75), ('stub_back_right', '背右针轴', BR, -18.75), ('stub_back_gauge', '时差针轴', GAUGE, -18.75)):
-    stub(n, zh, q, z, -17.2, s=-1, r=.6 if q == GAUGE else .75)
+for n, zh, q, z in (('stub_back_star', '星盘针轴', STAR, -18.34), ('stub_back_left', '背左针轴', BL, -18.39), ('stub_back_right', '背右针轴', BR, -18.39), ('stub_back_gauge', '时差针轴', GAUGE, -18.75)):
+    stub(n, zh, q, z, -17.2, s=-1, r=.6 if q == GAUGE else .75, cap=.22 if q == GAUGE else .12)      # the sun hand sweeps over the other three
 h = Hand('hand_back_star', '星盘指针', STAR, -18.3, -18.08, 325, 'gold', sg=-1); h.sym(lance(15.15, .36))      # reaches the 1-31 scale
 h.p.ring(h.T(15.6, 0), .4, .68, -18.3, -18.08, 'gold', .05)
 def pair(n, zh, q, angs, lens):
-    for i, (tag, zt) in enumerate((('long', (-18.15, -17.95)), ('short', (-18.55, -18.33)))):
+    for i, (tag, zt) in enumerate((('long', (-18.15, -17.95)), ('short', (-18.39, -18.19)))):
         h = Hand(f'{n}_{tag}', zh+('长针', '短针')[i], q, *zt, angs[i], 'gold', sg=-1); h.sym(leaf(lens[i], (.5, .55)[i]))
 pair('hand_back_right', '背左盘', BR, (41, 119), (8.8, 6.4))             # seen on the left
 pair('hand_back_left', '背右盘', BL, (194, 271), (8.6, 5.4))             # seen on the right

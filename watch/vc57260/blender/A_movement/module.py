@@ -235,7 +235,7 @@ def barrel_top(tag, zh, xy, nring, bore, tip, root, ns, clicks, seats):
     for i, a in enumerate((100, 280)):
         s = f'ratchet_screw_{tag}_{i+1}'; q = M.part(s, '棘轮螺钉', 'photo'); head(q, polar(xy, 1.55, a), -13.86, .55, a, .45, sink=False); M.fits(s, f'ratchet_{tag}'); M.fits(s, f'barrel_arbor_{tag}')
     for i, a in enumerate(clicks):                                                 # slim mirror pawl: broad pivot end, hooked nose in a tooth
-        c = M.part(f'click_{tag}_{i+1}', '棘爪', 'photo')
+        c = M.part(f'click_{tag}_{i+1}', '棘爪', 'photo'); M.fits(f'click_{tag}_{i+1}', f'ratchet_{tag}')
         ro = bore-.25; wd = min(1.05, (ro-tip)*.55)
         out = [polar(xy, ro-.02*j, a+4+j*4) for j in range(12)]; inn = [polar(xy, ro-wd-.02*j, a+4+j*4) for j in range(12)]
         c.prism(out+[polar(xy, ro-.25, a+51), polar(xy, tip-.12, a+52), polar(xy, tip+.1, a+47)]+inn[9::-1], -13.4, -12.55, (), 'silver', .26)
@@ -306,7 +306,7 @@ def kwheel(id, zh, y, n, z0, z1):
     for o in (0, 180): s.prism(circ(0, y, 1.0, 24, 35+t+o, 215-t+o), z1+.2, z1+.45, (), 'polish', .05)
     M.fits(s.id, 'main_plate'); M.fits(s.id, id)
 kwheel('keyless_wheel_1', '上链小钢轮', 27.9, 16, .05, .85); kwheel('keyless_wheel_2', '离合小钢轮', 31.9, 16, .05, .85)
-M.mesh('keyless_wheel_1', 'keyless_wheel_2')
+M.mesh('keyless_wheel_1', 'keyless_wheel_2'); M.fits('keyless_wheel_2', 'stem_coupling')
 yk = M.part('keyless_yoke', '离合拨叉', 'inferred')
 yk.prism(smooth([(2.0, 25.9), (3.4, 26.2), (3.7, 29.5), (3.2, 33.4), (2.6, 33.3), (2.8, 29.8), (2.4, 27.6), (2.1, 26.8)], 5), 0., .6, (), 'steel', .1)
 yk.screw((2.7, 26.8), .6, .55, 1, 20, .5); M.fits('keyless_yoke', 'main_plate')

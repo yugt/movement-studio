@@ -7306,13 +7306,13 @@
     ],
     [
      "D:back_wheel_a",
-     "D:star_dial_wheel"
+     "D:back_date_wheel"
     ]
    ],
    "heroes": [
     "D:back_input",
     "D:back_wheel_a",
-    "D:star_dial_wheel"
+    "D:back_date_wheel"
    ],
    "fade_in": 0.15,
    "fade_out": 0,
@@ -7607,7 +7607,7 @@
     [
      [
       "D:drive_back_star",
-      "D:star_dial_wheel"
+      "D:back_date_wheel"
      ],
      1.5,
      0.9,

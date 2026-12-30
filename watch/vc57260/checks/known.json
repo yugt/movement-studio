@@ -699,14 +699,14 @@
    -0.1,
    0.025
   ],
-  "back_wheel_a[1] > star_dial_wheel[0]": [
+  "back_wheel_a[1] > back_date_wheel[0]": [
    "PASS",
    10,
    60,
    0.025,
    -0.004166666667
   ],
-  "star_dial_wheel[1] > back_idler_left[0]": [
+  "back_date_wheel[1] > back_idler_left[0]": [
    "PASS",
    10,
    40,
@@ -720,7 +720,7 @@
    0.001041666667,
    -0.000595238095
   ],
-  "star_dial_wheel[1] > back_idler_right[0]": [
+  "back_date_wheel[1] > back_idler_right[0]": [
    "PASS",
    10,
    36,
@@ -1335,13 +1335,13 @@
    0.025,
    0.025
   ],
-  "D/star_dial_wheel[0]": [
+  "D/back_date_wheel[0]": [
    "LINK",
    60,
    -0.004166666667,
    -0.004166666667
   ],
-  "D/star_dial_wheel[1]": [
+  "D/back_date_wheel[1]": [
    "LINK",
    10,
    -0.004166666667,

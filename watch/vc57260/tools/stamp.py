@@ -11,7 +11,8 @@ def tidy(o):
 def files(*f): return hashlib.sha256(b''.join((R/x).read_bytes() for x in f)).hexdigest()[:16]
 def modules(): 
     for p in (str(B/'T_tourbillon'), str(B)): sys.path.insert(0, p) if p not in sys.path else None
-    return [runpy.run_path(str(f))['M'] for f in sorted(B.glob('*/module.py'))]
+    import phase
+    return [phase.apply(runpy.run_path(str(f))['M']) for f in sorted(B.glob('*/module.py'))]
 def model():
     D = [[m.key, [[p.id, p.src, tidy(p.axis), tidy(p.rate), tidy(getattr(p, 'chain', None)), tidy(p.prims), tidy(p.revs)] for p in m.parts.values()]] for m in modules()]
     return hashlib.sha256(json.dumps(D, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]

@@ -23,7 +23,7 @@ def tables():
      '**photo**: the part can be seen in a published photograph. **patent**: drawn from a patent figure. **inferred**: not seen; made so that the watch works or holds together.', '',
      '| group | photo | patent | inferred |', '|---|---|---|---|']+[f"| {z} | {n[z, 'photo']} | {n[z, 'patent']} | {n[z, 'inferred']} |" for z in ZH.values()]+[f"| **all {len(rows)}** | {t['photo']} | {t['patent']} | {t['inferred']} |", '', '## Sources', '']+[f'- **{k}** {v}' for k, v in SRC.items()]
     md += ['', '## Numbers', '', '| value | basis | remark |', '|---|---|---|']+[f'| {a} | {b} | {c} |' for a, b, c in VALUES]+['', '## What moves the hands', '', '| | hands |', '|---|---|']+[f"| {law[k]} | {'; '.join(v)} |" for k, v in L.items()]
-    md += ['', 'Wheels named `*_dial_wheel`, `chrono_wheel` and `split_wheel` ride loosely on the arbor of a hand that jumps or flies back. In a real watch a cam and a rack, or a star wheel, would stand between the two; here the gap is left open on purpose.', '']
+    md += ['', 'Wheels named `*_dial_wheel`, `back_date_wheel`, `chrono_wheel` and `split_wheel` ride loosely on the arbor of a hand that jumps or flies back. In a real watch a cam and a rack, or a star wheel, would stand between the two; here the gap is left open on purpose.', '']
     return {'EVIDENCE.md': '\n'.join(md), 'evidence.csv': s.getvalue()}, t
 T, t = tables(); D = R/'docs'
 if '--check' in sys.argv: bad = [k for k, v in T.items() if not (D/k).exists() or (D/k).read_text() != v]; print('RESULT', 'FAIL: old '+', '.join(bad) if bad else 'PASS', dict(t)); sys.exit(bool(bad))

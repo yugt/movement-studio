@@ -1,12 +1,13 @@
 // The running of the watch. Every wheel turns at its own rate from its tooth counts; the hands are set to the local time and date.
-import { DRAWN, BACK, SHAFT, ESC } from './params.js';
+import { DRAWN, BACK, SHAFT, ESC, CAM } from './params.js';
 const rad = Math.PI / 180, ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 export const balance = t => 210 * Math.sin(2 * Math.PI * 2.5 * t);
 // the escapement as solved by contact (blender/T_tourbillon/gen_escapement.py); the same rule is in running.py
 const at = (rows, s) => { let k = 0; while (k < rows.length - 2 && rows[k + 1][0] <= s) k++; const [a, u] = rows[k], [b, v] = rows[k + 1]; return u + (v - u) * Math.min(1, Math.max(0, (s - a) / (b - a))); };
 export const lever = t => { const b = Math.max(-ESC.lift, Math.min(ESC.lift, balance(t))) * rad; return -Math.atan2(ESC.pin_r * Math.sin(b), ESC.PS - ESC.pin_r * Math.cos(b)) / rad; };
 export function escape(t) { const u = t * 2.5 + .25, k = Math.floor(u), s = Math.max(-1, Math.min(1, balance(t) / ESC.lift)), A = ESC.there.at(-1)[1]; return 24 * k + (u - k < .5 ? at(ESC.there, s) : A + at(ESC.back, -s) * (24 - A) / ESC.back.at(-1)[1]); }
-const extra = (id, t) => id === 'balance' ? balance(t) : id === 'pallet_fork' ? lever(t) : id === 'escape_wheel' ? 60 * t - escape(t) : 0;
+const onCam = (T, t) => { const u = ((-6 * t) % 360 + 360) % 360, i = Math.floor(u) % 360; return T[i] + (T[(i + 1) % 360] - T[i]) * (u - Math.floor(u)); };
+const extra = (id, t) => id === 'balance' ? balance(t) : id === 'pallet_fork' ? lever(t) : id === 'escape_wheel' ? 60 * t - escape(t) : id === 'clamp_lever62' || id === 'clamp_spring64' ? onCam(CAM[id], t) : 0;
 // the Jewish calendar of the front dial: day of the week, month, day, year; place in the 19-year cycle; 12 or 13 months; Yom Kippur
 const HE = new Intl.DateTimeFormat('en-u-ca-hebrew-nu-latn', { day: 'numeric', year: 'numeric' }), HM = new Intl.DateTimeFormat('he-u-ca-hebrew', { month: 'long' }); let seen = '', jew = null;
 export function hebrew(d) {

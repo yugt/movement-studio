@@ -53,7 +53,8 @@ def solid(q):
     if q.get('at'): g = g.moved(b.Location(tuple(q['at'])))
     return Solid(g, q['mat'], flat=Polygon(q['ext'], q['holes']) if q['k'] == 'prism' and not q.get('rot') and not q.get('at') else None)
 def load():
-    M = [runpy.run_path(str(f))['M'] for f in sorted(SRC.glob('*/module.py'))]; return M, {f'{m.key}:{p.id}': p for m in M for p in m.parts.values()}
+    import phase                                 # turns the gears into mesh, as the export does
+    M = [phase.apply(runpy.run_path(str(f))['M']) for f in sorted(SRC.glob('*/module.py'))]; return M, {f'{m.key}:{p.id}': p for m in M for p in m.parts.values()}
 def pose(p, a=0., t=0., beat=0.):
     """place of a part: `a` degrees about its own axis, or its cage chain at time t"""
     if getattr(p, 'chain', None):
@@ -62,9 +63,9 @@ def pose(p, a=0., t=0., beat=0.):
         return L
     if not a or not p.axis: return b.Location()
     c = p.axis[:2]; return b.Location((*c, 0))*b.Location((0, 0, 0), (0, 0, 1), a)*b.Location((-c[0], -c[1], 0))
-def gap(A, B, la=None, lb=None):
+def gap(A, B, la=None, lb=None, cut=True):
     """(distance, common volume); negative distance only for tubes"""
     x = A.shape.moved(la) if la else A.shape; y = B.shape.moved(lb) if lb else B.shape; e = BRepExtrema_DistShapeShape(raw(x), raw(y)); assert e.IsDone(); d = e.Value(); v = 0.
-    if d < 1e-7 and not A.r and not B.r:
+    if cut and d < 1e-7 and not A.r and not B.r:
         c = BRepAlgoAPI_Common(raw(x), raw(y)); g = GProp_GProps(); BRepGProp.VolumeProperties_s(c.Shape(), g) if hasattr(BRepGProp, 'VolumeProperties_s') else BRepGProp.VolumeProperties(c.Shape(), g); v = abs(g.Mass())
     return d-A.r-B.r, v

@@ -51,4 +51,4 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | jumps; the mechanism is not modelled | Hebrew date; 60 min counter; 12 or 13 months; year in the 19-year cycle; date of Yom Kippur; weekday; ISO week; month, two-year ring |
 | follows a cam that is not modelled | equation of time; day length; sunrise; night length; sunset |
 
-Wheels named `*_dial_wheel`, `chrono_wheel` and `split_wheel` ride loosely on the arbor of a hand that jumps or flies back. In a real watch a cam and a rack, or a star wheel, would stand between the two; here the gap is left open on purpose.
+Wheels named `*_dial_wheel`, `back_date_wheel`, `chrono_wheel` and `split_wheel` ride loosely on the arbor of a hand that jumps or flies back. In a real watch a cam and a rack, or a star wheel, would stand between the two; here the gap is left open on purpose.

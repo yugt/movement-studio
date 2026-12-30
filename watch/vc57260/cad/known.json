@@ -1,0 +1,42 @@
+{
+ "T:cage_middle x T:side_pinion": {
+  "volume": 0.099,
+  "why": "the pinion turns on a pivot drawn inside its boss, without the bore"
+ },
+ "C:clamp_chrono x C:clamp_lever62": {
+  "volume": 0.0004,
+  "why": "roller on the heart cam; the table has one entry a degree"
+ },
+ "D:cock_input x D:back_cam_follower_screw": {
+  "volume": 0.0038,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "D:bridge_left x D:eccentric_1": {
+  "volume": 0.0025,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "A:barrel_bridge_screw_5 x A:barrel_bridge_screw_6": {
+  "volume": 0.0015,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "C:coupling_lever x C:chrono_plate": {
+  "volume": 0.0012,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "D:star_moon x D:rim_bar_1": {
+  "volume": 0.001,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "C:seconds_bridge x C:reset_hammer_pivot": {
+  "volume": 0.0005,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "A:barrel_bridge_screw_10 x A:ratchet_ring_small": {
+  "volume": 0.0002,
+  "why": "screw heads or rims that touch by a few thousandths of a cubic millimetre, both at rest"
+ },
+ "A:fourth_wheel x A:train_wheel_outer": {
+  "volume": 0.0002,
+  "why": "tooth flanks, straight sided"
+ }
+}

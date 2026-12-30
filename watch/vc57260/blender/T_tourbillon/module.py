@@ -204,7 +204,7 @@ i.prism(low(E_['block']), .24, .43, [circ(*FP[:2], .12, 24)], 'cock', .02); i.ri
 i.prism([(-.26, -2.38), (.26, -2.38), (.26, -2.25), (-.26, -2.25)], .17, .24, (), 'cock', .01)
 for q in low(E_['banks']): i.disc(q, E_['pin_b'], .40, .66, 0, 'polish', .01)
 i.screw((0, -6.6), .17, .16, 1, 60, .1)
-M.fits('cage_inner', 'cage_middle'); M.fits('cage_inner_top', 'cage_inner')
+M.fits('cage_inner', 'cage_middle'); M.fits('hairspring', 'cage_inner_top'); M.fits('cage_inner_top', 'cage_inner')
 # ---------------------------------------------------------------- escapement: in the -y arm, seen through its window
 w = nest('escape_wheel', '擒纵轮', 'inferred', INN+[((*WXY, 0), 'z', 0., -60.)], 7.0)
 w.prism(E_['wheel'][0], .28, .40, E_['wheel'][1], 'steel', .01); w.disc((0,0), .13, .19, .47, 0, 'polish', .02); w.disc((0,0), .08, .03, .2, 0, 'polish', .01)
