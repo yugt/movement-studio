@@ -1,0 +1,9401 @@
+{
+ "fps": 30,
+ "wound": 110,
+ "sets": {},
+ "exits": [],
+ "presses": [
+  [
+   "A:barrel_bridge",
+   "A:barrel_great"
+  ],
+  [
+   "A:barrel_bridge",
+   "A:barrel_small"
+  ],
+  [
+   "A:barrel_arbor_*",
+   "A:barrel_bridge"
+  ],
+  [
+   "A:barrel_bridge",
+   "A:pillar_?"
+  ],
+  [
+   "A:ratchet_screw_*",
+   "A:ratchet_*"
+  ],
+  [
+   "A:barrel_bridge_screw_*",
+   "A:barrel_bridge"
+  ],
+  [
+   "A:centre_bridge",
+   "A:centre_arbor"
+  ],
+  [
+   "A:centre_bridge",
+   "A:third_wheel"
+  ],
+  [
+   "A:going_cock",
+   "A:fourth_wheel"
+  ],
+  [
+   "A:going_cock",
+   "A:going_cock_foot_*"
+  ],
+  [
+   "A:drive_cock",
+   "A:drive_wheel"
+  ],
+  [
+   "A:strike_cock",
+   "A:strike_wheel_*"
+  ],
+  [
+   "A:governor_cock",
+   "A:strike_governor"
+  ],
+  [
+   "A:lower_bridge",
+   "A:lower_pillar_*"
+  ],
+  [
+   "A:lower_screw_*",
+   "A:lower_bridge"
+  ],
+  [
+   "A:*cock_screw*",
+   "A:*cock"
+  ],
+  [
+   "A:tourbillon_seat",
+   "A:tourbillon_seat_pillar_*"
+  ],
+  [
+   "T:bridge",
+   "T:base_ring"
+  ],
+  [
+   "T:base_ring",
+   "T:crown_ring"
+  ],
+  [
+   "T:bridge",
+   "T:cage_outer"
+  ],
+  [
+   "T:bridge",
+   "A:lower_bridge"
+  ],
+  [
+   "T:cage_inner_top",
+   "T:cage_inner"
+  ],
+  [
+   "T:cage_outer",
+   "T:side_gear"
+  ],
+  [
+   "T:cage_inner_top",
+   "T:balance"
+  ],
+  [
+   "T:cage_inner_top",
+   "T:escape_wheel"
+  ],
+  [
+   "T:cage_outer",
+   "T:cage_middle"
+  ],
+  [
+   "T:side_bridge",
+   "T:side_gear"
+  ],
+  [
+   "B:snail_minute",
+   "B:snail_arbor"
+  ],
+  [
+   "B:strike_bridge",
+   "B:strike_cannon"
+  ],
+  [
+   "B:strike_bridge",
+   "B:rack_*"
+  ],
+  [
+   "E:winding_stem",
+   "E:stem_sleeve"
+  ],
+  [
+   "C:chrono_plate",
+   "C:pillar_*"
+  ],
+  [
+   "C:chrono_plate",
+   "C:cannon_wheel"
+  ],
+  [
+   "C:chrono_tube",
+   "C:clamp_*"
+  ],
+  [
+   "C:chrono_tube",
+   "C:split_tube"
+  ],
+  [
+   "C:centre_bridge",
+   "C:centre_gold_ring"
+  ],
+  [
+   "D:plate_front",
+   "D:pillar_front_*"
+  ],
+  [
+   "D:pillar_screw_*",
+   "D:plate_front"
+  ],
+  [
+   "D:bridge_*",
+   "D:wheel_24h"
+  ],
+  [
+   "D:bridge_*",
+   "D:date_*"
+  ],
+  [
+   "D:bridge_*",
+   "D:star_*"
+  ],
+  [
+   "D:plate_back",
+   "D:pillar_back_?"
+  ],
+  [
+   "D:cock_*",
+   "D:back_*"
+  ],
+  [
+   "E:dial_back",
+   "D:cock_*"
+  ],
+  [
+   "E:hand_back_*",
+   "E:dial_back"
+  ],
+  [
+   "E:hand_back_*",
+   "E:dial_ring_back"
+  ],
+  [
+   "E:dial_front",
+   "E:dial_ring_front"
+  ],
+  [
+   "E:hand_h*",
+   "E:dial_front"
+  ],
+  [
+   "E:hand_m*",
+   "E:dial_front"
+  ],
+  [
+   "E:hand_left_*",
+   "E:dial_front"
+  ],
+  [
+   "E:hand_right_*",
+   "E:dial_front"
+  ],
+  [
+   "E:hand_chrono",
+   "E:dial_front"
+  ],
+  [
+   "E:hand_split",
+   "E:hand_chrono"
+  ],
+  [
+   "E:hand_minute",
+   "E:hand_split"
+  ],
+  [
+   "E:centre_cap",
+   "E:hand_*"
+  ],
+  [
+   "E:bezel_*",
+   "E:case_band"
+  ],
+  [
+   "E:crystal_front",
+   "E:hand_*"
+  ]
+ ],
+ "shots": [
+  {
+   "id": "01",
+   "start": 0.0,
+   "dur": 4.5,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "reveal",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0.8,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     56,
+     166,
+     16
+    ],
+    [
+     4.5,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     50,
+     180,
+     24
+    ]
+   ],
+   "land": [
+    [
+     [
+      "T:balance"
+     ],
+     -0.9,
+     1.9,
+     -30,
+     "up",
+     0,
+     {
+      "g": 1
+     }
+    ],
+    [
+     [
+      "T:hairspring"
+     ],
+     1.6,
+     2.0,
+     -28,
+     "right",
+     0,
+     {
+      "g": 2
+     }
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "beat": [
+    0.25,
+    0.25,
+    0,
+    0
+   ],
+   "blur": true,
+   "card": 0.6
+  },
+  {
+   "id": "02",
+   "start": 4.5,
+   "dur": 5.6,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     52,
+     204,
+     32
+    ],
+    [
+     2.6,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     46,
+     188,
+     24
+    ],
+    [
+     5.6,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     42,
+     170,
+     16
+    ]
+   ],
+   "land": [
+    [
+     [
+      "T:escape_wheel"
+     ],
+     0.1,
+     1.3,
+     -30,
+     "up",
+     0,
+     {
+      "g": 3
+     }
+    ],
+    [
+     [
+      "T:pallet_fork"
+     ],
+     0.8,
+     1.3,
+     -30,
+     "right",
+     0,
+     {
+      "g": 4
+     }
+    ],
+    [
+     [
+      "T:cage_inner"
+     ],
+     1.8,
+     1.5,
+     "rad:side_gear",
+     null,
+     0,
+     {
+      "g": 5
+     }
+    ],
+    [
+     [
+      "T:cage_inner_top"
+     ],
+     3.2,
+     1.7,
+     -36,
+     "down",
+     0,
+     {
+      "g": 6
+     }
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "beat": [
+    0.2,
+    0.2,
+    0,
+    0
+   ],
+   "blur": true,
+   "card": 0.6
+  },
+  {
+   "id": "03",
+   "start": 10.1,
+   "dur": 6.5,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     92,
+     158,
+     18
+    ],
+    [
+     3.2,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     80,
+     180,
+     30
+    ],
+    [
+     5.0,
+     "T:side_pinion",
+     60,
+     222,
+     -8
+    ],
+    [
+     6.5,
+     "T:side_pinion",
+     52,
+     230,
+     -14
+    ]
+   ],
+   "land": [
+    [
+     [
+      "T:cage_middle"
+     ],
+     0.0,
+     1.5,
+     "halves",
+     "left",
+     0,
+     {
+      "g": 7,
+      "d": 34
+     }
+    ],
+    [
+     [
+      "T:side_pinion"
+     ],
+     1.3,
+     1.1,
+     "rad:side_pinion",
+     null,
+     0,
+     {
+      "g": 8
+     }
+    ],
+    [
+     [
+      "T:side_gear"
+     ],
+     1.8,
+     1.2,
+     "rad:side_gear",
+     null,
+     0,
+     {
+      "g": 9
+     }
+    ],
+    [
+     [
+      "T:cage_outer"
+     ],
+     2.7,
+     1.6,
+     "halves",
+     "right",
+     0,
+     {
+      "g": 10,
+      "d": 34
+     }
+    ],
+    [
+     [
+      "T:side_bridge"
+     ],
+     3.5,
+     1.2,
+     "rad:side_bridge",
+     null,
+     0,
+     {
+      "g": 11
+     }
+    ]
+   ],
+   "rot": [
+    0,
+    1,
+    4.7,
+    1.2
+   ],
+   "beat": [
+    0.2,
+    1,
+    1.0,
+    2.0
+   ],
+   "blur": true,
+   "card": 0.6,
+   "dof": 0.35
+  },
+  {
+   "id": "04",
+   "start": 16.6,
+   "dur": 5.0,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0.15,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -18.6,
+      -8
+     ],
+     72,
+     200,
+     26
+    ],
+    [
+     2.4,
+     [
+      0,
+      -13,
+      -5
+     ],
+     165,
+     188,
+     24
+    ],
+    [
+     5,
+     [
+      0,
+      -9,
+      -4
+     ],
+     185,
+     172,
+     22
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:main_plate"
+     ],
+     0.0,
+     1.6,
+     70,
+     "up",
+     0,
+     {
+      "g": 12
+     }
+    ],
+    [
+     [
+      "T:crown_ring"
+     ],
+     0.5,
+     1.4,
+     "halves",
+     null,
+     0,
+     {
+      "g": 13,
+      "d": 30
+     }
+    ],
+    [
+     [
+      "T:base_ring"
+     ],
+     1.9,
+     1.5,
+     45,
+     "left",
+     0,
+     {
+      "g": 14
+     }
+    ],
+    [
+     [
+      "A:plate_screw_1"
+     ],
+     2.6,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:plate_screw_2"
+     ],
+     2.669,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:plate_screw_3"
+     ],
+     2.738,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:plate_screw_4"
+     ],
+     2.808,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:plate_screw_5"
+     ],
+     2.877,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:plate_screw_6"
+     ],
+     2.946,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:lower_pillar_1"
+     ],
+     3.015,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:lower_pillar_2"
+     ],
+     3.085,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:lower_pillar_3"
+     ],
+     3.154,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:lower_pillar_4"
+     ],
+     3.223,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:tourbillon_seat_pillar_1"
+     ],
+     3.292,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:tourbillon_seat_pillar_2"
+     ],
+     3.362,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:strike_plate_pillar_1"
+     ],
+     3.431,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ],
+    [
+     [
+      "A:strike_plate_pillar_2"
+     ],
+     3.5,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 15
+     }
+    ]
+   ],
+   "blur": true,
+   "card": 0.5
+  },
+  {
+   "id": "05",
+   "start": 21.6,
+   "dur": 4.8,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "A:drive_wheel",
+     "T:cage_outer"
+    ]
+   ],
+   "heroes": [
+    "A:drive_wheel",
+    "T:*"
+   ],
+   "fade_in": 0.15,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      -7.5,
+      -16,
+      -4
+     ],
+     100,
+     196,
+     14
+    ],
+    [
+     2.0,
+     [
+      -7.5,
+      -16,
+      -3
+     ],
+     84,
+     188,
+     16
+    ],
+    [
+     4.8,
+     [
+      -7.2,
+      -15.8,
+      -3
+     ],
+     80,
+     168,
+     20
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:fourth_wheel",
+      "A:train_wheel_outer"
+     ],
+     0.1,
+     1.4,
+     -34,
+     "right",
+     0,
+     {
+      "g": 16
+     }
+    ],
+    [
+     [
+      "A:drive_wheel"
+     ],
+     1.2,
+     2.0,
+     -34,
+     "right",
+     0,
+     {
+      "g": 17,
+      "slide": [
+       -1.04,
+       -4.891,
+       -1.0
+      ]
+     }
+    ]
+   ],
+   "blur": true,
+   "dof": 0.3,
+   "dim": 0.7,
+   "card": 0.6
+  },
+  {
+   "id": "06",
+   "start": 26.4,
+   "dur": 5.0,
+   "N": 8,
+   "drive": [
+    "A"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "A:third_wheel",
+     "A:fourth_wheel"
+    ],
+    [
+     "A:fourth_wheel",
+     "A:drive_wheel"
+    ]
+   ],
+   "heroes": [
+    "A:third_wheel",
+    "A:fourth_wheel",
+    "A:drive_wheel",
+    "A:train_wheel_outer"
+   ],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      -14,
+      -6,
+      -5
+     ],
+     80,
+     140,
+     30
+    ],
+    [
+     2.4,
+     [
+      -15.8,
+      -6,
+      -7
+     ],
+     74,
+     134,
+     32
+    ],
+    [
+     5,
+     [
+      -16.5,
+      -9,
+      -7
+     ],
+     70,
+     148,
+     34
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:centre_arbor"
+     ],
+     -0.3,
+     1.2,
+     -10,
+     "none",
+     0,
+     {
+      "g": 18
+     }
+    ],
+    [
+     [
+      "A:third_wheel"
+     ],
+     1.0,
+     1.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 19,
+      "slide": [
+       -0.941,
+       8.951,
+       -1.0
+      ]
+     }
+    ]
+   ],
+   "spin": [
+    2.2,
+    0.8
+   ],
+   "lock": 0.8823529411764706,
+   "dof": 0.3,
+   "dim": 0.75,
+   "card": 0.6
+  },
+  {
+   "id": "07",
+   "start": 31.4,
+   "dur": 6.0,
+   "N": 90,
+   "drive": [
+    "A"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "A:barrel_great",
+     "A:centre_arbor"
+    ]
+   ],
+   "heroes": [
+    "A:barrel_great",
+    "A:centre_arbor"
+   ],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      3,
+      8,
+      -9
+     ],
+     100,
+     186,
+     36
+    ],
+    [
+     1.8,
+     [
+      -3,
+      8,
+      -9
+     ],
+     80,
+     190,
+     30
+    ],
+    [
+     3.5,
+     [
+      -3.5,
+      7,
+      -9
+     ],
+     67,
+     180,
+     30
+    ],
+    [
+     4.75,
+     [
+      -2,
+      -13,
+      -9
+     ],
+     100,
+     176,
+     32
+    ],
+    [
+     6,
+     [
+      -1,
+      -16,
+      -9
+     ],
+     84,
+     166,
+     34
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:barrel_small"
+     ],
+     0.1,
+     1.3,
+     -34,
+     "right",
+     0,
+     {
+      "g": 20
+     }
+    ],
+    [
+     [
+      "A:barrel_great"
+     ],
+     0.9,
+     1.9,
+     -34,
+     "left",
+     0,
+     {
+      "g": 21,
+      "slide": [
+       -0.314,
+       2.984,
+       0
+      ]
+     }
+    ],
+    [
+     [
+      "A:strike_idle_wheel"
+     ],
+     2.0,
+     1.3,
+     -32,
+     null,
+     0,
+     {
+      "g": 22,
+      "slide": [
+       1.424,
+       -3.197,
+       0
+      ]
+     }
+    ],
+    [
+     [
+      "A:strike_wheel_1"
+     ],
+     2.7,
+     1.5,
+     -32,
+     null,
+     0,
+     {
+      "g": 23,
+      "slide": [
+       2.44,
+       -5.481,
+       -1.0
+      ]
+     }
+    ],
+    [
+     [
+      "A:lower_bridge"
+     ],
+     4.2,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:lower_screw_3"
+     ],
+     4.243,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:lower_screw_2"
+     ],
+     4.286,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:lower_screw_1"
+     ],
+     4.329,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:lower_screw_4"
+     ],
+     4.371,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:strike_governor",
+      "A:strike_lower_plate",
+      "A:strike_wheel_2",
+      "A:strike_wheel_3",
+      "A:strike_wheel_4"
+     ],
+     4.414,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:strike_plate_screw_2"
+     ],
+     4.457,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:strike_plate_screw_1"
+     ],
+     4.5,
+     0.85,
+     -32,
+     null,
+     0,
+     {
+      "g": 24
+     }
+    ],
+    [
+     [
+      "A:tourbillon_seat"
+     ],
+     4.5,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 25
+     }
+    ],
+    [
+     [
+      "T:bridge"
+     ],
+     4.6,
+     1.15,
+     -45,
+     "right",
+     0,
+     {
+      "g": 26
+     }
+    ],
+    [
+     [
+      "A:pillar_1"
+     ],
+     3.6,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_2"
+     ],
+     3.683,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_3"
+     ],
+     3.767,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_4"
+     ],
+     3.85,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_5"
+     ],
+     3.933,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_6"
+     ],
+     4.017,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:pillar_7"
+     ],
+     4.1,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 27
+     }
+    ],
+    [
+     [
+      "A:gold_cross_2_arbor"
+     ],
+     3.0,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:going_cock_foot_1"
+     ],
+     3.038,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:governor_cock_foot_1"
+     ],
+     3.075,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:strike_cock_foot_1"
+     ],
+     3.112,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:strike_cock_foot_2"
+     ],
+     3.15,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:gold_cross_1_arbor"
+     ],
+     3.188,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:gold_cross_cock_foot_1"
+     ],
+     3.225,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:gold_cross_cock_foot_2"
+     ],
+     3.263,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ],
+    [
+     [
+      "A:drive_cock_foot_1"
+     ],
+     3.3,
+     1.0,
+     -30,
+     null,
+     0,
+     {
+      "g": 28
+     }
+    ]
+   ],
+   "mesh_until": 4.3,
+   "spin": [
+    2.35,
+    0.5
+   ],
+   "lock": 10.588235294117647,
+   "realtime": [
+    "A:fourth_wheel",
+    "A:drive_wheel",
+    "A:train_wheel_outer"
+   ],
+   "dof": 0.3,
+   "dim": 0.75,
+   "card": 0.7
+  },
+  {
+   "id": "08",
+   "start": 37.4,
+   "dur": 4.8,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "A:winding_wheel",
+     "A:ratchet_ring_great"
+    ],
+    [
+     "A:winding_wheel",
+     "A:ratchet_ring_small"
+    ]
+   ],
+   "heroes": [
+    "A:winding_wheel",
+    "A:ratchet_*"
+   ],
+   "fade_in": 0,
+   "fade_out": 0.15,
+   "cam": [
+    [
+     0,
+     [
+      0.3,
+      17,
+      -12
+     ],
+     100,
+     200,
+     32
+    ],
+    [
+     1.8,
+     [
+      0.3,
+      18.5,
+      -13
+     ],
+     90,
+     188,
+     30
+    ],
+    [
+     4.8,
+     [
+      0.3,
+      19.5,
+      -13
+     ],
+     76,
+     170,
+     26
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:centre_bridge"
+     ],
+     0.0,
+     1,
+     -34,
+     null,
+     0,
+     {
+      "g": 29
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge"
+     ],
+     0.083,
+     1,
+     -34,
+     null,
+     0,
+     {
+      "g": 29
+     }
+    ],
+    [
+     [
+      "A:barrel_arbor_small"
+     ],
+     0.167,
+     1,
+     -34,
+     null,
+     0,
+     {
+      "g": 29
+     }
+    ],
+    [
+     [
+      "A:barrel_arbor_great"
+     ],
+     0.25,
+     1,
+     -34,
+     null,
+     0,
+     {
+      "g": 29
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_7"
+     ],
+     0.55,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_10"
+     ],
+     0.58,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_1"
+     ],
+     0.61,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_8"
+     ],
+     0.64,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:centre_bridge_screw_2"
+     ],
+     0.67,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_4"
+     ],
+     0.7,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_5"
+     ],
+     0.73,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_2"
+     ],
+     0.76,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:centre_bridge_screw_1"
+     ],
+     0.79,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_9"
+     ],
+     0.82,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:centre_bridge_screw_3"
+     ],
+     0.85,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_6"
+     ],
+     0.88,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:barrel_bridge_screw_3"
+     ],
+     0.91,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:ratchet_ring_great"
+     ],
+     0.94,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:ratchet_ring_small"
+     ],
+     0.97,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:winding_wheel"
+     ],
+     1.0,
+     0.8,
+     -26,
+     null,
+     0,
+     {
+      "g": 30
+     }
+    ],
+    [
+     [
+      "A:click_spring_great_1"
+     ],
+     0.9,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_spring_great_2"
+     ],
+     0.917,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_spring_small_1"
+     ],
+     0.935,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_spring_small_2"
+     ],
+     0.952,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:winding_guard"
+     ],
+     0.969,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_great_1"
+     ],
+     0.987,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_great_2"
+     ],
+     1.004,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_small_1"
+     ],
+     1.021,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_small_2"
+     ],
+     1.038,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_great_1"
+     ],
+     1.056,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_great_2"
+     ],
+     1.073,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_small_1"
+     ],
+     1.09,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_small_2"
+     ],
+     1.108,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:ratchet_great"
+     ],
+     1.125,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:ratchet_small"
+     ],
+     1.142,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_10"
+     ],
+     1.16,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_11"
+     ],
+     1.177,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_12"
+     ],
+     1.194,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_20"
+     ],
+     1.212,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_21"
+     ],
+     1.229,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_great_22"
+     ],
+     1.246,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_10"
+     ],
+     1.263,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_11"
+     ],
+     1.281,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_12"
+     ],
+     1.298,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_20"
+     ],
+     1.315,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_21"
+     ],
+     1.333,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:click_bar_screw_small_22"
+     ],
+     1.35,
+     0.85,
+     -24,
+     null,
+     0,
+     {
+      "g": 31
+     }
+    ],
+    [
+     [
+      "A:winding_core_screw"
+     ],
+     1.35,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:winding_screw_1"
+     ],
+     1.414,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:winding_screw_2"
+     ],
+     1.479,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:winding_screw_3"
+     ],
+     1.543,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:ratchet_screw_great_1"
+     ],
+     1.607,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:ratchet_screw_great_2"
+     ],
+     1.671,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:ratchet_screw_small_1"
+     ],
+     1.736,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ],
+    [
+     [
+      "A:ratchet_screw_small_2"
+     ],
+     1.8,
+     0.8,
+     -22,
+     null,
+     0,
+     {
+      "g": 32
+     }
+    ]
+   ],
+   "spin": [
+    0,
+    0
+   ],
+   "wind": [
+    2.2,
+    2.6,
+    110
+   ]
+  },
+  {
+   "id": "09",
+   "start": 42.2,
+   "dur": 7.0,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0.15,
+   "fade_out": 0.2,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      0,
+      -9
+     ],
+     235,
+     208,
+     32
+    ],
+    [
+     2.5,
+     [
+      0,
+      0,
+      -8
+     ],
+     270,
+     196,
+     20
+    ],
+    [
+     5.7,
+     [
+      0,
+      0,
+      -5
+     ],
+     330,
+     180,
+     0
+    ],
+    [
+     7,
+     [
+      0,
+      0,
+      -5
+     ],
+     330,
+     180,
+     0
+    ]
+   ],
+   "land": [
+    [
+     [
+      "A:gold_cross_1"
+     ],
+     0.0,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:gold_cross_1_screw_1"
+     ],
+     0.09,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:gold_cross_1_screw_2"
+     ],
+     0.18,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:gold_cross_2"
+     ],
+     0.27,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:gold_cross_2_screw_1"
+     ],
+     0.36,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:gold_cross_2_screw_2"
+     ],
+     0.45,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 33
+     }
+    ],
+    [
+     [
+      "A:going_cock"
+     ],
+     0.65,
+     1,
+     -32,
+     null,
+     0,
+     {
+      "g": 34
+     }
+    ],
+    [
+     [
+      "A:governor_cock"
+     ],
+     0.763,
+     1,
+     -32,
+     null,
+     0,
+     {
+      "g": 34
+     }
+    ],
+    [
+     [
+      "A:strike_cock"
+     ],
+     0.875,
+     1,
+     -32,
+     null,
+     0,
+     {
+      "g": 34
+     }
+    ],
+    [
+     [
+      "A:gold_cross_1_cock"
+     ],
+     0.988,
+     1,
+     -32,
+     null,
+     0,
+     {
+      "g": 34
+     }
+    ],
+    [
+     [
+      "A:drive_cock"
+     ],
+     1.1,
+     1,
+     -32,
+     null,
+     0,
+     {
+      "g": 34
+     }
+    ],
+    [
+     [
+      "A:going_cock_screw_end"
+     ],
+     1.3,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:going_cock_stud_1"
+     ],
+     1.335,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:going_cock_stud_2"
+     ],
+     1.369,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:strike_cock_stud_1"
+     ],
+     1.404,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:strike_cock_stud_2"
+     ],
+     1.438,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:strike_cock_stud_3"
+     ],
+     1.473,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:going_cock_screw_1"
+     ],
+     1.508,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:governor_cock_screw_1"
+     ],
+     1.542,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:strike_cock_screw_1"
+     ],
+     1.577,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:strike_cock_screw_2"
+     ],
+     1.612,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:gold_cross_cock_screw_1"
+     ],
+     1.646,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:gold_cross_cock_screw_2"
+     ],
+     1.681,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:drive_cock_stud_1"
+     ],
+     1.715,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "A:drive_cock_screw_1"
+     ],
+     1.75,
+     0.9,
+     -30,
+     null,
+     0,
+     {
+      "g": 35
+     }
+    ],
+    [
+     [
+      "E:bracket_1"
+     ],
+     1.6,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_10"
+     ],
+     1.621,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_2"
+     ],
+     1.643,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_3"
+     ],
+     1.664,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_5"
+     ],
+     1.686,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_6"
+     ],
+     1.707,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_7"
+     ],
+     1.729,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_8"
+     ],
+     1.75,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_9"
+     ],
+     1.771,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:stem_sleeve"
+     ],
+     1.793,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_bridge"
+     ],
+     1.814,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_screw_2"
+     ],
+     1.836,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_screw_1"
+     ],
+     1.857,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_regulator"
+     ],
+     1.879,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_wheel_1"
+     ],
+     1.9,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_wheel_2"
+     ],
+     1.921,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_spiral"
+     ],
+     1.943,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_cock"
+     ],
+     1.964,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_screw_3"
+     ],
+     1.986,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:alarm_screw_4"
+     ],
+     2.007,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:case_middle"
+     ],
+     2.029,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "E:bracket_4"
+     ],
+     2.05,
+     1.4,
+     65,
+     null,
+     0,
+     {
+      "g": 36
+     }
+    ],
+    [
+     [
+      "B:gong_screw_1"
+     ],
+     2.6,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_screw_2"
+     ],
+     2.65,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_screw_3"
+     ],
+     2.7,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_5"
+     ],
+     2.75,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_4"
+     ],
+     2.8,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_3"
+     ],
+     2.85,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_2"
+     ],
+     2.9,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_1"
+     ],
+     2.95,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_0"
+     ],
+     3.0,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:gong_block"
+     ],
+     3.05,
+     1.3,
+     -45,
+     null,
+     0,
+     {
+      "g": 37
+     }
+    ],
+    [
+     [
+      "B:hammer_2"
+     ],
+     3.45,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "B:hammer_0"
+     ],
+     3.485,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "B:hammer_1"
+     ],
+     3.519,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "B:hammer_3"
+     ],
+     3.554,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "B:hammer_4"
+     ],
+     3.588,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "B:hammer_5"
+     ],
+     3.623,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_1"
+     ],
+     3.658,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_2"
+     ],
+     3.692,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_3"
+     ],
+     3.727,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_4"
+     ],
+     3.762,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_5"
+     ],
+     3.796,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_6"
+     ],
+     3.831,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_7"
+     ],
+     3.865,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ],
+    [
+     [
+      "E:post_back_8"
+     ],
+     3.9,
+     1.4,
+     -45,
+     null,
+     0,
+     {
+      "g": 38
+     }
+    ]
+   ],
+   "blur": true
+  },
+  {
+   "id": "10",
+   "start": 49.2,
+   "dur": 4.5,
+   "N": 300,
+   "drive": [
+    "B"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "B:strike_cannon",
+     "B:snail_arbor"
+    ]
+   ],
+   "heroes": [
+    "B:strike_cannon",
+    "B:snail*",
+    "B:surprise*"
+   ],
+   "fade_in": 0.2,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      2,
+      2
+     ],
+     240,
+     24,
+     34
+    ],
+    [
+     1.5,
+     [
+      -2.2,
+      2.6,
+      1.4
+     ],
+     60,
+     46,
+     30
+    ],
+    [
+     4.5,
+     [
+      -2.4,
+      3,
+      1.8
+     ],
+     52,
+     26,
+     28
+    ]
+   ],
+   "land": [
+    [
+     [
+      "B:train_foot"
+     ],
+     0.0,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:rack_gear"
+     ],
+     0.037,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:keyless_yoke"
+     ],
+     0.075,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:keyless_wheel_1"
+     ],
+     0.113,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:keyless_wheel_1_post"
+     ],
+     0.15,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:keyless_wheel_2"
+     ],
+     0.188,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:keyless_wheel_2_post"
+     ],
+     0.225,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:fly"
+     ],
+     0.263,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:train_2"
+     ],
+     0.3,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:train_1"
+     ],
+     0.337,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:train_3"
+     ],
+     0.375,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:train_bridge"
+     ],
+     0.413,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "A:stem_coupling"
+     ],
+     0.45,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 39
+     }
+    ],
+    [
+     [
+      "B:strike_cannon"
+     ],
+     0.5,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ],
+    [
+     [
+      "B:jumper_star"
+     ],
+     0.59,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ],
+    [
+     [
+      "B:hour_finger"
+     ],
+     0.68,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ],
+    [
+     [
+      "B:snail_hour_arbor"
+     ],
+     0.77,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ],
+    [
+     [
+      "B:snail_hour"
+     ],
+     0.86,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ],
+    [
+     [
+      "B:snail_arbor"
+     ],
+     0.95,
+     1,
+     34,
+     null,
+     0,
+     {
+      "g": 40
+     }
+    ]
+   ],
+   "spin": [
+    1.9,
+    0.5
+   ],
+   "look": "strike",
+   "exposure": 0.2,
+   "dof": 0.3
+  },
+  {
+   "id": "10b",
+   "start": 53.7,
+   "dur": 4.5,
+   "N": 0,
+   "drive": [
+    "B"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      -2.4,
+      3,
+      1.8
+     ],
+     70,
+     26,
+     30
+    ],
+    [
+     2.0,
+     [
+      -3,
+      -2,
+      2
+     ],
+     150,
+     6,
+     36
+    ],
+    [
+     4.5,
+     [
+      -2,
+      -4,
+      2
+     ],
+     175,
+     -16,
+     24
+    ]
+   ],
+   "land": [
+    [
+     [
+      "B:rim_plate_e"
+     ],
+     0.0,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_ne"
+     ],
+     0.041,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_nw"
+     ],
+     0.082,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_s"
+     ],
+     0.123,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_se"
+     ],
+     0.164,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_sw"
+     ],
+     0.205,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rim_plate_w"
+     ],
+     0.245,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:snail_minute"
+     ],
+     0.286,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:snail_quarter"
+     ],
+     0.327,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:surprise_star"
+     ],
+     0.368,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:surprise_arm"
+     ],
+     0.409,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:surprise_spring"
+     ],
+     0.45,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 41
+     }
+    ],
+    [
+     [
+      "B:rack_hook",
+      "B:rack_hook_post"
+     ],
+     0.85,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:release_lever",
+      "B:release_lever_post"
+     ],
+     0.876,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:hammer_arm_1"
+     ],
+     0.903,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:pawl_1"
+     ],
+     0.929,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_1"
+     ],
+     0.956,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:pawl_4"
+     ],
+     0.982,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_4"
+     ],
+     1.009,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_post_4"
+     ],
+     1.035,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:hammer_arm_0"
+     ],
+     1.062,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:pawl_0"
+     ],
+     1.088,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:pawl_3"
+     ],
+     1.115,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_0"
+     ],
+     1.141,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_3",
+      "B:trip_post_3"
+     ],
+     1.168,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:hammer_arm_3"
+     ],
+     1.194,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:hammer_arm_2"
+     ],
+     1.221,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:pawl_2"
+     ],
+     1.247,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:trip_2"
+     ],
+     1.274,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:hammer_arm_4"
+     ],
+     1.3,
+     1.25,
+     36,
+     null,
+     0,
+     {
+      "g": 42
+     }
+    ],
+    [
+     [
+      "B:rack_arbor"
+     ],
+     1.75,
+     1.35,
+     36,
+     null,
+     0,
+     {
+      "g": 43
+     }
+    ],
+    [
+     [
+      "B:rack_hour"
+     ],
+     1.863,
+     1.35,
+     36,
+     null,
+     0,
+     {
+      "g": 43
+     }
+    ],
+    [
+     [
+      "B:rack_minute"
+     ],
+     1.975,
+     1.35,
+     36,
+     null,
+     0,
+     {
+      "g": 43
+     }
+    ],
+    [
+     [
+      "B:rack_quarter"
+     ],
+     2.087,
+     1.35,
+     36,
+     null,
+     0,
+     {
+      "g": 43
+     }
+    ],
+    [
+     [
+      "B:rack_spring"
+     ],
+     2.2,
+     1.35,
+     36,
+     null,
+     0,
+     {
+      "g": 43
+     }
+    ],
+    [
+     [
+      "B:strike_bridge"
+     ],
+     2.8,
+     1.3,
+     36,
+     null,
+     0,
+     {
+      "g": 44
+     }
+    ]
+   ],
+   "look": "strike",
+   "exposure": 0.2
+  },
+  {
+   "id": "11",
+   "start": 58.2,
+   "dur": 16.333333,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "strike",
+   "mesh": [],
+   "heroes": [
+    "B:rack_*",
+    "B:trip_*",
+    "B:hammer_*"
+   ],
+   "fade_in": 0,
+   "fade_out": 0.2,
+   "cam": [
+    [
+     0,
+     [
+      -2,
+      -4,
+      2
+     ],
+     175,
+     -16,
+     24
+    ],
+    [
+     2.95,
+     [
+      -2,
+      -6,
+      2
+     ],
+     140,
+     -4,
+     20
+    ],
+    [
+     2.95,
+     [
+      7,
+      -25,
+      2
+     ],
+     62,
+     18,
+     34
+    ],
+    [
+     4.85,
+     [
+      6,
+      -25.5,
+      2
+     ],
+     54,
+     6,
+     34
+    ],
+    [
+     4.85,
+     [
+      -20,
+      -13,
+      2
+     ],
+     104,
+     -28,
+     30
+    ],
+    [
+     8.6,
+     [
+      -22,
+      -14,
+      2
+     ],
+     92,
+     -12,
+     28
+    ],
+    [
+     8.6,
+     [
+      -27,
+      -10.5,
+      2.4
+     ],
+     50,
+     -26,
+     34
+    ],
+    [
+     10.75,
+     [
+      -26,
+      -10.5,
+      2.4
+     ],
+     44,
+     -12,
+     32
+    ],
+    [
+     10.75,
+     [
+      -33,
+      -6,
+      -9
+     ],
+     84,
+     208,
+     24
+    ],
+    [
+     13.45,
+     [
+      -33.5,
+      -5,
+      -9
+     ],
+     70,
+     192,
+     20
+    ],
+    [
+     13.45,
+     [
+      -1,
+      -8,
+      2
+     ],
+     150,
+     -6,
+     22
+    ],
+    [
+     16.333333333333332,
+     [
+      -1,
+      -4,
+      2
+     ],
+     185,
+     8,
+     18
+    ]
+   ],
+   "land": [],
+   "look": "strike",
+   "exposure": 0.2,
+   "ease": 1.0
+  },
+  {
+   "id": "12",
+   "start": 74.533333,
+   "dur": 5.0,
+   "N": 30,
+   "drive": [
+    "C"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "C:seconds_wheel",
+     "C:drive_six"
+    ]
+   ],
+   "heroes": [
+    "C:seconds_wheel",
+    "C:drive_six"
+   ],
+   "fade_in": 0.2,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -4,
+      5
+     ],
+     210,
+     4,
+     38
+    ],
+    [
+     1.6,
+     [
+      1,
+      -14,
+      6
+     ],
+     96,
+     -8,
+     36
+    ],
+    [
+     3.2,
+     [
+      0.8,
+      -15,
+      7
+     ],
+     86,
+     -20,
+     36
+    ],
+    [
+     5,
+     [
+      0,
+      -2,
+      7
+     ],
+     200,
+     -28,
+     34
+    ]
+   ],
+   "land": [
+    [
+     [
+      "C:pillar_1"
+     ],
+     0.0,
+     0.9,
+     35,
+     null,
+     0,
+     {
+      "g": 45
+     }
+    ],
+    [
+     [
+      "C:pillar_2"
+     ],
+     0.15,
+     0.9,
+     35,
+     null,
+     0,
+     {
+      "g": 45
+     }
+    ],
+    [
+     [
+      "C:pillar_3"
+     ],
+     0.3,
+     0.9,
+     35,
+     null,
+     0,
+     {
+      "g": 45
+     }
+    ],
+    [
+     [
+      "C:pillar_4"
+     ],
+     0.45,
+     0.9,
+     35,
+     null,
+     0,
+     {
+      "g": 45
+     }
+    ],
+    [
+     [
+      "C:cannon_wheel"
+     ],
+     0.6,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:chrono_idler"
+     ],
+     0.609,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:split_tube"
+     ],
+     0.619,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:chrono_plate",
+      "C:deco_wheel_ur",
+      "C:deep_rail_b",
+      "C:deep_rail_e",
+      "C:jewel_post_03",
+      "C:jewel_post_04",
+      "C:jewel_post_06",
+      "C:jewel_post_08",
+      "C:left_pinion_wheel",
+      "C:left_wheel",
+      "C:motion_wheel",
+      "C:right_low_plate",
+      "C:right_mid_plate",
+      "C:seconds_wheel",
+      "C:split_drive_wheel",
+      "C:split_idler",
+      "C:stop_lever",
+      "C:stop_lever_pivot"
+     ],
+     0.628,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:drive_six"
+     ],
+     0.637,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:front_post_2"
+     ],
+     0.647,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:front_post_1"
+     ],
+     0.656,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:top_idle_wheel"
+     ],
+     0.666,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:jewel_post_09"
+     ],
+     0.675,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:jewel_post_07"
+     ],
+     0.684,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:jewel_post_01"
+     ],
+     0.694,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_spring64"
+     ],
+     0.703,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:jewel_post_05"
+     ],
+     0.713,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:jewel_post_02"
+     ],
+     0.722,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_bridge"
+     ],
+     0.731,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_column"
+     ],
+     0.741,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_b"
+     ],
+     0.75,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_spring_b_screws"
+     ],
+     0.759,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_a"
+     ],
+     0.769,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_spring_a_screws"
+     ],
+     0.778,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_spring_a"
+     ],
+     0.787,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_pivot_screw"
+     ],
+     0.797,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_control_screw"
+     ],
+     0.806,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_column_screw"
+     ],
+     0.816,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_pawl"
+     ],
+     0.825,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_control"
+     ],
+     0.834,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_spring_b"
+     ],
+     0.844,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deep_rail_a"
+     ],
+     0.853,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deep_rail_f"
+     ],
+     0.863,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_10"
+     ],
+     0.872,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_09"
+     ],
+     0.881,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_08"
+     ],
+     0.891,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:start_spring"
+     ],
+     0.9,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_07"
+     ],
+     0.909,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_06"
+     ],
+     0.919,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_05"
+     ],
+     0.928,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deep_rail_d"
+     ],
+     0.938,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:left_mid_lever"
+     ],
+     0.947,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deco_wheel_ul"
+     ],
+     0.956,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:drive_hour"
+     ],
+     0.966,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_lever62"
+     ],
+     0.975,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_chrono"
+     ],
+     0.984,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:clamp_split"
+     ],
+     0.994,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deep_rail_c"
+     ],
+     1.003,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_04"
+     ],
+     1.012,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_03"
+     ],
+     1.022,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:deep_rail_g"
+     ],
+     1.031,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_02"
+     ],
+     1.041,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ],
+    [
+     [
+      "C:screw_01"
+     ],
+     1.05,
+     1.45,
+     40,
+     null,
+     0,
+     {
+      "g": 46
+     }
+    ]
+   ],
+   "spin": [
+    2.6,
+    0.6
+   ],
+   "look": "strike",
+   "exposure": 0.2,
+   "blur": true
+  },
+  {
+   "id": "13",
+   "start": 79.533333,
+   "dur": 6.6,
+   "N": 4,
+   "drive": [
+    "C"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "C:chrono_tube",
+     "C:chrono_drive_wheel"
+    ]
+   ],
+   "heroes": [
+    "C:chrono_*",
+    "C:centre_gold_ring"
+   ],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      -2,
+      8
+     ],
+     165,
+     -26,
+     40
+    ],
+    [
+     2.6,
+     [
+      3.4,
+      -6,
+      9
+     ],
+     62,
+     -14,
+     36
+    ],
+    [
+     4.2,
+     [
+      3.7,
+      -6,
+      9
+     ],
+     57,
+     -4,
+     34
+    ],
+    [
+     5.35,
+     [
+      3.4,
+      -4.5,
+      9
+     ],
+     140,
+     4,
+     33
+    ],
+    [
+     6.6,
+     [
+      3,
+      -3,
+      9
+     ],
+     160,
+     10,
+     32
+    ]
+   ],
+   "land": [
+    [
+     [
+      "C:seconds_bridge"
+     ],
+     0.0,
+     0.8,
+     32,
+     null,
+     0,
+     {
+      "g": 47
+     }
+    ],
+    [
+     [
+      "C:reset_hammer",
+      "C:reset_hammer_pivot"
+     ],
+     0.0,
+     1.1,
+     34,
+     null,
+     0,
+     {
+      "g": 48
+     }
+    ],
+    [
+     [
+      "C:hammer_spring"
+     ],
+     0.0,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:bottom_arc_lever"
+     ],
+     0.024,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:bottom_cock_c"
+     ],
+     0.047,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:left_cross_arc"
+     ],
+     0.071,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:left_low_lever"
+     ],
+     0.095,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:lever_spring"
+     ],
+     0.118,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:mid_web"
+     ],
+     0.142,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:left_flat_bar"
+     ],
+     0.166,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:lower_mid_cock"
+     ],
+     0.189,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:right_wave_bridge"
+     ],
+     0.213,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:sector_lever_a"
+     ],
+     0.237,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:sector_lever_b"
+     ],
+     0.261,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:centre_gold_ring"
+     ],
+     0.284,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:flyback_lever",
+      "C:flyback_lever_pivot"
+     ],
+     0.308,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:outer_rail_right"
+     ],
+     0.332,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:coupling_lever"
+     ],
+     0.355,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:right_c_lever"
+     ],
+     0.379,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:rim_spring"
+     ],
+     0.403,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:fork_lever",
+      "C:fork_lever_pivot"
+     ],
+     0.426,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:start_lever",
+      "C:start_lever_pivot"
+     ],
+     0.45,
+     1.45,
+     32,
+     "down",
+     0,
+     {
+      "g": 49
+     }
+    ],
+    [
+     [
+      "C:chrono_tube"
+     ],
+     0.9,
+     1.05,
+     40,
+     null,
+     0,
+     {
+      "g": 50
+     }
+    ],
+    [
+     [
+      "C:chrono_pinion_idler"
+     ],
+     1.65,
+     1.1,
+     34,
+     null,
+     0,
+     {
+      "g": 51
+     }
+    ],
+    [
+     [
+      "C:chrono_drive_wheel"
+     ],
+     2.1,
+     1.1,
+     34,
+     null,
+     0,
+     {
+      "g": 51
+     }
+    ],
+    [
+     [
+      "C:bottom_cock_a"
+     ],
+     4.75,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:bottom_cock_b"
+     ],
+     4.764,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:governor_wheel"
+     ],
+     4.778,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_hook"
+     ],
+     4.791,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:counter_jumper"
+     ],
+     4.805,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:governor_bar"
+     ],
+     4.819,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:governor_frame"
+     ],
+     4.833,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_inner_arc"
+     ],
+     4.847,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_s_plate"
+     ],
+     4.86,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_star_bridge"
+     ],
+     4.874,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:low_wire"
+     ],
+     4.888,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:lower_left_rail"
+     ],
+     4.902,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:right_cock_top"
+     ],
+     4.916,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_bridge"
+     ],
+     4.929,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:right_frame"
+     ],
+     4.943,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:star_hoop"
+     ],
+     4.957,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_wire"
+     ],
+     4.971,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:right_lower_frame"
+     ],
+     4.984,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:right_upper_frame"
+     ],
+     4.998,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:star_arm"
+     ],
+     5.012,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:top_left_cock"
+     ],
+     5.026,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:top_right_rail"
+     ],
+     5.04,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:minute_counter"
+     ],
+     5.053,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:mid_right_jewel_bridge"
+     ],
+     5.067,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:centre_bridge"
+     ],
+     5.081,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:left_top_cock"
+     ],
+     5.095,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:motion_cock"
+     ],
+     5.109,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:right_wheel_cock"
+     ],
+     5.122,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:star_wire"
+     ],
+     5.136,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ],
+    [
+     [
+      "C:top_bridge"
+     ],
+     5.15,
+     1.3,
+     34,
+     "down",
+     0,
+     {
+      "g": 52
+     }
+    ]
+   ],
+   "mesh_until": 4.75,
+   "chrono": true,
+   "spin": [
+    2.8,
+    0.5
+   ],
+   "blur": true,
+   "dof": 0.25
+  },
+  {
+   "id": "13b",
+   "start": 86.133333,
+   "dur": 3.5,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      0,
+      5
+     ],
+     330,
+     0,
+     0
+    ],
+    [
+     1.6,
+     [
+      0,
+      0,
+      5
+     ],
+     330,
+     0,
+     0
+    ],
+    [
+     3.5,
+     [
+      0,
+      0,
+      7
+     ],
+     285,
+     18,
+     22
+    ]
+   ],
+   "land": [],
+   "chrono": true,
+   "blur": true,
+   "exposure": -0.25
+  },
+  {
+   "id": "14",
+   "start": 89.633333,
+   "dur": 5.6,
+   "N": 3600,
+   "drive": [
+    "D"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "D:day_input",
+     "D:wheel_24h"
+    ],
+    [
+     "D:day_input",
+     "D:date_idler"
+    ],
+    [
+     "D:date_idler",
+     "D:date_reduction_wheel"
+    ]
+   ],
+   "heroes": [
+    "D:day_input",
+    "D:wheel_24h",
+    "D:date_idler",
+    "D:date_reduction_wheel"
+   ],
+   "fade_in": 0.2,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      -1,
+      12,
+      13
+     ],
+     170,
+     14,
+     46
+    ],
+    [
+     2.2,
+     [
+      1.2,
+      16.5,
+      14
+     ],
+     94,
+     -8,
+     46
+    ],
+    [
+     5.6,
+     [
+      4,
+      17,
+      14
+     ],
+     84,
+     -30,
+     50
+    ]
+   ],
+   "land": [
+    [
+     [
+      "D:pillar_front_1"
+     ],
+     -0.2,
+     0.8,
+     34,
+     null,
+     0,
+     {
+      "g": 53
+     }
+    ],
+    [
+     [
+      "D:pillar_front_2"
+     ],
+     -0.15,
+     0.8,
+     34,
+     null,
+     0,
+     {
+      "g": 53
+     }
+    ],
+    [
+     [
+      "D:pillar_front_3"
+     ],
+     -0.1,
+     0.8,
+     34,
+     null,
+     0,
+     {
+      "g": 53
+     }
+    ],
+    [
+     [
+      "D:pillar_front_4"
+     ],
+     -0.05,
+     0.8,
+     34,
+     null,
+     0,
+     {
+      "g": 53
+     }
+    ],
+    [
+     [
+      "D:pillar_front_5"
+     ],
+     0.0,
+     0.8,
+     34,
+     null,
+     0,
+     {
+      "g": 53
+     }
+    ],
+    [
+     [
+      "D:plate_front"
+     ],
+     0.35,
+     0.9,
+     40,
+     null,
+     0,
+     {
+      "g": 54
+     }
+    ],
+    [
+     [
+      "D:pillar_screw_1"
+     ],
+     0.95,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:pillar_screw_2"
+     ],
+     0.958,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:pillar_screw_3"
+     ],
+     0.967,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:pillar_screw_4"
+     ],
+     0.975,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:pillar_screw_5"
+     ],
+     0.984,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_1"
+     ],
+     0.992,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_2"
+     ],
+     1.001,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_3"
+     ],
+     1.009,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_1_screw_1"
+     ],
+     1.018,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_1_screw_2"
+     ],
+     1.026,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_2_screw_1"
+     ],
+     1.035,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_2_screw_2"
+     ],
+     1.043,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_3_screw_1"
+     ],
+     1.052,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:rim_bar_3_screw_2"
+     ],
+     1.06,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:cam_lever"
+     ],
+     1.069,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:cam_lever_screw"
+     ],
+     1.077,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:date_lever"
+     ],
+     1.086,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:date_lever_screw"
+     ],
+     1.094,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:month_lever"
+     ],
+     1.103,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:month_lever_screw"
+     ],
+     1.111,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:eccentric_2"
+     ],
+     1.12,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:eccentric_3"
+     ],
+     1.128,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap_spring"
+     ],
+     1.137,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month_spring"
+     ],
+     1.145,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon_spring"
+     ],
+     1.154,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week_spring"
+     ],
+     1.162,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year_spring"
+     ],
+     1.171,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:programme_wheel"
+     ],
+     1.179,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:programme_wheel_screw"
+     ],
+     1.188,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap"
+     ],
+     1.196,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap_screw"
+     ],
+     1.205,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month"
+     ],
+     1.213,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month_screw"
+     ],
+     1.222,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon"
+     ],
+     1.23,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon_screw"
+     ],
+     1.239,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week"
+     ],
+     1.247,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week_screw"
+     ],
+     1.256,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year"
+     ],
+     1.264,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year_screw"
+     ],
+     1.273,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap_spring_screw"
+     ],
+     1.281,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month_spring_screw"
+     ],
+     1.29,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon_spring_screw"
+     ],
+     1.298,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week_spring_screw"
+     ],
+     1.307,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year_spring_screw"
+     ],
+     1.315,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap_jumper"
+     ],
+     1.324,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_leap_jumper_screw"
+     ],
+     1.332,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month_jumper"
+     ],
+     1.341,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_month_jumper_screw"
+     ],
+     1.349,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon_jumper"
+     ],
+     1.358,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_moon_jumper_screw"
+     ],
+     1.366,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week_jumper"
+     ],
+     1.375,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_week_jumper_screw"
+     ],
+     1.383,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year_jumper"
+     ],
+     1.392,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:star_year_jumper_screw"
+     ],
+     1.4,
+     1,
+     32,
+     null,
+     0,
+     {
+      "g": 55
+     }
+    ],
+    [
+     [
+      "D:eccentric_1"
+     ],
+     1.4,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_foot_post"
+     ],
+     1.419,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_low_post"
+     ],
+     1.438,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:day_input"
+     ],
+     1.456,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_24h",
+      "D:bridge_big",
+      "D:bridge_date",
+      "D:bridge_left",
+      "D:date_idler",
+      "D:date_reduction_wheel",
+      "D:drive_left",
+      "D:drive_right",
+      "D:wheel_24h"
+     ],
+     1.475,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:small_wheel_top"
+     ],
+     1.494,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_foot"
+     ],
+     1.512,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_foot_screw"
+     ],
+     1.531,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:great_spoked_wheel"
+     ],
+     1.55,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_low"
+     ],
+     1.569,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:top_lever_low_screw"
+     ],
+     1.587,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_24h_screw_1"
+     ],
+     1.606,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_24h_screw_2"
+     ],
+     1.625,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_24h_screw_3"
+     ],
+     1.644,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:small_wheel_upper"
+     ],
+     1.662,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_big_screw_1"
+     ],
+     1.681,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_big_screw_2"
+     ],
+     1.7,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_big_screw_3"
+     ],
+     1.719,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_date_screw_1"
+     ],
+     1.737,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_date_screw_2"
+     ],
+     1.756,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_date_screw_3"
+     ],
+     1.775,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_left_screw_1"
+     ],
+     1.794,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_left_screw_2"
+     ],
+     1.812,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:bridge_left_screw_3"
+     ],
+     1.831,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ],
+    [
+     [
+      "D:small_wheel_left"
+     ],
+     1.85,
+     1.2,
+     40,
+     null,
+     0,
+     {
+      "g": 56
+     }
+    ]
+   ],
+   "chrono": true,
+   "spin": [
+    2.2,
+    1.0
+   ],
+   "dof": 0.3,
+   "blur": true
+  },
+  {
+   "id": "14b",
+   "start": 95.233333,
+   "dur": 4.0,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      0,
+      11
+     ],
+     215,
+     -16,
+     34
+    ],
+    [
+     4,
+     [
+      0,
+      0,
+      8
+     ],
+     260,
+     16,
+     24
+    ]
+   ],
+   "land": [
+    [
+     [
+      "E:post_front_1"
+     ],
+     0.0,
+     1.4,
+     40,
+     null,
+     0,
+     {
+      "g": 57
+     }
+    ],
+    [
+     [
+      "E:post_front_2"
+     ],
+     0.113,
+     1.4,
+     40,
+     null,
+     0,
+     {
+      "g": 57
+     }
+    ],
+    [
+     [
+      "E:post_front_3"
+     ],
+     0.225,
+     1.4,
+     40,
+     null,
+     0,
+     {
+      "g": 57
+     }
+    ],
+    [
+     [
+      "E:post_front_5"
+     ],
+     0.338,
+     1.4,
+     40,
+     null,
+     0,
+     {
+      "g": 57
+     }
+    ],
+    [
+     [
+      "E:post_front_4"
+     ],
+     0.45,
+     1.4,
+     40,
+     null,
+     0,
+     {
+      "g": 57
+     }
+    ]
+   ],
+   "chrono": true,
+   "blur": true
+  },
+  {
+   "id": "15",
+   "start": 99.233333,
+   "dur": 4.8,
+   "N": 1200,
+   "drive": [
+    "D"
+   ],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "coupling",
+   "mesh": [
+    [
+     "D:back_input",
+     "D:back_wheel_a"
+    ],
+    [
+     "D:back_wheel_a",
+     "D:drive_back_star"
+    ]
+   ],
+   "heroes": [
+    "D:back_input",
+    "D:back_wheel_a",
+    "D:drive_back_star"
+   ],
+   "fade_in": 0.15,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      0,
+      -15
+     ],
+     205,
+     200,
+     32
+    ],
+    [
+     1.6,
+     [
+      2.4,
+      2.4,
+      -16
+     ],
+     96,
+     192,
+     30
+    ],
+    [
+     4.8,
+     [
+      3,
+      4,
+      -16
+     ],
+     66,
+     170,
+     32
+    ]
+   ],
+   "land": [
+    [
+     [
+      "D:pillar_back_1"
+     ],
+     0.0,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:pillar_back_3"
+     ],
+     0.09,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:pillar_back_4"
+     ],
+     0.18,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:pillar_back_5"
+     ],
+     0.27,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:pillar_back_2"
+     ],
+     0.36,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:pillar_back_6"
+     ],
+     0.45,
+     0.75,
+     -28,
+     null,
+     0,
+     {
+      "g": 58
+     }
+    ],
+    [
+     [
+      "D:back_input",
+      "D:plate_back"
+     ],
+     0.45,
+     1.2,
+     -45,
+     null,
+     0,
+     {
+      "g": 59
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_1"
+     ],
+     1.05,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_2"
+     ],
+     1.088,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_3"
+     ],
+     1.125,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_4"
+     ],
+     1.163,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_5"
+     ],
+     1.2,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:pillar_back_screw_6"
+     ],
+     1.238,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:back_idler_left"
+     ],
+     1.275,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:back_idler_right"
+     ],
+     1.312,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:back_reduction_wheel"
+     ],
+     1.35,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:back_wheel_a"
+     ],
+     1.387,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:drive_back_left"
+     ],
+     1.425,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:drive_back_right"
+     ],
+     1.463,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:drive_back_star"
+     ],
+     1.5,
+     0.9,
+     -34,
+     null,
+     0,
+     {
+      "g": 60
+     }
+    ],
+    [
+     [
+      "D:back_star_decl_spring"
+     ],
+     2.0,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation_spring"
+     ],
+     2.014,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide_spring"
+     ],
+     2.027,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac_spring"
+     ],
+     2.041,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:equation_cam"
+     ],
+     2.055,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_cam_follower"
+     ],
+     2.068,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_cam_follower_screw"
+     ],
+     2.082,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_left"
+     ],
+     2.095,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_left_screw"
+     ],
+     2.109,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_low"
+     ],
+     2.123,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_low_screw"
+     ],
+     2.136,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_low_right"
+     ],
+     2.15,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_lever_low_right_screw"
+     ],
+     2.164,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_decl"
+     ],
+     2.177,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation"
+     ],
+     2.191,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide"
+     ],
+     2.205,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac"
+     ],
+     2.218,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:equation_cam_screw"
+     ],
+     2.232,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_decl_screw"
+     ],
+     2.245,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation_screw"
+     ],
+     2.259,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide_screw"
+     ],
+     2.273,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac_screw"
+     ],
+     2.286,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_decl_spring_screw"
+     ],
+     2.3,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation_spring_screw"
+     ],
+     2.314,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide_spring_screw"
+     ],
+     2.327,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac_spring_screw"
+     ],
+     2.341,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_decl_jumper"
+     ],
+     2.355,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_decl_jumper_screw"
+     ],
+     2.368,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation_jumper"
+     ],
+     2.382,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_equation_jumper_screw"
+     ],
+     2.395,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide_jumper"
+     ],
+     2.409,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_tide_jumper_screw"
+     ],
+     2.423,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac_jumper"
+     ],
+     2.436,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ],
+    [
+     [
+      "D:back_star_zodiac_jumper_screw"
+     ],
+     2.45,
+     1,
+     -30,
+     null,
+     0,
+     {
+      "g": 61
+     }
+    ]
+   ],
+   "chrono": true,
+   "spin": [
+    2.0,
+    0.6
+   ],
+   "dof": 0.3,
+   "blur": true
+  },
+  {
+   "id": "16",
+   "start": 104.033333,
+   "dur": 3.6,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0.15,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      0,
+      -16
+     ],
+     270,
+     200,
+     26
+    ],
+    [
+     3.6,
+     [
+      0,
+      2,
+      -17
+     ],
+     345,
+     176,
+     10
+    ]
+   ],
+   "land": [
+    [
+     [
+      "D:cock_input"
+     ],
+     0.0,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_left"
+     ],
+     0.037,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_right"
+     ],
+     0.075,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_star"
+     ],
+     0.113,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_input_screw_1"
+     ],
+     0.15,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_input_screw_2"
+     ],
+     0.188,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_left_screw_1"
+     ],
+     0.225,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_left_screw_2"
+     ],
+     0.263,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_right_screw_1"
+     ],
+     0.3,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_right_screw_2"
+     ],
+     0.337,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_star_screw_1"
+     ],
+     0.375,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_star_screw_2"
+     ],
+     0.413,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "D:cock_star_screw_3"
+     ],
+     0.45,
+     0.8,
+     -30,
+     null,
+     0,
+     {
+      "g": 62
+     }
+    ],
+    [
+     [
+      "E:dial_ring_back"
+     ],
+     0.4,
+     1,
+     -50,
+     null,
+     0,
+     {
+      "g": 63
+     }
+    ],
+    [
+     [
+      "E:dial_back",
+      "E:sky_disc"
+     ],
+     0.95,
+     1.1,
+     -55,
+     null,
+     0,
+     {
+      "g": 64
+     }
+    ],
+    [
+     [
+      "E:tourbillon_bezel"
+     ],
+     1.4,
+     1.1,
+     -55,
+     null,
+     0,
+     {
+      "g": 64
+     }
+    ],
+    [
+     [
+      "E:hand_back_fan_l1"
+     ],
+     1.8,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_fan_r1"
+     ],
+     1.828,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_left_long"
+     ],
+     1.856,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_right_long"
+     ],
+     1.884,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_gauge"
+     ],
+     1.913,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_star"
+     ],
+     1.941,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_star"
+     ],
+     1.969,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_fan_l2"
+     ],
+     1.997,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_fan_l"
+     ],
+     2.025,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_fan_r2"
+     ],
+     2.053,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_fan_r"
+     ],
+     2.081,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_left_short"
+     ],
+     2.109,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_left"
+     ],
+     2.138,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_right_short"
+     ],
+     2.166,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:stub_back_right"
+     ],
+     2.194,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_gauge"
+     ],
+     2.222,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ],
+    [
+     [
+      "E:hand_back_sun"
+     ],
+     2.25,
+     1.25,
+     -40,
+     null,
+     0,
+     {
+      "g": 65
+     }
+    ]
+   ],
+   "chrono": true,
+   "blur": true
+  },
+  {
+   "id": "16b",
+   "start": 107.633333,
+   "dur": 3.8,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0.15,
+   "fade_out": 0,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      2,
+      16
+     ],
+     270,
+     26,
+     28
+    ],
+    [
+     3.8,
+     [
+      0,
+      2,
+      17
+     ],
+     345,
+     -6,
+     8
+    ]
+   ],
+   "land": [
+    [
+     [
+      "E:dial_ring_front"
+     ],
+     0.0,
+     0.9,
+     50,
+     null,
+     0,
+     {
+      "g": 66
+     }
+    ],
+    [
+     [
+      "E:dial_front"
+     ],
+     0.5,
+     1,
+     55,
+     null,
+     0,
+     {
+      "g": 67
+     }
+    ],
+    [
+     [
+      "E:hand_date"
+     ],
+     1.15,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_hour"
+     ],
+     1.171,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_left_long"
+     ],
+     1.193,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_right_long"
+     ],
+     1.214,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_sec_ul_1"
+     ],
+     1.236,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_sec_ur_1"
+     ],
+     1.257,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_hour_zone"
+     ],
+     1.279,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_left_short"
+     ],
+     1.3,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_right_short"
+     ],
+     1.321,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_sec_ul_2"
+     ],
+     1.343,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_sec_ur_2"
+     ],
+     1.364,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_six_short"
+     ],
+     1.386,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_sec_ul"
+     ],
+     1.407,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_sec_ur"
+     ],
+     1.429,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_left_third"
+     ],
+     1.45,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_left"
+     ],
+     1.471,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_moon"
+     ],
+     1.493,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_hour"
+     ],
+     1.514,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_right_third"
+     ],
+     1.536,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_right"
+     ],
+     1.557,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_seconds"
+     ],
+     1.579,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:stub_six"
+     ],
+     1.6,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 68
+     }
+    ],
+    [
+     [
+      "E:hand_chrono"
+     ],
+     1.85,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 69
+     }
+    ],
+    [
+     [
+      "E:hand_split"
+     ],
+     2.075,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 69
+     }
+    ],
+    [
+     [
+      "E:hand_minute"
+     ],
+     2.3,
+     1,
+     40,
+     null,
+     0,
+     {
+      "g": 69
+     }
+    ],
+    [
+     [
+      "E:centre_cap"
+     ],
+     2.8,
+     0.8,
+     36,
+     null,
+     0,
+     {
+      "g": 70
+     }
+    ]
+   ],
+   "chrono": true,
+   "blur": true
+  },
+  {
+   "id": "17",
+   "start": 111.433333,
+   "dur": 5.5,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "assembly",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0,
+   "fade_out": 0.15,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      12,
+      0
+     ],
+     425,
+     18,
+     34
+    ],
+    [
+     2.8,
+     [
+      0,
+      14,
+      0
+     ],
+     430,
+     34,
+     30
+    ],
+    [
+     5.5,
+     [
+      0,
+      15,
+      0
+     ],
+     440,
+     46,
+     26
+    ]
+   ],
+   "land": [
+    [
+     [
+      "E:case_band"
+     ],
+     0.0,
+     1.35,
+     -130,
+     "none",
+     0,
+     {
+      "g": 71
+     }
+    ],
+    [
+     [
+      "E:bezel_back"
+     ],
+     0.95,
+     1.2,
+     -110,
+     null,
+     0,
+     {
+      "g": 72
+     }
+    ],
+    [
+     [
+      "E:crystal_back"
+     ],
+     1.4,
+     1.2,
+     -110,
+     null,
+     0,
+     {
+      "g": 72
+     }
+    ],
+    [
+     [
+      "E:bezel_front"
+     ],
+     1.35,
+     1.2,
+     110,
+     null,
+     0,
+     {
+      "g": 73
+     }
+    ],
+    [
+     [
+      "E:crystal_front"
+     ],
+     1.8,
+     1.2,
+     110,
+     null,
+     0,
+     {
+      "g": 73
+     }
+    ],
+    [
+     [
+      "E:pendant"
+     ],
+     2.3,
+     1.5,
+     [
+      0,
+      190,
+      0
+     ],
+     "none",
+     0,
+     {
+      "g": 74
+     }
+    ],
+    [
+     [
+      "E:winding_stem"
+     ],
+     2.3,
+     1.5,
+     [
+      0,
+      190,
+      0
+     ],
+     "none",
+     0,
+     {
+      "g": 74
+     }
+    ],
+    [
+     [
+      "E:bow"
+     ],
+     2.3,
+     1.5,
+     [
+      0,
+      190,
+      0
+     ],
+     "none",
+     0,
+     {
+      "g": 74
+     }
+    ],
+    [
+     [
+      "E:crown"
+     ],
+     2.3,
+     1.5,
+     [
+      0,
+      190,
+      0
+     ],
+     "none",
+     0,
+     {
+      "g": 74
+     }
+    ],
+    [
+     [
+      "E:knob_setting"
+     ],
+     3.6,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:pusher_chrono"
+     ],
+     3.632,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:pusher_split"
+     ],
+     3.664,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:slide_alarm"
+     ],
+     3.696,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:slide_night"
+     ],
+     3.729,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:slide_repeater"
+     ],
+     3.761,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:slide_side"
+     ],
+     3.793,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:slide_strike"
+     ],
+     3.825,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_5"
+     ],
+     3.857,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_6"
+     ],
+     3.889,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_1"
+     ],
+     3.921,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_2"
+     ],
+     3.954,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_3"
+     ],
+     3.986,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_4"
+     ],
+     4.018,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ],
+    [
+     [
+      "E:corrector_7"
+     ],
+     4.05,
+     1.4,
+     "r120",
+     "none",
+     0,
+     {
+      "g": 75
+     }
+    ]
+   ],
+   "chrono": true,
+   "blur": true
+  },
+  {
+   "id": "18",
+   "start": 116.933333,
+   "dur": 8.0,
+   "N": 1,
+   "drive": [],
+   "caption": "",
+   "sub": "",
+   "captions": [],
+   "kind": "reveal",
+   "mesh": [],
+   "heroes": [],
+   "fade_in": 0.15,
+   "fade_out": 1.3,
+   "cam": [
+    [
+     0,
+     [
+      0,
+      14,
+      0
+     ],
+     470,
+     -18,
+     10
+    ],
+    [
+     2.4,
+     [
+      0,
+      12,
+      0
+     ],
+     450,
+     26,
+     14
+    ],
+    [
+     5.0,
+     [
+      0,
+      2,
+      -6
+     ],
+     420,
+     160,
+     12
+    ],
+    [
+     6.6,
+     [
+      0,
+      -16,
+      -16
+     ],
+     150,
+     180,
+     15
+    ],
+    [
+     8,
+     [
+      0,
+      -18.6,
+      -17
+     ],
+     112,
+     186,
+     15
+    ]
+   ],
+   "land": [],
+   "chrono": true,
+   "blur": true
+  }
+ ]
+}

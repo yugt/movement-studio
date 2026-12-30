@@ -1,0 +1,21 @@
+# built, rendered or downloaded: never in history
+build
+dist/
+node_modules
+.venv
+__pycache__/
+*.pyc
+*.log
+*.blend
+*.blend1
+*.mp4
+*.wav
+*.hdr
+*.exr
+*.bin
+*.glb
+*.step
+*.stl
+# reference photographs belong to others
+refs/
+photos/
