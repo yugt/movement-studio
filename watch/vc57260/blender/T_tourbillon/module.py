@@ -200,7 +200,7 @@ for s in (1, -1):                                                       # pivots
 _s = importlib.util.spec_from_file_location('t_running', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'running.py')); RUN = importlib.util.module_from_spec(_s); _s.loader.exec_module(RUN)
 E_ = RUN.E; FP = (0., -E_['PS'], 0.); WXY = (0., -E_['PS']-E_['C']); low = lambda q: [(x+WXY[0], y+WXY[1]) for x, y in q]
 bar = [(-.26, -6.95), (.26, -6.95), (.26, -2.3), (-.26, -2.3)]; i.prism(bar, .05, .17, [circ(*WXY, .2, 24)], 'cock', .03); i.ring(WXY, .085, .2, .05, .16, 'ruby', .02)
-i.prism(low(E_['block']), .24, .43, [circ(*FP[:2], .19, 24)], 'cock', .03); i.ring(FP[:2], .075, .19, .26, .42, 'ruby', .02)
+i.prism(low(E_['block']), .24, .43, [circ(*FP[:2], .12, 24)], 'cock', .02); i.ring(FP[:2], .073, .12, .26, .42, 'ruby', .01)
 i.prism([(-.26, -2.38), (.26, -2.38), (.26, -2.25), (-.26, -2.25)], .17, .24, (), 'cock', .01)
 for q in low(E_['banks']): i.disc(q, E_['pin_b'], .40, .66, 0, 'polish', .01)
 i.screw((0, -6.6), .17, .16, 1, 60, .1)

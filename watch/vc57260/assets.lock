@@ -1,0 +1,74 @@
+{
+ "env.hdr": {
+  "bytes": 8388659,
+  "sha256": "481cfcc2615a060f3e981dbc4341b91f413df2ee0dd54ac6b233e71423f49fcd"
+ },
+ "lut.bin": {
+  "bytes": 1048576,
+  "sha256": "30b6bd765a7938034c93a0525537711b97e3d992e0924adde16ee376dfb517ff"
+ },
+ "snd/gong0.wav": {
+  "bytes": 480172,
+  "sha256": "3b8f38ef56d788943762e99c4a6f524c1b6e0e6c53c125c83a05536e9f19e3b0"
+ },
+ "snd/gong1.wav": {
+  "bytes": 480172,
+  "sha256": "86f3380cc41e4539135bad499afba2f8e12f03ab828f1ee5c6612f2a074b2266"
+ },
+ "snd/gong2.wav": {
+  "bytes": 480172,
+  "sha256": "31b1e802f46321ee47a6fbbbbf6e78b7f891669bac325789f495aa24a808fc5d"
+ },
+ "snd/gong3.wav": {
+  "bytes": 480172,
+  "sha256": "79aac68460b9ee4097516f682de9d97db09d9234b97ae48e2b08825bdd916995"
+ },
+ "snd/gong4.wav": {
+  "bytes": 480172,
+  "sha256": "87e4d1487dd2a63c51d32053c93f688954fbb40a09282dd5c688771ffb905867"
+ },
+ "snd/ratchet0.wav": {
+  "bytes": 28972,
+  "sha256": "1b44a5c09fba33b356a2c2995232a923cc1212ed182a16b07be966fee0241005"
+ },
+ "snd/ratchet1.wav": {
+  "bytes": 28972,
+  "sha256": "9d1bc812e230928c73a31ddf7f44416a0be827a62906b23a10e334f3ee758da6"
+ },
+ "snd/ratchet2.wav": {
+  "bytes": 28972,
+  "sha256": "ab1be94ecc17b368ba97baf20edb49feb038ab887796d7e0b10b1c554e950c74"
+ },
+ "snd/tick0.wav": {
+  "bytes": 24108,
+  "sha256": "f7dfb2e125979f11086bf806ba1bc3e00293324b4082872425af52579f73952c"
+ },
+ "snd/tick1.wav": {
+  "bytes": 24108,
+  "sha256": "43a9c83ff9fad1a13f3fcd5a3c7cdad89cc2ea2924bbe43b7e9e5f3b7979e69e"
+ },
+ "snd/tick2.wav": {
+  "bytes": 24108,
+  "sha256": "d2924a74ab8ac73557b3b2658ccbd9880a05cdd8325bbee80f43f04b2c008ee5"
+ },
+ "snd/tock0.wav": {
+  "bytes": 24108,
+  "sha256": "1a1e83ef800239803cde046a92b75edcb475e589063721f81239f7773717ebe4"
+ },
+ "snd/tock1.wav": {
+  "bytes": 24108,
+  "sha256": "c73e3ae8ec5aa55c1d62988bbe6f299e2de26bc786beb124417a1c02d1a84be8"
+ },
+ "snd/tock2.wav": {
+  "bytes": 24108,
+  "sha256": "2bd5462ff7b2450ef7a55bb54c72b3e68dfc23491a27a2f2e534e626c07f2312"
+ },
+ "watch.bin": {
+  "bytes": 18754958,
+  "sha256": "c35ab26c2cc18e7d1e69cabba6ced717e71dd928bd3c0b446e74403cc7c02c7b"
+ },
+ "watch.json": {
+  "bytes": 102666,
+  "sha256": "f06942405397f8091e39eda4b64fa447a8bd043a54b9562f0c3b2257880a3f12"
+ }
+}

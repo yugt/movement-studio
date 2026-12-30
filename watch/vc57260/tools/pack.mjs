@@ -1,5 +1,5 @@
 // build/raw/geo.* -> build/data/watch.{json,bin}: a fine mesh to look at (merged where nothing moves) and a coarse one for the reflection rays
-import fs from 'node:fs'; import path from 'node:path'; import { DRAWN, SHAFT } from '../web/params.js'; process.chdir(path.join(import.meta.dirname, '..')); import { MeshoptSimplifier as S, MeshoptEncoder as E } from 'meshoptimizer'; await S.ready; await E.ready;
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { DRAWN, SHAFT } from '../web/params.js'; process.chdir(path.join(import.meta.dirname, '..')); import { MeshoptSimplifier as S, MeshoptEncoder as E } from 'meshoptimizer'; await S.ready; await E.ready;
 const G = JSON.parse(fs.readFileSync('build/raw/geo.json')), buf = fs.readFileSync('build/raw/geo.bin'), FINE = .008, COARSE = +(process.argv[2] || .05), SET = new Set([...Object.keys(DRAWN), ...Object.keys(SHAFT)]), DIR = process.argv[3] || 'build';
 // the words in the calendar windows of the front dial are written by the page, so that they show the present day
 const WINDOWS = [[25.7, -15.4, 3.2, 1.5], [-25.7, -15.4, 3.2, 1.5], ...[0, 1, 2, 3].map(i => [-3.6 + 2.4 * i, -28.15, 1, 1.4])]; let wiped = 0;
@@ -24,5 +24,6 @@ function mesh(V, I) { let v = Float32Array.from(V), i = Uint32Array.from(I); con
   const [remap, u] = E.reorderMesh(i, true, false), r = new Int16Array(u * 8); for (let k = 0; k < n; k++) if (remap[k] !== 0xffffffff) r.set(q.subarray(k * 8, k * 8 + 8), remap[k] * 8);
   return { n: u, m: i.length, c, s, v: enc(E.encodeVertexBuffer(new Uint8Array(r.buffer), u, 16)), i: enc(E.encodeIndexBuffer(new Uint8Array(i.buffer), i.length, 4)) }; }
 const I = inst.map(p => ({ id: p.id, layer: p.mod, chain: p.chain, prims: Object.entries(p.prims).map(([m, s]) => ({ mat: mats.indexOf(m), fine: mesh(s.fv, s.fi), ray: s.ri.length ? mesh(s.rv, s.ri) : null })) }));
-fs.writeFileSync(DIR + '/data/watch.bin', Buffer.concat(out)); fs.writeFileSync(DIR + '/data/watch.json', JSON.stringify({ mats: mats.map(n => ({ name: n, ...G.mats[n] })), inst: I }));
+const sha = (...b) => { const h = createHash('sha256'); for (const x of b) h.update(x); return h.digest('hex').slice(0, 16); }, BIN = Buffer.concat(out);
+fs.writeFileSync(DIR + '/data/watch.bin', BIN); fs.writeFileSync(DIR + '/data/watch.json', JSON.stringify({ made_from: { ...G.made_from, packer: sha(fs.readFileSync('tools/pack.mjs'), fs.readFileSync('web/params.js')), bin: sha(BIN) }, mats: mats.map(n => ({ name: n, ...G.mats[n] })), inst: I }));
 console.log('wiped', wiped, 'instances', I.length, 'draws', I.reduce((s, p) => s + p.prims.length, 0), 'tris in', t0, 'fine', t1, 'ray', t2, 'MB', off / 1e6);

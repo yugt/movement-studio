@@ -33,6 +33,7 @@ def rings(texts, centres, back):
             linear = max(map(diffs.count, diffs)) >= .8*len(diffs)          # a speed scale (500, 400, ... 60) rightly falls clockwise
             yield name, r, kind, sum(s > 0 for s in steps), len(steps), linear
 
+REVERSED = {('dial_back', 'back_star', 13.1)}      # hours of the star chart: the sky turns under them, so they run backwards on the real dial too
 def check(M):
     found = []
     for pid, centres in CENTRES.items():
@@ -42,7 +43,7 @@ def check(M):
         for name, r, kind, ccw, steps, linear in rings(texts, centres, pid == 'dial_back'):
             n += 1
             if not linear: found.append(R(f'dial E:{pid}: non-linear scale r={r} round {name} (speed scale?), direction not judged'))
-            elif ccw > steps/2: found.append(F(f'dial E:{pid}: {kind} ring r={r} round {name} runs counter-clockwise seen from its face ({ccw}/{steps} steps)'))
+            elif ccw > steps/2 and (pid, name, round(r, 1)) not in REVERSED: found.append(F(f'dial E:{pid}: {kind} ring r={r} round {name} runs counter-clockwise seen from its face ({ccw}/{steps} steps)'))
         print(pid, 'rings judged', n)
         ink = [q for q in prims if q['k'] == 'prism' and q['mat'] == 'ink']
         small = sum(q['size'] < 6/PX for q in texts)

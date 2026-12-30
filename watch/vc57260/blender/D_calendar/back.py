@@ -31,8 +31,8 @@ wheel(m1, 'm1', L.M1, 59, .30, *Q1, drv='cr', spokes=5, rim=.84)
 pinion(m1, 'm1p', L.M1, 12, .30, *Q2)
 rt = arbor_part('drive_back_right', '背面右盘驱动轴', L.BR_, .5, -17.17, -13.55); mw = loose('moon_dial_wheel', '29.5 日轮（松套）', 'drive_back_right', L.BR_)
 wheel(mw, 'br', L.BR_, 60, .30, *Q2, drv='m1p', spokes=6); bored(mw)
-# the minute hand of the second time zone: 28 - 28 - 28 - 28 from the centre arbor, behind the back plate
-QZ = (-14.2, -13.75); ZA, ZB = (6.5, 6.75**.5), (13.5, 6.75**.5)
+# the minute hand of the second time zone: 28 - 28 - 28 - 28 from the centre arbor, behind the back plate; the idlers stand where the plate is solid
+QZ = (-14.2, -13.75); ZA, ZB = (6.8367, -(49-6.8367**2)**.5), (13.675, -(49-6.325**2)**.5)
 drill(bp, [ZA, ZB], .33); wheel(bi, 'z0', L.BI, 28, .25, *QZ, spokes=4); M.fits('back_input', 'plate_back')
 for id_, zh_, q_, k_, d_ in (('zone_idler_1', '第二时区过轮一', ZA, 'z1', 'z0'), ('zone_idler_2', '第二时区过轮二', ZB, 'z2', 'z1')):
     zi = M.part(id_, zh_, 'inferred', q_); zi.arbor(-14.95, -13.6, .3); wheel(zi, k_, q_, 28, .25, *QZ, drv=d_, mat='steel', spokes=4); M.fits(id_, 'plate_back')

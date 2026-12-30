@@ -23,4 +23,5 @@ if 'brushed' in M: M['brushed']['rough']=.22
 import look
 for n,c in look.COL.items():
     if n in M: M[n]['rough']=c[1]
-json.dump(dict(parts=parts,mats=M),open(OUT+'/geo.json','w')); print('DONE',len(parts),off/1e6,'MB',M,round(time.time()-t0,1))
+sys.path.insert(0,ROOT+'/tools'); import stamp
+json.dump(dict(made_from=stamp.stamp(),parts=parts,mats=M),open(OUT+'/geo.json','w')); print('DONE',len(parts),off/1e6,'MB',M,round(time.time()-t0,1))
