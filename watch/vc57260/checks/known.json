@@ -1,10 +1,11 @@
 {
  "hands": {
   "hand_back_day": [
-   "REVIEW",
+   "LAW",
+   "jump",
+   0.0,
    null,
-   null,
-   0.000595238095,
+   0.0,
    0.0,
    0.0,
    51.428571428571,
@@ -13,10 +14,11 @@
    51.428571428571
   ],
   "hand_back_fan_l1": [
-   "REVIEW",
-   null,
+   "LAW",
+   "cam",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    -0.108861955657,
@@ -25,10 +27,11 @@
    0.0
   ],
   "hand_back_fan_l2": [
-   "REVIEW",
-   null,
+   "LAW",
+   "cam",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    -0.026668663398,
@@ -37,10 +40,11 @@
    0.0
   ],
   "hand_back_fan_r1": [
-   "REVIEW",
-   null,
+   "LAW",
+   "cam",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    -0.108861955657,
@@ -49,10 +53,11 @@
    0.0
   ],
   "hand_back_fan_r2": [
-   "REVIEW",
-   null,
+   "LAW",
+   "cam",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    0.196765469112,
@@ -61,10 +66,11 @@
    0.0
   ],
   "hand_back_gauge": [
-   "REVIEW",
-   null,
+   "LAW",
+   "cam",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    -1.42997844806,
@@ -73,10 +79,11 @@
    0.0
   ],
   "hand_back_left_long": [
-   "FAIL",
-   -0.000595238095,
-   -0.000595238095,
-   1.1446886e-05,
+   "LAW",
+   "jump",
+   0.0,
+   null,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -85,10 +92,11 @@
    0.0
   ],
   "hand_back_left_short": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
    null,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -97,9 +105,10 @@
    -180.0
   ],
   "hand_back_right_long": [
-   "FAIL",
-   0.000141242938,
-   0.000141242938,
+   "PASS",
+   "gear",
+   0.1,
+   0.1,
    0.1,
    0.1,
    6.0,
@@ -109,9 +118,10 @@
    0.0
   ],
   "hand_back_right_short": [
-   "REVIEW",
-   null,
+   "LAW",
+   "steady",
    0.0,
+   0.008333333333,
    0.008333333333,
    0.008333333333,
    0.5,
@@ -121,10 +131,11 @@
    0.0
   ],
   "hand_back_star": [
-   "FAIL",
-   -0.004166666667,
-   -0.004166666667,
-   6.6743827e-05,
+   "LAW",
+   "flyback",
+   0.0,
+   null,
+   0.0,
    0.0,
    0.0,
    5.766666666667,
@@ -133,9 +144,10 @@
    0.0
   ],
   "hand_back_sun": [
-   "REVIEW",
-   null,
+   "LAW",
+   "steady",
    0.0,
+   1.1415525e-05,
    1.1415525e-05,
    1.1415525e-05,
    0.000684931507,
@@ -145,9 +157,10 @@
    0.0
   ],
   "hand_chrono": [
-   "FAIL",
-   -6.0,
-   -6.0,
+   "LAW",
+   "flyback",
+   0.0,
+   null,
    -2.266666666667,
    -2.266666666667,
    -0.0,
@@ -157,10 +170,11 @@
    -0.0
   ],
   "hand_date": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
-   0.000138888889,
+   null,
+   -0.0,
    -0.0,
    -0.0,
    12.0,
@@ -170,8 +184,9 @@
   ],
   "hand_hour": [
    "PASS",
-   -0.008333,
+   "gear",
    -0.008333333333,
+   0.008333333333,
    0.008333333333,
    0.008333333333,
    0.5,
@@ -181,10 +196,11 @@
    -0.0
   ],
   "hand_hour_zone": [
-   "REVIEW",
-   null,
+   "LAW",
+   "set",
    0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -193,10 +209,11 @@
    -0.0
   ],
   "hand_left_long": [
-   "FAIL",
-   -0.000595238095,
-   -0.000595238095,
+   "LAW",
+   "set",
+   0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -205,10 +222,11 @@
    -0.0
   ],
   "hand_left_short": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
-   0.1,
+   null,
+   -0.0,
    -0.0,
    6.0,
    -0.0,
@@ -217,10 +235,11 @@
    -0.0
   ],
   "hand_left_third": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -230,8 +249,9 @@
   ],
   "hand_minute": [
    "PASS",
+   "gear",
    -0.1,
-   -0.1,
+   0.1,
    0.1,
    0.1,
    6.0,
@@ -241,10 +261,11 @@
    -0.0
   ],
   "hand_moon": [
-   "REVIEW",
-   null,
+   "LAW",
+   "steady",
    0.0,
    0.000141096633,
+   0.000141096621,
    0.000141096621,
    0.008465797939,
    12.190749056851,
@@ -253,10 +274,11 @@
    129.623405750559
   ],
   "hand_right_long": [
-   "FAIL",
-   0.000134408602,
-   0.000134408602,
+   "LAW",
+   "set",
+   0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -265,10 +287,11 @@
    -0.0
   ],
   "hand_right_short": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -277,9 +300,10 @@
    18.0
   ],
   "hand_right_third": [
-   "REVIEW",
-   null,
+   "LAW",
+   "steady",
    0.0,
+   0.008333333333,
    0.008333333333,
    0.008333333333,
    0.5,
@@ -289,9 +313,10 @@
    -0.0
   ],
   "hand_sec_ul_1": [
-   "REVIEW",
+   "FIXED",
+   "set",
    null,
-   0.0,
+   null,
    null,
    null,
    null,
@@ -301,9 +326,10 @@
    null
   ],
   "hand_sec_ul_2": [
-   "REVIEW",
+   "FIXED",
+   "set",
    null,
-   0.0,
+   null,
    null,
    null,
    null,
@@ -313,9 +339,10 @@
    null
   ],
   "hand_sec_ur_1": [
-   "REVIEW",
+   "FIXED",
+   "set",
    null,
-   0.0,
+   null,
    null,
    null,
    null,
@@ -325,9 +352,10 @@
    null
   ],
   "hand_sec_ur_2": [
-   "REVIEW",
+   "FIXED",
+   "set",
    null,
-   0.0,
+   null,
    null,
    null,
    null,
@@ -338,8 +366,9 @@
   ],
   "hand_seconds": [
    "PASS",
+   "gear",
    -6.0,
-   -6.0,
+   6.0,
    6.0,
    6.0,
    -0.0,
@@ -349,10 +378,11 @@
    -0.0
   ],
   "hand_six_short": [
-   "REVIEW",
-   null,
+   "LAW",
+   "jump",
    0.0,
    null,
+   -0.0,
    -0.0,
    -0.0,
    -0.0,
@@ -361,9 +391,10 @@
    13.0
   ],
   "hand_split": [
-   "FAIL",
+   "LAW",
+   "flyback",
    0.0,
-   0.0,
+   null,
    2.266666666667,
    2.266666666667,
    -0.0,
@@ -371,18 +402,6 @@
    -0.0,
    -0.0,
    -0.0
-  ],
-  "sky_disc": [
-   "REVIEW",
-   null,
-   0.0,
-   -0.004178074624,
-   -0.004178082192,
-   -0.250684931507,
-   -0.986301369863,
-   -6.904109589041,
-   -30.575342465753,
-   0.0
   ]
  },
  "gears": {
@@ -582,7 +601,7 @@
    -0.5,
    1.833333
   ],
-  "chrono_tube[0] > chrono_drive_wheel[0]": [
+  "chrono_wheel[0] > chrono_drive_wheel[0]": [
    "PASS",
    120,
    118,
@@ -603,7 +622,7 @@
    0.0,
    -0.0
   ],
-  "split_idler[0] > split_tube[0]": [
+  "split_idler[0] > split_wheel[0]": [
    "STATIC",
    40,
    30,
@@ -631,28 +650,28 @@
    0.008333333333,
    -0.001344086022
   ],
-  "wheel_24h[1] > drive_left[0]": [
+  "wheel_24h[1] > left_dial_wheel[0]": [
    "PASS",
    10,
    70,
    0.004166666667,
    -0.000595238095
   ],
-  "date_reduction_wheel[1] > drive_right[0]": [
+  "date_reduction_wheel[1] > right_dial_wheel[0]": [
    "PASS",
    8,
    80,
    -0.001344086022,
    0.000134408602
   ],
-  "drive_right[1] > great_spoked_wheel[0]": [
+  "right_dial_wheel[1] > great_spoked_wheel[0]": [
    "PASS",
    14,
    90,
    0.000134408602,
    -2.0908005e-05
   ],
-  "drive_left[1] > small_wheel_left[0]": [
+  "left_dial_wheel[1] > small_wheel_left[0]": [
    "PASS",
    14,
    48,
@@ -680,28 +699,28 @@
    -0.1,
    0.025
   ],
-  "back_wheel_a[1] > drive_back_star[0]": [
+  "back_wheel_a[1] > star_dial_wheel[0]": [
    "PASS",
    10,
    60,
    0.025,
    -0.004166666667
   ],
-  "drive_back_star[1] > back_idler_left[0]": [
+  "star_dial_wheel[1] > back_idler_left[0]": [
    "PASS",
    10,
    40,
    -0.004166666667,
    0.001041666667
   ],
-  "back_idler_left[0] > drive_back_left[0]": [
+  "back_idler_left[0] > week_dial_wheel[0]": [
    "PASS",
    40,
    70,
    0.001041666667,
    -0.000595238095
   ],
-  "drive_back_star[1] > back_idler_right[0]": [
+  "star_dial_wheel[1] > back_idler_right[0]": [
    "PASS",
    10,
    36,
@@ -715,12 +734,33 @@
    0.001157407407,
    -0.000706214689
   ],
-  "back_reduction_wheel[1] > drive_back_right[0]": [
+  "back_reduction_wheel[1] > moon_dial_wheel[0]": [
    "PASS",
    12,
    60,
    -0.000706214689,
    0.000141242938
+  ],
+  "back_input[1] > zone_idler_1[0]": [
+   "PASS",
+   28,
+   28,
+   -0.1,
+   0.1
+  ],
+  "zone_idler_1[0] > zone_idler_2[0]": [
+   "PASS",
+   28,
+   28,
+   0.1,
+   -0.1
+  ],
+  "zone_idler_2[0] > drive_back_right[0]": [
+   "PASS",
+   28,
+   28,
+   -0.1,
+   0.1
   ],
   "drive_wheel[1] > cage_outer[0]": [
    "PASS",
@@ -1085,7 +1125,7 @@
    1.833333,
    1.833333
   ],
-  "C/chrono_tube[0]": [
+  "C/chrono_wheel[0]": [
    "LINK",
    120,
    -6.0,
@@ -1121,7 +1161,7 @@
    -0.0,
    0.0
   ],
-  "C/split_tube[0]": [
+  "C/split_wheel[0]": [
    "LINK",
    30,
    0.0,
@@ -1187,25 +1227,25 @@
    -0.001344086022,
    -0.001344086022
   ],
-  "D/drive_left[0]": [
+  "D/left_dial_wheel[0]": [
    "LINK",
    70,
    -0.000595238095,
    -0.000595238095
   ],
-  "D/drive_left[1]": [
+  "D/left_dial_wheel[1]": [
    "LINK",
    14,
    -0.000595238095,
    -0.000595238095
   ],
-  "D/drive_right[0]": [
+  "D/right_dial_wheel[0]": [
    "LINK",
    80,
    0.000134408602,
    0.000134408602
   ],
-  "D/drive_right[1]": [
+  "D/right_dial_wheel[1]": [
    "LINK",
    14,
    0.000134408602,
@@ -1277,6 +1317,12 @@
    -0.1,
    -0.1
   ],
+  "D/back_input[1]": [
+   "LINK",
+   28,
+   -0.1,
+   -0.1
+  ],
   "D/back_wheel_a[0]": [
    "LINK",
    40,
@@ -1289,13 +1335,13 @@
    0.025,
    0.025
   ],
-  "D/drive_back_star[0]": [
+  "D/star_dial_wheel[0]": [
    "LINK",
    60,
    -0.004166666667,
    -0.004166666667
   ],
-  "D/drive_back_star[1]": [
+  "D/star_dial_wheel[1]": [
    "LINK",
    10,
    -0.004166666667,
@@ -1307,7 +1353,7 @@
    0.001041666667,
    0.001041666667
   ],
-  "D/drive_back_left[0]": [
+  "D/week_dial_wheel[0]": [
    "LINK",
    70,
    -0.000595238095,
@@ -1333,9 +1379,27 @@
   ],
   "D/drive_back_right[0]": [
    "LINK",
+   28,
+   0.1,
+   0.1
+  ],
+  "D/moon_dial_wheel[0]": [
+   "LINK",
    60,
    0.000141242938,
    0.000141242938
+  ],
+  "D/zone_idler_1[0]": [
+   "LINK",
+   28,
+   0.1,
+   0.1
+  ],
+  "D/zone_idler_2[0]": [
+   "LINK",
+   28,
+   -0.1,
+   -0.1
   ],
   "D/back_star_decl[0]": [
    "REVIEW",
@@ -1395,7 +1459,7 @@
   ]
  },
  "parts": [
-  619,
-  619
+  629,
+  629
  ]
 }

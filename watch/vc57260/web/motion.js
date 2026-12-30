@@ -1,15 +1,12 @@
 // The running of the watch. Every wheel turns at its own rate from its tooth counts; the hands are set to the local time and date.
+import { DRAWN, BACK, SHAFT, ESC } from './params.js';
 const rad = Math.PI / 180, ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 export const balance = t => 210 * Math.sin(2 * Math.PI * 2.5 * t);
-function extra(id, t) {                                                  // 2.5 Hz balance, lever, 5 steps a second
-  if (id === 'balance') return balance(t);
-  if (id === 'pallet_fork') return 6 * Math.max(-1, Math.min(1, 4 * Math.sin(2 * Math.PI * 2.5 * t)));
-  if (id === 'escape_wheel') { const n = t * 5, k = Math.floor(n); return -12 * (k + ss((n - k) / .3)) + 60 * t; }
-  return 0;
-}
-// clockwise angle at which each hand was modelled (seen from its own side); turning it back by this puts it on 12
-const DRAWN = { hand_hour: 307, hand_hour_zone: 281, hand_minute: 41, hand_seconds: 36, hand_chrono: 124.6, hand_split: 235.4, hand_moon: 185, hand_date: 275, hand_back_sun: 110, hand_left_long: 319, hand_left_short: 62, hand_left_third: 195, hand_right_long: 137, hand_right_short: 341, hand_right_third: 67, hand_six_short: 251,
-  hand_back_star: 325, hand_back_gauge: 163, hand_back_right_long: 41, hand_back_right_short: 119, hand_back_day: 271, hand_back_left_long: 194, hand_back_left_short: 271, hand_back_fan_l1: 209, hand_back_fan_l2: 263, hand_back_fan_r1: 151, hand_back_fan_r2: 97, sky_disc: 0 }, BACK = { has: id => id.startsWith('hand_back') || id === 'sky_disc' };
+// the escapement as solved by contact (blender/T_tourbillon/gen_escapement.py); the same rule is in running.py
+const at = (rows, s) => { let k = 0; while (k < rows.length - 2 && rows[k + 1][0] <= s) k++; const [a, u] = rows[k], [b, v] = rows[k + 1]; return u + (v - u) * Math.min(1, Math.max(0, (s - a) / (b - a))); };
+export const lever = t => { const b = Math.max(-ESC.lift, Math.min(ESC.lift, balance(t))) * rad; return -Math.atan2(ESC.pin_r * Math.sin(b), ESC.PS - ESC.pin_r * Math.cos(b)) / rad; };
+export function escape(t) { const u = t * 2.5 + .25, k = Math.floor(u), s = Math.max(-1, Math.min(1, balance(t) / ESC.lift)), A = ESC.there.at(-1)[1]; return 24 * k + (u - k < .5 ? at(ESC.there, s) : A + at(ESC.back, -s) * (24 - A) / ESC.back.at(-1)[1]); }
+const extra = (id, t) => id === 'balance' ? balance(t) : id === 'pallet_fork' ? lever(t) : id === 'escape_wheel' ? 60 * t - escape(t) : 0;
 // the Jewish calendar of the front dial: day of the week, month, day, year; place in the 19-year cycle; 12 or 13 months; Yom Kippur
 const HE = new Intl.DateTimeFormat('en-u-ca-hebrew-nu-latn', { day: 'numeric', year: 'numeric' }), HM = new Intl.DateTimeFormat('he-u-ca-hebrew', { month: 'long' }); let seen = '', jew = null;
 export function hebrew(d) {
@@ -38,7 +35,7 @@ export const raw = { t: 0, hands: null };                                // the 
 const mul = (a, b, o) => { for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
 export function pose(p, now) {
   let M = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; const n = p.chain.length;
-  for (let i = 0; i < n; i++) { const [q, ax, a0, rate] = p.chain[i], set = now.hands && p.id in DRAWN; let a = set ? (BACK.has(p.id) ? now.hands[p.id] - DRAWN[p.id] : DRAWN[p.id] - now.hands[p.id]) : a0 + rate * now.t + (i === n - 1 ? extra(p.id, now.t) : 0); a = (a % 360) * rad; const c = Math.cos(a), s = Math.sin(a);
+  for (let i = 0; i < n; i++) { const [q, ax, a0, rate] = p.chain[i], h = SHAFT[p.id] ?? p.id, set = now.hands && h in DRAWN; let a = set ? (BACK.has(h) ? now.hands[h] - DRAWN[h] : DRAWN[h] - now.hands[h]) : a0 + rate * now.t + (i === n - 1 ? extra(p.id, now.t) : 0); a = (a % 360) * rad; const c = Math.cos(a), s = Math.sin(a);
     M = mul(M, ax === 'x' ? [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, ...q, 1] : ax === 'y' ? [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, ...q, 1] : [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, ...q, 1], new Array(16)); }
   return M;
 }

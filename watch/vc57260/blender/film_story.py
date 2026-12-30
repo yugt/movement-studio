@@ -20,7 +20,7 @@ LENS = 70
 HW, HH = 18/LENS*480/854, 18/LENS                                                 # half picture at unit distance
 CTX = {}
 MODULES = ['A_movement', 'T_tourbillon', 'B_strike', 'C_chrono', 'D_calendar', 'E_case']
-CHRONO = {('C', 'chrono_drive_wheel'), ('C', 'chrono_pinion_idler'), ('C', 'chrono_tube'), ('C', 'clamp_chrono'), ('E', 'hand_chrono')}
+CHRONO = {('C', 'chrono_drive_wheel'), ('C', 'chrono_pinion_idler'), ('C', 'chrono_wheel'), ('C', 'clamp_chrono'), ('E', 'hand_chrono')}
 STILL = {('A', 'barrel_small'), ('A', 'strike_idle_wheel'), ('A', 'strike_governor')} | {('A', f'strike_wheel_{i}') for i in range(1, 5)}     # striking train of A: at rest
 
 

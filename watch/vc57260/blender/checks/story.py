@@ -20,8 +20,8 @@ CUTS = (2.95, 4.85, 8.6, 10.75, 13.45)                      # film_strike.py's s
 # the couplings the storyboard promises (REVIEW when story.json does not list them)
 PLAN = {'05': 'drive_wheel>cage_outer', '06': 'third_wheel>fourth_wheel fourth_wheel>drive_wheel', '07': 'barrel_great>centre_arbor',
         '08': 'winding_wheel>ratchet_ring_great winding_wheel>ratchet_ring_small', '10': 'strike_cannon>snail_arbor',
-        '12': 'seconds_wheel>drive_six', '13': 'chrono_tube>chrono_drive_wheel',
-        '14': 'day_input>wheel_24h day_input>date_idler date_idler>date_reduction_wheel', '15': 'back_input>back_wheel_a back_wheel_a>drive_back_star'}
+        '12': 'seconds_wheel>drive_six', '13': 'chrono_wheel>chrono_drive_wheel',
+        '14': 'day_input>wheel_24h day_input>date_idler date_idler>date_reduction_wheel', '15': 'back_input>back_wheel_a back_wheel_a>star_dial_wheel'}
 wrap = lambda a: (a+180) % 360-180
 
 class Item:

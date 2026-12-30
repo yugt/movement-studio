@@ -154,7 +154,7 @@ l2.arbor(PZ0, 8.9, .35)
 M.mesh('cannon_wheel', 'chrono_idler', 0, 0); M.mesh('chrono_idler', 'left_wheel', 0, 0); M.mesh('left_wheel', 'left_pinion_wheel', 1, 0)
 
 # ================================================================ (c) chronograph: black wheel on the chronograph tube, driven by the lower 8-spoke wheel
-ct = M.part('chrono_tube', '计时管与中央黑轮', 'photo', C0, CHRONO_RATE)
+ct = M.part('chrono_wheel', '中央黑轮（松套在计时管上）', 'photo', C0, CHRONO_RATE)
 p120 = 0.
 ct.gear(NB, mD, *L5, 0, 'steel', xy=C0, phase=p120)
 RB = mD*NB/2
@@ -167,7 +167,7 @@ ct.ring(C0, 6.25, 6.45, L5[1]-.02, L5[1]+.05, 'polish', .02)
 ct.ring(C0, 1.02, 2.3, L5[1]-.02, 9.44, 'steel', .03)
 for a in (90+36, 270, 18): flat_screw(ct, on(C0, 1.78, a), 9.44, .42)
 ct.ring(C0, 1.02, 1.42, 9.42, 9.66, 'gold', .08)
-ct.ring(C0, .86, 1.02, 5.78, 19.0, 'steel', .03).ring(C0, .80, .9, 5.78, 6.6, 'steel', .02)
+tb = M.part('chrono_tube', '计时管', 'photo', C0, 0.); tb.ring(C0, .86, 1.0, 5.78, 19.0, 'steel', .03).ring(C0, .80, .9, 5.78, 6.6, 'steel', .02)      # turns with the retrograde hand
 cd = M.part('chrono_drive_wheel', '计时传动齿轮', 'photo', P8, -CHRONO_RATE*NB/ND)
 cd.gear(ND, mD, *L5, 0, 'steel', xy=P8, phase=phase_to(C0, NB, p120, P8, ND))
 cd.prims[-1]['holes'] = windows(P8, 1.45, 6.15, 8, .34, 12., .12)+[circ(*P8, .4, 24)]
@@ -176,7 +176,7 @@ pNP = 0.
 wheel(cd, P8, NP, mE, (7.62, 7.9), 0, 'steel', phase=pNP)
 ck = M.part('chrono_pinion_idler', '计时小过轮', 'inferred', IC, CHRONO_RATE*NB/ND*NP/NE)
 wheel(ck, IC, NE, mE, (7.62, 7.9), 5, 'gold', phase=phase_to(P8, NP, pNP, IC, NE)); ck.arbor(PZ0, 8.1, .35).ring(IC, .25, .8, 7.88, 8.05, 'polish', .03)
-M.mesh('chrono_tube', 'chrono_drive_wheel', 0, 0); M.mesh('chrono_drive_wheel', 'chrono_pinion_idler', 1, 0)
+M.mesh('chrono_wheel', 'chrono_drive_wheel', 0, 0); M.mesh('chrono_drive_wheel', 'chrono_pinion_idler', 1, 0)
 
 # ================================================================ (d) split coupling, 30 -> 40 -> 30; the right 8-spoke wheel stands on its arbor
 p30 = 0.
@@ -190,10 +190,10 @@ sd.prism(toothring(W, 4.95, .34, 72), 8.55, 8.9, windows(W, 1.1, 4.0, 6, .5, 10.
 pIS = phase_to(W, 30, p30, IS, 40)
 si = M.part('split_idler', '追针过轮', 'inferred', IS, -SPLIT_RATE*30/40)
 wheel(si, IS, 40, mC, U2, 5, 'steel', phase=pIS); si.arbor(U2[0], PZ1+.05, .35)
-st = M.part('split_tube', '追针管', 'inferred', C0, SPLIT_RATE)
-wheel(st, C0, 30, mC, U2, 5, 'steel', bore=.62, phase=phase_to(IS, 40, pIS, C0, 30))
-st.ring(C0, .62, .78, U2[0], 19.45, 'polish', .02)
-M.mesh('split_drive_wheel', 'split_idler'); M.mesh('split_idler', 'split_tube', 0, 0)
+st = M.part('split_wheel', '追针轮（松套在追针管上）', 'inferred', C0, SPLIT_RATE)
+wheel(st, C0, 30, mC, U2, 5, 'steel', bore=.80, phase=phase_to(IS, 40, pIS, C0, 30))
+st = M.part('split_tube', '追针管', 'inferred', C0, 0.); st.ring(C0, .62, .78, U2[0], 19.45, 'polish', .02)
+M.mesh('split_drive_wheel', 'split_idler'); M.mesh('split_idler', 'split_wheel', 0, 0)
 
 # ---------------------------------------------------------------- ratchet star with the oversize screw, top right
 mc = M.part('minute_counter', '分钟计数轮(棘齿星轮)', 'photo', MC)

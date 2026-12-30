@@ -4483,7 +4483,8 @@
     ],
     [
      [
-      "C:split_tube"
+      "C:split_tube",
+      "C:split_wheel"
      ],
      0.619,
      1.45,
@@ -5132,7 +5133,7 @@
    "kind": "coupling",
    "mesh": [
     [
-     "C:chrono_tube",
+     "C:chrono_wheel",
      "C:chrono_drive_wheel"
     ]
    ],
@@ -5492,7 +5493,8 @@
     ],
     [
      [
-      "C:chrono_tube"
+      "C:chrono_tube",
+      "C:chrono_wheel"
      ],
      0.9,
      1.05,
@@ -6895,7 +6897,9 @@
       "D:date_reduction_wheel",
       "D:drive_left",
       "D:drive_right",
-      "D:wheel_24h"
+      "D:wheel_24h",
+      "D:left_dial_wheel",
+      "D:right_dial_wheel"
      ],
      1.475,
      1.2,
@@ -7302,13 +7306,13 @@
     ],
     [
      "D:back_wheel_a",
-     "D:drive_back_star"
+     "D:star_dial_wheel"
     ]
    ],
    "heroes": [
     "D:back_input",
     "D:back_wheel_a",
-    "D:drive_back_star"
+    "D:star_dial_wheel"
    ],
    "fade_in": 0.15,
    "fade_out": 0,
@@ -7572,7 +7576,8 @@
     ],
     [
      [
-      "D:drive_back_left"
+      "D:drive_back_left",
+      "D:week_dial_wheel"
      ],
      1.425,
      0.9,
@@ -7585,7 +7590,10 @@
     ],
     [
      [
-      "D:drive_back_right"
+      "D:drive_back_right",
+      "D:moon_dial_wheel",
+      "D:zone_idler_1",
+      "D:zone_idler_2"
      ],
      1.463,
      0.9,
@@ -7598,7 +7606,8 @@
     ],
     [
      [
-      "D:drive_back_star"
+      "D:drive_back_star",
+      "D:star_dial_wheel"
      ],
      1.5,
      0.9,

@@ -1,0 +1,32 @@
+{
+ "about": "One table for the model and the page. drawn: clockwise angle at which the hand is modelled, seen from its own side. law: gear = straight from the train; steady = even, train not modelled; flyback, jump, cam = the wheel under the hand runs on, the hand is moved by a mechanism that is not modelled; set = moved by hand. speed: deg/s clockwise. shaft: parts that turn with the hand.",
+ "hands": {
+  "hand_hour": { "drawn": 307, "back": false, "law": "gear", "shows": "12 h", "speed": 0.008333333333333333, "shaft": [ "drive_hour", "stub_hour" ] },
+  "hand_hour_zone": { "drawn": 281, "back": false, "law": "set", "shows": "alarm time", "speed": null, "shaft": [] },
+  "hand_minute": { "drawn": 41, "back": false, "law": "gear", "shows": "60 min", "speed": 0.1, "shaft": [ "centre_arbor", "centre_cap" ] },
+  "hand_seconds": { "drawn": 36, "back": false, "law": "gear", "shows": "60 s", "speed": 6, "shaft": [ "drive_six", "stub_six" ] },
+  "hand_chrono": { "drawn": 124.6, "back": false, "law": "flyback", "shows": "60 s over 136 deg", "speed": null, "shaft": [ "chrono_tube" ] },
+  "hand_split": { "drawn": 235.4, "back": false, "law": "flyback", "shows": "60 s over 136 deg", "speed": null, "shaft": [ "split_tube" ] },
+  "hand_moon": { "drawn": 185, "back": false, "law": "steady", "shows": "29.53 days", "speed": 0.00014109663260244038, "shaft": [] },
+  "hand_date": { "drawn": 275, "back": false, "law": "jump", "shows": "Hebrew date", "speed": null, "shaft": [] },
+  "hand_left_long": { "drawn": 319, "back": false, "law": "set", "shows": "C mode", "speed": null, "shaft": [ "drive_left", "stub_left" ] },
+  "hand_left_short": { "drawn": 62, "back": false, "law": "jump", "shows": "60 min counter", "speed": null, "shaft": [] },
+  "hand_left_third": { "drawn": 195, "back": false, "law": "jump", "shows": "12 or 13 months", "speed": null, "shaft": [] },
+  "hand_right_long": { "drawn": 137, "back": false, "law": "set", "shows": "M mode", "speed": null, "shaft": [ "drive_right", "stub_right" ] },
+  "hand_right_short": { "drawn": 341, "back": false, "law": "jump", "shows": "year in the 19-year cycle", "speed": null, "shaft": [] },
+  "hand_right_third": { "drawn": 67, "back": false, "law": "steady", "shows": "12 h counter", "speed": 0.008333333333333333, "shaft": [] },
+  "hand_six_short": { "drawn": 251, "back": false, "law": "jump", "shows": "date of Yom Kippur", "speed": null, "shaft": [] },
+  "hand_back_star": { "drawn": 325, "back": true, "law": "flyback", "shows": "date 1-31", "speed": null, "shaft": [ "drive_back_star", "stub_back_star" ] },
+  "hand_back_gauge": { "drawn": 163, "back": true, "law": "cam", "shows": "equation of time", "speed": null, "shaft": [] },
+  "hand_back_sun": { "drawn": 110, "back": true, "law": "steady", "shows": "1 year", "speed": 1.141552511415525e-05, "shaft": [] },
+  "hand_back_right_long": { "drawn": 41, "back": true, "law": "gear", "shows": "60 min, second time zone", "speed": 0.1, "shaft": [ "drive_back_right", "stub_back_right" ] },
+  "hand_back_right_short": { "drawn": 119, "back": true, "law": "steady", "shows": "12 h, second time zone", "speed": 0.008333333333333333, "shaft": [] },
+  "hand_back_day": { "drawn": 271, "back": true, "law": "jump", "shows": "weekday", "speed": null, "shaft": [] },
+  "hand_back_left_long": { "drawn": 194, "back": true, "law": "jump", "shows": "ISO week", "speed": null, "shaft": [ "drive_back_left", "stub_back_left" ] },
+  "hand_back_left_short": { "drawn": 271, "back": true, "law": "jump", "shows": "month, two-year ring", "speed": null, "shaft": [] },
+  "hand_back_fan_l1": { "drawn": 209, "back": true, "law": "cam", "shows": "day length", "speed": null, "shaft": [] },
+  "hand_back_fan_l2": { "drawn": 263, "back": true, "law": "cam", "shows": "sunrise", "speed": null, "shaft": [] },
+  "hand_back_fan_r1": { "drawn": 151, "back": true, "law": "cam", "shows": "night length", "speed": null, "shaft": [] },
+  "hand_back_fan_r2": { "drawn": 97, "back": true, "law": "cam", "shows": "sunset", "speed": null, "shaft": [] }
+ }
+}

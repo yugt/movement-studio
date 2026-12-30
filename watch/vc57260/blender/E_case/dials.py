@@ -187,6 +187,7 @@ def dauphine(L, w, u0=.6): return [(u0, w*.55), (L*.18, w), (L*.4, w*.85), (L, .
 class Hand:
     """a part turning on the axis q of face sg; a = clockwise from 12 as that face is seen"""
     def __init__(s, n, zh, q, z0, z1, a, mat, rate=0., ri=STUB, ro=1.05, sg=1, src='photo', hubmat=None):
+        if n in HANDS: assert HANDS[n]['drawn'] == a, n; rate = -sg*HANDS[n]['speed'] if HANDS[n]['law'] == 'gear' else 0.
         s.p = M.part(n, zh, src, axis=(q[0], q[1]), rate=rate); s.q, s.z, s.mat, s.sg = q, (z0, z1), mat, sg
         a = RAD(90-a) if sg > 0 else RAD(90+a); s.c, s.s = math.cos(a), math.sin(a)
         if ro: s.p.ring(q, ri, ro, z0, z1, hubmat or mat, .06)
@@ -381,13 +382,14 @@ for i, (t, a) in enumerate(zip(['MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP',
 # back stubs and hands: every hand warm gold
 for n, zh, q, z in (('stub_back_star', '星盘针轴', STAR, -18.45), ('stub_back_left', '背左针轴', BL, -18.75), ('stub_back_right', '背右针轴', BR, -18.75), ('stub_back_gauge', '时差针轴', GAUGE, -18.75)):
     stub(n, zh, q, z, -17.2, s=-1, r=.6 if q == GAUGE else .75)
-h = Hand('hand_back_star', '星盘指针', STAR, -18.3, -18.08, 325, 'gold', sg=-1); h.sym(lance(10.0, .36))
-h.p.ring(h.T(10.5, 0), .4, .68, -18.3, -18.08, 'gold', .05)
+h = Hand('hand_back_star', '星盘指针', STAR, -18.3, -18.08, 325, 'gold', sg=-1); h.sym(lance(15.15, .36))      # reaches the 1-31 scale
+h.p.ring(h.T(15.6, 0), .4, .68, -18.3, -18.08, 'gold', .05)
 def pair(n, zh, q, angs, lens):
     for i, (tag, zt) in enumerate((('long', (-18.15, -17.95)), ('short', (-18.55, -18.33)))):
         h = Hand(f'{n}_{tag}', zh+('长针', '短针')[i], q, *zt, angs[i], 'gold', sg=-1); h.sym(leaf(lens[i], (.5, .55)[i]))
 pair('hand_back_right', '背左盘', BR, (41, 119), (8.8, 6.4))             # seen on the left
 pair('hand_back_left', '背右盘', BL, (194, 271), (8.6, 5.4))             # seen on the right
+h = Hand('hand_back_day', '背左盘星期针', BR, -17.92, -17.74, 271, 'gold', sg=-1); h.sym(leaf(5.4, .55))      # lowest of three
 h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(6.3, .4))
 h = Hand('hand_back_sun', '太阳针', GAUGE, -18.73, -18.59, 110, 'gold', sg=-1, ro=1.15, src='photo')
 h.sym([(.8, .26), (14, .3), (30, .16), (37.4, .04)])
@@ -403,8 +405,7 @@ for tag, zh, sx, c, angs in (('l', '日出扇形', -1, FAN_L, (209, 263)), ('r',
         h = Hand(f'hand_back_fan_{tag}{i+1}', f'{zh}指针{i+1}', q, *z, a, 'gold', sg=-1); h.sym(leaf(L, .5))
 
 M.fits('tourbillon_bezel', 'dial_back')
-# stubs turn with the arbors that end under them (integrator)
-for _n, _r in (('stub_hour', HOUR_RATE), ('stub_six', SECONDS_RATE)): M.parts[_n].rate = _r; M.parts[_n].axis = M.parts[_n].axis or AX[_n[5:]]
-# calendar rates from D's trains (integrator): 7 d, 31 d | 24 h, 7 d, 29.5 d
-for _k, _r in dict(left=-1/1680, right=1/7440, back_star=-1/240, back_left=-1/1680, back_right=1/7080).items():
-    for _n in ('stub_'+_k, 'hand_'+_k if _k == 'back_star' else f'hand_{_k}_long'): M.parts[_n].rate = _r; M.parts[_n].axis = M.parts[_n].axis or AX[_k]
+# stubs turn with their hands, as the arbors that end under them do
+for _h, _v in HANDS.items():
+    for _n in _v['shaft']:
+        if _n in M.parts: M.parts[_n].rate = M.parts[_h].rate; M.parts[_n].axis = M.parts[_n].axis or M.parts[_h].axis

@@ -78,13 +78,18 @@ pinion(idl, 'idlp', L.IDL, 10, m, *P2)
 w62 = mobile('date_reduction_wheel', '日历减速轮', L.W62, 15.9)
 wheel(w62, 'w62', L.W62, 62, m, *P2, drv='idlp', spokes=5)
 pinion(w62, 'w62p', L.W62, 8, m, *P1)
-dl = mobile('drive_left', '左小盘驱动轴', L.LEFT, 16.97, .5)
-wheel(dl, 'left', L.LEFT, 70, m, *P2, drv='h24p', spokes=6)
-dr = mobile('drive_right', '右小盘驱动轴', L.RIGHT, 16.97, .5)
-wheel(dr, 'right', L.RIGHT, 80, m, *P1, drv='w62p', spokes=6)
+def loose(id, zh, on, q, src='inferred'):
+    """a wheel that rides on the arbor of a hand; on = that arbor"""
+    p = M.part(id, zh, src, q); M.fits(id, on); return p
+def bored(p, r=.53):
+    for g in p.prims: g['holes'] = list(g['holes'])+[circ(*p.axis, r, 32)] if not any(math.dist(h[0], p.axis) < .9 for h in g['holes']) else g['holes']
+dl = mobile('drive_left', '左小盘驱动轴', L.LEFT, 16.97, .5); lw = loose('left_dial_wheel', '左小盘程序轮（松套）', 'drive_left', L.LEFT)
+wheel(lw, 'left', L.LEFT, 70, m, *P2, drv='h24p', spokes=6)
+dr = mobile('drive_right', '右小盘驱动轴', L.RIGHT, 16.97, .5); rw = loose('right_dial_wheel', '右小盘程序轮（松套）', 'drive_right', L.RIGHT)
+wheel(rw, 'right', L.RIGHT, 80, m, *P1, drv='w62p', spokes=6)
 # top plane: the large spoked wheel and the small ones
-pinion(dl, 'ltop', L.LEFT, 14, m, *TOP); hubcap(dl, L.LEFT, 16.55, .9)
-pinion(dr, 'rtop', L.RIGHT, 14, m, *TOP)
+pinion(lw, 'ltop', L.LEFT, 14, m, *TOP); hubcap(dl, L.LEFT, 16.59, .9); lw.ring(L.LEFT, .53, .72, P2[1], TOP[0], 'polish', .02); bored(lw)      # wheel and pinion on one sleeve
+pinion(rw, 'rtop', L.RIGHT, 14, m, *TOP); rw.ring(L.RIGHT, .53, .72, P1[1], TOP[0], 'polish', .02); bored(rw)
 big = mobile('great_spoked_wheel', '大辐条金轮', L.BIG, 16.6, .45, src='photo')
 wheel(big, 'big', L.BIG, 90, m, *TOP, drv='rtop', spokes=6, hub=.14, rim=.87); big.ring(L.BIG, .4, 2.0, 16.5, 16.66, 'gold', .04); hubcap(big, L.BIG, 16.6, 1.15)
 sl = mobile('small_wheel_left', '左钢轮', L.SL, 16.6, src='photo', bottom=14.8, host='bridge_left')
@@ -98,14 +103,18 @@ wheel(si, 'si', L.SI, 24, m, *TOP, drv='itop', mat='steel', spokes=4); hubcap(si
 # ---------------------------------------------------------------- front bridges
 BZ = (14.85, 15.7)
 NODES = dict(bridge_24h=[(L.H24, .42, 'wheel_24h'), (L.SH, .42, 'small_wheel_upper')], bridge_date=[(L.IDL, .42, 'date_idler'), (L.W62, .42, 'date_reduction_wheel'), (L.SI, .42, 'small_wheel_top')],
-             bridge_big=[(L.BIG, .47, 'great_spoked_wheel'), (L.RIGHT, .53, 'drive_right')], bridge_left=[(L.LEFT, .53, 'drive_left'), (L.SL, .42, 'small_wheel_left')])
+             bridge_big=[(L.BIG, .47, 'great_spoked_wheel'), (L.RIGHT, .72, 'right_dial_wheel')], bridge_left=[(L.LEFT, .72, 'left_dial_wheel'), (L.SL, .42, 'small_wheel_left')])
 NAMES = dict(bridge_24h='24小时轮夹板', bridge_date='日历轮系夹板', bridge_big='大轮夹板', bridge_left='左轮系夹板')
 for k, sh_ in S['bridges'].items():
     b = M.part(k, NAMES[k], 'photo'); feet = S['feet'][k]; poly(b, sh_, *BZ, 'cock', .2)
     for i, q in enumerate(feet):
         b.lathe([(0, Z1), (1.0, Z1), (1.0, 11.0), (.68, 11.2), (.68, 14.65), (1.0, 14.86), (0, 14.86)], q, 'polish', 32)
         stud(f'{k}_screw_{i+1}', '夹板螺钉', tuple(q), 14.7, 15.7, .75, (k,))
-    for q, r, w in NODES[k]: jewelring(b, q, 15.7, r+.03, 1.0 if r > .45 else .9); M.fits(k, w)
+    for q, r, w in NODES[k]:
+        if r > .6:                                                          # the sleeve of a loose wheel passes here, not a bare arbor
+            for g in b.prims:
+                if g['k'] == 'prism': g['holes'] = [circ(*q, r+.03, 32) if math.dist([sum(v[0] for v in h)/len(h), sum(v[1] for v in h)/len(h)], q) < .1 and max(math.dist(v, q) for v in h) < r+.03 else h for h in g['holes']]
+        jewelring(b, q, 15.7, r+.03, 1.1 if r > .6 else 1.0 if r > .45 else .9); M.fits(k, w)
 # ---------------------------------------------------------------- layer 1: star wheels, jumpers, springs
 SZ = dict(star_month=('十二点星轮', 'gold'), star_week=('七点星轮', 'gold'), star_leap=('十点星轮', 'steel'), star_moon=('八点星轮', 'gold'), star_year=('年份星轮', 'steel'))
 for k, (c, r, n, a0) in L.STARS.items():
