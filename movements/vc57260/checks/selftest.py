@@ -6,7 +6,7 @@ def site(name, a=None, b=None, drop=None):
     """a copy of web/ with one fault, or a packed model with one part missing"""
     d = tmp/name; shutil.copytree(root/'web', d/'web'); shutil.copy(root/'package.json', d); (d/'data').mkdir(); f = d/'web/motion.js'; t = f.read_text()
     if a: assert t.count(a) == 1, (name, t.count(a)); f.write_text(t.replace(a, b))
-    j = json.loads((root/'build/site/data/watch.json').read_text())
+    j = json.loads((root/'public/data/watch.json').read_text())
     if drop: j['inst'] = [p for p in j['inst'] if p['id'] != drop]
     (d/'data/watch.json').write_text(json.dumps(j)); return ['--site', str(d), '--web', str(d/'web')]
 def source(name, file, a, b):

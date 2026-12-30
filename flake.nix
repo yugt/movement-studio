@@ -11,6 +11,8 @@
         lib.filterAttrs (_: kind: kind == "directory") (builtins.readDir ./movements)
       );
       movement = slug: ./movements + "/${slug}";
+      # A movement may be written in something other than Elm; it then has no elm.json.
+      usesElm = slug: builtins.pathExists (movement slug + "/elm.json");
       systems = [
         "aarch64-darwin"
         "x86_64-darwin"
@@ -92,11 +94,23 @@
             slug:
             package slug [ (movement slug) ./shared/elm ./shared/cad ./shared/renderer ./shared/styles ] {
               npmWorkspace = slug;
-              preBuild = prepare (
-                import ./nix/elm-cache.nix {
-                  inherit pkgs;
-                  manifest = movement slug + "/elm.json";
-                }
+              nativeBuildInputs =
+                if usesElm slug then
+                  tools
+                else
+                  [
+                    (pkgs.python3.withPackages (p: [
+                      p.numpy
+                      p.shapely
+                    ]))
+                  ];
+              preBuild = lib.optionalString (usesElm slug) (
+                prepare (
+                  import ./nix/elm-cache.nix {
+                    inherit pkgs;
+                    manifest = movement slug + "/elm.json";
+                  }
+                )
               );
               checkPhase = ''
                 runHook preCheck
@@ -104,7 +118,7 @@
                 if [ -f "$src/$manifest" ]; then
                   cmp "$src/$manifest" "$manifest" || { echo "Commit the updated CAD bundle for ${slug}"; exit 1; }
                 fi
-                elm-format --validate movements/${slug}/{src,tests}
+                ${lib.optionalString (usesElm slug) "elm-format --validate movements/${slug}/{src,tests}"}
                 npm run format:check -w ${slug}
                 npm test -w ${slug}
                 npm run check:cad-sync --if-present -w ${slug} -- --dist

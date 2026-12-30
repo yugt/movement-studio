@@ -1,5 +1,5 @@
 """Fingerprint of the model: every part, solid, axis, speed and cage chain, plus the script that turns them into meshes. Comments and film code do not change it.
-python -B tools/stamp.py [--check SITE]   --check: the page's data must come from exactly these sources"""
+python -B tools/stamp.py [--check FOLDER]   --check: the page's data must come from exactly these sources"""
 import hashlib, json, runpy, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; B = R/'blender'

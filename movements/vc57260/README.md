@@ -11,21 +11,32 @@ This is an independent study, not the maker's drawings. The watch has 2826 compo
 | `params.json` | what every hand shows, how fast, and which arbor carries it: one table for the model and the page |
 | `blender/` | the parts, one folder per module; `kit.py` holds the few shapes they are made of |
 | `web/` | the page (three.js), `params.js` is generated |
+| `public/data/` | the packed model, light tables and sounds the page loads |
 | `sound/` | the synthesised ticks and gongs (SuperCollider) |
 | `cad/` | the same parts as exact solids: clearances and mass |
 | `tools/` | export, packing, light tables, page tests |
 | `checks/` | `node checks/all.mjs` runs every check that needs no graphics card |
 
-## From sources to page
+## Run
+
+From the top of the repository, after `npm ci`:
+
+```sh
+npm run dev -- vc57260
+npm run build -w vc57260        # -> movements/vc57260/dist/site
+npm test -w vc57260             # needs python3 with numpy and shapely
+```
+
+## After a change to the model
 
 ```sh
 python3 tools/params.py                                    # params.json -> web/params.js
 blender -b --factory-startup -P tools/export.py            # parts -> build/raw
-node tools/pack.mjs .07 build                              # -> build/data
-node tools/build.mjs                                       # -> dist/site, any static server will do
+npm run pack                                               # -> public/data
+python3 tools/evidence.py                                  # -> docs
 ```
 
-Built data are not in git. `assets.lock` lists them with their hashes; `node tools/assets.mjs fetch <address>` gets them. The page data carry a fingerprint of the model, and `python3 tools/stamp.py --check build/site` fails if they were made from other sources.
+Commit `public/data` with the sources. The page data carry a fingerprint of the model, and `npm test` fails if they were made from other sources. The clearance check on exact solids (`cad/check.py`, needs build123d) takes minutes on many cores and is run by hand.
 
 ## What is not modelled
 

@@ -22,7 +22,7 @@ function card({ slug, title, summary, cover }) {
 
 function prepare(slug) {
   return new Promise((resolve, reject) => {
-    const child = spawn("npm", ["run", "elm", "-w", slug], {
+    const child = spawn("npm", ["run", "elm", "--if-present", "-w", slug], {
       stdio: "inherit",
     });
     child.on("error", reject);

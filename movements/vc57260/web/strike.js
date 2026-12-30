@@ -1,6 +1,6 @@
 // The striking work. One long strike (12:59) was solved from the contact of the real outlines; every other time is its tail, because all depends on how far the hour rack has come back.
 // strike.json: how far each rack falls on its snail, at which rack angle each hammer lets go, trip levers / pawls / hook against rack angle
-const T = await fetch(new URL('./data/strike.json', import.meta.url)).then(r => r.json()), V = 4.8, FALL = 420, REL = 1.0, RUN = REL + .7, DT = 1 / 120, PITCH = 360 / 34;
+const T = await fetch('data/strike.json').then(r => r.json()), V = 4.8, FALL = 420, REL = 1.0, RUN = REL + .7, DT = 1 / 120, PITCH = 360 / 34;
 const SWING = [[0, 0, 0, 0, 0, -.29, -1.09, -1.94, -2.79, -3.64, -4.44, -5.24, -5.59, -5.13, .6, .08, .02, .06, .01, 0], [0, 0, 0, 0, 0, 0, -.09, -.49, -.94, -1.34, -1.74, -1.99, -1.96, -1.19, .6, .08, .02, .06, .01, 0], [0, 0, 0, 0, 0, -.39, -1.19, -1.94, -2.74, -3.54, -4.34, -5.09, -5.44, -4.99, .6, .08, .02, .06, .01, 0], [0, 0, 0, 0, 0, 0, .8, 1.74, 2.63, 3.45, 4.23, 4.92, 5.13, 4.49, -.6, -.08, -.02, -.06, -.01, 0], [0, 0, 0, 0, 0, .38, 1.03, 1.67, 2.4, 3.07, 3.77, 4.36, 4.45, 3.52, -.6, -.08, -.02, -.06, -.01, 0]], REST = [3.174, 3.644, 4.246, -3.768, -1.918];
 const TRAIN = { rack_gear: 1, train_1: -34 / 14, train_2: 34 / 14 * 3, train_3: -34 / 14 * 3 * 2.8, fly: 34 / 14 * 3 * 2.8 * 3 };
 let run = null, turned = 0, slip = 0; export let blows = [], from = 0;     // blows: [seconds after `from` (ms), hammer]; hammer -1 = winding click

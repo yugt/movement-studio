@@ -1,5 +1,5 @@
 """Regression check of gears, hands and calendar: reports only what differs from known.json. Grew out of an audit script the project owner supplied.
-  python -B audit.py [--site build/site] [--src blender] [--accept]
+  python -B audit.py [--site public] [--src blender] [--accept]
 Python 3.10+, Node 22+ (full ICU); only on trusted project snapshots. Exit 0 nothing new, 1 new failure, 2 other change.
 --accept records the present state as known: use it only after every reported line has been judged."""
 from pathlib import Path
@@ -8,7 +8,7 @@ from collections import Counter
 from fractions import Fraction
 
 out = Path(__file__).resolve().parent; root = out.parent
-args = argparse.ArgumentParser(); args.add_argument('--site', default='build/site'); args.add_argument('--web', default='web'); args.add_argument('--src', default='blender'); args.add_argument('--accept', action='store_true'); args = args.parse_args()
+args = argparse.ArgumentParser(); args.add_argument('--site', default='public'); args.add_argument('--web', default='web'); args.add_argument('--src', default='blender'); args.add_argument('--accept', action='store_true'); args = args.parse_args()
 site = root/args.site
 src = root/args.src
 sys.path.insert(0,str(src))

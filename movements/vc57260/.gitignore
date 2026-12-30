@@ -1,0 +1,12 @@
+# raw export, virtual environments and reports
+build
+__pycache__/
+*.pyc
+*.log
+*.blend
+*.blend1
+*.mp4
+*.step
+# reference photographs belong to others
+refs/
+photos/

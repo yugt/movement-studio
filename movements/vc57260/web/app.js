@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { pass, mrt, normalWorld, roughness, metalness, screenUV, screenCoordinate, vec2, vec3, vec4, ivec2, int, float, context, texture3D, textureLoad, Fn, If, Loop, Break, uniform, uniformArray, getViewPosition, pmremTexture, reflect, cross, rtt, fract, select, packNormalToOctahedral, unpackOctahedralToNormal, positionView, positionLocal, normalLocal, transformNormalToView, fwidth, smoothstep, exp, texture, userData } from 'three/tsl';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-import { MeshoptDecoder } from './vendor/meshopt_decoder.js';
+import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { build, pack } from './bvh.js';
 import { clock, hebrew, iso, abroad, raw, pose, twist, balance } from './motion.js';
 import { sound, toggle, audible, log } from './sound.js';

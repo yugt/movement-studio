@@ -1,6 +1,6 @@
-// build/raw/geo.* -> build/data/watch.{json,bin}: a fine mesh to look at (merged where nothing moves) and a coarse one for the reflection rays
+// build/raw/geo.* -> public/data/watch.{json,bin}: a fine mesh to look at (merged where nothing moves) and a coarse one for the reflection rays
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { DRAWN, SHAFT, CAM } from '../web/params.js'; process.chdir(path.join(import.meta.dirname, '..')); import { MeshoptSimplifier as S, MeshoptEncoder as E } from 'meshoptimizer'; await S.ready; await E.ready;
-const G = JSON.parse(fs.readFileSync('build/raw/geo.json')), buf = fs.readFileSync('build/raw/geo.bin'), FINE = .008, COARSE = +(process.argv[2] || .05), SET = new Set([...Object.keys(DRAWN), ...Object.keys(SHAFT), 'clamp_lever62', 'clamp_spring64']), DIR = process.argv[3] || 'build';
+const G = JSON.parse(fs.readFileSync('build/raw/geo.json')), buf = fs.readFileSync('build/raw/geo.bin'), FINE = .008, COARSE = +(process.argv[2] || .05), SET = new Set([...Object.keys(DRAWN), ...Object.keys(SHAFT), 'clamp_lever62', 'clamp_spring64']), DIR = process.argv[3] || 'public';
 // the words in the calendar windows of the front dial are written by the page, so that they show the present day
 const WINDOWS = [[25.7, -15.4, 3.2, 1.5], [-25.7, -15.4, 3.2, 1.5], ...[0, 1, 2, 3].map(i => [-3.6 + 2.4 * i, -28.15, 1, 1.4])]; let wiped = 0;
 const front = (x, y) => WINDOWS.some(w => Math.abs(x - w[0]) < w[2] && Math.abs(y - w[1]) < w[3]);
