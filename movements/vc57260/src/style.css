@@ -1,0 +1,12 @@
+/* 151 numbers: the tray scrolls once its cells would get too small. */
+.tray-mode :is(#labels, watch-stage) {
+  min-height: max(100%, 760px);
+}
+@media (max-width: 650px) {
+  .tray-mode :is(#labels, watch-stage) {
+    min-height: 2700px;
+  }
+}
+.list .part {
+  text-align: start;
+}

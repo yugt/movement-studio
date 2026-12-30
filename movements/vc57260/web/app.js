@@ -159,12 +159,14 @@ const CASE = '<path d="M10 5.2V3.6a2 2 0 0 1 4 0v1.6"/><circle cx="12" cy="13.5"
   open: '<circle cx="8.6" cy="14.6" r="6.3" stroke-linecap="butt" stroke-width="2" stroke-dasharray="1.649 1.649"/><circle cx="8.6" cy="14.6" r="4.9"/><circle cx="8.6" cy="14.6" r="1.2"/><circle cx="17.2" cy="6.9" r="4.2" stroke-linecap="butt" stroke-width="1.9" stroke-dasharray="1.649 1.649"/><circle cx="17.2" cy="6.9" r="2.9"/>',
   pause: '<path d="M8.5 5v14M15.5 5v14"/>', play: '<path d="M8 5l11 7-11 7z"/>',
   loud: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>', mute: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
+  parts: '<path d="M12 2.500l8 3.500-8 3.500-8-3.500z"/><path d="M4 12l8 3.500 8-3.500M4 18l8 3.500 8-3.500"/>',
   strike: '<path d="M5.500 17h13c-1.500-1.700-2-3-2-6.500a4.500 4.500 0 0 0-9 0c0 3.500-.5 4.800-2 6.500z"/><path d="M12 6V4M10 19.500a2.100 2.100 0 0 0 4 0"/>' };
 if (!Q.has('bare')) {
   const bar = document.createElement('div'); bar.id = 'panel'; bar.setAttribute('role', 'toolbar'); document.body.append(bar);
   const dress = (b, icon, name, on) => { if (b.name_ !== icon) { b.name_ = icon; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`; } if (b.title !== name) { b.title = name; b.setAttribute('aria-label', name); } if (on !== undefined) b.setAttribute('aria-pressed', on); }, B = fn => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { fn(); draw(); }; bar.append(b); return b; };
   const V = [['front', '正面'], ['back', '背面'], ['tourbillon', '陀飞轮']].map(([k, n]) => [B(() => look(k)), k, n]), bell = B(() => { live = true; look('strike'); if (!audible()) toggle(true); strike(Date.now()); });
   const gap = bar.appendChild(document.createElement('i')), o = B(() => { open = !open; if (open && where !== 'tourbillon') look('inside'); else if (!open && (where === 'inside' || where === 'strike')) look('front'); }), s = B(() => { live = !live; }), a = B(() => { toggle(); });
+  const apart = bar.appendChild(document.createElement('a')); apart.href = './parts.html'; dress(apart, 'parts', '零件分解');
   const draw = () => { for (const [b, k, n] of V) dress(b, k, n, where === k); dress(bell, 'strike', '报时', where === 'strike'); dress(o, 'open', open ? '合上' : '开壳', open); dress(s, live ? 'pause' : 'play', live ? '定格' : '继续走时'); dress(a, audible() ? 'loud' : 'mute', audible() ? '静音' : '声音'); }; draw();
 }
 if (!TEST) addEventListener('resize', () => { fit(); look(where, true); }); $('#load')?.remove();

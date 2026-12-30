@@ -10,3 +10,7 @@ __pycache__/
 # reference photographs belong to others
 refs/
 photos/
+
+# made from public/data by tools/parts.mjs
+/public/cad-nominal.json
+/public/cad-nominal.bin

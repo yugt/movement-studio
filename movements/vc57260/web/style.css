@@ -1,7 +1,7 @@
 html,body{margin:0;height:100%;background:#12171e;color:#e8e6e0;font:14px/1.5 system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
 #stage{position:absolute;inset:0;display:grid;place-items:center}canvas,.shot{display:block;touch-action:none}
 #panel{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap;pointer-events:none;display:flex;gap:6px}
-button{font:inherit;font-size:12px;color:inherit;background:#23272f;border:0;border-radius:4px;padding:5px 9px;cursor:pointer}button:hover{background:#323843}button:focus-visible,input:focus-visible{outline:2px solid #d8b25a;outline-offset:2px}
-#panel button{pointer-events:auto;width:40px;height:40px;padding:9px;border-radius:8px}#panel button[aria-pressed=true]{background:#3a4250;color:#e6c777}#panel i{width:6px}
+button{font:inherit;font-size:12px;color:inherit;background:#23272f;border:0;border-radius:4px;padding:5px 9px;cursor:pointer}button:hover{background:#323843}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d8b25a;outline-offset:2px}
+#panel :is(button,a){box-sizing:border-box;pointer-events:auto;width:40px;height:40px;padding:9px;border-radius:8px}#panel a{color:inherit;background:#23272f}#panel a:hover{background:#323843}#panel button[aria-pressed=true]{background:#3a4250;color:#e6c777}#panel i{width:6px}
 #panel svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#a9adb5}

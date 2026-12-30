@@ -16,7 +16,7 @@
     "test:starter": "npm --prefix templates/movement test && npm --prefix templates/movement run build && node --test tests/isolation.mjs",
     "build": "npm run build --workspaces && vite build",
     "test": "npm run test:shared && npm test --workspaces",
-    "test:browser": "npm run build && npm --prefix templates/movement run build && node --test --test-concurrency=1 tests/browser.mjs tests/starter-browser.mjs",
+    "test:browser": "npm run build && npm --prefix templates/movement run build && node --test --test-concurrency=1 tests/browser.mjs tests/starter-browser.mjs tests/vc57260-browser.mjs",
     "format:check": "npm run format:shared && npm --prefix templates/movement run format:check && npm run format:check --workspaces",
     "preview": "vite preview",
     "build:gallery": "vite build",

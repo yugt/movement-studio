@@ -10,7 +10,8 @@ This is an independent study, not the maker's drawings. The watch has 2826 compo
 |---|---|
 | `params.json` | what every hand shows, how fast, and which arbor carries it: one table for the model and the page |
 | `blender/` | the parts, one folder per module; `kit.py` holds the few shapes they are made of |
-| `web/` | the page (three.js), `params.js` is generated |
+| `web/` | the running page (three.js), `params.js` is generated |
+| `parts.html`, `src/` | the static parts viewer: Elm on the collection's shared viewer and renderer |
 | `public/data/` | the packed model, light tables and sounds the page loads |
 | `sound/` | the synthesised ticks and gongs (SuperCollider) |
 | `cad/` | the same parts as exact solids: clearances and mass |
@@ -26,6 +27,12 @@ npm run dev -- vc57260
 npm run build -w vc57260        # -> movements/vc57260/dist/site
 npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 ```
+
+## Parts viewer
+
+`/vc57260/parts.html` (the last button of the running page) takes the watch apart: layers, exploded stack, numbered tray and a step by step comparison. It is static; the hands stand as modelled and the calendar windows are empty. Apart from that link the running page at `/vc57260/` does not depend on it.
+
+`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 629 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
 
 ## After a change to the model
 
