@@ -62,9 +62,13 @@ jobs:
       - name: Build site for GitHub Pages
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
-          nix build --no-update-lock-file --print-build-logs .#default
-          cp -RL result _site
+          # This fork publishes its own watch only. The other two carry third-party photographs.
+          nix build --no-update-lock-file --print-build-logs .#vc57260
+          mkdir _site
+          cp -RL result _site/vc57260
           chmod -R u+w _site
+          echo '<!doctype html><meta charset="utf-8"><title>57260</title><meta http-equiv="refresh" content="0; url=./vc57260/"><a href="./vc57260/">57260</a>' > _site/index.html
+          test "$(ls _site | tr '\n' ' ')" = "index.html vc57260 "
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
