@@ -1,0 +1,54 @@
+# What the model rests on
+
+Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.csv). No photograph is in this repository; they were used for measuring and looking only.
+
+**photo**: the part can be seen in a published photograph. **patent**: drawn from a patent figure. **inferred**: not seen; made so that the watch works or holds together.
+
+| group | photo | patent | inferred |
+|---|---|---|---|
+| movement, back half | 101 | 0 | 38 |
+| striking work | 19 | 0 | 59 |
+| chronograph | 96 | 17 | 18 |
+| calendars | 119 | 0 | 49 |
+| case, dials, hands | 83 | 0 | 16 |
+| tourbillon | 11 | 0 | 3 |
+| **all 629** | 429 | 17 | 183 |
+
+## Sources
+
+- **S1** press photograph of calibre 3750, front, 1200 px (published by timetransformed / quillandpad, 2015)
+- **S2** press photograph of calibre 3750, back, same origin
+- **S3** photographs of loose and half-assembled parts, 860 px (ablogtowatch, 2015: images 57260-17, -18, -19)
+- **S4** photograph of the tourbillon, 860 px (ablogtowatch, 2015: tourbillon-11)
+- **S5** press photographs of both dials, set to 10 July 2015
+- **P1** patent EP 3112956 B1, retrograde split-seconds chronograph (figures; whether the watch follows it exactly is not confirmed)
+- **S6** film of the watch by The Watches TV, 2015 (youtube ubHre0yMH_c), for looking only
+
+## Numbers
+
+| value | basis | remark |
+|---|---|---|
+| case diameter 98 mm, 2826 components | published by the maker |  |
+| balance 2.5 Hz (18 000 half-swings an hour) | published by the maker |  |
+| three-axis tourbillon with a spherical hairspring | published by the maker; seen in S4 |  |
+| scale of the movement: engraved ring = case middle, 0.089 mm per pixel | inferred | fits the plate edge, the dial axles and the size of the clamp wheel |
+| all heights and thicknesses | inferred | no side view of the open movement is public |
+| tooth numbers | counted where a photo shows the whole wheel, otherwise inferred from the speed and the distance of the axles | they are consistent with each other (checks/audit.py), not known to be the maker’s |
+| tourbillon cage speeds and order of axes | inferred |  |
+| escapement: 15 club teeth, lock 1.9°, lift 26° each side, amplitude 210° | inferred | ordinary values for a Swiss lever; solved by contact |
+| layout of the calendar plates | inferred | no published picture shows them in place |
+| materials and densities | inferred |  |
+| sound | synthetic | no recording of the watch was used |
+
+## What moves the hands
+
+| | hands |
+|---|---|
+| driven by modelled gears | 12 h; 60 min; 60 s; 60 min, second time zone |
+| set by hand, stands still | alarm time; C mode; M mode |
+| flies back; the mechanism is not modelled | 60 s over 136 deg; 60 s over 136 deg; date 1-31 |
+| turns evenly; its train is not modelled | 29.53 days; 12 h counter; 1 year; 12 h, second time zone |
+| jumps; the mechanism is not modelled | Hebrew date; 60 min counter; 12 or 13 months; year in the 19-year cycle; date of Yom Kippur; weekday; ISO week; month, two-year ring |
+| follows a cam that is not modelled | equation of time; day length; sunrise; night length; sunset |
+
+Wheels named `*_dial_wheel`, `back_date_wheel`, `chrono_wheel` and `split_wheel` ride loosely on the arbor of a hand that jumps or flies back. In a real watch a cam and a rack, or a star wheel, would stand between the two; here the gap is left open on purpose.

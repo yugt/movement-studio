@@ -1,0 +1,4 @@
+// node serve.mjs   → http://localhost:3000 (this machine only)
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), process.env.ROOT || 'site'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary' }, port = +(process.env.PORT || 3000);
+http.createServer((q, s) => { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = path.normalize(path.join(R, p === '/' ? 'index.html' : p)); if (!f.startsWith(R + path.sep)) return s.writeHead(403).end(); fs.readFile(f, (e, b) => e ? s.writeHead(404).end('not found') : s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' }).end(b)); }).listen(port, '127.0.0.1', () => console.log('http://localhost:' + port));

@@ -1,0 +1,6 @@
+Bootstrap: docker
+From: debian:bookworm-slim
+%post
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends supercollider-language supercollider-server
+    apt-get clean
