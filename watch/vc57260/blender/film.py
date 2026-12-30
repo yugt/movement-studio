@@ -1,6 +1,6 @@
 """Integration film, 28.5 s. blender -b --python-exit-code 1 -P film.py -- OUT GPU|CPU SAMPLES a:b|list"""
 import bpy, sys, os, math, json, time
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, spring
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, running, spring
 from mathutils import Matrix, Vector, Quaternion
 FPS, DUR = 30, 28.5
 ss = lambda x: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1, max(0, x)))
@@ -49,11 +49,7 @@ if __name__ == '__main__':
         sc.cycles.device = 'GPU'; sc.cycles.denoising_use_gpu = True
     else: sc.render.threads_mode = 'FIXED'; sc.render.threads = 2
     def beat(p, t):                        # 2.5 Hz balance; escapement steps twice per swing
-        if t <= 0: return 0
-        if p.id == 'balance': return 210*math.sin(2*math.pi*2.5*t)
-        if p.id == 'pallet_fork': return 6*max(-1, min(1, 4*math.sin(2*math.pi*2.5*t)))
-        if p.id == 'escape_wheel': n = t*5; k = math.floor(n); return -12*(k+ss((n-k)/.3))+60*t
-        return 0
+        return running.beat(p.id, max(t, 0))
     SL = {k: slot(*k, p) for k, (o, p) in O.items()}
     # striking work: the solved train of film_strike.py (strike_kin.json). One short run while the layer is in sight, at rest before, held after.
     KIN = json.load(open(H+'/B_strike/strike_kin.json')); A, FPS = KIN['angles'], KIN['fps']

@@ -196,22 +196,22 @@ i.disc((0,0), 1.6, 4.76, 5.18, .42, 'silver', .14); i.ring((0,0), .44, .75, 5.14
 for a in (20, 160, 270): i.screw(pol(1.2, a), 5.18, .24, 1, a, .2)
 for s in (1, -1):                                                       # pivots on the y axis
     i.disc((0,0), .44, 6.98, 7.16, 0, 'polish', .06); add(i, [('x', 90*s)]); i.disc((0,0), .145, 7.12, 7.9, 0, 'polish', .02); add(i, [('x', 90*s)])
-# escapement cock: a bar from the -y pillar over the escape wheel and fork
-i.prism(band([(0, -6.95), (0, -4.3), (.25, -2.2)], .52), -1.0, -.68, (), 'cock', .09); i.disc((0, -4.3), .48, -1.06, -.66, 0, 'polish', .08); i.disc((0, -4.3), .3, -1.14, -1.0, 0, 'ruby', .04)
-i.screw((0, -5.75), -1.0, .26, -1, 60, .2)
+# escapement cock: a bar under the escape wheel from the -y pillar, stepped up in front of the wheel; all of it stays outside the hairspring
+_s = importlib.util.spec_from_file_location('t_running', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'running.py')); RUN = importlib.util.module_from_spec(_s); _s.loader.exec_module(RUN)
+E_ = RUN.E; FP = (0., -E_['PS'], 0.); WXY = (0., -E_['PS']-E_['C']); low = lambda q: [(x+WXY[0], y+WXY[1]) for x, y in q]
+bar = [(-.26, -6.95), (.26, -6.95), (.26, -2.3), (-.26, -2.3)]; i.prism(bar, .05, .17, [circ(*WXY, .2, 24)], 'cock', .03); i.ring(WXY, .085, .2, .05, .16, 'ruby', .02)
+i.prism(low(E_['block']), .24, .43, [circ(*FP[:2], .19, 24)], 'cock', .03); i.ring(FP[:2], .075, .19, .26, .42, 'ruby', .02)
+i.prism([(-.26, -2.38), (.26, -2.38), (.26, -2.25), (-.26, -2.25)], .17, .24, (), 'cock', .01)
+for q in low(E_['banks']): i.disc(q, E_['pin_b'], .40, .66, 0, 'polish', .01)
+i.screw((0, -6.6), .17, .16, 1, 60, .1)
 M.fits('cage_inner', 'cage_middle'); M.fits('cage_inner_top', 'cage_inner')
 # ---------------------------------------------------------------- escapement: in the -y arm, seen through its window
-ES, WXY = 1.15, (0., -4.3)
-def esc(pts): return [(ES*x, ES*y) for x, y in turned(pts, -40.6)]
 w = nest('escape_wheel', '擒纵轮', 'inferred', INN+[((*WXY, 0), 'z', 0., -60.)], 7.0)
-w.gear(15, .19*ES, -.12, .06, 4, 'steel', ratchet=True, xy=(0,0)); w.teeth.pop(); w.disc((0,0), .13, -.62, .5, 0, 'polish', .02)
-c_, s_ = cs(-40.6); FP = (WXY[0]+ES*(-1.5*c_-1.75*s_), WXY[1]+ES*(-1.5*s_+1.75*c_), 0.)   # same wheel/fork geometry as before, turned and scaled
-f = nest('pallet_fork', '擒纵叉', 'inferred', INN+[(FP, 'z', 0., 0.)], 7.0)
-f.prism(esc([(-0.899, -1.175), (-0.253, -0.153), (-0.241, -0.11), (-0.26, -0.004), (-0.254, 0.054), (-0.214, 0.147), (-0.141, 0.218), (-0.047, 0.255), (0.047, 0.255), (0.103, 0.238), (0.194, 0.179), (0.235, 0.172), (1.403, 0.278), (1.456, 0.263), (1.487, 0.228), (1.492, 0.16), (1.435, 0.103), (0.272, -0.104), (0.087, -0.25), (-0.373, -1.632), (-0.42, -1.688), (-0.465, -1.698), (-0.509, -1.683), (-0.54, -1.649), (-0.549, -1.603), (-0.406, -1.017), (-0.417, -0.954), (-0.47, -0.919), (-0.533, -0.934), (-0.755, -1.226), (-0.794, -1.255), (-0.846, -1.255), (-0.886, -1.224)]), .08, .23, (), 'polish', .03)
-f.disc((0,0), .12, -.62, .45, 0, 'polish', .02)
-for q in ([(-0.056, -1.744), (-0.122, -1.867), (-0.493, -1.67), (-0.427, -1.547)], [(1.381, -0.237), (1.244, -0.206), (1.339, 0.204), (1.475, 0.172)]): f.prism(esc(q), -.07, .15, (), 'ruby', .02)
-u_ = math.degrees(math.atan2(-FP[1], -FP[0]))                           # the fork's tail points at the balance staff
-f.prism([pol(.15, u_, -.11), pol(.85, u_, -.09), pol(1.12, u_, -.2), pol(1.14, u_, -.07), pol(.98, u_), pol(1.14, u_, .07), pol(1.12, u_, .2), pol(.85, u_, .09), pol(.15, u_, .11)], .1, .22, (), 'polish', .03)
+w.prism(E_['wheel'][0], .28, .40, E_['wheel'][1], 'steel', .01); w.disc((0,0), .13, .19, .47, 0, 'polish', .02); w.disc((0,0), .08, .03, .2, 0, 'polish', .01)
+f = nest('pallet_fork', '擒纵叉', 'inferred', INN+[(FP, 'z', 0., 0.)], 7.0); up = lambda q: [(x, y-E_['C']) for x, y in q]
+f.prism(up(E_['lever'][0]), .57, .66, [up(h) for h in E_['lever'][1]], 'polish', .012)
+f.disc((0,0), .105, .45, .69, 0, 'polish', .02); f.disc((0,0), .07, .25, .46, 0, 'polish', .01)
+for q in (E_['entry'], E_['exit']): f.prism(up(q), .25, .67, (), 'ruby', .012)
 # ================================================================ balance (gold, 8 spokes, 8 slotted screws) + spherical hairspring; 2.5 Hz is published
 BAL = INN+[((0,0,0), 'z', 25., 0.)]
 u = nest('balance', '金色摆轮（18000 次/时）', 'photo', BAL, 6.85); u.ring((0,0), 5.56, 6.3, .55, 1.28, 'gold', .13)
@@ -221,7 +221,7 @@ for k in range(8):
     u.disc((0,0), .22, 6.2, 6.42, 0, 'gold', .03); add(u, R_, (0,0,.9))
     for o_ in (0, 180): u.prism(circ(0, 0, .4, 16, 90+t+o_, 270-t+o_), 6.32, 6.64, (), 'gold', .08); add(u, R_, (0,0,.9))
     u.disc((0,0), .4, 6.32, 6.46, 0, 'gold', .03); add(u, R_, (0,0,.9))
-u.disc((0,0), .68, .72, 1.3, 0, 'gold', .1); u.disc((0,0), .2, -4.8, 4.8, 0, 'polish', .03); u.disc((0,0), .11, -5.3, -4.75, 0, 'polish', .02); u.disc((0,0), .11, 4.75, 5.3, 0, 'polish', .02); u.disc((0,0), .5, 1.3, 1.6, 0, 'polish', .08)
+u.disc((0,0), .68, .76, 1.3, 0, 'gold', .08); u.disc(pol(E_['pin_r'], -90-25), E_['pin'], .55, .78, 0, 'ruby', .01); u.disc((0,0), .2, -4.8, 4.8, 0, 'polish', .03); u.disc((0,0), .11, -5.3, -4.75, 0, 'polish', .02); u.disc((0,0), .11, 4.75, 5.3, 0, 'polish', .02); u.disc((0,0), .5, 1.3, 1.6, 0, 'polish', .08)
 ZS = -2.1
 s = nest('hairspring', '球形游丝', 'photo', INN+[((0,0,ZS), 'z', 0., 0.)], 6.9)
 for k in range(SPRING.NS): s.tube(SPRING.points(0., k), SPRING.TUBE, 'silver')

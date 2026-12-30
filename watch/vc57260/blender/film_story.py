@@ -11,7 +11,7 @@ all others run at real time. The tourbillon has its own two clocks: "rot" (cages
 The chronograph has one (starts when it is "pressed"), the striking work one (snails end at the position strike_kin.json starts from).
 Poses depend on f only, so frames may be rendered in any order."""
 import bpy, sys, os, math, json, time, builtins, fnmatch
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, spring, split
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, running, spring, split
 from mathutils import Matrix, Vector, Quaternion
 ss = lambda x: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1, max(0, x)))
 TURN = lambda c, a: Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z')
@@ -367,10 +367,7 @@ def view(s, t):
 
 # ---------------------------------------------------------------------------- poses
 def beat(p, t):                            # 2.5 Hz balance; the escapement steps twice per swing
-    if p.id == 'balance': return 210*math.sin(2*math.pi*2.5*t)
-    if p.id == 'pallet_fork': return 6*max(-1, min(1, 4*math.sin(2*math.pi*2.5*t)))
-    if p.id == 'escape_wheel': n = t*5; k = math.floor(n); return -12*(k+ss((n-k)/.3))+60*t
-    return 0
+    return running.beat(p.id, max(t, 0))
 
 
 def local(ctx, s, t, key, i, p):

@@ -40,6 +40,8 @@ inside = np.concatenate([W['cage_middle'], pin]); fixed = np.concatenate([W['cag
 d, k = T(rx(fixed)).query(rx(inside)); v = d.min(); print('middle cage + pinion to outer cage and side bridge', v.round(3), 'at', inside[d.argmin()].round(2)); bad += v < .05
 def rz(a): return np.c_[np.hypot(a[:,0], a[:,1]), a[:,2]]         # the balance sweeps a full circle: compare in (radius, height)
 B = T(rz(INN['balance']))
+pin_ = [q for q in M.parts['balance'].prims if q['mat'] == 'ruby']; assert len(pin_) == 1      # the impulse pin works in the lever's slot: judged over time by checks/escapement.py
+B_ = T(rz(np.concatenate([(lambda a: a)(np.concatenate([(lambda a: (a if not q.get('rot') else __import__('functools').reduce(lambda b, r_: b @ Rm(*r_).T, q['rot'], a))+np.array(q.get('at') or (0,0,0)))(pts(q)) for q in M.parts['balance'].prims if q is not pin_[0]]))])))
 # The only intended contacts near the balance axis, judged prim by prim as fits (bore vs shaft radius), never by excluding a region:
 # the two ruby jewels of the inner cage (running fit) and the hairspring collet (rides on the shaft).
 from shapely.geometry import Polygon
@@ -62,7 +64,7 @@ for n in ('cage_inner', 'cage_inner_top', 'escape_wheel', 'pallet_fork', 'hairsp
         a = pts(q)
         for ax, d in q.get('rot', ()): a = a @ Rm(ax, d).T
         rest.append(a+(np.array(q['at']) if q.get('at') else 0)+off)
-    a = np.concatenate(rest); d, k = B.query(rz(a)); v = d.min(); name = n.replace('cage_', ''); print('balance clearance to', name, v.round(3)); bad += v < .08
+    a = np.concatenate(rest); d, k = (B if n != 'pallet_fork' else B_).query(rz(a)); v = d.min(); name = n.replace('cage_', ''); print('balance clearance to', name, v.round(3)); bad += v < .08
     if v < .08: print('   at', a[d.argmin()].round(2))
     for g in fits:
         lo, hi = (.01, .03) if cage else (0., .03); ok = lo-1e-3 <= g <= hi+1e-3; print('balance fit in', name, 'radial clearance', round(g, 4), f'allowed {lo}..{hi}', 'OK' if ok else 'FAIL'); bad += not ok

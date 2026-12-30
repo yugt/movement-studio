@@ -1,6 +1,6 @@
 """Strike close-up, driven by B_strike/strike_kin.json. blender -b --python-exit-code 1 -P film_strike.py -- OUT GPU|CPU SAMPLES a:b|list"""
 import bpy, sys, os, math, json, time
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, contract as C, look, spring
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, contract as C, look, running, spring
 from mathutils import Matrix, Vector
 OUT, DEV, SAMP, FR = sys.argv[sys.argv.index('--')+1:]
 KIN = json.load(open(H+'/B_strike/strike_kin.json')); A, FPS = KIN['angles'], KIN['fps']
@@ -42,10 +42,7 @@ if DEV == 'GPU':
 else: r.threads_mode = 'FIXED'; r.threads = 2
 turn = lambda c, a: Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z')
 def beat(p, t):
-    if p.id == 'balance': return 210*math.sin(2*math.pi*2.5*t)
-    if p.id == 'pallet_fork': return 6*max(-1, min(1, 4*math.sin(2*math.pi*2.5*t)))
-    if p.id == 'escape_wheel': n = t*5; k = math.floor(n); return -12*(k+ss((n-k)/.3))+60*t
-    return 0
+    return running.beat(p.id, max(t, 0))
 parts = {i: p for (k, i), (o, p) in O.items() if k == 'B'}; gear = {'rack_gear': 1.}
 G_ = [('rack_gear', 34, 'train_1', 14), ('train_1', 30, 'train_2', 10), ('train_2', 28, 'train_3', 10), ('train_3', 24, 'fly', 8)]
 for a, za, b, zb in G_: gear[b] = -gear[a]*za/zb
