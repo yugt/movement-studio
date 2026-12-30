@@ -94,5 +94,8 @@ test("the running 57260 page still starts and changes its view", async (t) => {
   const back = page.getByRole("button", { name: "背面", exact: true });
   await back.click();
   await page.waitForSelector('button[aria-label="背面"][aria-pressed="true"]');
+  await page.getByRole("link", { name: "零件分解", exact: true }).click();
+  await page.waitForURL("**/parts.html*");
+  await page.waitForSelector("watch-stage canvas");
   assert.deepEqual(errors, []);
 });
