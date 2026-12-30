@@ -16,7 +16,7 @@ This is an independent study, not the maker's drawings. The watch has 2826 compo
 | `sound/` | the synthesised ticks and gongs (SuperCollider) |
 | `cad/` | the same parts as exact solids: clearances and mass |
 | `tools/` | export, packing, light tables, page tests |
-| `checks/` | `node checks/all.mjs` runs every check that needs no graphics card |
+| `checks/` | `node checks/all.mjs` runs every check that needs no graphics card; among them `landmarks.py` compares ring centres, radii, windows and pivots of both dials with measurements from photographs (`landmarks.json`, numbers only) |
 
 ## Run
 

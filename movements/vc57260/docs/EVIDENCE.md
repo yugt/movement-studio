@@ -39,6 +39,9 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | layout of the calendar plates | inferred | no published picture shows them in place |
 | materials and densities | inferred |  |
 | sound | synthetic | no recording of the watch was used |
+| back dial: axes of the star chart (16.1 mm above centre) and the two subdials (22.5 mm aside, 1.6 up), ring radii, window centres | estimated | rings fitted to a [press photograph](https://www.thejewelleryeditor.com/images/vacheron-constantin-pocket-watch-second-dial) rectified to the dial plane, scaled on the 39.45 mm calendar ring: about ±0.2 mm, up to 3 % more if scaled on the case; recorded in checks/landmarks.json and compared with the model by checks/landmarks.py |
+| idler wheels of the back trains: 51 and 44 teeth (star chart to subdials), 32 and 32 (second time zone) | inferred | sized to reach the axes above; an idler changes no ratio |
+| places of the back arbors, cocks, star wheels and jumpers | inferred | no published picture shows them; arranged so that nothing touches |
 | chronograph scales: 300 divisions in 60 s (fifths of a second) | seen in photographs | the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) they were taken from calls it a retrograde fifths of a second chronograph |
 | chronograph scales: sweep 138.5°, 0 at 159° (right) and 201° (left) | estimated | ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here |
 | week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
