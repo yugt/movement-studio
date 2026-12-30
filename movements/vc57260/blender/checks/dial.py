@@ -54,6 +54,7 @@ def check(M):
         if len(ink) > 500: found.append(R(f'dial E:{pid}: {len(ink)} extruded ink prisms'))
     return found
 
+SIDE_R = 10.45                                                   # outer circle of the two rear subdials (landmarks.py compares it with the photograph)
 MEASURED = dict(right=(158.4, 20.0), left=(200.3, 338.8))        # 0 s and 60 s marks, degrees, estimated from a press photograph
 
 def marks(prims, c, r1, mirror=False):
@@ -81,8 +82,8 @@ def scales(M):
         got = sorted((v, a) for a, v in figures if (a < 180) == (side == 'right'))
         if [v for v, _ in got] != list(range(0, 61, 5)) or any(abs(a-t[5*v][0]) > .01 for v, a in got): found.append(F(f'dial E:dial_front: {side} chronograph scale: the 13 figures 0..60 are not at their marks'))
     back = M.parts['dial_back'].prims
-    for name, x, n, every in (('week', 20, 52, 4), ('minute', -20, 60, 0)):
-        t = marks(back, (x, 0), 9.45, mirror=True)
+    for name, (x, y), n, every in (('week', C.AX['back_left'], 52, 4), ('minute', C.AX['back_right'], 60, 0)):    # named from the front, so mirrored here
+        t = marks(back, (-x, y), SIDE_R, mirror=True)
         if len(t) != n or any(abs(a-360*i/n) > .01 for i, (a, _, _) in enumerate(t)): found.append(F(f'dial E:dial_back: {name} ring has {len(t)} divisions, not {n} even ones'))
         elif every and not min(w for _, _, w in t[::every]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % every): found.append(F(f'dial E:dial_back: {name} ring: every {every}th mark is not heavier'))
     return found
@@ -102,7 +103,7 @@ def selftest():
         a = math.radians(200-22*i); M.parts['dial_front'].text(str(v), (30*math.cos(a), 30*math.sin(a)), 2, 0, .1)
     assert any('non-linear' in x[1] for x in check(M))
     assert not scales(load('E_case')), scales(load('E_case'))
-    for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (20, 0), 9.45, True, 'week')):     # one mark missing
+    for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (-C.AX['back_left'][0], C.AX['back_left'][1]), SIDE_R, True, 'week')):     # one mark missing
         E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
         assert any(needle in x[1] for x in scales(E)), needle
 

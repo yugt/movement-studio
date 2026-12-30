@@ -1,5 +1,7 @@
 """Positions shared by gen_shapes.py (offline, shapely) and module.py (Blender + checker). mm, seen from the front."""
-import math
+import math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path else None
+from contract import AX
 def pol(c, r, a): return (round(c[0]+r*math.cos(math.radians(a)), 3), round(c[1]+r*math.sin(math.radians(a)), 3))
 def meet(a, ra, b, rb, side=1):
     """point at distance ra from a and rb from b; side picks the intersection (+1 = left of a->b)"""
@@ -27,13 +29,20 @@ BR = dict(
  bridge_big=dict(nodes=[BIG, RIGHT], feet=[(30.0, -12.5), (8.5, -25.5), (9.0, -3.6)]),
  bridge_left=dict(nodes=[LEFT, SL], feet=[(-31.0, 4.5), (-13.0, -5.0), (-18.0, -13.5)]))
 # ---------------- back train
-BI = (0.0, 0.0); BSTAR = (0.0, 12.6); BL = (-20.0, 0.0); BR_ = (20.0, 0.0)
+BI = AX['centre']; BSTAR, BL, BR_ = AX['back_star'], AX['back_left'], AX['back_right']          # params.json, back_dial
+# The arbors come from params.json through contract.AX; the idlers only carry motion, so their size is chosen to reach (every ratio stays 1:1 through an idler).
+N_CL, N_CR, N_Z = 51, 44, 32                                          # teeth: left idler, right idler, the two idlers of the second time zone
 WA = meet(BI, .25*(10+40)/2, BSTAR, .30*(10+60)/2, -1)
-CL = meet(BSTAR, .30*(10+40)/2, BL, .30*(40+70)/2, -1)
+CL = meet(BSTAR, .30*(10+N_CL)/2, BL, .30*(N_CL+70)/2, -1)
 M1 = pol(BR_, .30*(12+60)/2, 90)
-CR = meet(BSTAR, .30*(10+36)/2, M1, .30*(36+59)/2, 1)
+CR = meet(BSTAR, .30*(10+N_CR)/2, M1, .30*(N_CR+59)/2, 1)
+def zigzag(a, b, end, mid):
+    """two equal idlers between a and b: links end, mid, end, the middle one parallel to a-b, both idlers right of a->b (below)"""
+    d = math.dist(a, b); u = ((b[0]-a[0])/d, (b[1]-a[1])/d); x = (d-mid)/2; h = math.sqrt(end*end-x*x)
+    return tuple((round(p[0]+k*x*u[0]+h*u[1], 4), round(p[1]+k*x*u[1]-h*u[0], 4)) for p, k in ((a, 1), (b, -1)))
+ZA, ZB = zigzag(BI, BR_, .25*(28+N_Z)/2, .25*N_Z)
 BPOSTS = [((-27.0, 19.0), -12.2), ((-19.0, -8.0), -12.7), ((-6.0, 30.0), -12.2), ((15.0, 27.0), -12.2), ((24.0, 15.0), -12.2), ((26.0, -15.0), -12.7)]
-BSTARS = dict(back_star_decl=((-13.0, 24.0), 4.0, 12, 10), back_star_zodiac=((5.5, 29.0), 3.8, 12, 0), back_star_equation=((-24.0, -17.5), 4.2, 10, 0), back_star_tide=((24.0, -20.5), 4.0, 8, 0))
+BSTARS = dict(back_star_decl=((-13.4, 24.5), 4.0, 12, 10), back_star_zodiac=((5.5, 29.0), 3.8, 12, 0), back_star_equation=((-24.0, -17.5), 4.2, 10, 0), back_star_tide=((24.0, -20.5), 4.0, 8, 0))
 BJUMPERS = dict(back_star_decl=(175, 1, 6.0), back_star_zodiac=(10, -1, 5.8), back_star_equation=(100, 1, 6.0), back_star_tide=(95, -1, 6.0))
 # ---------------- levers: centre line, half widths, z, swing
 LEVERS = dict(

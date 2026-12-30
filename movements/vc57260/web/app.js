@@ -4,6 +4,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { build, pack } from './bvh.js';
 import { clock, hebrew, iso, abroad, raw, pose, twist, balance } from './motion.js';
+import { BACK_WINDOWS } from './params.js';
 import { sound, toggle, audible, log } from './sound.js';
 import { strike, joints, clockwork, DRAWN_AT, state, striking } from './strike.js';
 
@@ -43,11 +44,11 @@ for (const sx of [-1, 1]) { const m = a => sx > 0 ? a : 360 - a; lines(11 * sx, 
 let shade = null, shaded = -1; const night = mats[J.mats.findIndex(m => m.name === 'navy')];
 function daylight(h) {                                                    // gold by day, dark by night, the edge crossing the round window from 5 to 7 and from 17 to 19
   const f = Math.round(60 * (h < 12 ? Math.min(1, Math.max(0, (7 - h) / 2)) : Math.min(1, Math.max(0, (h - 17) / 2)))) / 60; if (f === shaded) return; shaded = f; if (shade) { rear.remove(shade); shade.geometry.dispose(); shade = null; } if (!f) return;
-  const e = Math.acos(2 * f - 1), l = []; for (let i = 0; i <= 40; i++) { const a = e + (2 * Math.PI - 2 * e) * i / 40; l.push([-20.6 - 1.53 * Math.cos(a), 20.2 + 1.53 * Math.sin(a)]); } shade = flat(l, night); shade.position.z = 17.735; rear.add(shade);
+  const e = Math.acos(2 * f - 1), l = []; for (let i = 0; i <= 40; i++) { const a = e + (2 * Math.PI - 2 * e) * i / 40; l.push([BACK_WINDOWS.daynight[0] - 1.53 * Math.cos(a), BACK_WINDOWS.daynight[1] + 1.53 * Math.sin(a)]); } shade = flat(l, night); shade.position.z = 17.735; rear.add(shade);
 }
 let numbers = null;
 function windows(j, d) {
-  daylight(abroad(+d)); const key = d.toDateString(); if (key === written) return; written = key; if (words) { face1.remove(words); for (const o of words.children) o.geometry.dispose(); rear.remove(numbers); for (const o of numbers.children) o.geometry.dispose(); } numbers = new THREE.Group(); rear.add(numbers); numbers.add(word(String(iso(d).day), glyphs.B, 22.1, 13.4, 17.75, 1.6, 2), word(String(d.getFullYear() % 4 || 4), glyphs.B, 20, 20.4, 17.75, 1.6, 2)); words = new THREE.Group(); face1.add(words); const turn = s => [...s].reverse().join('');
+  daylight(abroad(+d)); const key = d.toDateString(); if (key === written) return; written = key; if (words) { face1.remove(words); for (const o of words.children) o.geometry.dispose(); rear.remove(numbers); for (const o of numbers.children) o.geometry.dispose(); } numbers = new THREE.Group(); rear.add(numbers); numbers.add(word(String(iso(d).day), glyphs.B, ...BACK_WINDOWS.day, 17.75, 1.6, 2), word(String(d.getFullYear() % 4 || 4), glyphs.B, ...BACK_WINDOWS.leap, 17.75, 1.6, 2)); words = new THREE.Group(); face1.add(words); const turn = s => [...s].reverse().join('');
   words.add(word(turn(j.day), glyphs.H, -25.7, -15.4, 17.62, 1.95, 5.8), word(turn(j.month), glyphs.H, 25.7, -15.4, 17.62, 1.95, 5.8)); [...String(j.year)].forEach((c, i) => words.add(word(c, glyphs.R, -3.6 + 2.4 * i, -28.15, 17.68, 2.25, 2)));
 }
 const packed = pack(trees); info.buildMs = Math.round(performance.now() - t0); info.tris = packed.tris;

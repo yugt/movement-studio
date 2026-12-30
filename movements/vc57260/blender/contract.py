@@ -1,10 +1,13 @@
 """Frozen boundaries between the modules of the 57260 build. ONLY the integrator edits this file.
 mm; +z = front (time) side, +y = 12 o'clock, x to the right seen from the FRONT. Rates: degrees per second of watch time, + = CCW seen from the front."""
 import math
+import json as _j, os as _o
+_P = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'params.json')))
+BACK_DIAL = _P['back_dial']; (_sx, _sy), (_dx, _dy) = BACK_DIAL['star'], BACK_DIAL['side']          # viewer coords of the back face; the model mirrors x
 K = 36/27.7; F = lambda x, y: (K*x, K*y); B = lambda x, y: (-K*x, K*y)          # photo grid units (front / back photo) -> mm
 TB = (0.0, -18.6)                                                              # tourbillon axis
 AX = dict(centre=(0.0, 0.0), hour=(0.0, 20.4), left=(-19.0, -.3), right=(19.0, -.3), six=(0.0, -20.6),            # front dial axes
-          back_star=(0.0, 12.6), back_left=(-20.0, 0.0), back_right=(20.0, 0.0),                                   # back dial axes (x as seen from the front)
+          back_star=(0.0-_sx, _sy), back_left=(-_dx, _dy), back_right=(_dx, _dy),                                    # back dial axes (x as seen from the front; params.json)
           drive=(-15.65, -14.41))
 # tourbillon drive: T's cage gear is 68 teeth, module .30 (pitch r 10.2) in z DRIVE_Z; A supplies the 40-tooth driver on AX['drive']
 DRIVE_Z, CAGE_TEETH, DRIVE_TEETH, DRIVE_M = (-3.3, -2.6), 68, 40, .30
@@ -12,8 +15,6 @@ CAGE_RATE = -6.0; DRIVE_RATE = -CAGE_RATE*CAGE_TEETH/DRIVE_TEETH; CENTRE_RATE = 
 PAD_ANGLES = [round(math.degrees(math.atan2(y, x)), 1) for x, y in ((-22,22),(-30,-2),(-29,-12),(-4,-31.4),(12.3,-30),(27,-14.8),(31,-2),(28,13.3),(21,22.8),(-7,30.8))]
 HAMMERS = [(*B(x, y), w*K+.6, h*K+.6, -a) for x, y, w, h, a in ((24.2,1.6,4.6,4.6,.35),(25.2,-5.3,5.2,4.6,-.05),(23.4,-11.4,4.8,4.6,-.4),(15.4,-21.4,5.2,2.8,.45),(-8.2,-23.6,6.6,3.2,-.35),(-24,-6.4,4.6,5.6,.05))]
 INF = 99.
-import json as _j, os as _o
-_P = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'params.json')))
 HANDS = _P['hands']                                           # what the hands show and where they are drawn
 CHRONO_SCALE = _P['chrono_scale']                             # the two retrograde scales of the chronograph hands
 # allowed volumes: (r0, r1, z0, z1[, centre, (angle0, angle1)]); a solid must lie inside the union

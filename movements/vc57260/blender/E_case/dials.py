@@ -42,20 +42,20 @@ class Face:
             if math.dist(p, q) > 1e-3: s.line(p, q, w, mat, h, h0)
     def tick(s, c, r0, r1, a, w=.14, mat='ink', h=.06, h0=0.): s.line(Q(c, r0, a), Q(c, r1, a), w, mat, h, h0)
     # ---- type ----
-    def glyphs(s, t, font, cap, place, mat, h0, h1):
-        """place(u, v) -> viewer point; u runs along the baseline from the middle of the word, v up from mid cap height"""
+    def glyphs(s, t, font, cap, place, mat, h0, h1, wide=1.):
+        """place(u, v) -> viewer point; u runs along the baseline from the middle of the word, v up from mid cap height; wide < 1 condenses the letters"""
         adv = [.42 if ch == ' ' else GL[font][ch]['a']*(.62 if ch in '.|' else 1) for ch in t]
-        u = -sum(adv)*cap/2
+        u = -sum(adv)*cap*wide/2
         for ch, a in zip(t, adv):
             if ch != ' ':
                 key = (ch, font)
                 if key not in GC: GC[key] = glyph(ch, font)
                 for o, holes in GC[key][1]:
-                    f = lambda l: [s.P(place(u+x*cap, (y-.5)*cap)) for x, y in l]
+                    f = lambda l: [s.P(place(u+x*cap*wide, (y-.5)*cap)) for x, y in l]
                     z0, z1 = s.zz(h0, h1)
                     s.p.revs.append(dict(k='prism', ext=f(o), holes=[f(l) for l in holes], z0=z0, z1=z1, mat=mat, bev=0.))
-            u += a*cap
-        return sum(adv)*cap
+            u += a*cap*wide
+        return sum(adv)*cap*wide
     def proxy(s, t, c, cap, rot, mat):
         """the label as the checker sees it (numbers and month names only; not meshed)"""
         z0, z1 = s.zz(0, .07); s.p.text(t, s.P(c), cap*1.4, z0, z1, deg=rot*s.s, mat=mat, font='serif', mirror=s.s < 0); s.p.prims[-1]['proxy'] = True
@@ -64,14 +64,14 @@ class Face:
         font = font or WEIGHT; ca, sa = math.cos(RAD(rot)), math.sin(RAD(rot))
         s.glyphs(t, font, cap, lambda u, v: (c[0]+u*ca-v*sa, c[1]+u*sa+v*ca), mat, h0, h)
         if t.isdigit() or t in ROMAN or t in MONTHS: s.proxy(t, c, cap, rot, mat)
-    def curved(s, t, c, r, a, cap, mat='ink', font=None, h=.075, h0=0., flip=None):
+    def curved(s, t, c, r, a, cap, mat='ink', font=None, h=.075, h0=0., flip=None, wide=1.):
         """word bent along the circle r about c, centred at angle a; reads upright (tops inward on the lower half)"""
         font = font or WEIGHT
         flip = math.cos(RAD(a)) < -.02 if flip is None else flip
         def place(u, v):
             if flip: return Q(c, r-v, a-math.degrees(u/r))
             return Q(c, r+v, a+math.degrees(u/r))
-        s.glyphs(t, font, cap, place, mat, h0, h)
+        s.glyphs(t, font, cap, place, mat, h0, h, wide)
         if t.isdigit() or t in ROMAN or t in MONTHS: s.proxy(t, Q(c, r, a), cap, -a+(180 if flip else 0), mat)
 
 ROMAN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
@@ -250,41 +250,53 @@ for tag, zh, c, angs in (('ul', '左上扇形', SEC_UL, (71, 90)), ('ur', '右�
 STAR = AX['back_star']
 BL, BR = AX['back_left'], AX['back_right']                       # named from the front: BL is seen on the RIGHT of the back view
 GAUGE = (0.0, 0.6)
-V_STAR = (0., STAR[1]); V_L, V_R = (-BR[0], BR[1]), (-BL[0], BL[1])           # viewer coords of the back face
+V_STAR = tuple(BACK_DIAL['star']); V_L, V_R = (-BR[0], BR[1]), (-BL[0], BL[1])           # viewer coords of the back face
 V_TB = (0., TB[1]); FAN_L, FAN_R = (-11.0, -10.5), (11.0, -10.5)
 bd = M.part('dial_back', '背面表盘', 'photo')
 bd.prism(full(42.6), -17.6, -17.2, [circ(*TB, 12.6, 120)]+[circ(*q, STUB, 40) for q in (STAR, BL, BR, GAUGE)], 'dial', .08)
 F2 = Face(bd, -17.6, -1)
-# ---- outer calendar: day ticks, months with dates, zodiac, seasons
-RO = 39.45
-F2.ring(O, RO, .17); F2.ring(O, 37.75, .13); F2.ring(O, 35.3, .15); F2.ring(O, 32.9, .13)
+# ---- outer calendar: day ticks, months with dates, zodiac, seasons (radii estimated from a press photograph: checks/landmarks.json)
+RO, RD, RM, RZ, RS = 39.45, 38.7, 36.6, 34.5, 32.5             # rim; inner ends of the day ticks, the months, the zodiac; the season ring
+SIDE_R = 10.45; BAND = (15.7, 18.4)                             # outer radius of the two subdials; the grey date band of the star chart
+def covered(q, gap=.08):
+    """under the date band or a subdial, where the calendar rings are not printed"""
+    return math.dist(q, V_STAR) <= BAND[1]+gap or min(math.dist(q, V_L), math.dist(q, V_R)) <= SIDE_R+gap
+F2.ring(O, RO, .17); F2.ring(O, RD, .13); F2.ring(O, RM, .15); F2.ring(O, RZ, .13)
+free = [i/2 for i in range(720) if not covered(Q(O, RS, i/2))]     # the season ring is interrupted by the date band and the two subdials
+spans = []
+for a in free:
+    if spans and a-spans[-1][1] <= .5: spans[-1][1] = a
+    else: spans.append([a, a])
+for a0, a1 in spans: F2.arc(O, RS, a0, a1, .13)
 yang = lambda doy: (doy-79)/365.*360                             # clockwise from 12; March equinox on top
-for d in range(365): F2.tick(O, 37.75 if d % 5 == 0 else 38.5, RO, yang(d+1), .13 if d % 5 == 0 else .09)
+for d in range(365): F2.tick(O, RD if d % 5 == 0 else 38.95, RO, yang(d+1), .13 if d % 5 == 0 else .09)
 def near_red(a, m=2.6): return min(abs((a-k+180) % 360-180) for k in (0, 90, 180, 270)) < m
 start = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335]
 for mi, (name, d0) in enumerate(zip(MONTHS, start)):
-    F2.tick(O, 35.3, 37.75, yang(d0), .2)
-    a = yang(d0+4.4); F2.curved(name, O, 36.5, a, 1.18, font='B')
+    F2.tick(O, RM, RD, yang(d0), .2)
+    a = yang(d0+4.4); F2.curved(name, O, 37.65, a, 1.4, font='B')
     for n in (10, 15, 20, 25, 30):
         a = yang(d0+min(n-1.0, 28.0))
         a = yang(d0+max(n-1.0, 10.0) if n == 10 else d0+min(n-1.0, 28.0))
         if n == 10: a = yang(d0+9.8)
         if (mi == 1 and n == 30) or near_red(a, 3.2): continue
-        F2.curved(str(n), O, 36.5, a, 1.05)
+        F2.curved(str(n), O, 37.65, a, 1.3)
 SIGNS = ['ARIES', 'TAURUS', 'GEMINI', 'CANCER', 'LEO', 'VIRGO', 'LIBRA', 'SCORPIO', 'SAGITTARIUS', 'CAPRICORN', 'AQUARIUS', 'PISCES']
 for i, t in enumerate(SIGNS):
-    a = 30*i+15; F2.tick(O, 32.9, 35.3, 30*i, .14); F2.curved(t, O, 34.1, a, 1.36, font='B')
-for t, a in (('SPRING', 45), ('SUMMER', 131), ('AUTUMN', 229), ('WINTER', 315)): F2.curved(t, O, 31.6, a, 1.36, font='B')
-for a, t in ((0, 'EQ'), (90, 'SOL'), (180, 'EQ'), (270, 'SOL')):
+    a = 30*i+15; F2.tick(O, RZ, RM, 30*i, .14); F2.curved(t, O, 35.55, a, 1.5, font='B')
+for t, a in (('SPRING', 46), ('SUMMER', 137), ('AUTUMN', 229), ('WINTER', 317)): F2.curved(t, O, 33.5, a, 1.45, font='B')
+for a, t, off in ((0, 'EQ', 3.6), (90, 'SOL', 4.6), (180, 'EQ', -3.6), (270, 'SOL', -4.6)):
     u = (math.sin(RAD(a)), math.cos(RAD(a))); n = (math.cos(RAD(a)), -math.sin(RAD(a)))
     for k in (-.55, 0, .55):
-        F2.line((u[0]*31.0+n[0]*k, u[1]*31.0+n[1]*k), (u[0]*RO+n[0]*k, u[1]*RO+n[1]*k), .2, 'red', .09)
-    F2.curved(t, O, 34.1 if a in (0, 180) else 31.5, a+(3.6 if a in (0, 180) else 4.6), 1.15, 'red', 'B', .1)
+        at = lambda r: (u[0]*r+n[0]*k, u[1]*r+n[1]*k)
+        r0 = next(RS+i/20 for i in range(100) if not covered(at(RS+i/20), 0.))
+        F2.line(at(r0), at(RO), .2, 'red', .09)
+    F2.curved(t, O, 35.55 if t == 'EQ' else 33.5, a+off, 1.15, 'red', 'B', .1, flip=True if t == 'SOL' else None)
 # ---- retrograde date arc 1..31 on its grey band
-F2.poly(sec(V_STAR, 15.3, 18.35, -94, 94), 'silver', .05); F2.outline(sec(V_STAR, 15.3, 18.35, -94, 94), .15, h=.09)
+F2.poly(sec(V_STAR, *BAND, -94, 94), 'silver', .05); F2.outline(sec(V_STAR, *BAND, -94, 94), .15, h=.09)
 for i in range(16):
-    a = -86.5+173*i/15; F2.curved(str(2*i+1), V_STAR, 16.85, a, 1.75, h=.11)
-    if i < 15: F2.disc(Q(V_STAR, 16.85, a+173/30), .3, h=.1)
+    a = -86.5+173*i/15; F2.curved(str(2*i+1), V_STAR, 17.05, a, 1.85, h=.11)
+    if i < 15: F2.disc(Q(V_STAR, 17.05, a+173/30), .3, h=.1)
 # ---- hour arcs 17..7 above and 20..4 below the sky disc
 for i in range(11):
     a = -74+14.8*i; F2.curved(str(17-i), V_STAR, 13.75, a, 1.5, flip=False)
@@ -309,20 +321,20 @@ for t, a, r in (('N', 0, 6.95), ('E', 270, 9.7), ('W', 90, 9.7)): F2.text(t, Q(V
 for a, r in ((0, 5.45), (270, 8.3), (90, 8.3)):
     F2.outline([Q(Q(V_STAR, r, a), .7, a+180), Q(Q(V_STAR, r, a), .65, a+60), Q(Q(V_STAR, r, a), .65, a-60)], .17, h=.31, h0=.26)
 # ---- side dials
-track(F2, V_L, 8.65, 9.45, 60)                                   # minutes of the second time zone
-track(F2, V_R, 8.65, 9.45, 52, every=4)                          # ISO weeks, a heavier mark at every numeral
+track(F2, V_L, 9.66, SIDE_R, 60)                                 # minutes of the second time zone
+track(F2, V_R, 9.66, SIDE_R, 52, every=4)                        # ISO weeks, a heavier mark at every numeral
 for i, t in enumerate(ROMAN):
-    F2.curved('IIII' if i == 4 else t, V_L, 7.4, 30*i, 1.65)
-F2.ring(V_L, 6.25, .12)
+    F2.curved('IIII' if i == 4 else t, V_L, 8.2, 30*i, 1.9, wide=.78)
+F2.ring(V_L, 7.1, .12)
 for i, t in enumerate(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']):
-    a = 360*i/7; F2.curved(t, V_L, 5.1, a, 1.05, font='B', flip=90 < a < 270)
-F2.ring(V_L, 3.9, .14)
+    a = 360*i/7; F2.curved(t, V_L, 5.65, a, 1.3, font='B', flip=90 < a < 270)
+F2.ring(V_L, 4.31, .14)
 for i in range(13):
-    a = 360*i/13; F2.curved(str(4*i or 52), V_R, 7.45, a, 1.4, flip=100 < a < 260)
-F2.ring(V_R, 6.3, .12)
+    a = 360*i/13; F2.curved(str(4*i or 52), V_R, 8.2, a, 1.9, flip=100 < a < 260)
+F2.ring(V_R, 7.1, .12)
 for i, t in enumerate(['JAN', 'MAR', 'MAY', 'JUL', 'SEP', 'NOV']*2):
-    a = 30*i; F2.curved(t, V_R, 5.15, a, .78, flip=90 < a < 270); F2.disc(Q(V_R, 5.15, a+15), .15, n=10)
-F2.ring(V_R, 3.9, .14)
+    a = 30*i; F2.curved(t, V_R, 5.65, a, 1.05, flip=90 < a < 270, wide=.62); F2.disc(Q(V_R, 5.65, a+15), .18, n=10)
+F2.ring(V_R, 4.31, .14)
 # ---- 15-0-15 equation gauge under the sky disc
 V_G = (0., GAUGE[1])
 F2.arc(V_G, 5.3, 132, 228, .14)
@@ -345,12 +357,14 @@ for sx, c in ((-1, FAN_L), (1, FAN_R)):
         F2.curved(t, c, 9.35*K, m(97+15*i), 1.3, flip=True)
     F2.curved('DAY LENGTH' if sx < 0 else 'NIGHT LENGTH', c, 11.55*K, m(122), 1.05, font='B', flip=True)
     F2.curved('SUNRISE' if sx < 0 else 'SUNSET', c, 6.0*K, m(124), .95, font='B', flip=True)
-# ---- small apertures
-F2.disc((-20.6, 20.2), 1.55, 'gold', .12, n=40); F2.ring((-20.6, 20.2), 1.85, .45, 'silver', .24)
-F2.disc((20.0, 20.4), 1.6, 'silver', .1, n=40); F2.ring((20.0, 20.4), 1.85, .3, 'silver', .24); F2.text('3', (20.0, 20.4), 1.6, h=.14)
-for c, w, hh, t, mat, cap in (((-22.6, 13.2), 4.0, 2.7, 'GRE', 'red', 1.35), ((22.1, 13.4), 2.3, 2.5, '2', 'ink', 1.6)):
-    F2.poly(rect(*c, w, hh), 'silver', .08); F2.outline(rect(*c, w+.2, hh+.2), .2, 'silver', .26); F2.text(t, c, cap, mat=mat, font='B', h=.14)
-F2.text('GMT -5', (-22.6, 11.1), .6, mat='ink', font='B')
+# ---- small apertures (centres: params.json, back_dial; the page writes into them)
+WIN = BACK_DIAL['windows']; DN, LY, GRE, DAY = (tuple(WIN[k]) for k in ('daynight', 'leap', 'gre', 'day'))
+F2.disc(DN, 1.55, 'gold', .12, n=40); F2.ring(DN, 1.85, .45, 'silver', .24)
+F2.disc(LY, 1.6, 'silver', .1, n=40); F2.ring(LY, 1.85, .3, 'silver', .24); F2.text('3', LY, 1.6, h=.14)
+for c, w, hh in ((GRE, 3.9, 3.2), (DAY, 2.3, 2.5)):
+    F2.poly(rect(*c, w, hh), 'silver', .08); F2.outline(rect(*c, w+.2, hh+.2), .2, 'silver', .26)
+F2.text('GRE', (GRE[0], GRE[1]+.45), 1.15, mat='red', font='B', h=.14); F2.text('GMT -5', (GRE[0], GRE[1]-1.05), .6, mat='ink', font='B', h=.14)
+F2.text('2', DAY, 1.6, font='B', h=.14)
 
 # polished 45 degree chamfer of the tourbillon opening, flush with the dial
 tr = M.part('tourbillon_bezel', '陀飞轮窗圈', 'photo')
@@ -382,14 +396,14 @@ for i, (t, a) in enumerate(zip(['MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP',
 # back stubs and hands: every hand warm gold
 for n, zh, q, z in (('stub_back_star', '星盘针轴', STAR, -18.34), ('stub_back_left', '背左针轴', BL, -18.39), ('stub_back_right', '背右针轴', BR, -18.39), ('stub_back_gauge', '时差针轴', GAUGE, -18.75)):
     stub(n, zh, q, z, -17.2, s=-1, r=.6 if q == GAUGE else .75, cap=.22 if q == GAUGE else .12)      # the sun hand sweeps over the other three
-h = Hand('hand_back_star', '星盘指针', STAR, -18.3, -18.08, 325, 'gold', sg=-1); h.sym(lance(15.15, .36))      # reaches the 1-31 scale
-h.p.ring(h.T(15.6, 0), .4, .68, -18.3, -18.08, 'gold', .05)
+h = Hand('hand_back_star', '星盘指针', STAR, -18.3, -18.08, 325, 'gold', sg=-1); h.sym(lance(15.55, .36))      # reaches the 1-31 scale
+h.p.ring(h.T(16.0, 0), .4, .68, -18.3, -18.08, 'gold', .05)
 def pair(n, zh, q, angs, lens):
     for i, (tag, zt) in enumerate((('long', (-18.15, -17.95)), ('short', (-18.39, -18.19)))):
-        h = Hand(f'{n}_{tag}', zh+('长针', '短针')[i], q, *zt, angs[i], 'gold', sg=-1); h.sym(leaf(lens[i], (.5, .55)[i]))
-pair('hand_back_right', '背左盘', BR, (41, 119), (8.8, 6.4))             # seen on the left
-pair('hand_back_left', '背右盘', BL, (194, 271), (8.6, 5.4))             # seen on the right
-h = Hand('hand_back_day', '背左盘星期针', BR, -17.92, -17.74, 271, 'gold', sg=-1); h.sym(leaf(5.4, .55))      # lowest of three
+        h = Hand(f'{n}_{tag}', zh+('长针', '短针')[i], q, *zt, angs[i], 'gold', sg=-1); h.sym(leaf(lens[i], (.55, .6)[i]))
+pair('hand_back_right', '背左盘', BR, (41, 119), (10.2, 7.9))            # seen on the left; lengths as in the photograph
+pair('hand_back_left', '背右盘', BL, (194, 271), (10.2, 5.6))            # seen on the right
+h = Hand('hand_back_day', '背左盘星期针', BR, -17.92, -17.74, 271, 'gold', sg=-1); h.sym(leaf(5.9, .6))      # lowest of three
 h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(6.3, .4))
 h = Hand('hand_back_sun', '太阳针', GAUGE, -18.73, -18.59, 110, 'gold', sg=-1, ro=1.15, src='photo')
 h.sym([(.8, .26), (14, .3), (30, .16), (37.4, .04)])

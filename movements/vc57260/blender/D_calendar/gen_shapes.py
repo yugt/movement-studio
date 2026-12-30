@@ -73,7 +73,7 @@ while len(tap) < 34:
     if not used.intersects(disc(p, .9)): tap.append(p); used = used.union(disc(p, 3.0))
 P = plate.difference(O).difference(unary_union(holes+[disc(p, .35) for p in tap[10:]])).buffer(-.12).buffer(.12).simplify(.03)
 # ---------------- back
-bwheels = dict(Q1=[(BI, 1.5), (WA, 5.3), (BSTAR, 1.8), (CL, 6.3), (BL, 10.8), (CR, 5.7), (M1, 9.2)], Q2=[(WA, 1.8), (BSTAR, 9.3), (M1, 2.1), (BR_, 9.3)])
+bwheels = dict(Q1=[(BI, 1.5), (WA, 5.3), (BSTAR, 1.8), (CL, .15*N_CL+.3), (BL, 10.8), (CR, .15*N_CR+.3), (M1, 9.2)], Q2=[(WA, 1.8), (BSTAR, 9.3), (M1, 2.1), (BR_, 9.3)])
 bob = [disc(c, r+1.0) for v in bwheels.values() for c, r in v]+[disc(c, r+1.3) for c, r, n, a in BSTARS.values()]+[disc(TB, 13.0)]+[disc(q, 2.0) for q, z in BPOSTS]
 bjp = {}
 for k, (d, side, L) in BJUMPERS.items():
@@ -93,11 +93,11 @@ def cock(name, nodes, want, hubw=1.9):
     for q in pts:
         if not g.buffer(.3).intersects(disc(q, .8)): print('WARN cock', name, 'lost', q)
 done = []
-cock('cock_star', [BSTAR], [(-10, 19), (8, 20), (0, 2)])
+cock('cock_star', [BSTAR], [(-12, 20), (10, 19), (0, 2)])
 cock('cock_left', [BL], [(-27.5, 11), (-27, -11.5)])
 cock('cock_right', [BR_, M1], [(30.5, 14), (27.5, -10.5)])
 cock('cock_input', [WA], [(-4.5, -3.5), (10.5, -4.5)], 1.6)
-bsup = [q for q, z in BPOSTS]+[c for c, r, n, a in BSTARS.values()]+[q for v in bjp.values() for q in v]+[q for v in cfeet.values() for q in v]+[BI, BSTAR, BL, BR_, WA, M1, CL, CR]
+bsup = [q for q, z in BPOSTS]+[c for c, r, n, a in BSTARS.values()]+[q for v in bjp.values() for q in v]+[q for v in cfeet.values() for q in v]+[BI, BSTAR, BL, BR_, WA, M1, CL, CR, ZA, ZB]
 bopen = [[(-31, 9), (-26, 6), (-20, 13), (-22, 17), (-29, 15)], [(-8, 17), (-2, 19), (7, 18), (10, 23), (2, 25), (-5, 23)], [(-31, -5), (-26, -7), (-19, -12), (-22, -16), (-29, -12)],
          [(31, -5), (26, -7), (19, -12), (22, -16), (29, -12)], [(9, 2), (13, -1), (17, -3), (15, 3), (11, 6)], [(-9, -1), (-13, -2), (-16, -5), (-10, -6)], [(20, 17), (29, 14), (27, 21), (21, 23)]]
 BO = unary_union([Polygon(smooth(o)).difference(unary_union([disc(q, 2.2) for q in bsup])).buffer(-.8).buffer(.8) for o in bopen])
