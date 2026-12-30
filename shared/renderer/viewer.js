@@ -22,7 +22,10 @@ function material(color, surface) {
   return new T.MeshStandardMaterial({ color, metalness: 0.74, roughness: 0.3 });
 }
 
-export async function viewer({ surfaces = {} } = {}) {
+// `flip` is the axis of the half turn between back and dial. A wristwatch movement
+// is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
+export async function viewer({ surfaces = {}, flip = "x" } = {}) {
+  const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
     app,
     parts,
@@ -88,7 +91,7 @@ export async function viewer({ surfaces = {} } = {}) {
       if (tray) camera.position.z = 1500;
       if (stack) orientStack(root, stackTilt(w, h), rx, ry);
       else root.rotation.set(tray ? 0 : rx, tray ? 0 : ry, 0);
-      if (!tray && dial) root.rotateX(Math.PI);
+      if (!tray && dial) root.rotateOnAxis(axis, Math.PI);
       if (tray) root.position.setScalar(0);
       else
         root.position

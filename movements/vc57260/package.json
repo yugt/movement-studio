@@ -9,10 +9,11 @@
   "description": "The Reference 57260 pocket watch, scripted in Blender and running in real time",
   "scripts": {
     "dev": "npm --prefix ../.. run dev -- vc57260",
-    "build": "vite build --base=./ --outDir=dist/site && node tools/notices.mjs",
-    "test": "node checks/all.mjs",
+    "elm": "node tools/parts.mjs && elm make src/Main.elm --output=public/elm.js",
+    "build": "npm run elm -- --optimize && vite build --base=./ --outDir=dist/site && node tools/notices.mjs",
+    "test": "elm-test && node --test tests/parts.mjs && node checks/all.mjs",
     "pack": "node tools/pack.mjs .07",
-    "format:check": "prettier --check package.json index.html"
+    "format:check": "prettier --check package.json index.html parts.html vite.config.js \"src/*.{js,css}\" tools/parts.mjs \"tests/*.mjs\""
   },
   "dependencies": {
     "meshoptimizer": "1.3.0",

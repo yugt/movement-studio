@@ -13,6 +13,8 @@
       movement = slug: ./movements + "/${slug}";
       # A movement may be written in something other than Elm; it then has no elm.json.
       usesElm = slug: builtins.pathExists (movement slug + "/elm.json");
+      # Its model may be written and checked in Python, with or without Elm pages.
+      usesPython = slug: builtins.pathExists (movement slug + "/checks/all.mjs");
       systems = [
         "aarch64-darwin"
         "x86_64-darwin"
@@ -95,16 +97,14 @@
             package slug [ (movement slug) ./shared/elm ./shared/cad ./shared/renderer ./shared/styles ] {
               npmWorkspace = slug;
               nativeBuildInputs =
-                if usesElm slug then
-                  tools
-                else
-                  [
-                    (pkgs.python3.withPackages (p: [
-                      p.numpy
-                      p.scipy
-                      p.shapely
-                    ]))
-                  ];
+                lib.optionals (usesElm slug) tools
+                ++ lib.optional (usesPython slug) (
+                  pkgs.python3.withPackages (p: [
+                    p.numpy
+                    p.scipy
+                    p.shapely
+                  ])
+                );
               preBuild = lib.optionalString (usesElm slug) (
                 prepare (
                   import ./nix/elm-cache.nix {
