@@ -15,9 +15,10 @@ sys.path.insert(0,str(src))
 sys.dont_write_bytecode = True
 modules = [runpy.run_path(str(f))['M'] for f in sorted(src.glob('*/module.py'))]
 parts = {(m.key,p.id):p for m in modules for p in m.parts.values()}
-raw = {(p['mod'],p['id']):p for p in json.loads((root/'build/raw/geo.json').read_text())['parts']}
+raw = {tuple(k.split(':')): r for k, r in json.loads((site/'data/watch.json').read_text())['rates'].items()}      # speeds as exported
 web = {p['id']:p for p in json.loads((site/'data/watch.json').read_text())['inst']}
 def save(name, header, rows):
+    (root/'build').mkdir(exist_ok=True)
     with (root/'build'/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)
         w.writerow(header.split())
@@ -42,7 +43,7 @@ for (module,key),part in parts.items():
         linked=any((p is part and i%len(part.teeth)==idx) or
                    (q is part and j%len(part.teeth)==idx) for p,q,i,j in pairs)
         inventory.append(['LINK' if linked else 'REVIEW',module,key,idx,part.zh,g['teeth'],g['m'],
-                          g['teeth']*g['m']/2,g['z0'],g['z1'],part.rate,raw[module,key]['rate']])
+                          g['teeth']*g['m']/2,g['z0'],g['z1'],part.rate,raw[module,key]])
 save('inventory.csv','引用 模块 零件 层 名称 齿数 模数 分度半径mm z0 z1 生成速率 导出速率',inventory)
 gears=[]
 for p,q,i,j in pairs:

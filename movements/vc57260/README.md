@@ -24,7 +24,7 @@ From the top of the repository, after `npm ci`:
 ```sh
 npm run dev -- vc57260
 npm run build -w vc57260        # -> movements/vc57260/dist/site
-npm test -w vc57260             # needs python3 with numpy and shapely
+npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 ```
 
 ## After a change to the model
