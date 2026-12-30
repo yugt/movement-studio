@@ -105,6 +105,21 @@ for k in sorted({k for k in axes if k.startswith('hand_')}|set(table)):
     hands.append(['FAIL' if issues else 'PASS' if h['law']=='gear' else 'LAW',k,h['shows'],h['law'],model,h['speed'],page,'; '.join(issues)]+[s*turn(k,n) for n in range(1,len(times))])
 save('hands.csv','result hand shows law model_deg_s_ccw wanted_deg_s page_deg_s problem d1s d1min d1day d7day d31day d365day',hands)
 
+# ---- the chronograph hands on the marks of their own scales: 0 (at .25 s, when the fly-back is over), 30 and 59.99 s of a minute
+js = """const {clock}=await import(process.env.WEB+'/motion.js'); console.log(JSON.stringify([.25,30,59.99].map(s=>[s,clock(Date.UTC(2025,0,1,12,0,0)+s*1000).hands])));"""
+shown = json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=root,env={**os.environ,'TZ':'UTC','WEB':str((root/args.web).resolve())}))
+printed = []                                                      # clockwise angle of every stroke of the two scales, read off the dial itself
+for q in parts['E','dial_front'].prims:
+    if q['k']=='prism' and q['mat']=='ink' and len(q['ext'])==4:
+        x, y = [(q['ext'][2][i]+q['ext'][3][i])/2 for i in (0, 1)]
+        if abs(math.hypot(x, y)-39.3) < .01: printed.append(math.degrees(math.atan2(x, y)) % 360)
+missed = []
+for hand, scale in (('hand_chrono', sorted((a for a in printed if a < 180), reverse=True)), ('hand_split', sorted(a for a in printed if a > 180))):
+    if len(scale) != 301: missed.append(f'{hand}: its scale has {len(scale)} marks, not 301'); continue
+    for s, h in shown:
+        i = min(int(s*5), 299); want = scale[i]+(scale[i+1]-scale[i])*(s*5-i)
+        if abs(math.remainder(h[hand]-want, 360)) > .05: missed.append(f'{hand} at {s} s points to {h[hand] % 360:.3f}, its scale has {s} s at {want:.3f}')
+
 # ---- every day of 2025-2044 through the clock of the page
 days = json.loads(subprocess.check_output(['node', str(out/'days.mjs'), str((root/args.web).resolve()/'motion.js')], text=True, env={**os.environ, 'TZ': 'America/Los_Angeles'}))
 
@@ -127,6 +142,7 @@ worst = 0
 def tell(level, text):
     global worst
     worst = 1 if 1 in (level, worst) else max(worst, level); print('NEW FAIL ' if level == 1 else 'CHANGED  ', text)
+for m in missed: tell(1, 'scale: '+m)
 why = {r[1]: r[7] for r in hands} | {f'{r[1]}[{r[3]}] > {r[2]}[{r[4]}]': r[21] for r in gears}
 for group in ('hands', 'gears', 'teeth', 'days'):
     a, b = known[group], now[group]

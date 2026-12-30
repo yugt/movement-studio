@@ -68,3 +68,30 @@ test("exploded levels follow the depth of the parts", () => {
     order.toSorted((a, b) => a - b),
   );
 });
+
+// The packer wipes some printed divisions for the page to redraw; the 52 weeks
+// must come through from the model. Seen from the back, their ring is at (20, 0).
+test("the packed back dial carries its 52 week divisions", () => {
+  const angles = [];
+  for (const { offset, positions, indices } of byId.get("static_E_back")
+    .pieces) {
+    const points = new Float32Array(bytes, offset, positions);
+    const corners = new Uint32Array(bytes, offset + positions * 4, indices);
+    for (let i = 0; i < indices; i += 3) {
+      const [x, y, z] = [0, 1, 2].map(
+        (axis) =>
+          (points[corners[i] * 3 + axis] +
+            points[corners[i + 1] * 3 + axis] +
+            points[corners[i + 2] * 3 + axis]) /
+          3,
+      );
+      const radius = Math.hypot(x - 20, y);
+      // the printed face stands just above the dial plate at z 17.6
+      if (z > 17.62 && z < 17.7 && radius > 8.85 && radius < 9.25)
+        angles.push(((Math.atan2(x - 20, y) * 180) / Math.PI + 363) % 360);
+    }
+  }
+  angles.sort((a, b) => a - b);
+  const marks = angles.filter((a, i) => !i || a - angles[i - 1] > 2.5);
+  assert.equal(marks.length, 52);
+});
