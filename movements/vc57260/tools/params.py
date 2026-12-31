@@ -9,6 +9,8 @@ export const DRAWN = {short({**{k: v['drawn'] for k, v in H.items()}, 'sky_disc'
 export const BACK = new Set({short([k for k, v in H.items() if v['back']]+['sky_disc'])});
 export const SHAFT = {short({s: k for k, v in H.items() for s in v['shaft']})};
 export const BACK_WINDOWS = {short(P['back_dial']['windows'])};
+export const GAUGE = {short({k: P['back_dial']['gauge'][k] for k in ('minutes', 'deg_per_minute')})};
+export const FANS = {short({k: v for k, v in P['back_dial']['fans'].items() if k != 'pivot'})};
 export const CHRONO = {short({k: P['chrono_scale'][k] for k in ('zero', 'sweep')})};
 export const ESC = {short({k: E[k] for k in ('PS', 'pin_r', 'lift', 'there', 'back')})};
 // split-seconds lever and its spring on the heart cam, for every degree the cam has turned (blender/C_chrono/clamp_kin.py)

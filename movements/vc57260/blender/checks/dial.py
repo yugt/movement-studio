@@ -88,8 +88,51 @@ def scales(M):
         elif every and not min(w for _, _, w in t[::every]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % every): found.append(F(f'dial E:dial_back: {name} ring: every {every}th mark is not heavier'))
     return found
 
+def rear_scales(M):
+    """equation of time and the two fans (params.json, back_dial): every mark of each scale drawn once at its angle, the figures at their marks"""
+    found = []; back = M.parts['dial_back'].prims; G, FN = C.BACK_DIAL['gauge'], C.BACK_DIAL['fans']; texts = [q for q in back if q['k'] == 'text' and q['s'].isdigit()]
+    def judge(name, c, r1s, want):
+        got = sorted(a for r1 in r1s for a, _, _ in marks(back, c, r1, mirror=True))
+        if len(got) != len(want) or any(abs(a-b) > .01 for a, b in zip(got, sorted(want))): found.append(F(f'dial E:dial_back: {name} has {len(got)} marks, not the {len(want)} of params.json at their angles'))
+    a, b = G['minutes']; judge('equation scale', (0, G['pivot'][1]), G['marks'][1:], [180+G['deg_per_minute']*m for m in range(a, b+1)])
+    for k, sx in (('l', -1), ('r', 1)):
+        c = (sx*FN['pivot'][0], FN['pivot'][1]); m = (lambda a: a) if sx > 0 else (lambda a: 360-a)
+        for ring, r1, fig in (('outer', 14.57, 15.67), ('inner', 8.38, 9.56)):
+            S = FN[ring]; at = lambda i: FN['from']+(FN['to']-FN['from'])*i/S['divisions']
+            judge(f'{k} fan, {ring} scale', c, (r1,), [m(at(i)) for i in range(S['divisions']+1)])
+            have = sorted((int(q['s']), math.degrees(math.atan2(-q['xy'][0]-c[0], q['xy'][1]-c[1])) % 360) for q in texts if abs(math.dist((-q['xy'][0], q['xy'][1]), c)-fig) < .01)
+            want = [(S['hour'][k]+j, m(at(i))) for j, i in enumerate(range(S['tick'][k], S['divisions']+1, FN['per_hour']))]
+            if [v for v, _ in have] != [h for h, _ in want] or any(abs(x-y) > 5 for (_, x), (_, y) in zip(have, want)): found.append(F(f'dial E:dial_back: {k} fan, {ring} figures {[v for v, _ in have]} are not at their marks'))
+    return found
+
+def back_hands(M, gap=.05):
+    """no back hand may come within gap of a stub, of another hand or of the glass, anywhere it can travel; hands on one axis are stacked and only have to miss each other in height"""
+    import check as CK
+    from shapely.affinity import rotate
+    from shapely.ops import unary_union
+    G, FN = C.BACK_DIAL['gauge'], C.BACK_DIAL['fans']; fan = [FN['from'], FN['to']]
+    travel = {f'hand_back_fan_r{i}': fan for i in (1, 2)} | {f'hand_back_fan_l{i}': [360-fan[1], 360-fan[0]] for i in (1, 2)}          # clockwise from 12 as the back is seen; the others go all round
+    travel |= {'hand_back_gauge': [180+G['deg_per_minute']*(m+d) for m, d in zip(G['minutes'], (-.5, .5))], 'hand_back_star': [-86.5, 86.5]}
+    def reach(n):
+        p = M.parts[n]; out = []
+        for g, a, b in (s for q in p.prims for s in CK.slabs(q)):
+            if n not in travel: g = CK.sweep(g, p.axis)
+            else:
+                lo, hi = [x-C.HANDS[n]['drawn'] for x in travel[n]]; k = int((hi-lo)/1.)+2; g = unary_union([rotate(g, lo+(hi-lo)*i/(k-1), origin=p.axis) for i in range(k)])
+            out.append((g, a, b))
+        return out
+    hands = {n: reach(n) for n in M.parts if n.startswith('hand_back_')}; stubs = {n: [s for q in M.parts[n].prims for s in CK.slabs(q)] for n in M.parts if n.startswith('stub_back_')}; found = []
+    for (n, A), (o, B) in [((n, A), (o, B)) for i, (n, A) in enumerate(hands.items()) for o, B in list(hands.items())[i+1:]+list(stubs.items())]:
+        one = math.dist(M.parts[n].axis[:2], B[0][0].centroid.coords[0] if o in stubs else M.parts[o].axis[:2]) < .01
+        if one and o in stubs: continue                                          # a hand rides on its own stub
+        need = 0 if one else gap
+        if any(max(c-b, a-d) < need-1e-6 and g.distance(h) < gap for g, a, b in A for h, c, d in B): found.append(F(f'dial E: {n} can touch {o}'))
+    low = min(a for A in hands.values() for _, a, _ in A)
+    if low < -20.11+gap: found.append(F(f'dial E: a back hand reaches z {low:.2f}, into the glass at -20.11'))
+    return found
+
 def audit():
-    M = load('E_case'); return check(M)+scales(M)
+    M = load('E_case'); return check(M)+scales(M)+rear_scales(M)+back_hands(M)
 
 def selftest():
     for wrong in (False, True):
@@ -106,5 +149,11 @@ def selftest():
     for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (-C.AX['back_left'][0], C.AX['back_left'][1]), SIDE_R, True, 'week')):     # one mark missing
         E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
         assert any(needle in x[1] for x in scales(E)), needle
+    assert not rear_scales(load('E_case'))+back_hands(load('E_case')), rear_scales(load('E_case'))+back_hands(load('E_case'))
+    for centre, r1, needle in (((0, C.BACK_DIAL['gauge']['pivot'][1]), C.BACK_DIAL['gauge']['marks'][1], 'equation'), ((C.BACK_DIAL['fans']['pivot'][0], C.BACK_DIAL['fans']['pivot'][1]), 8.38, 'r fan, inner')):      # one mark missing
+        E = load('E_case'); prims = E.parts['dial_back'].prims; del prims[next(k for k, q in enumerate(prims) if marks([q], centre, r1, True))]
+        assert any(needle in x[1] for x in rear_scales(E)), needle
+    E = load('E_case'); cap = E.parts['stub_back_fan_r'].prims[-1]; cap['z0'] -= .1          # the cap as it was, into the sun hand
+    assert any('hand_back_sun can touch stub_back_fan_r' in x[1] for x in back_hands(E)), back_hands(E)
 
 if __name__ == '__main__': main(audit, selftest)

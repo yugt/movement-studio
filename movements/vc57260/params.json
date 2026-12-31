@@ -1,6 +1,8 @@
 {
  "about": "One table for the model and the page. drawn: clockwise angle at which the hand is modelled, seen from its own side. law: gear = straight from the train; steady = even, train not modelled; flyback, jump, cam = the wheel under the hand runs on, the hand is moved by a mechanism that is not modelled; set = moved by hand. speed: deg/s clockwise. shaft: parts that turn with the hand. chrono_scale: the two retrograde scales of hand_chrono and hand_split; zero = clockwise angle of the 0 mark on the right, from there sweep degrees counter-clockwise to 60 s; the left scale is its mirror image; divisions = printed marks (fifths of a second).",
- "back_dial": { "about": "Back dial landmarks in mm from the dial centre, as that face is seen (x right, y up); the model, the page and the packer read them here. star: axis of the star chart; side: the two subdials, mirrored at x = -side[0] and +side[0]; windows: centres of the small printed windows. Design values, estimated from a press photograph (checks/landmarks.json).", "star": [0, 16.1], "side": [22.5, 1.6], "windows": { "daynight": [-21.1, 21.5], "leap": [20.5, 21.45], "gre": [-22.5, 14.5], "day": [22.55, 14.65] } },
+ "back_dial": { "about": "Back dial landmarks in mm from the dial centre, as that face is seen (x right, y up); the model, the page and the packer read them here. star: axis of the star chart; side: the two subdials, mirrored at x = -side[0] and +side[0]; windows: centres of the small printed windows. gauge: the equation of time, -15..+16 minutes about a pivot concentric with the dial and the sun hand, degrees of hand per minute, and the inner end, the short and the long outer ends of its marks (drawn closer to the pivot than measured, to stay clear of the tourbillon opening). fans: day length and sunrise (l), night length and sunset (r); pivot = that of the right one (the left mirrored); every angle is the right-hand fan's, clockwise from 12, the left one is 360 minus it; both scales of both fans run from..to in the given divisions, six to the hour, and division number tick[side] is the hour[side] mark. Design values, estimated from a press photograph (checks/landmarks.json).", "star": [0, 16.1], "side": [22.5, 1.6], "windows": { "daynight": [-21.1, 21.5], "leap": [20.5, 21.45], "gre": [-22.5, 14.5], "day": [22.55, 14.65] },
+   "gauge": { "pivot": [0, 0], "minutes": [-15, 16], "deg_per_minute": 3.04, "marks": [4.45, 5.4, 5.85] },
+   "fans": { "pivot": [11.15, -10.0], "from": 94.3, "to": 159.5, "per_hour": 6, "outer": { "divisions": 40, "tick": { "l": 1, "r": 3 }, "hour": { "l": 9, "r": 9 } }, "inner": { "divisions": 22, "tick": { "l": 0, "r": 0 }, "hour": { "l": 4, "r": 16 } } } },
  "chrono_scale": { "zero": 159, "sweep": 138.5, "divisions": 300 },
  "hands": {
   "hand_hour": { "drawn": 307, "back": false, "law": "gear", "shows": "12 h", "speed": 0.008333333333333333, "shaft": [ "drive_hour", "stub_hour" ] },
@@ -26,9 +28,9 @@
   "hand_back_day": { "drawn": 271, "back": true, "law": "jump", "shows": "weekday", "speed": null, "shaft": [] },
   "hand_back_left_long": { "drawn": 194, "back": true, "law": "jump", "shows": "ISO week", "speed": null, "shaft": [ "drive_back_left", "stub_back_left" ] },
   "hand_back_left_short": { "drawn": 271, "back": true, "law": "jump", "shows": "month, two-year ring", "speed": null, "shaft": [] },
-  "hand_back_fan_l1": { "drawn": 209, "back": true, "law": "cam", "shows": "day length", "speed": null, "shaft": [] },
-  "hand_back_fan_l2": { "drawn": 263, "back": true, "law": "cam", "shows": "sunrise", "speed": null, "shaft": [] },
-  "hand_back_fan_r1": { "drawn": 151, "back": true, "law": "cam", "shows": "night length", "speed": null, "shaft": [] },
-  "hand_back_fan_r2": { "drawn": 97, "back": true, "law": "cam", "shows": "sunset", "speed": null, "shaft": [] }
+  "hand_back_fan_l1": { "drawn": 206, "back": true, "law": "cam", "shows": "day length", "speed": null, "shaft": [] },
+  "hand_back_fan_l2": { "drawn": 256, "back": true, "law": "cam", "shows": "sunrise", "speed": null, "shaft": [] },
+  "hand_back_fan_r1": { "drawn": 101, "back": true, "law": "cam", "shows": "night length", "speed": null, "shaft": [] },
+  "hand_back_fan_r2": { "drawn": 155, "back": true, "law": "cam", "shows": "sunset", "speed": null, "shaft": [] }
  }
 }

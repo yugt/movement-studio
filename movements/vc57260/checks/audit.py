@@ -120,6 +120,38 @@ for hand, scale in (('hand_chrono', sorted((a for a in printed if a < 180), reve
         i = min(int(s*5), 299); want = scale[i]+(scale[i+1]-scale[i])*(s*5-i)
         if abs(math.remainder(h[hand]-want, 360)) > .05: missed.append(f'{hand} at {s} s points to {h[hand] % 360:.3f}, its scale has {s} s at {want:.3f}')
 
+# ---- the second time zone is GMT-5 wherever the visitor is: zones off the whole hour, both sides of daylight saving
+js = """const {clock}=await import(process.env.WEB+'/motion.js'); console.log(JSON.stringify(JSON.parse(process.env.AT).map(t=>clock(t).hands)));"""
+at = [(2025, 1, 15, 3, 20, 40), (2025, 7, 15, 3, 20, 40), (2025, 3, 9, 7, 30, 0), (2025, 10, 5, 2, 10, 0)]
+ms = [int(__import__('calendar').timegm(t)*1000) for t in at]
+for tz in ('UTC', 'Asia/Kolkata', 'Asia/Kathmandu', 'Australia/Adelaide', 'America/New_York'):
+    for t, h in zip(at, json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=root,env={**os.environ,'TZ':tz,'AT':json.dumps(ms),'WEB':str((root/args.web).resolve())}))):
+        sec = ((t[3]-5)%24)*3600+t[4]*60+t[5]
+        for hand, want in (('hand_back_right_long', sec/10), ('hand_back_right_short', sec/120)):
+            if abs(math.remainder(h[hand]-want, 360)) > .01: missed.append(f'{hand} in {tz} at {t}: {h[hand] % 360:.2f}, GMT-5 is at {want % 360:.2f}')
+
+# ---- the fan and equation hands read right on the marks printed on the back dial (the clock of the page against the dial itself)
+js = """const m=await import(process.env.WEB+'/motion.js'); console.log(JSON.stringify([15,105,196,288].map(n=>{const t=Date.UTC(2025,0,n,17); return [m.clock(t).hands, m.sun(n)];})));"""
+back_prims = parts['E','dial_back'].prims; P = json.loads((root/'params.json').read_text())['back_dial']
+def strokes(c, r1s):
+    """clockwise angles, as the back is seen, of the radial strokes that end r1 from c"""
+    out = []
+    for q in back_prims:
+        if q['k']=='prism' and q['mat']=='ink' and len(q['ext'])==4:
+            e = [(-x-c[0], y-c[1]) for x, y in q['ext']]; a, b = [((e[i][0]+e[i+1][0])/2, (e[i][1]+e[i+1][1])/2) for i in (0, 2)]
+            if any(abs(math.hypot(*b)-r) < .01 for r in r1s) and abs(a[0]*b[1]-a[1]*b[0]) < .01: out.append(math.degrees(math.atan2(*b)) % 360)
+    return sorted(out)
+def read(marks, i): j = min(int(i), len(marks)-2); return marks[j]+(marks[j+1]-marks[j])*(i-j)
+FN = P['fans']; eq = strokes((0, P['gauge']['pivot'][1]), P['gauge']['marks'][1:])
+for h, o in json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=root,env={**os.environ,'TZ':'UTC','WEB':str((root/args.web).resolve())})):
+    want = {'hand_back_gauge': read(eq, o['ahead']-P['gauge']['minutes'][0]) if len(eq) > 1 else 999}
+    for hand, k, ring, r1, value in (('hand_back_fan_l1', 'l', 'outer', 14.57, o['day']), ('hand_back_fan_l2', 'l', 'inner', 8.38, o['rise']), ('hand_back_fan_r1', 'r', 'outer', 14.57, 24-o['day']), ('hand_back_fan_r2', 'r', 'inner', 8.38, o['set'])):
+        S = FN[ring]; marks_ = strokes(((-1 if k == 'l' else 1)*FN['pivot'][0], FN['pivot'][1]), (r1,))
+        if k == 'l': marks_ = marks_[::-1]                        # the left fan runs the other way round
+        want[hand] = read(marks_, S['tick'][k]+FN['per_hour']*(value-S['hour'][k])) if len(marks_) > 1 else 999
+    for hand, a in want.items():
+        if abs(math.remainder(h[hand]-a, 360)) > .05: missed.append(f'{hand} points to {h[hand] % 360:.2f}, its printed scale says {a % 360:.2f}')
+
 # ---- every day of 2025-2044 through the clock of the page
 days = json.loads(subprocess.check_output(['node', str(out/'days.mjs'), str((root/args.web).resolve()/'motion.js')], text=True, env={**os.environ, 'TZ': 'America/Los_Angeles'}))
 
