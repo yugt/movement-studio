@@ -18,9 +18,24 @@ address, pixel size, shot, and the picked coordinates. All values are estimates.
   lines, 6 degree minute marks), lines through a dial's centre, and named points. The fit is robust (soft L1).
 - Close-ups that cannot see the rim take the month and zodiac ring radii (front: ring radii) from the straight-on
   render and are not counted for those.
-- Combined over **shots**, not pictures: crops and resizes of one render count once. `sd` is the scatter between
-  shots, `fit` the error inside one. sigma = max(sd, hypot(fit, 0.15 mm)), then the scale term. With one shot
-  there is no `sd`; the 0.15 mm floor is an assumption, not a measurement.
+- **Error inside one view.** Pick noise (0.5 px) is not what limits it: views of one dial differ by more. Each view also gets a
+  smooth field of unknown displacements on the dial (registration, rendering, which edge of a line was picked; sd `TAU` =
+  0.05 mm, correlation length `CORR` = 8 mm), and the error it causes is carried through the fit. A quantity among many
+  picks keeps a small error; one near or beyond the edge of the picks that solved the view gets a larger one.
+- Combined over **shots**, not pictures: crops and resizes of one render count once. Weights 1/sigma². `fit` is what the views'
+  errors give the mean, `sd` the scatter between shots, `chi` its reduced chi2. sigma = fit x sqrt(max(1, chi)), then the scale
+  term. `TAU` was set so that the views differ about as much as this allows: the run prints the median `chi`.
+- **Disagreement is reported, not averaged away.** Quantities with `chi` over 4 (views differing by more than twice their
+  errors) are listed by the run with each view's value, and their error is enlarged. No view is dropped by hand.
+- **Picks on the wrong line** are reported: a ring of which more than a fifth of a view's picks lie over 0.3 mm from the circle
+  fitted to them. Until this was looked for, `tw_003` and `tw_006` had picks of the hour and side rings on neighbouring lines of
+  the same scale (outer and inner edge of a track, about 0.8 mm apart). Those rings were picked again, along the radius
+  through a homography solved without them, from the start centre that fits best (swept over +-1.6 mm, not taken from another
+  view). With the old picks the three views put the hour axis at 21.0, 20.0 and 20.2 mm; now at 21.0, 21.1 and 20.9.
+- The carried-over front scale (1.6 %, 0.34 mm at 21 mm) hides a misplaced axis in the table's `d/s`, so the run also tests
+  **each front axis against the scale fitted to the other three**.
+- Known disagreements: the year and date windows and other sunk things read in an oblique view as if on the dial (parallax);
+  the hour axis in x (about 0.3 mm between `tw_003` and `tw_006`).
 
 ## Which pictures are independent
 

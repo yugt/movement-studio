@@ -60,8 +60,38 @@ def main(trials=8):
     miss = lambda out: math.hypot(out['cage.x'][0]-TRUE['cage.x'], out['cage.y'][0]-TRUE['cage.y'])
     a, b = miss(K['solve'](flat_pic, flat)[0]), miss(K['solve'](pic, TABLE)[0])
     check(f'a point {CAGE_H:.0f} mm above the dial, seen at 29 degrees', a > 1.5 and b < .25, f'2D fit off by {a:.2f} mm, camera fit by {b:.2f} mm')
+    uncertainty(rng, check)
     transfer(rng, check)
+    # four axes, the model at 1.03 x the measured ones but one of them 1.1 mm nearer the centre: found with no scale given
+    rows = [dict(face='front', layer='axes', name=n, mean=m, fit=(.03, .03), chi=(0., 0.), model=(1.03*m[0], 1.03*m[1]-(1.1 if n == 'n' else 0.))) for n, m in (('n', (0., 21.)), ('w', (-18.7, 0.)), ('e', (18.7, 0.)), ('s', (0., -19.8)))]
+    z = {n: t[3] for n, t in K['axis_tests'](rows).items()}
+    check('one axis out of proportion to the others', z['n'] > 5 and all(v < 2.5 for n, v in z.items() if n != 'n'), ', '.join(f'{n} {v:.1f}' for n, v in z.items()))
     return ok
+
+def uncertainty(rng, check):
+    """errors that grow for a feature beyond its picks; a view that disagrees is listed; a ring picked on the wrong line is listed"""
+    full = picture(POSES[1], rng)
+    def only(o):                                                                     # keep the picks above y = -5 and on the far ring only its near quarter
+        cam = camera(POSES[1]); X = K['backproject'](cam, np.array(o['px'], float).reshape(-1, 2), np.full(len(o['px']), o.get('h', 0.)))
+        keep = X[:, 1] < -5 if o.get('ring') != 'side' else X[:, 1] < TRUE['s.y']-6
+        return dict(o, px=np.array(o['px'])[keep].tolist())
+    part = dict(full, obs=[o for o in map(only, (o for o in full['obs'] if o.get('ring') != 'hub' and o.get('point') != 'cage')) if len(o['px'])])
+    a, b = K['solve'](full, TABLE)[0], K['solve'](part, TABLE)[0]
+    grow = {k: b[k][1]/a[k][1] for k in ('tb.y', 's.y')}                              # tb lies among the remaining picks, s beyond them
+    err = abs(b['s.y'][0]-TRUE['s.y'])/b['s.y'][1]
+    check('a feature beyond the picks gets a larger error than one among them', grow['s.y'] > 2*grow['tb.y'] and err < 3, f"sigma of s.y x {grow['s.y']:.1f} (now {b['s.y'][1]:.2f} mm, off {err:.1f} sigma), of tb.y x {grow['tb.y']:.1f}")
+    per = {f'v{i}': K['solve'](picture(p, rng), TABLE)[0] for i, p in enumerate(POSES[:3])}
+    moved = dict(per['v2']); moved['s.y'] = (moved['s.y'][0]-1., moved['s.y'][1])          # one view reads the side dial 1 mm low
+    groups = {n: n for n in per}
+    good = K['disagreements'](dict(front=K['combine'](per, groups)))
+    R = K['combine'](dict(per, v2=moved), groups); bad = K['disagreements'](dict(front=R))
+    check('views that agree are not listed, one that reads 1 mm off is', not good and [k for _, k, *_ in bad] == ['s.y'] and K['sigma'](R['s.y'], 0) > 2*K['sigma'](K['combine'](per, groups)['s.y'], 0),
+          f"listed {[k for _, k, *_ in bad]}, chi2 {R['s.y']['chi']:.0f}, sigma {K['sigma'](K['combine'](per, groups)['s.y'], 0):.2f} -> {K['sigma'](R['s.y'], 0):.2f} mm")
+    pic = picture(POSES[0], rng)
+    line = dict(pic); cam = camera(POSES[0]); X = [[13.3*math.sin(a)+TRUE['s.x'], 13.3*math.cos(a)+TRUE['s.y'], 0] for a in np.linspace(0, 2*math.pi, 20, endpoint=False)]     # 20 of 68 picks on a line 2.9 mm out
+    line['obs'] = [dict(o, px=o['px']+K['project'](cam, np.array(X)).tolist()) if o.get('ring') == 'side' else o for o in pic['obs']]
+    clean, mixed = K['solve'](pic, TABLE)[1]['off'], K['solve'](line, TABLE)[1]['off']
+    check('picks on another line are listed', not clean and 'side' in mixed, f'clean {clean}, with a second line {mixed}')
 
 def transfer(rng, check, k=.97):
     """the front is solved in a unit that is k mm: two faces with the same case outline (17.5 mm behind the dial) and bezel edge (3 mm before it)"""
