@@ -4,7 +4,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { build, pack } from './bvh.js';
 import { clock, hebrew, iso, abroad, raw, pose, twist, balance } from './motion.js';
-import { BACK_WINDOWS } from './params.js';
+import { BACK_WINDOWS, FRONT_WINDOWS } from './params.js';
 import { sound, toggle, audible, log } from './sound.js';
 import { strike, joints, clockwork, DRAWN_AT, state, striking } from './strike.js';
 
@@ -49,7 +49,8 @@ function daylight(h) {                                                    // gol
 let numbers = null;
 function windows(j, d) {
   daylight(abroad(+d)); const key = d.toDateString(); if (key === written) return; written = key; if (words) { face1.remove(words); for (const o of words.children) o.geometry.dispose(); rear.remove(numbers); for (const o of numbers.children) o.geometry.dispose(); } numbers = new THREE.Group(); rear.add(numbers); numbers.add(word(String(iso(d).day), glyphs.B, ...BACK_WINDOWS.day, 17.75, 1.6, 2), word(String(d.getFullYear() % 4 || 4), glyphs.B, ...BACK_WINDOWS.leap, 17.75, 1.6, 2)); words = new THREE.Group(); face1.add(words); const turn = s => [...s].reverse().join('');
-  words.add(word(turn(j.day), glyphs.H, -25.7, -15.4, 17.62, 1.95, 5.8), word(turn(j.month), glyphs.H, 25.7, -15.4, 17.62, 1.95, 5.8)); [...String(j.year)].forEach((c, i) => words.add(word(c, glyphs.R, -3.6 + 2.4 * i, -28.15, 17.68, 2.25, 2)));
+  const { hebrew: { at: [hx, hy], size: [hw] }, year: { at: [yx, yy], size: [cw] } } = FRONT_WINDOWS;
+  words.add(word(turn(j.day), glyphs.H, -hx, hy, 17.62, 1.6, hw - .8), word(turn(j.month), glyphs.H, hx, hy, 17.62, 1.6, hw - .8)); [...String(j.year)].forEach((c, i) => words.add(word(c, glyphs.R, yx + cw * (i - 1.5), yy, 17.68, 2.25, 2)));
 }
 const packed = pack(trees); info.buildMs = Math.round(performance.now() - t0); info.tris = packed.tris;
 const tex = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; }, nodeTex = tex(packed.nd, packed.W, packed.nh), triTex = tex(packed.td, packed.W, packed.th), at = (t, i) => textureLoad(t, ivec2(i.mod(packed.W), i.div(packed.W)));

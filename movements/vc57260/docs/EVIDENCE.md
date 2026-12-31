@@ -45,6 +45,8 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | chronograph scales: 300 divisions in 60 s (fifths of a second) | seen in photographs | the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) they were taken from calls it a retrograde fifths of a second chronograph |
 | chronograph scales: sweep 138.5°, 0 at 159° (right) and 201° (left) | estimated | ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here |
 | week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
+| seconds at 6 o’clock: 120 divisions, every fifth heavier | seen in photographs | counted on two photographs of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
+| front dial: radii round the 6 o’clock axis, the windows of 4 and 8 o’clock, the upper right sector | estimated | printed marks of a straight photograph of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html); about ±0.5 mm in place far from the centre; recorded in checks/landmarks.json |
 
 ## What moves the hands
 

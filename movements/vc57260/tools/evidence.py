@@ -21,7 +21,9 @@ VALUES += [('back dial: axes of the star chart (16.1 mm above centre) and the tw
 S = json.loads((R/'params.json').read_text())['chrono_scale']
 VALUES += [(f"chronograph scales: {S['divisions']} divisions in 60 s (fifths of a second)", 'seen in photographs', f'the [listing]({LISTING}) they were taken from calls it a retrograde fifths of a second chronograph'),
  (f"chronograph scales: sweep {S['sweep']}°, 0 at {S['zero']}° (right) and {360-S['zero']}° (left)", 'estimated', 'ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here'),
- ('week ring of the back dial: 52 divisions, every fourth heavier', 'seen in photographs', f'[listing]({LISTING})')]
+ ('week ring of the back dial: 52 divisions, every fourth heavier', 'seen in photographs', f'[listing]({LISTING})'),
+ ('seconds at 6 o’clock: 120 divisions, every fifth heavier', 'seen in photographs', f'counted on two photographs of the front in the [listing]({LISTING})'),
+ ('front dial: radii round the 6 o’clock axis, the windows of 4 and 8 o’clock, the upper right sector', 'estimated', f'printed marks of a straight photograph of the front in the [listing]({LISTING}); about ±0.5 mm in place far from the centre; recorded in checks/landmarks.json')]
 def tables():
     rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
     s = io.StringIO(); w = csv.writer(s, lineterminator='\n'); w.writerow(['part', 'group', 'name', 'evidence', 'source', 'remark']); w.writerows(rows)

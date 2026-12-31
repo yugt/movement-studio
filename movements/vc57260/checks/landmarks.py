@@ -12,13 +12,13 @@ def circle(pts):
     s = np.linalg.lstsq(A, (p**2).sum(1), rcond=None)[0]; r = math.sqrt(max(s[2]+s[0]**2+s[1]**2, 0))
     return s[0], s[1], r, float(np.sqrt(np.mean((np.hypot(*(p-s[:2]).T)-r)**2)))
 
-def circles(part):
-    """every circle drawn on the back dial, as seen from the back -> lines [(x, y, mean radius)], edges [(x, y, radius)] of the grey band"""
+def circles(part, sg=-1):
+    """every circle drawn on a dial, as seen from its face (sg=-1: the back, the default) -> lines [(x, y, mean radius)], edges [(x, y, radius)] of the grey band"""
     lines, edges = [], []
     for q in part.prims:
         if q['k'] != 'prism' or q['mat'] not in ('ink', 'silver') or len(q['ext']) < 12: continue
-        e = [(-x, y) for x, y in q['ext']]; n = len(e)//2
-        if q['holes']: pair = [circle(e), circle([(-x, y) for x, y in q['holes'][0]])]                 # a full ring
+        e = [(sg*x, y) for x, y in q['ext']]; n = len(e)//2
+        if q['holes']: pair = [circle(e), circle([(sg*x, y) for x, y in q['holes'][0]])]                 # a full ring
         else: pair = [circle(e[:n]), circle(e[n:])]                                                    # an arc: outer edge, then inner edge back
         if any(c[3] > .02 for c in pair) or math.dist(pair[0][:2], pair[1][:2]) > .05: continue
         x, y = [(pair[0][i]+pair[1][i])/2 for i in (0, 1)]
@@ -34,6 +34,25 @@ def windows(part):
             p = [(-x, y) for x, y in q['ext']]; lo = np.min(p, 0); hi = np.max(p, 0)
             if max(hi-lo) < 6: out.append(tuple((lo+hi)/2))
     return out
+
+def to_stroke(part, p):
+    """distance from p to the nearest printed stroke (convex pieces)"""
+    best = 9e9
+    for q in part.prims:
+        if q['k'] != 'prism' or q['mat'] != 'ink' or q['holes']: continue
+        e = q['ext']
+        for a, b in zip(e, e[1:]+e[:1]):
+            d = (b[0]-a[0], b[1]-a[1]); L = d[0]**2+d[1]**2
+            t = max(0, min(1, ((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/L)) if L else 0
+            best = min(best, math.dist(p, (a[0]+t*d[0], a[1]+t*d[1])))
+    return best
+
+def panel(part, c, size):
+    """bounding box of the four-cornered window panels of the front dial within the measured window -> (centre, size)"""
+    p = [v for q in part.prims if q['k'] == 'prism' and q['mat'] == 'dial' and len(q['ext']) == 4
+         and all(abs(np.mean(q['ext'], 0)[i]-c[i]) < size[i]/2+.5 for i in (0, 1)) for v in q['ext']]
+    lo, hi = (np.min(p, 0), np.max(p, 0)) if p else (np.zeros(2), np.zeros(2))
+    return tuple((lo+hi)/2), tuple(hi-lo)
 
 def residuals(M, want):
     """-> [(face, landmark, measured, modelled, residual mm, tolerance)]"""
@@ -54,6 +73,18 @@ def residuals(M, want):
     z = (np.conj(a[:, 0]+1j*a[:, 1])*(b[:, 0]+1j*b[:, 1])).sum()/(np.abs(a)**2).sum()
     fit = (a[:, 0]+1j*a[:, 1])*z+complex(*Q.mean(0))
     for n, f, q in zip(names, fit, Q): out.append(('front', 'pivot '+n, (f.real, f.imag), tuple(q), abs(f-complex(*q)), front['tolerance_mm']))
+    dial, tol = M.parts['dial_front'], front['tolerance_mm']
+    for name, (c, size) in front['windows'].items():
+        at, got = panel(dial, c, size)
+        out.append(('front', 'window '+name, c, at, math.dist(c, at), tol)); out.append(('front', 'window '+name+' size', size, got, math.dist(size, got), tol))
+    have = circles(dial, 1)[0]
+    for name, c, r in front['lines']:
+        x, y, R = min(have, key=lambda g: math.dist(g[:2], c)+abs(g[2]-r))
+        out.append(('front', name+' centre', c, (x, y), math.dist(c, (x, y)), tol)); out.append(('front', name+' radius', r, R, abs(R-r), tol))
+    cx, cy = front['sector']['axis']
+    for a, r in front['sector']['strokes']:
+        d = to_stroke(dial, (cx+r*math.sin(math.radians(a)), cy+r*math.cos(math.radians(a))))
+        out.append(('front', f'sector stroke at {a:.0f} deg, r {r}', 0., d, d, tol))
     return out
 
 def load():
@@ -73,6 +104,13 @@ def selftest():
     ok &= any('zodiac' in n for n in over()); print('one calendar ring 1.5 % large:', over())
     M, want = load(); a = M.parts['stub_hour'].axis; M.parts['stub_hour'].axis = (a[0]+1., a[1])
     ok &= 'pivot stub_hour' in over(); print('one front pivot 1 mm sideways:', over())
+    M, want = load(); prims = M.parts['dial_front'].prims; cx, cy = want['front']['sector']['axis']
+    prims[:] = [q for q in prims if not (q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and 9.2 < math.dist(np.mean(q['ext'], 0), (cx, cy)) < 11. and np.mean(q['ext'], 0)[0] < cx-6)]
+    ok &= any('sector stroke' in n for n in over()); print('the strip outside N and C missing:', over())
+    M, want = load()
+    for q in M.parts['dial_front'].prims:
+        if q['k'] == 'prism' and q['mat'] == 'dial' and len(q['ext']) == 4 and np.mean(q['ext'], 0)[0] > 20: q['ext'] = [(x+1., y) for x, y in q['ext']]
+    ok &= over() == ['window month']; print('one window 1 mm sideways:', over())
     print('SELFTEST', 'PASS' if ok else 'FAIL'); return ok
 
 if __name__ == '__main__':

@@ -16,6 +16,7 @@ PAD_ANGLES = [round(math.degrees(math.atan2(y, x)), 1) for x, y in ((-22,22),(-3
 HAMMERS = [(*B(x, y), w*K+.6, h*K+.6, -a) for x, y, w, h, a in ((24.2,1.6,4.6,4.6,.35),(25.2,-5.3,5.2,4.6,-.05),(23.4,-11.4,4.8,4.6,-.4),(15.4,-21.4,5.2,2.8,.45),(-8.2,-23.6,6.6,3.2,-.35),(-24,-6.4,4.6,5.6,.05))]
 INF = 99.
 HANDS = _P['hands']                                           # what the hands show and where they are drawn
+FRONT_DIAL = _P['front_dial']                                 # viewer (= model) coords of the front face: the windows the page writes into
 CHRONO_SCALE = _P['chrono_scale']                             # the two retrograde scales of the chronograph hands
 # allowed volumes: (r0, r1, z0, z1[, centre, (angle0, angle1)]); a solid must lie inside the union
 ALLOW = dict(

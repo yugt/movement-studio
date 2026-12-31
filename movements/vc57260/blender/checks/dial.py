@@ -88,8 +88,29 @@ def scales(M):
         elif every and not min(w for _, _, w in t[::every]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % every): found.append(F(f'dial E:dial_back: {name} ring: every {every}th mark is not heavier'))
     return found
 
+# what each hand at 6 o'clock reads: between these radii on its own track (dials.py)
+REACH = dict(hand_seconds=(10.6, 11.3), hand_date=(13.1, 16.6), hand_six_short=(4.8, 6.3))
+
+def six(M):
+    """the 6 o'clock dial: 120 divisions of the seconds, the three hands on their tracks, the modelled words inside what the packer wipes for the page"""
+    found = []; prims = M.parts['dial_front'].prims; c = C.AX['six']; t = marks(prims, c, 11.3)
+    if len(t) != 120 or any(abs(a-3*i) > .01 for i, (a, _, _) in enumerate(t)): found.append(F(f'dial E:dial_front: seconds track has {len(t)} divisions, not 120 even ones'))
+    elif not min(w for _, _, w in t[::5]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % 5): found.append(F('dial E:dial_front: seconds track: every 5th mark is not heavier'))
+    for name, (lo, hi) in REACH.items():
+        r = max(math.dist(v, c) for q in M.parts[name].prims if q['k'] == 'prism' for v in q['ext'])
+        if not lo <= r <= hi: found.append(F(f'dial E:{name}: reaches {r:.2f} mm, its track is {lo}..{hi}'))
+    H, Y = (C.FRONT_DIAL['windows'][k] for k in ('hebrew', 'year'))
+    cells = [((s*H['at'][0], H['at'][1]), H) for s in (1, -1)]+[((Y['at'][0]+Y['size'][0]*(i-1.5), Y['at'][1]), Y) for i in range(4)]
+    for at, w in cells:
+        half = [w['size'][i]/2-w['inset'] for i in (0, 1)]; inside_ = cut = 0
+        for q in M.parts['dial_front'].revs:                  # letters are kept apart from the strokes
+            if q['k'] != 'prism' or q['mat'] != 'ink': continue
+            n = sum(all(abs(v[i]-at[i]) < half[i] for i in (0, 1)) for v in q['ext']); inside_ += n == len(q['ext']); cut += 0 < n < len(q['ext'])
+        if cut or not inside_: found.append(F(f'dial E:dial_front: window at {at}: {inside_} strokes of its word inside the wiped rectangle, {cut} across its edge'))
+    return found
+
 def audit():
-    M = load('E_case'); return check(M)+scales(M)
+    M = load('E_case'); return check(M)+scales(M)+six(M)
 
 def selftest():
     for wrong in (False, True):
@@ -106,5 +127,16 @@ def selftest():
     for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (-C.AX['back_left'][0], C.AX['back_left'][1]), SIDE_R, True, 'week')):     # one mark missing
         E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
         assert any(needle in x[1] for x in scales(E)), needle
+    assert not six(load('E_case')), six(load('E_case'))
+    E = load('E_case'); prims = E.parts['dial_front'].prims; del prims[next(k for k, q in enumerate(prims) if marks([q], C.AX['six'], 11.3))]
+    assert any('119 divisions' in x[1] for x in six(E)), six(E)
+    E = load('E_case'); c = C.AX['six']
+    for q in E.parts['hand_seconds'].prims:
+        if q['k'] == 'prism': q['ext'] = [(c[0]+1.1*(x-c[0]), c[1]+1.1*(y-c[1])) for x, y in q['ext']]
+    assert any('hand_seconds' in x[1] for x in six(E)), six(E)
+    E = load('E_case'); at = C.FRONT_DIAL['windows']['hebrew']['at']
+    for q in E.parts['dial_front'].revs:
+        if q['k'] == 'prism' and q['mat'] == 'ink' and abs(q['ext'][0][0]-at[0]) < 3 and abs(q['ext'][0][1]-at[1]) < 1.2: q['ext'] = [(x, y+1.) for x, y in q['ext']]
+    assert any('window at' in x[1] for x in six(E)), six(E)
 
 if __name__ == '__main__': main(audit, selftest)

@@ -142,32 +142,33 @@ F1.ring(RIGHT, 4.45, .14)
 F1.arc(RIGHT, 12.55, 46, 130, .15); F1.arc(RIGHT, 11.55, 46, 130, .13); F1.line(Q(RIGHT, 12.55, 46), Q(RIGHT, 11.55, 46), .14)
 F1.outline(sec(RIGHT, 11.55, 14.3, 130, 143, 4.), .14); F1.text('M', Q(RIGHT, 12.95, 136.5), 1.3, 43, font='B')
 
-# ---- 6 o'clock: 2..30 ring, 60 seconds, radial dates, Hebrew line, year window
+# ---- 6 o'clock: 2..30 ring, 60 seconds in halves, radial dates, Hebrew line, year window
 F1.ring(SIX, 16.6, .19); F1.ring(SIX, 13.1, .15)
 for i in range(15):
     a = 24*i; F1.curved(str(2*i or 30), SIX, 14.85, a, 2.3, flip=100 < a < 260); F1.disc(Q(SIX, 14.85, a+12), .42)
-track(F1, SIX, 11.35, 12.2, 60, .12)
+track(F1, SIX, 10.6, 11.3, 120, .09, every=5)                  # estimated from a press photograph, as the radii below are (checks/landmarks.json)
 for t, a in (('60', 0), ('30', 90), ('60', 180), ('30', 270)):
-    F1.curved(t, SIX, 12.65, a, .62, flip=a == 180)
+    F1.curved(t, SIX, 12.15, a, 1.05, flip=a == 180)
 DATES = ['04.10', '23.09', '12.10', '30.09', '19.09', '09.10', '28.09', '16.09', '05.10', '25.09', '12.10', '02.10', '21.09', '11.10', '30.09', '19.09', '07.10', '27.09', '15.09']
 for i, t in enumerate(DATES):
-    a = -117+13*i; F1.text(t, Q(SIX, 8.55, a), 1.05, 90-a if a >= 0 else 270-a)
-F1.arc(SIX, 10.9, -122, 122, .11)
-F1.text('רופיכ םוי', (SIX[0], SIX[1]+4.4), 1.25, font='H')
+    a = -117+13*i; F1.text(t, Q(SIX, 8.0, a), 1.05, 90-a if a >= 0 else 270-a)
+F1.curved('רופיכ םוי', SIX, 4.2, 0, 1.05, font='H')
 for q in ((0, 2.3), (-3.1, -1.9), (3.1, -1.9)):
     c = (SIX[0]+q[0], SIX[1]+q[1]); F1.disc(c, .46, 'steel', .09); F1.line((c[0]-.35, c[1]-.2), (c[0]+.35, c[1]+.2), .12, h=.12)
-crescent = sec(SIX, 5.2, 10.9, 127, 233)
+crescent = sec(SIX, 5.2, 10.3, 127, 233)
 F1.outline(crescent, .13)
+WINF = FRONT_DIAL['windows']                                    # the page writes into these (params.json)
+(yx, yy), (cw, ch) = WINF['year']['at'], WINF['year']['size']
 for i in range(4):
-    c = (SIX[0]-3.6+2.4*i, SIX[1]-7.55)
-    F1.poly(rect(*c, 2.35, 3.2), 'dial', .1); F1.outline(rect(*c, 2.35, 3.2), .13, h=.14); F1.text('5775'[i], c, 2.25, h=.18)
+    c = (yx+cw*(i-1.5), yy)
+    F1.poly(rect(*c, cw, ch), 'dial', .1); F1.outline(rect(*c, cw, ch), .13, h=.14); F1.text('5775'[i], c, 2.25, h=.18)
 
-# ---- Hebrew apertures at 4 and 8 o'clock: sunken parallelograms
+# ---- Hebrew apertures at 4 and 8 o'clock: sunken rectangles
+(wx, wy), (ww, wh) = WINF['hebrew']['at'], WINF['hebrew']['size']
 for sx, word in ((1, 'תמוז'), (-1, "ג׳")):
-    c = (25.7*sx, -15.4)
-    box = [(c[0]+x+.45*y*sx/1.7, c[1]+y) for x, y in ((-3.5, -1.75), (3.5, -1.75), (3.5, 1.75), (-3.5, 1.75))]
-    F1.poly(box, 'dial', .06); F1.outline(box, .42, 'silver', .34); F1.outline([(c[0]+(x-c[0])*1.1, c[1]+(y-c[1])*1.19) for x, y in box], .11)
-    F1.text(word[::-1], c, 1.95, font='H', h=.12)
+    c = (wx*sx, wy)
+    F1.poly(rect(*c, ww, wh), 'dial', .06); F1.outline(rect(*c, ww-.25, wh-.25), .25, 'silver', .34); F1.outline(rect(*c, ww, wh), .11)
+    F1.text(word[::-1], c, 1.6, font='H', h=.12)
 
 # ---- the two small fan sectors with their own pairs of gold hands
 def curved_cell(F, c, r0, r1, a0, a1):
@@ -176,8 +177,11 @@ F1.poly(sec(SEC_UL, 6.2, 11.9, 24, 50), 'dial', .04); curved_cell(F1, SEC_UL, 8.
 curved_cell(F1, SEC_UL, 6.2, 8.95, 46, 79); curved_cell(F1, SEC_UL, 6.2, 8.95, 79, 106)
 for t, r, a in (('SIL', 10.4, 37), ('NIGHT', 10.4, 64.5), ('CHI', 10.4, 90.5), ('PS', 7.55, 62.5), ('GS', 7.55, 92.5)):
     F1.curved(t, SEC_UL, r, a, 1.05, flip=False)
-curved_cell(F1, SEC_UR, 8.95, 11.9, -46, -16); curved_cell(F1, SEC_UR, 6.25, 8.95, -100, -75); curved_cell(F1, SEC_UR, 6.25, 8.95, -75, -46)
-for t, r, a in (('A', 10.4, -31), ('C', 7.55, -61), ('N', 7.55, -87)): F1.text(t, Q(SEC_UR, r, a), 1.3, -a-(90 if t != 'A' else 0)+0)
+curved_cell(F1, SEC_UR, 6.45, 8.85, -100.2, -75.8); curved_cell(F1, SEC_UR, 6.45, 8.85, -75.8, -50.6)
+# one strip outside N and C, from nothing at the foot of N widening to the A at its top
+strip = [(t, -100.2+74.8*t) for t in (i/24 for i in range(25))]
+F1.outline([Q(SEC_UR, 8.85+2.33*t*(2-t), a) for t, a in strip]+[Q(SEC_UR, 8.85, a) for t, a in strip[::-1]], .13)
+for t, r, a in (('A', 10.1, -31.6), ('C', 7.7, -62), ('N', 7.75, -88)): F1.text(t, Q(SEC_UR, r, a), 1.3, -a)              # tops outward
 
 # ============================================================ hands
 def lance(L, w, u0=.6):
@@ -238,7 +242,7 @@ h.poly([(u, v+.16) for u, v in wave]+[(u, v-.16) for u, v in wave[::-1]])
 h.p.ring(h.T(13.45, 0), .55, .95, *Z1, 'gold', .05)
 h = Hand('hand_six_short', '下盘短针', SIX, *Z2, 251, 'gold', src='photo'); h.sym(dauphine(5.4, .55))
 h = Hand('hand_seconds', '秒针', SIX, *Z3, 36, 'blue', -6.0, ro=.9)
-h.poly([(.6, .2), (11.1, .08), (11.1, -.08), (.6, -.2)]).poly([(-.6, .16), (-3.6, .16), (-3.6, -.16), (-.6, -.16)])
+h.poly([(.6, .2), (10.85, .08), (10.85, -.08), (.6, -.2)]).poly([(-.6, .16), (-3.6, .16), (-3.6, -.16), (-.6, -.16)])
 h.p.disc(h.T(-3.6, 0), .48, *Z3, 0, 'blue', .05)
 # the four-hand sector indicators: gold pivots on the dial
 for tag, zh, c, angs in (('ul', '左上扇形', SEC_UL, (71, 90)), ('ur', '右上扇形', SEC_UR, (-31, -87))):
