@@ -5,7 +5,7 @@
    "tourbillon": [0, -19.8], "opening": 12.43,
   "gauge": { "pivot": [0, 0], "minutes": [-15, 16], "deg_per_minute": 3.04, "marks": [5.53, 6.7, 7.2] },
    "fans": { "pivot": [11.15, -10.0], "from": 94.3, "to": 159.5, "per_hour": 6, "outer": { "divisions": 40, "tick": { "l": 1, "r": 3 }, "hour": { "l": 9, "r": 9 } }, "inner": { "divisions": 22, "tick": { "l": 0, "r": 0 }, "hour": { "l": 4, "r": 16 } } } },
- "chrono_scale": { "zero": 159, "sweep": 138.5, "divisions": 300, "radii": { "figures": 35.45, "long": 36.5, "short": 37.1, "end": 38.15, "hand": 37.35 } },
+ "chrono_scale": { "zero": 159, "sweep": 138.5, "divisions": 300, "radii": { "figures": 35.25, "long": 36.3, "short": 36.9, "end": 37.9, "hand": 37.1 } },
  "hands": {
   "hand_hour": { "drawn": 307, "back": false, "law": "gear", "shows": "12 h", "speed": 0.008333333333333333, "shaft": [ "drive_hour", "stub_hour" ] },
   "hand_hour_zone": { "drawn": 281, "back": false, "law": "set", "shows": "alarm time", "speed": null, "shaft": [] },

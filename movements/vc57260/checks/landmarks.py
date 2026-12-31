@@ -92,6 +92,8 @@ def residuals(M, want):
     z = (np.conj(a[:, 0]+1j*a[:, 1])*(b[:, 0]+1j*b[:, 1])).sum()/(np.abs(a)**2).sum()
     fit = (a[:, 0]+1j*a[:, 1])*z+complex(*Q.mean(0))
     for n, f, q in zip(names, fit, Q): out.append(('front', 'pivot '+n, (f.real, f.imag), tuple(q), abs(f-complex(*q)), front['tolerance_mm']))
+    for name, q in front['axes']['pivots'].items():
+        a = M.parts[name].axis; out.append(('front', 'axis '+name, q, (a[0], a[1]), math.dist(q, a[:2]), front['axes']['tolerance_mm']))
     dial, tol = M.parts['dial_front'], front['tolerance_mm']
     for name, (c, size) in front['windows'].items():
         at, got = panel(dial, c, size)
@@ -183,6 +185,13 @@ def selftest():
         if q['k'] == 'prism' and q['mat'] == 'ink' and q['holes'] and math.dist(np.mean(q['ext'], 0), (0, 21.4)) < .5:
             for loop in [q['ext']]+q['holes']: loop[:] = [(x, y-1.) for x, y in loop]
     got = over(); ok &= len(got) == 1 and got[0].startswith('hour chapter') and got[0].endswith('centre'); print('the hour chapter 1 mm low:', got)
+    for name, was in (('stub_six', (0, -20.6)), ('stub_left', (-19, -.3)), ('stub_right', (19, -.3))):        # each axis where it was (#24)
+        M, want = load(); M.parts[name].axis = was; got = over(); ok &= 'axis '+name in got; print(name, 'where it was:', got)
+    M, want = load(); c = np.array((-19., 0))
+    for q in M.parts['dial_front'].prims:                                         # the inner ring of the 9 o'clock dial as it was drawn (#24)
+        if q['k'] == 'prism' and q['mat'] == 'ink' and q['holes'] and math.dist(np.mean(q['ext'], 0), c) < .1 and abs(math.dist(q['ext'][0], c)-6.9) < .2:
+            for loop in [q['ext']]+q['holes']: loop[:] = [tuple(c+(np.subtract(v, c))*6.35/6.85) for v in loop]
+    got = over(); ok &= got == ['left dial, inner ring radius']; print("the 9 o'clock inner ring as it was:", got)
     M, want = load(); prims = M.parts['dial_front'].prims; cx, cy = want['front']['sector']['axis']
     prims[:] = [q for q in prims if not (q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and 9.2 < math.dist(np.mean(q['ext'], 0), (cx, cy)) < 11. and np.mean(q['ext'], 0)[0] < cx-6)]
     ok &= any('sector stroke' in n for n in over()); print('the strip outside N and C missing:', over())

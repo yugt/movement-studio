@@ -90,8 +90,8 @@ dial.prism(full(42.6), 17.0, 17.5, [circ(0, 0, 1.09, 40)]+[circ(*q, STUB, 40) fo
 F1 = Face(dial, 17.5, 1)
 O = (0., 0.)
 # outer railway minute track
-F1.ring(O, 40.0, .18); F1.ring(O, 39.0, .16)                  # this, the scales inside it and the sectors: measured (calibration/), at the scale of the model's own axes
-for i in range(60): F1.tick(O, 39.0, 40.0, 6*i, .28 if i % 5 == 0 else .15)
+F1.ring(O, 39.8, .18); F1.ring(O, 38.8, .16)                  # this, the scales inside it and the sectors: measured (calibration/), at the scale of the model's own axes
+for i in range(60): F1.tick(O, 38.8, 39.8, 6*i, .28 if i % 5 == 0 else .15)
 # the two retrograde 0-60 scales in fifths of a second, the left one clockwise, the right one its mirror image (angles: params.json)
 ZERO, SWEEP, DIV, SCALE_R = (CHRONO_SCALE[k] for k in ('zero', 'sweep', 'divisions', 'radii'))
 for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
@@ -102,7 +102,7 @@ for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
     for k in range(13):
         a = a0+sg*SWEEP*k/12; F1.curved(str(5*k), O, SCALE_R['figures'], a, 1.4)
 # makers' line replaced by a plain divider
-F1.arc(O, 38.05, 170, 190, .14)
+F1.arc(O, 37.85, 170, 190, .14)
 
 # ---- 12 o'clock: applied gold Roman hours, moon-age ring of 29 1/2 days, four phase apertures
 for i, t in enumerate(ROMAN):
@@ -124,7 +124,7 @@ for a in (0, 90, 180, 270):
 track(F1, LEFT, 9.65, 10.55, 60)
 for i in range(12):
     a = 30*(i+1); F1.curved(str(5*i+5), LEFT, 8.15, a, 1.85, flip=100 < a % 360 < 260)
-F1.ring(LEFT, 6.35, .16)
+F1.ring(LEFT, 6.85, .16)
 box = [(LEFT[0]+x, LEFT[1]+y) for x, y in ((-2.3, -3.6), (2.3, -3.6), (2.75, -5.95), (-2.75, -5.95))]
 F1.poly(box, 'dial', .05); F1.outline(box, .15, h=.1); F1.line((LEFT[0], LEFT[1]-3.6), (LEFT[0], LEFT[1]-5.95), .13, h=.1)
 F1.text('12', (LEFT[0]-1.25, LEFT[1]-4.8), 1.3, h=.12); F1.text('13', (LEFT[0]+1.25, LEFT[1]-4.8), 1.3, h=.12)
@@ -135,7 +135,7 @@ F1.outline(sec(LEFT, 11.55, 14.3, 304, 316, 4.), .14); F1.text('C', Q(LEFT, 12.9
 track(F1, RIGHT, 9.65, 10.55, 60)
 for i in range(12):
     a = 30*i; F1.curved(str(i or 12), RIGHT, 8.25, a, 1.8, flip=100 < a < 260)
-F1.ring(RIGHT, 7.1, .1)
+F1.ring(RIGHT, 6.85, .1)
 for i, t in enumerate(['19', '1', '3', '5', '7', '9', '11', '13', '15', '17']):
     a = 36*i; F1.curved(t, RIGHT, 5.75, a, 1.1, flip=100 < a < 260); F1.disc(Q(RIGHT, 5.75, a+18), .2, n=12)
 F1.ring(RIGHT, 4.45, .14)
@@ -143,19 +143,19 @@ F1.arc(RIGHT, 12.55, 46, 130, .15); F1.arc(RIGHT, 11.55, 46, 130, .13); F1.line(
 F1.outline(sec(RIGHT, 11.55, 14.3, 130, 143, 4.), .14); F1.text('M', Q(RIGHT, 12.95, 136.5), 1.3, 43, font='B')
 
 # ---- 6 o'clock: 2..30 ring, 60 seconds in halves, radial dates, Hebrew line, year window
-F1.ring(SIX, 16.6, .19); F1.ring(SIX, 13.1, .15)
+F1.ring(SIX, 16.35, .19); F1.ring(SIX, 12.9, .15)      # six: radii at the scale of the front axes too (calibration/)
 for i in range(15):
-    a = 24*i; F1.curved(str(2*i or 30), SIX, 14.85, a, 2.3, flip=100 < a < 260); F1.disc(Q(SIX, 14.85, a+12), .42)
-track(F1, SIX, 10.6, 11.3, 120, .09, every=5)                  # estimated from a press photograph, as the radii below are (checks/landmarks.json)
+    a = 24*i; F1.curved(str(2*i or 30), SIX, 14.65, a, 2.3, flip=100 < a < 260); F1.disc(Q(SIX, 14.65, a+12), .42)
+track(F1, SIX, 10.45, 11.15, 120, .09, every=5)                  # estimated from a press photograph, as the radii below are (checks/landmarks.json)
 for t, a in (('60', 0), ('30', 90), ('60', 180), ('30', 270)):
-    F1.curved(t, SIX, 12.15, a, 1.05, flip=a == 180)
+    F1.curved(t, SIX, 12.0, a, 1.05, flip=a == 180)
 DATES = ['04.10', '23.09', '12.10', '30.09', '19.09', '09.10', '28.09', '16.09', '05.10', '25.09', '12.10', '02.10', '21.09', '11.10', '30.09', '19.09', '07.10', '27.09', '15.09']
 for i, t in enumerate(DATES):
-    a = -117+13*i; F1.text(t, Q(SIX, 8.0, a), 1.05, 90-a if a >= 0 else 270-a)
-F1.curved('רופיכ םוי', SIX, 4.2, 0, 1.05, font='H')
+    a = -117+13*i; F1.text(t, Q(SIX, 7.9, a), 1.05, 90-a if a >= 0 else 270-a)
+F1.curved('רופיכ םוי', SIX, 4.15, 0, 1.05, font='H')
 for q in ((0, 2.3), (-3.1, -1.9), (3.1, -1.9)):
     c = (SIX[0]+q[0], SIX[1]+q[1]); F1.disc(c, .46, 'steel', .09); F1.line((c[0]-.35, c[1]-.2), (c[0]+.35, c[1]+.2), .12, h=.12)
-crescent = sec(SIX, 5.2, 10.3, 127, 233)
+crescent = sec(SIX, 5.15, 10.45, 127, 233)                    # its foot is the seconds track: the year window reaches down to 10.3
 F1.outline(crescent, .13)
 WINF = FRONT_DIAL['windows']                                    # the page writes into these (params.json)
 (yx, yy), (cw, ch) = WINF['year']['at'], WINF['year']['size']
@@ -238,12 +238,12 @@ h = Hand('hand_right_short', '右盘短针', RIGHT, *Z2, 341, 'gold'); h.sym(dau
 h = Hand('hand_right_third', '右盘小针', RIGHT, *Z3, 67, 'steel'); h.sym(leaf(10.0, .46))
 # 6 o'clock: wavy gold date hand, thin blue seconds, short gold
 h = Hand('hand_date', '日历指针', SIX, *Z1, 275, 'gold', ro=1.0)
-wave = [(.9+.2*i, .34*math.sin(2*pi*i*.2/1.45) if 3.5 < .9+.2*i < 11.5 else 0.) for i in range(60) if .9+.2*i <= 12.6]
+wave = [(.9+.2*i, .34*math.sin(2*pi*i*.2/1.45) if 3.5 < .9+.2*i < 11.3 else 0.) for i in range(60) if .9+.2*i <= 12.4]
 h.poly([(u, v+.16) for u, v in wave]+[(u, v-.16) for u, v in wave[::-1]])
-h.p.ring(h.T(13.45, 0), .55, .95, *Z1, 'gold', .05)
+h.p.ring(h.T(13.3, 0), .55, .95, *Z1, 'gold', .05)
 h = Hand('hand_six_short', '下盘短针', SIX, *Z2, 251, 'gold', src='photo'); h.sym(dauphine(5.4, .55))
 h = Hand('hand_seconds', '秒针', SIX, *Z3, 36, 'blue', -6.0, ro=.9)
-h.poly([(.6, .2), (10.85, .08), (10.85, -.08), (.6, -.2)]).poly([(-.6, .16), (-3.6, .16), (-3.6, -.16), (-.6, -.16)])
+h.poly([(.6, .2), (10.7, .08), (10.7, -.08), (.6, -.2)]).poly([(-.6, .16), (-3.6, .16), (-3.6, -.16), (-.6, -.16)])
 h.p.disc(h.T(-3.6, 0), .48, *Z3, 0, 'blue', .05)
 # the four-hand sector indicators: gold pivots on the dial
 for tag, zh, c, angs in (('ul', '左上扇形', SEC_UL, (71, 90)), ('ur', '右上扇形', SEC_UR, (-31, -87))):

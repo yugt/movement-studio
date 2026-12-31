@@ -93,11 +93,11 @@ def scales(M):
     return found
 
 # what each hand at 6 o'clock reads: between these radii on its own track (dials.py)
-REACH = dict(hand_seconds=(10.6, 11.3), hand_date=(13.1, 16.6), hand_six_short=(4.8, 6.3))
+REACH = dict(hand_seconds=(10.45, 11.15), hand_date=(12.9, 16.35), hand_six_short=(4.8, 6.3))
 
 def six(M):
     """the 6 o'clock dial: 120 divisions of the seconds, the three hands on their tracks, the modelled words inside what the packer wipes for the page"""
-    found = []; prims = M.parts['dial_front'].prims; c = C.AX['six']; t = marks(prims, c, 11.3)
+    found = []; prims = M.parts['dial_front'].prims; c = C.AX['six']; t = marks(prims, c, 11.15)
     if len(t) != 120 or any(abs(a-3*i) > .01 for i, (a, _, _) in enumerate(t)): found.append(F(f'dial E:dial_front: seconds track has {len(t)} divisions, not 120 even ones'))
     elif not min(w for _, _, w in t[::5]) > 1.5*max(w for i, (_, _, w) in enumerate(t) if i % 5): found.append(F('dial E:dial_front: seconds track: every 5th mark is not heavier'))
     for name, (lo, hi) in REACH.items():
@@ -185,7 +185,7 @@ def selftest():
         E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
         assert any(needle in x[1] for x in scales(E)), needle
     assert not six(load('E_case')), six(load('E_case'))
-    E = load('E_case'); prims = E.parts['dial_front'].prims; del prims[next(k for k, q in enumerate(prims) if marks([q], C.AX['six'], 11.3))]
+    E = load('E_case'); prims = E.parts['dial_front'].prims; del prims[next(k for k, q in enumerate(prims) if marks([q], C.AX['six'], 11.15))]
     assert any('119 divisions' in x[1] for x in six(E)), six(E)
     E = load('E_case'); c = C.AX['six']
     for q in E.parts['hand_seconds'].prims:

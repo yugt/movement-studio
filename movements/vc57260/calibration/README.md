@@ -56,10 +56,12 @@ and the camera solve are consistent, not that the renders match the metal.
   matters, but it takes the two bezels to be alike). Factor 0.970, 0.5 % from their spread; with the back's own
   1.5 % that is 1.6 % (1 sigma). Lengths x 1 in this unit would be the model's old front radii; the two routes do
   not rest on any of them. The published 98 mm diameter would give lengths still smaller (1.4 % on the back).
-- The front axes are tied to the mechanism: they ask for 2.2 % more than the factor above. The minute track, the
-  chronograph scales and the upper sectors are **drawn at the axes' scale** (the last line the tool prints), so that the
-  print keeps its measured ratio to the axes; the table's distances are from the measured values at the carried-over
-  scale. (The upper sectors were placed at the earlier 1.8 %; the 0.1 mm between the two is not redrawn.)
+- The front axes are tied to the mechanism: they ask for 1.6 % more than the factor above. The minute track, the
+  chronograph scales, the upper sectors and the rings of the 6, 9 and 3 o'clock dials changed in #24 are **drawn at the
+  axes' scale** (the last line the tool prints), so that the print keeps its measured ratio to the axes; the table's
+  distances are from the measured values at the carried-over scale. (The upper sectors were placed at the earlier
+  1.8 %; the 0.05 mm between the two is not redrawn. The hour dial's rings stay at the carried-over scale, up to
+  0.25 mm inside the axes' scale.)
 - The 6 o'clock rim at 16.6 mm is only the unit the front is solved in before that transfer.
 - Origins are the dial centres. Rotation comes from printed marks.
 - `ratio` in the table is d/sigma without the scale term (position relative to the reference ring).
@@ -76,9 +78,28 @@ and print. The 24-hour wheel meshes the day wheel (on the hour axis) and, by its
 teeth the two centre distances (16.2 and 12.0 mm) add to 28.2 mm, less than the 28.8 mm now between the axes, so the pair is
 11 and 77 (the same ratio, module unchanged, 16.2 + 13.2 mm).
 
-Left as they are, for a later look: the **6 o'clock axis** reads 20.2 mm at the axes' scale (model 20.6) and the **side axes**
-+-19.15 mm aside and level with the centre (model +-19 and 0.3 below). Against the scale fitted to the other axes that is
-large for the 6 o'clock one, whose measurement is precise.
+The 6 o'clock and side axes were left for #24, below.
+
+## The 6 o'clock and side axes (#24)
+
+Measured at the carried-over scale: 6 o'clock 19.79 mm below the centre, the side axes 18.70 and 18.75 mm aside and
++0.04 and -0.01 mm from level. The model had 20.6, +-19 and 0.3 below. Against the scale fitted to the other three, the
+6 o'clock axis was 15 sigma out, and with it in that fit the scale of the axes (1.022) was too large. The set now is
+**hour 21.4, sides +-19 aside and level, 6 o'clock 20.1**: the four ask for scales of 1.018, 1.016, 1.013 and 1.016, so
+one scale, **1.016**, holds all of them within 0.07 mm (reduced chi2 1.0; 100 before). 0.001 is the error of that fit
+alone; the case's 1.6 % is common to all of them and is not reduced. Each axis against the other three is now 1.4 sigma or
+less. Not chosen: sides +-19.1 with 6 o'clock 20.2 (scale 1.020), which the pictures allow about equally well; it would
+move two more axes by less than the rounding of the set. An independent check is the raised hubs of another straight view
+(checks/landmarks.json, fitted turn, scale and shift): 20.05 below and -0.02 and -0.03 from level.
+
+All of it moved cleanly, and no tooth count changed. 6 o'clock: the seconds wheel keeps both centre distances (80:10
+and 75:10) by moving 1.0 mm aside, with its bridge and the plate of the chronograph layer. Sides: the 24-hour wheel and
+the date reduction wheel keep theirs by moving 0.6 and 0.4 mm, with the steel wheels and bridges that follow them;
+10 and 70 teeth still do not reach (28.2 mm against 28.6 mm between the hour and left axes), so 11 and 77 stay. The
+minute track and retrograde scales came in by 0.2 to 0.25 mm and the 6 o'clock dial's radii by 1.5 % (rim 16.35 mm),
+both to the new scale; the inner ring of the 9 o'clock dial and the circle of names of the 3 o'clock dial are drawn at
+6.85 mm (measured 6.75 at the carried-over scale, 6.86 at the axes'). The year window stays at 27.75 mm below the
+centre: the straight view has it 7.7 mm below its axis, as now drawn (the oblique views read the sunk window high).
 
 ## Not measured
 
