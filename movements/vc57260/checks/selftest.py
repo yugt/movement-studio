@@ -29,5 +29,6 @@ try:
     run('chronograph scale printed askew', source('askew', 'E_case/dials.py', 'F1.tick(O, r0, 39.3, a, w)', 'F1.tick(O, r0, 39.3, a+.5, w)'), 1, 'scale: hand_chrono')
     run('one wheel with one tooth too many', source('teeth', 'A_movement/module.py', 'p.gear(n, m, z0, z1, spokes, mat, xy=xy, rim=.82', "p.gear(n+(p.id == 'third_wheel'), m, z0, z1, spokes, mat, xy=xy, rim=.82"), 1, 'gears:')
 finally: shutil.rmtree(tmp)
+r = subprocess.run([sys.executable, '-B', str(here/'landmarks.py'), '--selftest'], capture_output=True, text=True); ok = r.returncode == 0; good &= ok; print('ok  ' if ok else 'MISS', 'dial landmarks: planted faults |', ' / '.join(r.stdout.strip().splitlines()))
 subprocess.run([sys.executable, '-B', str(here/'audit.py')], stdout=subprocess.DEVNULL)      # leave the tables of the real state behind
 print('ALL CAUGHT' if good else 'SOME MISSED'); sys.exit(not good)

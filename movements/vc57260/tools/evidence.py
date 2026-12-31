@@ -14,6 +14,10 @@ VALUES = [('case diameter 98 mm, 2826 components', 'published by the maker', '')
  ('tourbillon cage speeds and order of axes', 'inferred', ''), ('escapement: 15 club teeth, lock 1.9°, lift 26° each side, amplitude 210°', 'inferred', 'ordinary values for a Swiss lever; solved by contact'),
  ('layout of the calendar plates', 'inferred', 'no published picture shows them in place'), ('materials and densities', 'inferred', ''), ('sound', 'synthetic', 'no recording of the watch was used')]
 LISTING = 'https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html'
+DIAL = 'https://www.thejewelleryeditor.com/images/vacheron-constantin-pocket-watch-second-dial'
+VALUES += [('back dial: axes of the star chart (16.1 mm above centre) and the two subdials (22.5 mm aside, 1.6 up), ring radii, window centres', 'estimated', f'rings fitted to a [press photograph]({DIAL}) rectified to the dial plane, scaled on the 39.45 mm calendar ring: about ±0.2 mm, up to 3 % more if scaled on the case; recorded in checks/landmarks.json and compared with the model by checks/landmarks.py'),
+ ('idler wheels of the back trains: 51 and 44 teeth (star chart to subdials), 32 and 32 (second time zone)', 'inferred', 'sized to reach the axes above; an idler changes no ratio'),
+ ('places of the back arbors, cocks, star wheels and jumpers', 'inferred', 'no published picture shows them; arranged so that nothing touches')]
 S = json.loads((R/'params.json').read_text())['chrono_scale']
 VALUES += [(f"chronograph scales: {S['divisions']} divisions in 60 s (fifths of a second)", 'seen in photographs', f'the [listing]({LISTING}) they were taken from calls it a retrograde fifths of a second chronograph'),
  (f"chronograph scales: sweep {S['sweep']}°, 0 at {S['zero']}° (right) and {360-S['zero']}° (left)", 'estimated', 'ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here'),
