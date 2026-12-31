@@ -29,7 +29,7 @@ VALUES += [(f"chronograph scales: {S['divisions']} divisions in 60 s (fifths of 
 VALUES += [('case band: angles of the pushers, slides, crown-position window and flush crown', 'estimated', 'degrees and tolerances in checks/landmarks.json, compared with the model by checks/landmarks.py; the flush crown to about 4°, the others to about 2°; which control does what is from the annotated diagrams; sizes are not measured')]
 BAND = {'slide_repeater', 'slide_strike', 'slide_night', 'slide_alarm', 'slide_side', 'pusher_chrono', 'pusher_split', 'crown_window', 'knob_setting'}      # seen on the finished watch, not on the dials' photographs
 def tables():
-    rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, 'S7' if m.key == 'E' and p.id in BAND else BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
+    rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, 'S7' if m.key == 'E' and p.id in BAND else 'S2 S1' if m.key == 'E' and p.id.startswith(('post_back_', 'post_front_')) else BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
     s = io.StringIO(); w = csv.writer(s, lineterminator='\n'); w.writerow(['part', 'group', 'name', 'evidence', 'source', 'remark']); w.writerows(rows)
     n = collections.Counter((r[1], r[3]) for r in rows); t = collections.Counter(r[3] for r in rows); H = json.loads((R/'params.json').read_text())['hands']; L = collections.defaultdict(list)
     for k, v in H.items(): L[v['law']].append(v['shows'])

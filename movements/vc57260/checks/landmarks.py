@@ -1,4 +1,5 @@
-"""The dials and the case band against measurements from photographs (landmarks.json), seen straight on: ring centres and radii, window centres and the pivots of both faces.
+"""The dials, the case band and the rim of the movement against measurements from photographs (landmarks.json), seen straight on: ring centres and radii, window centres,
+the pivots of both faces, the controls on the case band, the case posts and the feet of the gongs.
 python -B checks/landmarks.py [--selftest]      prints every residual, fails above the stated tolerance"""
 import json, math, sys
 from pathlib import Path
@@ -117,15 +118,32 @@ def band(M, want):
     out.append(('crown gap in the band', w['crown_gap_min'], gap, gap >= w['crown_gap_min']-1e-9))
     return out
 
+def bearing(pts):
+    """direction of the middle of the points from the watch centre, degrees CCW from 3 o'clock seen from the front"""
+    x, y = np.mean([p[:2] for p in pts], 0); return math.degrees(math.atan2(y, x)) % 360
+
+def rim(M, want):
+    """the radial posts and the gong feet: as many as measured, each at its angle (residual as mm of arc)"""
+    out = []; W = want['movement']
+    for kind, stem, first, r in (('posts_back', 'post_back_', 1, 42.), ('posts_front', 'post_front_', 1, 42.), ('gong_feet', 'gong_foot_', 0, 38.)):
+        q = W[kind]; have = [k for k in M if k.startswith(stem) and 'screw' not in k]
+        out.append(('rim', kind+' count', len(q['degrees']), len(have), abs(len(have)-len(q['degrees'])), 0))
+        for i, a in enumerate(q['degrees']):
+            if f'{stem}{i+first}' not in M: continue
+            p = M[f'{stem}{i+first}'].prims[0]; got = bearing(p['pts'] if p['k'] == 'tube' else p['ext'])
+            out.append(('rim', f'{stem}{i+first}', a, got, abs((got-a+180) % 360-180)*math.pi/180*r, q['tolerance_mm']))
+    return out
+
 def load():
-    return CK.load('E_case'), json.loads((here/'landmarks.json').read_text())
+    M = CK.load('E_case'); M.parts.update(CK.load('B_strike').parts)
+    return M, json.loads((here/'landmarks.json').read_text())
 
 def show(v):
     return f'({v[0]:.2f}, {v[1]:.2f})' if isinstance(v, (list, tuple)) else f'{v:.2f}'
 
 def selftest():
     M, want = load(); ok = True
-    def over(): return [r[1] for r in residuals(M, want) if r[4] > r[5]]
+    def over(): return [r[1] for r in residuals(M, want)+rim(M.parts, want) if r[4] > r[5]]
     ok &= not over(); print('untouched model:', over() or 'within tolerance')
     a = M.parts['stub_back_left'].axis; M.parts['stub_back_left'].axis = (a[0]+.5, a[1])
     ok &= over() == ['pivot stub_back_left']; print('one rear pivot 0.5 mm off:', over())
@@ -156,11 +174,18 @@ def selftest():
     ok &= off(M, want) == ['crown gap in the band']; print('band without the bore:', off(M, want))
     M, want = load(); q = M.parts['knob_setting'].revs[-1]; q['prof'] = [(r, v+1.5 if v > 49 else v) for r, v in q['prof']]
     ok &= off(M, want) == ['crown flush, outer radius']; print('crown 1.5 mm proud:', off(M, want))
+    M, want = load(); q = M.parts['post_back_3'].prims
+    for p in q: p['pts'] = [(x*math.cos(.05)-y*math.sin(.05), x*math.sin(.05)+y*math.cos(.05), z) for x, y, z in p['pts']]
+    ok &= over() == ['post_back_3']; print('one rear post 3 degrees round:', over())
+    M, want = load(); p = M.parts['gong_foot_2'].prims[0]; p['ext'] = [(x*math.cos(.05)-y*math.sin(.05), x*math.sin(.05)+y*math.cos(.05)) for x, y in p['ext']]
+    ok &= over() == ['gong_foot_2']; print('one gong foot 3 degrees round:', over())
+    M, want = load(); del M.parts['gong_foot_5']
+    ok &= over() == ['gong_feet count']; print('one gong foot missing:', over())
     print('SELFTEST', 'PASS' if ok else 'FAIL'); return ok
 
 if __name__ == '__main__':
     if '--selftest' in sys.argv: sys.exit(not selftest())
-    M, want = load(); R = residuals(M, want)
+    M, want = load(); R = residuals(M, want)+rim(M.parts, want)
     for face, name, m, got, d, tol in R: print(f'{face:5s} {name:34s} measured {show(m):16s} model {show(got):16s} residual {d:.2f} mm{"  OVER "+str(tol) if d > tol else ""}')
     other = want['back']['second_estimate']['pivots']
     print('not judged, second estimate of the rear pivots:', ', '.join(f"{n} {math.dist(q, (-M.parts[n].axis[0], M.parts[n].axis[1])):.2f} mm" for n, q in other.items()))
@@ -168,5 +193,5 @@ if __name__ == '__main__':
     B = band(M, want)
     for name, m, got, ok in B: print(f'band  {name:34s} measured {m:<16g} model {"missing" if got is None else f"{got:<16.2f}"}{"" if ok else "  OVER"}')
     bad = [r for r in R if r[4] > r[5]]+[r for r in B if not r[3]]
-    worst = {f: max(r[4] for r in R if r[0] == f) for f in ('back', 'front')}
-    print('RESULT', f'FAIL ({len(bad)})' if bad else f"PASS: {len(R)} residuals and {len(B)} band checks, largest {worst['back']:.2f} mm on the back, {worst['front']:.2f} mm on the front"); sys.exit(bool(bad))
+    worst = {f: max(r[4] for r in R if r[0] == f) for f in ('back', 'front', 'rim')}
+    print('RESULT', f'FAIL ({len(bad)})' if bad else f"PASS: {len(R)} residuals and {len(B)} band checks, largest {worst['back']:.2f} mm on the back, {worst['front']:.2f} mm on the front, {worst['rim']:.2f} mm at the rim"); sys.exit(bool(bad))

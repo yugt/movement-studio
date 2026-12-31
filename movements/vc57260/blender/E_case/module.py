@@ -19,7 +19,7 @@ for a in STRUTS:
     h = 3.2 if a in PAD_ANGLES else 1.7
     cm.prism(asec(45.0, 46.8, a-h, a+h), -9.3, 9.3, (), 'steel', .25)
 
-for z0, z1, up, angs in ((10.4, 12.2, 1, (14, 58, 122, 171, 246, 281, 318)), (-10.6, -9.2, -1, (13, 90+28, 171, 226, 268, 345))):
+for z0, z1, up, angs in ((10.4, 12.2, 1, (20, 58, 122, 171, 246, 284, 318)), (-10.6, -9.2, -1, (13, 90+28, 171, 226, 268, 345))):
     for a in angs:
         cm.prism(asec(42.9, 45.05, a-2.4, a+2.4, .8), z0, z1, (), 'steel', .2)
         cm.screw(P2(43.9, a), z1 if up > 0 else z0, .72, up, a, .7)
@@ -42,9 +42,9 @@ def post(n, zh, a, z, src='photo'):
     for r0, r1, rr in ((38.2, 39.9, 1.15), (39.9, 40.5, .6), (40.5, 43.6, .85), (43.6, 44.96, 1.35)):
         p.tube([(*P2(r0, a), z), (*P2(r1, a), z)], rr, 'polish' if rr < 1.2 else 'steel')
     M.fits(n, 'case_middle')
-for i, (x, y) in enumerate(((18, 28), (30.5, 12.6), (20.2, -26), (5.8, -32), (-5, -32), (-21, -25.4), (-29.3, -15), (-32, -2))):
-    post(f'post_back_{i+1}', f'后侧圆柱{i+1}', math.degrees(math.atan2(y, -x)), -11.2)
-for i, a in enumerate((38., 152., 217., 303., 344.)): post(f'post_front_{i+1}', f'前侧圆柱{i+1}', a, 11.2)
+# angles seen from the front, estimates from both movement photographs: a post belongs to the face that shows it in front of the gongs (back +-.6 deg, front +-1.5)
+for i, a in enumerate((125.7, 157.6, 234.7, 309.6, 332.9, 356.4)): post(f'post_back_{i+1}', f'后侧圆柱{i+1}', a, -11.2)
+for i, a in enumerate((14.7, 210.4, 257.5, 277.6, 324.8, 340.8)): post(f'post_front_{i+1}', f'前侧圆柱{i+1}', a, 11.2)
 
 # ============================================================ band: barrel r 49.4, groove and rounded rib at both ends, stem passage at 12
 RI = 46.83

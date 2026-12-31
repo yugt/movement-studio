@@ -36,5 +36,12 @@
   "angles": { "slide_alarm": [24.5, 2], "slide_night": [48.8, 2], "crown_window": [77.9, 3], "pusher_chrono": [90, 1], "pusher_split": [115, 2], "slide_strike": [138.2, 2], "slide_side": [184, 2], "slide_repeater": [295.3, 2], "knob_setting": [320, 4] },
   "crown_radius_max": 49.6,
   "crown_gap_min": 0.2
+ },
+ "movement": {
+  "source": "press photographs of the movement, back and front, 1024 px (the copies in the listing below; the back one is S2 of docs/EVIDENCE.md): https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html",
+  "method": "polar unwrap about the outline of the case middle (r 46.8 mm, 0.1046 mm per pixel; turn of the back view -0.34 deg from four arbors, residual 1 px). Angles in degrees CCW from 3 o'clock seen from the FRONT, so a back view angle is mirrored. A post counts for the face from which it is seen in front of the gongs. About +-0.6 deg for the back, +-1.5 deg for the front (its turn is not fitted separately). Photo radii of the gong feet are not tested: the model stands them about 0.9 mm further out to clear the hammer pins.",
+  "posts_back": { "tolerance_mm": 0.6, "degrees": [125.7, 157.5, 234.7, 309.7, 332.8, 356.5] },
+  "posts_front": { "tolerance_mm": 1.1, "degrees": [14.7, 210.4, 257.5, 277.6, 324.8, 340.8] },
+  "gong_feet": { "tolerance_mm": 0.5, "degrees": [188.2, 200.8, 215.3, 244.4, 309.4, 337.6] }
  }
 }

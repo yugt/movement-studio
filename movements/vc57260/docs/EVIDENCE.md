@@ -7,12 +7,12 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | group | photo | patent | inferred |
 |---|---|---|---|
 | movement, back half | 101 | 0 | 38 |
-| striking work | 19 | 0 | 59 |
+| striking work | 43 | 0 | 53 |
 | chronograph | 96 | 17 | 18 |
 | calendars | 119 | 0 | 49 |
-| case, dials, hands | 84 | 0 | 16 |
+| case, dials, hands | 83 | 0 | 16 |
 | tourbillon | 11 | 0 | 3 |
-| **all 630** | 430 | 17 | 183 |
+| **all 647** | 453 | 17 | 177 |
 
 ## Sources
 
