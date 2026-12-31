@@ -503,6 +503,13 @@
    0.0,
    0.0
   ],
+  "winding_arbor[0] > winding_lower_wheel[0]": [
+   "STATIC",
+   12,
+   21,
+   0.0,
+   0.0
+  ],
   "strike_cannon[0] > snail_arbor[0]": [
    "PASS",
    32,
@@ -972,6 +979,18 @@
   "A/keyless_wheel_2[0]": [
    "LINK",
    16,
+   0.0,
+   0.0
+  ],
+  "A/winding_arbor[0]": [
+   "LINK",
+   12,
+   0.0,
+   0.0
+  ],
+  "A/winding_lower_wheel[0]": [
+   "LINK",
+   21,
    0.0,
    0.0
   ],
@@ -1453,7 +1472,7 @@
   ]
  },
  "parts": [
-  647,
-  647
+  651,
+  651
  ]
 }

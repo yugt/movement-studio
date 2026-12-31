@@ -61,7 +61,10 @@ def half_prof(s, z_in):
     return [(RI, s*z_in)]+out+[(RI, s*15.15)]
 band = M.part('case_band', '表壳壳身', 'photo')
 band.lathe(half_prof(-1, -.2), mat='polish', a=180); band.lathe(half_prof(1, 2.8), mat='polish', a=180)
-band.prism(arc(RB, 92, 448)+arc(RI, 448, 92), 0.2, 2.8, (), 'polish', 0)
+# the middle course of the barrel stops at the stem (90) and at the slot in which the repeater slide's finger travels, hidden under the slide
+RP = dict(arm=299.6, z=(1.65, 2.3), pin=(35.85, 291.3), pin_r=.3, half=.4, travel=math.degrees(.6/RB))     # finger of the repeater slide; travel = the slide's .6 mm of play in its recess
+SLOT = (RP['arm']-math.degrees((RP['half']+.1)/RI), RP['arm']+math.degrees((RP['half']+.1)/RI)+RP['travel'])
+for a0, a1 in ((92, SLOT[0]), (SLOT[1], 448)): band.prism(arc(RB, a0, a1)+arc(RI, a1, a0), 0.2, 2.8, (), 'polish', 0)
 
 # ---- slides, pushers, crown-position window and flush crown on the band; angles measured on photographs (checks/landmarks.json "band")
 def onband(a, pts, dr=0.):
@@ -82,6 +85,16 @@ def slide(n, zh, a, L=5.9, h=3.25):
     M.fits(n, 'case_band')
 for n, zh, a in (('slide_repeater', '报时拨柄', 295), ('slide_strike', '大自鸣/小自鸣选择拨柄', 138), ('slide_night', '闹铃响/静选择拨柄', 49), ('slide_alarm', '闹铃普通/编钟选择拨柄', 24.5), ('slide_side', '报时/夜间/静音选择拨柄', 183.5)):
     slide(n, zh, a)
+# the repeater trigger: a finger fixed to the slide reaches in, passes outside bracket 5, turns along the rim of the movement and drops a pin beside the tail of
+# B:release_lever. The slide moves counterclockwise (seen from the front); the pin turns the lever the same way, which lifts the rack hook. All inferred.
+rf = M.part('repeater_finger', '报时拨柄推杆', 'inferred'); (z0, z1), h = RP['z'], RP['half']
+u, v = (math.cos(RAD(RP['arm'])), math.sin(RAD(RP['arm']))), (-math.sin(RAD(RP['arm'])), math.cos(RAD(RP['arm'])))
+on = lambda r, t: (u[0]*r+v[0]*t, u[1]*r+v[1]*t)                     # along the arm, across it (+ = counterclockwise)
+half = math.degrees(math.asin(h/36.15))
+rf.prism(arc(35.55, RP['pin'][1], RP['arm'], .5)+[on(35.55, h), on(RB-.1, h), on(RB-.1, -h)]+arc(36.15, RP['arm']-half, RP['pin'][1], .5), z0, z1, (), 'steel', .08)      # one flat piece
+rf.disc(P2(*RP['pin']), RP['pin_r'], 1.2, z0, 0, 'polish', .03)        # the pin under its end
+rf.travel = RP['travel']
+M.fits('repeater_finger', 'slide_repeater')
 p = M.part('pusher_split', '追针按钮', 'photo'); recess(p, 115, 5.2, 2.7)          # the chronograph's own button is in the winding crown
 p.prism(onband(115, dense([(-5.2, -.1), (5.2, -.1), (5.2, .55), (4.5, 1.17), (-4.5, 1.17), (-5.2, .55)], 4)), -2.7, 2.7, (), 'polish', .9)
 M.fits('pusher_split', 'case_band')
@@ -107,7 +120,7 @@ def turned(prof, flute):                                                        
 turned([(0, 44.9), (1.5, 44.9), (1.5, 45.9), (4.85, 45.9), (4.85, KC), (KR, KC), (KR, 46.75), (KR, 47.75), (3.9, 47.75), (3.9, 48.1), (0, 48.1)], (36, .35, 4.2, 46.7, 47.8))
 turned([(0, 48.1), (KR, 48.1), (KR, 49.15), (4.15, 49.4), (0, 49.4)], (36, .35, 4.2, 48.05, 49.2))
 for r0, r1, rr in ((44.9, 45.9, 1.5), (45.9, KC, 4.85), (KC, 49.4, KR)): kn.tube([rad(r0), rad(r1)], rr, 'polish'); kn.prims[-1]['proxy'] = True
-M.fits('knob_setting', 'case_band'); M.fits('winding_stem', 'A:stem_coupling')
+M.fits('knob_setting', 'case_band'); M.fits('winding_stem', 'A:winding_pinion')
 for i, (a, z) in enumerate(((12, -9), (160, 9), (200, -9), (222, 9), (250, 4), (305, -8), (352, 9))):
     p = M.part(f'corrector_{i+1}', f'调校孔钉{i+1}', 'photo'); r = rband(z)
     p.tube([(*P2(r-.7, a), z), (*P2(r+.1, a), z)], 1.15, 'polish'); p.tube([(*P2(r+.1, a), z), (*P2(r+.14, a), z)], .72, 'dark'); p.tube([(*P2(r+.14, a), z), (*P2(r+.3, a), z)], .45, 'polish')

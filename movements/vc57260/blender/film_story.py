@@ -396,6 +396,10 @@ def local(ctx, s, t, key, i, p):
         return TURN(c, d) @ Matrix.Translation((p.axis[0]-c[0], p.axis[1]-c[1], 0))
     if key == 'A':                                                               # hand winding: ratios of the tooth counts
         w = ctx.get('_wind', 0.)
+        if getattr(p, 'hand', None) and not i.startswith(('winding_wheel', 'ratchet_', 'winding_screw_')):      # the train that turns it, by the parts' own ratios
+            r, ax, c = p.hand; d = math.radians(r*w/ctx['O']['A', 'winding_wheel'][1].hand[0]); o = Vector((*c, 0) if ax == 'z' else (c[0], 0, c[1]))
+            if p.axis: return TURN(p.axis, math.degrees(d))
+            return Matrix.Translation(o) @ Matrix.Rotation(d, 4, ax.upper()) @ Matrix.Translation(-o)
         if i == 'winding_wheel': return TURN(p.axis, w)
         if i.startswith('winding_screw_'):                                       # the three eccentric screws turn with the wheel
             c = ctx['O']['A', 'winding_wheel'][1].axis

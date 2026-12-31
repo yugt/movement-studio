@@ -1633,7 +1633,8 @@
     ],
     [
      [
-      "A:barrel_bridge"
+      "A:barrel_bridge",
+      "A:winding_lower_wheel"
      ],
      0.083,
      1,
@@ -3425,7 +3426,8 @@
     ],
     [
      [
-      "A:keyless_wheel_1"
+      "A:keyless_wheel_1",
+      "A:winding_arbor"
      ],
      0.113,
      1,
@@ -3542,7 +3544,8 @@
     ],
     [
      [
-      "A:stem_coupling"
+      "A:stem_coupling",
+      "A:winding_pinion"
      ],
      0.45,
      1,
@@ -9209,7 +9212,8 @@
     ],
     [
      [
-      "E:slide_repeater"
+      "E:slide_repeater",
+      "E:repeater_finger"
      ],
      3.761,
      1.4,

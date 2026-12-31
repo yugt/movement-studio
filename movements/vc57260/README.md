@@ -1,6 +1,6 @@
 # Vacheron Constantin Reference 57260
 
-A study of the watch in 647 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
+A study of the watch in 651 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
 
 This is an independent study, not the maker's drawings. The watch has 2826 components; what is seen in photographs, taken from a patent or inferred is listed part by part in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
@@ -34,7 +34,7 @@ Positions measured on the published renders, with their uncertainties: [`calibra
 
 `/vc57260/parts.html` (the last button of the running page) takes the watch apart: layers, exploded stack, numbered tray and a step by step comparison. It is static; the hands stand as modelled and the calendar windows are empty. Apart from that link the running page at `/vc57260/` does not depend on it.
 
-`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 647 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
+`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 651 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
 
 ## After a change to the model
 
@@ -50,3 +50,5 @@ Commit `public/data` with the sources. The page data carry a fingerprint of the 
 ## What is not modelled
 
 The mechanisms between a wheel and a hand that jumps or flies back, the setting work, and most of the levers' springs. Their wheels turn loosely on the arbors, so nothing pretends to be connected.
+
+Of the controls on the case only two reach the movement: the winding crown (stem, right angle, an arbor through the main plate, the winding wheel, both ratchet wheels) and the repeater slide (a finger to the release lever). Both linkages are inferred and checked by `blender/checks/linkage.py`; neither moves on the running page, where winding is not simulated and the slide stands still. The split-seconds pusher, the chronograph button in the winding crown, the selector slides, the flush lower crown, the bow release and the calendar correctors end at the case. The one-way action of the ratchet wheels is not simulated either; on the photograph of the back the two ratchets appear to be cut in opposite senses, the model cuts them the same way.

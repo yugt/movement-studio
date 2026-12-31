@@ -253,7 +253,7 @@ round_gear(win, NW, 'steel', 1.2, W, -13.1, BR0-.06)
 win.ring(W, 1.2, WM*NW/2-1.3, -13.62, -13.05, 'silver', .18); win.ring(W, 1.2, 1.9, -13.72, -13.6, 'polish', .06)
 for i, a in enumerate((90, 210, 330)):
     pscrew(f'winding_screw_{i+1}', '上链轮螺钉', polar(W, 3.0, a), -13.62, .72, 'winding_wheel', 30+50*i, depth=.4)
-ws = M.part('winding_core_screw', '上链轮轴金饰', 'photo'); ws.disc(W, 1.2, -14.0, -13.7, 0, 'gold', .2); ws.disc(W, .45, -14.12, -13.98, 0, 'gold', .1); ws.arbor(-13.75, -10.9, 1.15, W)
+ws = M.part('winding_core_screw', '上链轮轴金饰', 'photo'); ws.disc(W, 1.2, -14.0, -13.7, 0, 'gold', .2); ws.disc(W, .45, -14.12, -13.98, 0, 'gold', .1); ws.arbor(-13.75, -9.9, 1.15, W)
 for h in ('winding_wheel', 'barrel_bridge'): M.fits('winding_core_screw', h)
 g_ = M.part('winding_guard', '上链轮护板', 'photo')           # dark steel guard over the crown of the winding wheel
 g_.prism(circ(*W, 7.7, 30, 58, 122)+circ(*W, 6.65, 30, 122, 58), -13.35, BR0, (), 'spring', .15); M.fits('winding_guard', 'barrel_bridge')
@@ -298,21 +298,64 @@ for i, q in enumerate((e1, e2)):
     pscrew(f'gold_cross_cock_screw_{i+1}', '弯臂螺钉', q, -13.2, 1.0, 'gold_cross_1_cock', 15+80*i)
     pillar(f'gold_cross_cock_foot_{i+1}', q, .9, -12.45, 'gold_cross_1_cock')
 
-# ====================================================================== keyless parts near 12 o'clock
-def kwheel(id, zh, y, n, z0, z1):
-    p = M.part(id, zh, 'inferred', axis=(0, y)); p.gear(n, .25, z0, z1, 0, 'steel', bore=.55, xy=(0, y))
-    s = M.part(id+'_post', '立轴螺钉', 'inferred'); s.arbor(-.9, z1+.02, .55, (0, y)); s.disc((0, y), 1.0, z1, z1+.2, 0, 'polish', .05)
+# ====================================================================== keyless works near 12 o'clock: stem -> right angle -> arbor through the plate -> winding wheel
+# All inferred (the photographs only show toothed wheels under the stem). Hand-wound: every rate is 0; p.hand = (turns per turn of the stem about +y, axis, centre) is for the checks and the film.
+Y0, ZS = 31.9, 1.5                                             # crown wheel axis (on the stem line, x = 0); stem height
+MK, MC, NP, NC, NA, NL_W = .25, .2, 8, 16, 12, 21              # spur module, crown-pair module; teeth: stem pinion, crown, arbor pinion, lower winding wheel
+ZP = ZS-MC*NP/2; CR = MC*NC/2                                  # pitch plane of the crown teeth and their pitch radius
+KW1 = (-.4834, 27.9293)                                        # 4.0 from the crown wheel (16+16) and 4.125 from the winding wheel axis (12+21)
+def kwheel(id, zh, xy, phase=0.):
+    p = M.part(id, zh, 'inferred', axis=xy); p.gear(16, MK, .05, .35, 0, 'steel', bore=.47, xy=xy, phase=phase)
+    s = M.part(id+'_post', '立轴螺钉', 'inferred'); s.disc(xy, 1.0, .35, .55, 0, 'polish', .05)
     t = math.degrees(math.asin(.13/1.0))                       # real screwdriver slot: two half heads with a gap
-    for o in (0, 180): s.prism(circ(0, y, 1.0, 24, 35+t+o, 215-t+o), z1+.2, z1+.45, (), 'polish', .05)
-    M.fits(s.id, 'main_plate'); M.fits(s.id, id)
-kwheel('keyless_wheel_1', '上链小钢轮', 27.9, 16, .05, .85); kwheel('keyless_wheel_2', '离合小钢轮', 31.9, 16, .05, .85)
-M.mesh('keyless_wheel_1', 'keyless_wheel_2'); M.fits('keyless_wheel_2', 'stem_coupling')
+    for o in (0, 180): s.prism(circ(*xy, 1.0, 24, 35+t+o, 215-t+o), .55, .8, (), 'polish', .05)
+    M.fits(s.id, id)
+    return p, s
+kw1, kw1s = kwheel('keyless_wheel_1', '上链小钢轮', KW1); kw2, kw2s = kwheel('keyless_wheel_2', '离合小钢轮', (0, Y0))
+M.mesh('keyless_wheel_1', 'keyless_wheel_2')
+kw2s.arbor(-.9, .37, .46, (0, Y0)); M.fits(kw2s.id, 'main_plate')                     # wheel 2 turns loose on a stud
+kw1s.arbor(-.3, .37, .2, KW1); M.fits(kw1s.id, 'winding_arbor')                       # wheel 1 is screwed to the top of the arbor
+def turned(q, rots, at): q.update(rot=rots, at=at); return q
+def along_y(p, prof): p.lathe(prof, (0, ZS), 'polish', 48, axis='y')                  # profile (r, y) about the stem line; check.py reads the proxy tubes
+def proxy(p, y0, y1, r): p.tube([(0, y0, ZS), (0, y1, ZS)], r, 'steel'); p.prims[-1]['proxy'] = True
+# crown (contrate) teeth on wheel 2, standing on a rim: straight radial teeth of constant section (10 degree flanks, short addendum and thin, so the pinion's
+# flanks clear them at every angle; found by trial with checks/linkage.py). check.py sees only the proxy ring.
+kw2.ring((0, Y0), CR-.3, CR+.3, .35, ZP-1.1*MC, 'steel', .01)
+pt = math.pi*MC; half = lambda z: .15*pt-(z-ZP)*math.tan(math.radians(10))             # half thickness of a crown tooth at height z
+zr, zt = ZP-1.1*MC, ZP+.6*MC
+tooth = [(-half(zt), -zt), (half(zt), -zt), (half(zr), -zr), (-half(zr), -zr)]         # drawn flat as (tangential, -height), stood up and turned into place
+for k in range(NC):
+    kw2.revs.append(turned(dict(k='prism', ext=tooth, holes=[], z0=CR-.15, z1=CR+.15, mat='steel', bev=0.), [('x', -90), ('z', 360*(k+.5)/NC)], (0, Y0, 0)))
+kw2.ring((0, Y0), CR-.15, CR+.15, zr, zt); kw2.prims[-1]['proxy'] = True
+kw2.crown = dict(xy=(0, Y0), teeth=NC, m=MC, width=.3)
+# the winding pinion: on the inner end of the stem, turning about the stem line, over the crown teeth
+wp = M.part('winding_pinion', '上链立齿轮', 'inferred')
+tmp = Part('t', '', 'inferred').gear(NP, MC, Y0+CR-.15, Y0+CR+.15, 0, 'steel', xy=(0, 0), phase=1.2/45)      # clocked to the crown teeth
+wp.revs.append(turned(tmp.prims[0], [('x', -90)], (0, 0, ZS)))
+along_y(wp, [(0, 33.1), (.4, 33.1), (.4, 34.2), (.55, 34.2), (.55, 36.3), (0, 36.3)])  # its tail runs in the coupling and butts on the stem
+proxy(wp, Y0+CR-.15, Y0+CR+.15, MC*(NP/2+.9)); proxy(wp, 33.1, 34.2, .4); proxy(wp, 34.2, 36.3, .55)
+st = M.part('stem_coupling', '柄轴接头', 'inferred')                                    # the bearing of that tail, screwed down on the plate
+along_y(st, [(.57, 34.25), (1.0, 34.25), (1.0, 36.2), (.57, 36.2)]); proxy(st, 34.25, 36.2, 1.0)
+st.prism(rect(0, 34.825, 3.0, 1.15), 0., .55, (), 'steel', .1)
+for a, b in (('stem_coupling', 'main_plate'), ('winding_pinion', 'stem_coupling')): M.fits(a, b)
+# the arbor from wheel 1 through the main plate: its pinion drives a second wheel under the barrel bridge, on the winding wheel's own arbor
+wa = M.part('winding_arbor', '上链传动轴', 'inferred', axis=KW1); wa.arbor(-11.6, .35, .45)
+wa.gear(NA, MK, -10.7, -9.9, 0, 'steel', xy=KW1, phase=0.)
+for h in ('main_plate', 'barrel_bridge', 'keyless_wheel_1'): M.fits('winding_arbor', h)
+lw = M.part('winding_lower_wheel', '上链过轮下轮', 'inferred', axis=W); lw.gear(NL_W, MK, -10.7, -9.9, 0, 'steel', xy=W, bore=1.15, phase=.59)
+M.mesh('winding_arbor', 'winding_lower_wheel', 0, 0); M.fits('winding_lower_wheel', 'winding_core_screw')
 yk = M.part('keyless_yoke', '离合拨叉', 'inferred')
 yk.prism(smooth([(2.0, 25.9), (3.4, 26.2), (3.7, 29.5), (3.2, 33.4), (2.6, 33.3), (2.8, 29.8), (2.4, 27.6), (2.1, 26.8)], 5), 0., .6, (), 'steel', .1)
 yk.screw((2.7, 26.8), .6, .55, 1, 20, .5); M.fits('keyless_yoke', 'main_plate')
-st = M.part('stem_coupling', '柄轴接头', 'inferred')
-st.tube([(0, 34.2, 1.6), (0, 36.25, 1.6)], .8, 'polish')
-st.prism(rect(0, 34.7, 3.0, 1.4), 0., 1.2, (), 'steel', .18); M.fits('stem_coupling', 'main_plate')
+
+# turning by hand: stem -> crown wheel (NP:NC) -> wheel 1 (16:16) -> arbor -> winding wheel (NA:NL_W) -> ratchet wheels
+kw = NP/NC; ww = kw*NA/NL_W
+M.crown = [('winding_pinion', 'keyless_wheel_2')]
+M.rigid = [('keyless_wheel_1', 'winding_arbor'), ('winding_lower_wheel', 'winding_core_screw'), ('winding_core_screw', 'winding_wheel')]
+wp.hand = (1., 'y', (0., ZS))
+for i, r, c in (('keyless_wheel_2', kw, (0, Y0)), ('keyless_wheel_1', -kw, KW1), ('keyless_wheel_1_post', -kw, KW1), ('winding_arbor', -kw, KW1),
+                ('winding_lower_wheel', ww, W), ('winding_core_screw', ww, W), ('winding_wheel', ww, W), *[(f'winding_screw_{n}', ww, W) for n in (1, 2, 3)],
+                ('ratchet_ring_great', -ww*NW/NL, BG), ('ratchet_ring_small', -ww*NW/NS, BS)): M.parts[i].hand = (r, 'z', c)
 
 # screws that run down into the top of a pillar or foot
 for a, p in list(M.parts.items()):
@@ -329,3 +372,11 @@ if not os.environ.get('NO_ARBOR_CUT'):
         _p = M.parts[_n]; _new = []
         for _i, _q in enumerate(_p.prims): _new += [dict(_q, ext=e, holes=h) for e, h in _cut[str(_i)]] if str(_i) in _cut else [_q]
         _p.prims[:] = _new
+
+def Polygon_has(q, xy):
+    """is xy inside the prism's outline, clear of its holes? (even-odd ray crossing: modules stay pure python)"""
+    def inside(r): return sum((a[1] > xy[1]) != (b[1] > xy[1]) and xy[0] < a[0]+(xy[1]-a[1])/(b[1]-a[1])*(b[0]-a[0]) for a, b in zip(r, r[1:]+r[:1])) % 2 == 1
+    return inside(q['ext']) and not any(inside(h) for h in q['holes'])
+for n in ('main_plate', 'barrel_bridge'):                      # bores for the arbor, .02 clear: the bridge carries its foot, the plate its neck
+    for q in M.parts[n].prims:
+        if q['k'] == 'prism' and q['z1']-q['z0'] > .5 and Polygon_has(q, KW1): q['holes'] = q['holes']+[circ(*KW1, .47, 48)]

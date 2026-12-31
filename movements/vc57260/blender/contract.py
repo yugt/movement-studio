@@ -59,3 +59,5 @@ SPLIT_RATE = 0.0                                                                
 # strike linkage: the hammer arbors 0-4 run through the main plate to the front layer (4 also through A's lower bridge); cocked hammers need this room
 ALLOW['B'] += [(0, .65, -13.8, 4.35, q) for q, z in HAMMER_FEET[:5]]+[('rect', _grow(h, 3.2), -13.7, -9.7) for h in HAMMERS]
 ALLOW['B'] += [(34.0, 37.4, -9.9, -4.7)]
+# repeater trigger: the pin and elbow of E:repeater_finger come 0.9 mm inside the rim of the movement, over bracket 5, to B:release_lever
+ALLOW['E'] += [('sector', 35.4, 36.9, 1.2, 2.3, (-70, -59))]

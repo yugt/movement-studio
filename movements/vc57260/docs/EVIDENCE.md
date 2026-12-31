@@ -6,13 +6,13 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 
 | group | photo | patent | inferred |
 |---|---|---|---|
-| movement, back half | 101 | 0 | 38 |
+| movement, back half | 101 | 0 | 41 |
 | striking work | 43 | 0 | 53 |
 | chronograph | 96 | 17 | 18 |
 | calendars | 119 | 0 | 49 |
-| case, dials, hands | 83 | 0 | 16 |
+| case, dials, hands | 83 | 0 | 17 |
 | tourbillon | 11 | 0 | 3 |
-| **all 647** | 453 | 17 | 177 |
+| **all 651** | 453 | 17 | 181 |
 
 ## Sources
 
@@ -51,6 +51,9 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
 | seconds at 6 o’clock: 120 divisions, every fifth heavier | seen in photographs | counted on two photographs of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
 | front dial: radii round the 6 o’clock axis, the windows of 4 and 8 o’clock, the upper right sector | estimated | printed marks of a straight photograph of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html); about ±0.5 mm in place far from the centre; recorded in checks/landmarks.json |
+| winding: stem, pinion, right-angle teeth, two wheels, an arbor through the main plate and a wheel under the barrel bridge to the winding wheel; 8:16, 16:16, 12:21, then 44 to the 90 and 67 tooth ratchet wheels (7.16 and 5.33 turns of the crown for one of them) | inferred | the photograph of the front shows toothed wheels under the stem, not this layout; crown teeth drawn with straight flanks; no click, clutch or one-way action is simulated, and the wheels do not turn on the running page |
+| repeater trigger: a finger fixed to the slide reaches the tail of the release lever; the slide's .6 mm stroke, counterclockwise seen from the front, turns the lever 7.4° | inferred | the slide's place is estimated from photographs; the finger, its stroke and the slot in the case band are not seen; checks/linkage.py |
+| controls that stop at the case: split-seconds pusher, chronograph button in the crown, the four selector slides, the flush lower crown, the bow release, the calendar correctors | inferred | nothing behind them is modelled that they would be known to move; see README.md |
 | case band: angles of the pushers, slides, crown-position window and flush crown | estimated | degrees and tolerances in checks/landmarks.json, compared with the model by checks/landmarks.py; the flush crown to about 4°, the others to about 2°; which control does what is from the annotated diagrams; sizes are not measured |
 
 ## What moves the hands
