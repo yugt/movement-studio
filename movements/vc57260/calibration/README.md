@@ -35,8 +35,16 @@ and the camera solve are consistent, not that the renders match the metal.
 
 - **Back scale** is the calendar rim at 39.45 mm, a model value: that ring cannot be judged, and every back
   length carries 1.5 % (1 sigma).
-- **Front scale** is carried over from the back through the case outline both straight-on renders show (factor
-  printed by the tool), 3 % (1 sigma). The published 98 mm diameter would give lengths 1.4 % (back) smaller.
+- **Front scale** is carried over from the back by the case, which both straight-on renders show: through the
+  outline (0.966; it lies 17 mm behind the dial, so this cancels only if both renders were taken from the same
+  distance) and through three edges of the bezels (0.971 to 0.978; a few mm before the dial, so distance hardly
+  matters, but it takes the two bezels to be alike). Factor 0.970, 0.5 % from their spread; with the back's own
+  1.5 % that is 1.6 % (1 sigma). Lengths x 1 in this unit would be the model's old front radii; the two routes do
+  not rest on any of them. The published 98 mm diameter would give lengths still smaller (1.4 % on the back).
+- The front axes are tied to the mechanism and were placed from earlier picture estimates: they ask for 1.8 %
+  more than the factor above. The minute track, the chronograph scales and the upper sectors are **drawn at the
+  axes' scale** (the last line the tool prints), so that the print keeps its measured ratio to the axes; the
+  table's distances are from the measured values at the carried-over scale.
 - The 6 o'clock rim at 16.6 mm is only the unit the front is solved in before that transfer.
 - Origins are the dial centres. Rotation comes from printed marks.
 - `ratio` in the table is d/sigma without the scale term (position relative to the reference ring).
@@ -48,4 +56,5 @@ and the camera solve are consistent, not that the renders match the metal.
   The model makes the two concentric: a design choice consistent with these views, not a measurement.
 - The band and season ring radii are listed without a model value (compare by hand with `BAND` and `RS` in
   `blender/E_case/dials.py`).
-- Hand lengths, the crown window, the setting knob, anything on the case's thickness.
+- Hand lengths (the chronograph hands' tips, at the inner end of the fifth marks, were read off `tw_002` by eye),
+  the crown window, the setting knob, anything on the case's thickness.

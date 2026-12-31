@@ -26,10 +26,12 @@
   "method": "pivot centres read in pixels (x right, y down) from the straight front view, 1200 px wide, in that listing. Rotation and scale are fitted to the pivots themselves, so only their arrangement is tested, not their size.",
   "tolerance_mm": 0.35,
   "pixels": { "centre_cap": [601.0, 768.6], "stub_hour": [598.4, 581.0], "stub_left": [430.6, 772.6], "stub_right": [772.3, 768.5], "stub_six": [603.0, 949.4] },
-  "print_method": "printed marks of the same photograph (no parallax), mm from the dial centre, x right, y up. Scale: about 8.72 px/mm for the windows and the upper right sector (taken from that sector's axis), 8.87 px/mm round the 6 o'clock axis (taken from its outer ring at 16.6 mm, which is therefore not a test). The two scales and the pivot spacing differ by up to 3 %: about +-0.5 mm far from the centre.",
+  "print_method": "printed marks of the same photograph (no parallax), mm from the dial centre, x right, y up. Scale: about 8.72 px/mm for the windows and the upper right sector (taken from that sector's axis as first estimated; the sector pivots here are those of the later fit, mirrored), 8.87 px/mm round the 6 o'clock axis (taken from its outer ring at 16.6 mm, which is therefore not a test). The two scales and the pivot spacing differ by up to 3 %: about +-0.5 mm far from the centre.",
   "windows": { "weekday": [[-24.7, -15.3], [6.4, 3.2]], "month": [[24.7, -15.3], [6.4, 3.2]], "year": [[0.1, -27.75], [9.2, 3.1]] },
   "lines": [["six, inner edge of the date numbers", [0, -20.6], 13.13], ["six, seconds outer", [0, -20.6], 11.3], ["six, seconds inner", [0, -20.6], 10.6]],
-  "sector": { "axis": [28.3, 14.5], "strokes": [[-25.5, 11.18], [-45.6, 10.99], [-67.6, 10.36], [-90.3, 9.43], [-31.9, 8.75], [-63.3, 8.8], [-87.6, 8.84], [-64.1, 6.5], [-88.0, 6.45]] }
+  "outer_scales": { "about": "the retrograde scales and the minute track round them: radii from the dial centre at the scale of the model's own front axes, so that the print keeps its measured ratio to them (calibration/results.json: the picture scale carried over from the back gives radii 1.8 % smaller). figures: their mid height; short, long: inner ends of the fifth and the seconds marks; end: their common outer end; track: the two lines", "figures": 35.3, "short": 36.95, "long": 36.35, "end": 38.0, "track": [38.85, 39.85], "tolerance_mm": 0.25 },
+  "sector_left": { "axis": [-27.65, 13.95], "strokes": [[35, 11.15], [62, 11.15], [88, 11.15], [62, 8.95], [88, 8.95], [62, 6.45], [88, 6.45]] },
+  "sector": { "axis": [27.65, 13.95], "strokes": [[-25.5, 11.18], [-45.6, 10.99], [-67.6, 10.36], [-90.3, 9.43], [-31.9, 8.75], [-63.3, 8.8], [-87.6, 8.84], [-64.1, 6.5], [-88.0, 6.45]] }
  },
  "band": {
   "source": "https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html (straight-on press views, its annotated function diagrams and eight-view case sheet)",

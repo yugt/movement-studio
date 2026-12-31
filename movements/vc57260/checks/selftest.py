@@ -28,7 +28,7 @@ try:
     run('weekday hand missing', site('drop', drop='hand_back_day'), 1, 'hand_back_day')
     run('arbor no longer follows its hand', site('shaft', 'h = SHAFT[p.id] ?? p.id', 'h = p.id'), 1, 'drive_back_star')
     run('untouched model copy', source('model', 'A_movement/module.py', 'rim=.82', 'rim=.82'), 0)
-    run('chronograph scale printed askew', source('askew', 'E_case/dials.py', 'F1.tick(O, r0, 39.3, a, w)', 'F1.tick(O, r0, 39.3, a+.5, w)'), 1, 'scale: hand_chrono')
+    run('chronograph scale printed askew', source('askew', 'E_case/dials.py', "F1.tick(O, r0, SCALE_R['end'], a, w)", "F1.tick(O, r0, SCALE_R['end'], a+.5, w)"), 1, 'scale: hand_chrono')
     run('one wheel with one tooth too many', source('teeth', 'A_movement/module.py', 'p.gear(n, m, z0, z1, spokes, mat, xy=xy, rim=.82', "p.gear(n+(p.id == 'third_wheel'), m, z0, z1, spokes, mat, xy=xy, rim=.82"), 1, 'gears:')
 finally: shutil.rmtree(tmp)
 r = subprocess.run([sys.executable, '-B', str(here/'landmarks.py'), '--selftest'], capture_output=True, text=True); ok = r.returncode == 0; good &= ok; print('ok  ' if ok else 'MISS', 'dial landmarks: planted faults |', ' / '.join(r.stdout.strip().splitlines()))
