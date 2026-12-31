@@ -80,7 +80,7 @@ def slide(n, zh, a, L=5.9, h=3.25):
     top = top+[(-u, v) for u, v in top[::-1][1:]]
     p.prism(onband(a, [(-L, -.1), (L, -.1)]+top), -h, h, (), 'polish', .6)
     M.fits(n, 'case_band')
-for n, zh, a in (('slide_repeater', '报时拨柄', 295), ('slide_strike', '鸣时选择拨柄', 138), ('slide_night', '静音拨柄', 49), ('slide_alarm', '闹铃拨柄', 24.5), ('slide_side', '侧面拨柄', 183.5)):
+for n, zh, a in (('slide_repeater', '报时拨柄', 295), ('slide_strike', '大自鸣/小自鸣选择拨柄', 138), ('slide_night', '闹铃响/静选择拨柄', 49), ('slide_alarm', '闹铃普通/编钟选择拨柄', 24.5), ('slide_side', '报时/夜间/静音选择拨柄', 183.5)):
     slide(n, zh, a)
 p = M.part('pusher_split', '追针按钮', 'photo'); recess(p, 115, 5.2, 2.7)          # the chronograph's own button is in the winding crown
 p.prism(onband(115, dense([(-5.2, -.1), (5.2, -.1), (5.2, .55), (4.5, 1.17), (-4.5, 1.17), (-5.2, .55)], 4)), -2.7, 2.7, (), 'polish', .9)
