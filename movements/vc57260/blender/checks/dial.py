@@ -69,8 +69,8 @@ def marks(prims, c, r1, mirror=False):
 
 def scales(M):
     """the chronograph scales (300 fifths, 13 figures, ends as measured) and the week ring (52) against the minute ring beside it"""
-    found = []; front = M.parts['dial_front'].prims; ticks = marks(front, (0, 0), 39.3)
-    figures = [(math.degrees(math.atan2(*q['xy'])) % 360, int(q['s'])) for q in front if q['k'] == 'text' and q['s'].isdigit() and abs(math.hypot(*q['xy'])-36.3) < .01]
+    found = []; front = M.parts['dial_front'].prims; at = C.CHRONO_SCALE['radii']; ticks = marks(front, (0, 0), at['end'])
+    figures = [(math.degrees(math.atan2(*q['xy'])) % 360, int(q['s'])) for q in front if q['k'] == 'text' and q['s'].isdigit() and abs(math.hypot(*q['xy'])-at['figures']) < .01]
     for side, (zero, full) in MEASURED.items():
         t = [x for x in ticks if (x[0] < 180) == (side == 'right')]
         if zero > full: t = t[::-1]                  # in the order of the seconds
@@ -78,9 +78,13 @@ def scales(M):
         step = (t[-1][0]-t[0][0])/300
         if abs(t[0][0]-zero) > 1 or abs(t[-1][0]-full) > 1: found.append(F(f'dial E:dial_front: {side} chronograph scale runs {t[0][0]:.1f}..{t[-1][0]:.1f}, measured {zero}..{full}'))
         if any(abs(x[0]-t[0][0]-i*step) > .01 for i, x in enumerate(t)): found.append(F(f'dial E:dial_front: {side} chronograph scale is unevenly divided'))
-        if not max(x[1] for x in t[::25]) < min(x[1] for i, x in enumerate(t) if i % 5 == 0 and i % 25) < min(x[1] for i, x in enumerate(t) if i % 5): found.append(F(f'dial E:dial_front: {side} chronograph scale: 5 s, 1 s and 1/5 s marks not told apart'))
+        long, short = [x[1] for x in t[::5]], [x[1] for i, x in enumerate(t) if i % 5]                   # in the pictures the seconds marks are alike, with a figure at every fifth
+        if not max(long) < min(short)-.3: found.append(F(f'dial E:dial_front: {side} chronograph scale: seconds and 1/5 s marks not told apart'))
         got = sorted((v, a) for a, v in figures if (a < 180) == (side == 'right'))
         if [v for v, _ in got] != list(range(0, 61, 5)) or any(abs(a-t[5*v][0]) > .01 for v, a in got): found.append(F(f'dial E:dial_front: {side} chronograph scale: the 13 figures 0..60 are not at their marks'))
+    for hand in ('hand_chrono', 'hand_split'):                                   # the tip inside the short marks of the scales
+        r = max(math.dist(v, (0, 0)) for q in M.parts[hand].prims if q['k'] == 'prism' for v in q['ext'])
+        if not at['short'] < r < at['end']: found.append(F(f'dial E: {hand} reaches {r:.2f}, its marks are {at["short"]}..{at["end"]}'))
     back = M.parts['dial_back'].prims
     for name, (x, y), n, every in (('week', C.AX['back_left'], 52, 4), ('minute', C.AX['back_right'], 60, 0)):    # named from the front, so mirrored here
         t = marks(back, (-x, y), SIDE_R, mirror=True)
@@ -173,7 +177,11 @@ def selftest():
         a = math.radians(200-22*i); M.parts['dial_front'].text(str(v), (30*math.cos(a), 30*math.sin(a)), 2, 0, .1)
     assert any('non-linear' in x[1] for x in check(M))
     assert not scales(load('E_case')), scales(load('E_case'))
-    for part, centre, r1, mirror, needle in (('dial_front', (0, 0), 39.3, False, 'chronograph'), ('dial_back', (-C.AX['back_left'][0], C.AX['back_left'][1]), SIDE_R, True, 'week')):     # one mark missing
+    E = load('E_case')
+    for q in E.parts['hand_split'].prims:                                                          # the hand as it was, a little long
+        if q['k'] == 'prism': q['ext'] = [(1.03*x, 1.03*y) for x, y in q['ext']]
+    assert any('hand_split reaches' in x[1] for x in scales(E)), scales(E)
+    for part, centre, r1, mirror, needle in (('dial_front', (0, 0), C.CHRONO_SCALE['radii']['end'], False, 'chronograph'), ('dial_back', (-C.AX['back_left'][0], C.AX['back_left'][1]), SIDE_R, True, 'week')):     # one mark missing
         E = load('E_case'); prims = E.parts[part].prims; k = next(k for k, q in enumerate(prims) if marks([q], centre, r1, mirror)); del prims[k]
         assert any(needle in x[1] for x in scales(E)), needle
     assert not six(load('E_case')), six(load('E_case'))

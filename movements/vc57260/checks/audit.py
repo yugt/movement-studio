@@ -112,7 +112,7 @@ printed = []                                                      # clockwise an
 for q in parts['E','dial_front'].prims:
     if q['k']=='prism' and q['mat']=='ink' and len(q['ext'])==4:
         x, y = [(q['ext'][2][i]+q['ext'][3][i])/2 for i in (0, 1)]
-        if abs(math.hypot(x, y)-39.3) < .01: printed.append(math.degrees(math.atan2(x, y)) % 360)
+        if abs(math.hypot(x, y)-json.loads((root/'params.json').read_text())['chrono_scale']['radii']['end']) < .01: printed.append(math.degrees(math.atan2(x, y)) % 360)
 missed = []
 for hand, scale in (('hand_chrono', sorted((a for a in printed if a < 180), reverse=True)), ('hand_split', sorted(a for a in printed if a > 180))):
     if len(scale) != 301: missed.append(f'{hand}: its scale has {len(scale)} marks, not 301'); continue

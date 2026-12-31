@@ -60,7 +60,23 @@ def main(trials=8):
     miss = lambda out: math.hypot(out['cage.x'][0]-TRUE['cage.x'], out['cage.y'][0]-TRUE['cage.y'])
     a, b = miss(K['solve'](flat_pic, flat)[0]), miss(K['solve'](pic, TABLE)[0])
     check(f'a point {CAGE_H:.0f} mm above the dial, seen at 29 degrees', a > 1.5 and b < .25, f'2D fit off by {a:.2f} mm, camera fit by {b:.2f} mm')
+    transfer(rng, check)
     return ok
+
+def transfer(rng, check, k=.97):
+    """the front is solved in a unit that is k mm: two faces with the same case outline (17.5 mm behind the dial) and bezel edge (3 mm before it)"""
+    def face(pose, unit, far=1., bezel=42.):
+        cam = camera(pose); cam[3:6] *= far; cam[6] += math.log(far); cam[3:6] /= unit                    # the same picture, lengths counted in the unit
+        def see(r, h): return (K['project'](cam, np.array([[r*math.sin(a)/unit, r*math.cos(a)/unit, h/unit] for a in np.linspace(0, 2*math.pi, 90, endpoint=False)]))+rng.normal(0, NOISE, (90, 2))).tolist()
+        return cam, dict(outline=see(49., -17.5), edges=dict(a=see(bezel, 3.), b=see(bezel+1.5, 3.)))
+    def run(**kw):
+        f, b = face((3., -2., 0.), k, **kw), face((-2., 1., 0.), 1.)
+        views = dict(pictures=dict(f=f[1], b=b[1]), faces=dict(front=dict(scale_from=dict(front='f', back='b', edges=['a', 'b']))))
+        return K['case_scale'](views, dict(f=dict(cam=f[0]), b=dict(cam=b[0])))
+    v, rel, _ = run(); check('front scale carried over by the case', abs(v-k) < .005 and rel < .005, f'{v:.4f} +- {rel:.2%} against {k}')
+    v, rel, routes = run(far=2.)                                                            # the front taken from twice as far: the outline is biased, the edges are not
+    check('the two renders taken from different distances', abs(routes['outline']-k) > .01 and abs(routes['a']-k) < .008 and rel > .005, f"outline {routes['outline']:.4f}, edge {routes['a']:.4f}, spread {rel:.2%}")
+    v, rel, _ = run(bezel=43.3); check('bezels that differ', rel > .01, f'{v:.4f}, spread {rel:.2%}')
 
 if __name__ == '__main__':
     raise SystemExit(not main())

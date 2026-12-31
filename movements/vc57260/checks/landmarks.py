@@ -100,10 +100,24 @@ def residuals(M, want):
     for name, c, r in front['lines']:
         x, y, R = min(have, key=lambda g: math.dist(g[:2], c)+abs(g[2]-r))
         out.append(('front', name+' centre', c, (x, y), math.dist(c, (x, y)), tol)); out.append(('front', name+' radius', r, R, abs(R-r), tol))
-    cx, cy = front['sector']['axis']
-    for a, r in front['sector']['strokes']:
-        d = to_stroke(dial, (cx+r*math.sin(math.radians(a)), cy+r*math.cos(math.radians(a))))
-        out.append(('front', f'sector stroke at {a:.0f} deg, r {r}', 0., d, d, tol))
+    for side in ('sector', 'sector_left'):
+        cx, cy = front[side]['axis']
+        for a, r in front[side]['strokes']:
+            d = to_stroke(dial, (cx+r*math.sin(math.radians(a)), cy+r*math.cos(math.radians(a))))
+            out.append(('front', f"{side.replace('_', ' ')} stroke at {a:.0f} deg, r {r}", 0., d, d, tol))
+    w = front['outer_scales']; t = w['tolerance_mm']; ends = []                     # the radial strokes of the two retrograde scales, between their figures and the track
+    for q in dial.prims:
+        if q['k'] != 'prism' or q['mat'] != 'ink' or len(q['ext']) != 4: continue
+        u, v = [np.add(q['ext'][i], q['ext'][i+1])/2 for i in (0, 2)]; a, b = math.hypot(*u), math.hypot(*v)
+        if a > 34 and .5 < b-a and b < 39.5 and abs(u[0]*v[1]-u[1]*v[0]) < .05: ends.append((a, b))
+    ends = np.array(ends or [(9e9, 9e9)])
+    for name, got in (('short', np.median(ends[:, 0])), ('long', np.percentile(ends[:, 0], 5)), ('end', np.median(ends[:, 1]))):
+        out.append(('front', f'chronograph marks, {name}', w[name], float(got), abs(float(got)-w[name]), t))
+    fig = [math.hypot(*q['xy']) for q in dial.prims if q['k'] == 'text' and q['s'].isdigit() and math.hypot(*q['xy']) > 33]
+    got = float(np.median(fig or [9e9])); out.append(('front', 'chronograph figures', w['figures'], got, abs(got-w['figures']), t))
+    rings_ = [r for x, y, r in circles(dial, 1)[0] if math.hypot(x, y) < .05 and r > 30]
+    for r in w['track']:
+        got = min(rings_, key=lambda g: abs(g-r), default=9e9); out.append(('front', f'minute track line {r}', r, got, abs(got-r), t))
     return out
 
 def band(M, want):
@@ -167,6 +181,10 @@ def selftest():
     M, want = load(); prims = M.parts['dial_front'].prims; cx, cy = want['front']['sector']['axis']
     prims[:] = [q for q in prims if not (q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and 9.2 < math.dist(np.mean(q['ext'], 0), (cx, cy)) < 11. and np.mean(q['ext'], 0)[0] < cx-6)]
     ok &= any('sector stroke' in n for n in over()); print('the strip outside N and C missing:', over())
+    M, want = load()
+    for q in M.parts['dial_front'].prims:                                         # the outer scales as they were drawn, 1.3 mm further out
+        if q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and math.hypot(*np.mean(q['ext'], 0)) > 36: q['ext'] = [(x*1.034, y*1.034) for x, y in q['ext']]
+    ok &= any('chronograph marks, end' in n for n in over()); print('chronograph scale 3 % too far out:', len(over()), 'residuals over')
     M, want = load()
     for q in M.parts['dial_front'].prims:
         if q['k'] == 'prism' and q['mat'] == 'dial' and len(q['ext']) == 4 and np.mean(q['ext'], 0)[0] > 20: q['ext'] = [(x+1., y) for x, y in q['ext']]

@@ -149,13 +149,22 @@ def control_angles(pic, cam):
     return out
 
 def case_scale(views, infos):
-    """front lengths / front lengths in the ring the front is solved against: both faces' straight-on renders show the same case outline,
-    so the back's scale carries over to the front without asking the model for any front radius"""
+    """front lengths / front lengths in the ring the front is solved against, without asking the model for any front radius, by two routes:
+    the case outline both straight-on renders show (17 mm behind either dial: cancels if both were taken from the same distance), and the
+    edges of the two bezels (a few mm before either dial: hardly any perspective; takes the two bezels to be alike). Both say the case is the
+    same on both sides -> (factor, relative 1 sigma from the spread of the routes, {route: factor})"""
     def per_radius(name):
         cam = infos[name]['cam']; p = project(cam, np.array([[0., 0, 0], [1, 0, 0], [0, 1, 0]]))
         return (np.linalg.norm(p[1]-p[0])+np.linalg.norm(p[2]-p[0]))/2/circle(views['pictures'][name]['outline'])[2]
     pair = views['faces']['front']['scale_from']
-    return float(per_radius(pair['front'])/per_radius(pair['back']))
+    routes = {'outline': float(per_radius(pair['front'])/per_radius(pair['back']))}
+    for edge in pair.get('edges', ()):
+        r = {}
+        for face in ('front', 'back'):
+            px = np.array(views['pictures'][pair[face]]['edges'][edge], float); r[face] = circle(backproject(infos[pair[face]]['cam'], px, np.zeros(len(px)))[:, :2])[2]
+        routes[edge] = float(r['back']/r['front'])
+    v = np.array(list(routes.values())); k = v[0] if len(v) == 1 else (v[0]+v[1:].mean())/2                 # the two kinds of route weigh the same
+    return float(k), float(v.std(ddof=1)/k) if len(v) > 1 else SIGMA_SCALE, routes
 
 def run(views, verbose=False):
     per, infos = {}, {}
@@ -173,8 +182,8 @@ def run(views, verbose=False):
     result['case'] = combine(controls, {n: views['pictures'][n]['group'] for n in per})
     for face in views['faces']: result[face] = {k: q for k, q in result[face].items() if not k.endswith('.az')}
     if 'scale_from' in views['faces'].get('front', {}):
-        k = case_scale(views, infos)
-        if verbose: print(f'front lengths x {k:.3f}: carried over from the back by the case outline')
+        k, rel, routes = case_scale(views, infos); views['faces']['front']['sigma_scale'] = math.hypot(SIGMA_SCALE, rel)
+        if verbose: print(f"front lengths x {k:.3f} +- {rel:.1%}, carried over from the back ({', '.join(f'{n} {v:.3f}' for n, v in routes.items())}); with the back's own scale +- {views['faces']['front']['sigma_scale']:.1%}")
         for key, q in result['front'].items():
             q['mean'] *= k; q['fit'] *= k; q['sd'] = None if q['sd'] is None else q['sd']*k; q['views'] = {a: round(b*k, 2) for a, b in q['views'].items()}
     return result, per, infos
@@ -297,6 +306,8 @@ def main():
         if a == '--model': p = sys.argv[i+1]; others.append((Path(p).resolve().name, rows(result, model_values(p, views), views)))
     print('mean, sd, fit, scale, model, d in mm (angles of case controls in degrees); d/s with the scale term, ratio = without it (position relative to the reference ring)')
     show(here, others)
+    ax = [(np.hypot(*r['mean']), np.hypot(*r['model'])) for r in here if r['face'] == 'front' and r['layer'] == 'axes' and r['model']]
+    print(f"front print at the model's own axes (as drawn, so that it keeps its measured ratio to them): measured x {sum(a*b for a, b in ax)/sum(a*a for a, _ in ax):.3f}")
     out = [f"{r['face']} {r['name']}" for r in here if r['z'] is not None and r['z'] > 2]
     print(f'outside 2 sigma ({len(out)}): '+'; '.join(out))
     if '--write' in sys.argv:

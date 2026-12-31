@@ -84,25 +84,25 @@ def track(F, c, r0, r1, n, w=.13, every=0):
 
 # ============================================================ front dial
 HOUR, LEFT, RIGHT, SIX = AX['hour'], AX['left'], AX['right'], AX['six']
-SEC_UL, SEC_UR = (-28.3, 14.5), (28.3, 14.5)
+SEC_UL, SEC_UR = (-27.65, 13.95), (27.65, 13.95)
 dial = M.part('dial_front', '正面表盘', 'photo')
 dial.prism(full(42.6), 17.0, 17.5, [circ(0, 0, 1.09, 40)]+[circ(*q, STUB, 40) for q in (HOUR, LEFT, RIGHT, SIX)], 'dial', .08)
 F1 = Face(dial, 17.5, 1)
 O = (0., 0.)
 # outer railway minute track
-F1.ring(O, 40.9, .18); F1.ring(O, 39.55, .16)
-for i in range(60): F1.tick(O, 39.55, 40.9, 6*i, .28 if i % 5 == 0 else .15)
+F1.ring(O, 39.85, .18); F1.ring(O, 38.85, .16)                  # this, the scales inside it and the sectors: measured (calibration/), at the scale of the model's own axes
+for i in range(60): F1.tick(O, 38.85, 39.85, 6*i, .28 if i % 5 == 0 else .15)
 # the two retrograde 0-60 scales in fifths of a second, the left one clockwise, the right one its mirror image (angles: params.json)
-ZERO, SWEEP, DIV = (CHRONO_SCALE[k] for k in ('zero', 'sweep', 'divisions'))
+ZERO, SWEEP, DIV, SCALE_R = (CHRONO_SCALE[k] for k in ('zero', 'sweep', 'divisions', 'radii'))
 for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
     for i in range(DIV+1):
         a = a0+sg*SWEEP*i/DIV
-        r0, w = (37.55, .18) if i % 25 == 0 else (38.0, .13) if i % 5 == 0 else (38.55, .095)      # 5 s, 1 s, 1/5 s
-        F1.tick(O, r0, 39.3, a, w)
+        r0, w = (SCALE_R['long'], .13) if i % 5 == 0 else (SCALE_R['short'], .095)      # seconds (the fifth ones with a figure), 1/5 s
+        F1.tick(O, r0, SCALE_R['end'], a, w)
     for k in range(13):
-        a = a0+sg*SWEEP*k/12; F1.curved(str(5*k), O, 36.3, a, 1.25)
+        a = a0+sg*SWEEP*k/12; F1.curved(str(5*k), O, SCALE_R['figures'], a, 1.4)
 # makers' line replaced by a plain divider
-F1.arc(O, 38.3, 170, 190, .14)
+F1.arc(O, 37.9, 170, 190, .14)
 
 # ---- 12 o'clock: applied gold Roman hours, moon-age ring of 29 1/2 days, four phase apertures
 for i, t in enumerate(ROMAN):
@@ -173,9 +173,9 @@ for sx, word in ((1, 'תמוז'), (-1, "ג׳")):
 # ---- the two small fan sectors with their own pairs of gold hands
 def curved_cell(F, c, r0, r1, a0, a1):
     F.outline(sec(c, r0, r1, a0, a1, 6.), .13)
-F1.poly(sec(SEC_UL, 6.2, 11.9, 24, 50), 'dial', .04); curved_cell(F1, SEC_UL, 8.95, 11.9, 24, 50); curved_cell(F1, SEC_UL, 8.95, 11.9, 50, 79); curved_cell(F1, SEC_UL, 8.95, 11.9, 79, 102)
-curved_cell(F1, SEC_UL, 6.2, 8.95, 46, 79); curved_cell(F1, SEC_UL, 6.2, 8.95, 79, 106)
-for t, r, a in (('SIL', 10.4, 37), ('NIGHT', 10.4, 64.5), ('CHI', 10.4, 90.5), ('PS', 7.55, 62.5), ('GS', 7.55, 92.5)):
+F1.poly(sec(SEC_UL, 6.45, 11.15, 24, 50), 'dial', .04); curved_cell(F1, SEC_UL, 8.95, 11.15, 24, 50); curved_cell(F1, SEC_UL, 8.95, 11.15, 50, 75); curved_cell(F1, SEC_UL, 8.95, 11.15, 75, 99)
+curved_cell(F1, SEC_UL, 6.45, 8.95, 50, 75); curved_cell(F1, SEC_UL, 6.45, 8.95, 75, 100)
+for t, r, a in (('SIL', 10.05, 37), ('NIGHT', 10.05, 62.5), ('CHI', 10.05, 87), ('PS', 7.7, 62.5), ('GS', 7.7, 87.5)):
     F1.curved(t, SEC_UL, r, a, 1.05, flip=False)
 curved_cell(F1, SEC_UR, 6.45, 8.85, -100.2, -75.8); curved_cell(F1, SEC_UR, 6.45, 8.85, -75.8, -50.6)
 # one strip outside N and C, from nothing at the foot of N widening to the A at its top
@@ -212,7 +212,8 @@ Z1, Z2, Z3 = (17.72, 17.92), (17.99, 18.17), (18.23, 18.41)
 # centre: minute hand on the movement arbor (top), the two chronograph hands below it on C's tubes
 for n, zh, z, a, rate, ri, ro in (('hand_chrono', '计时秒针', (18.70, 18.95), 124.6, CHRONO_RATE, 1.05, 2.0), ('hand_split', '追针', (19.15, 19.40), 235.4, SPLIT_RATE, .81, 1.75)):
     h = Hand(n, zh, O, *z, a, 'blue', rate, ri, ro)
-    h.poly([(ri+.4, .24), (37.6, .09), (37.6, -.09), (ri+.4, -.24)])                        # hair-thin counter hand
+    tip = CHRONO_SCALE['radii']['hand']
+    h.poly([(ri+.4, .24), (tip, .09), (tip, -.09), (ri+.4, -.24)])                        # hair-thin counter hand
     h.bar(-11.9, -ri-.4, .36)
     ringc = (-13.45, 0.)
     h.p.ring(h.T(*ringc), 1.25, 1.75, *z, 'blue', .05)
