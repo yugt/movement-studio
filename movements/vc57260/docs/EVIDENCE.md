@@ -10,9 +10,9 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | striking work | 19 | 0 | 59 |
 | chronograph | 96 | 17 | 18 |
 | calendars | 119 | 0 | 49 |
-| case, dials, hands | 83 | 0 | 16 |
+| case, dials, hands | 84 | 0 | 16 |
 | tourbillon | 11 | 0 | 3 |
-| **all 629** | 429 | 17 | 183 |
+| **all 630** | 430 | 17 | 183 |
 
 ## Sources
 
@@ -23,6 +23,7 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 - **S5** press photographs of both dials, set to 10 July 2015
 - **P1** patent EP 3112956 B1, retrograde split-seconds chronograph (figures; whether the watch follows it exactly is not confirmed)
 - **S6** film of the watch by The Watches TV, 2015 (youtube ubHre0yMH_c), for looking only
+- **S7** straight-on views, annotated function diagrams, eight-view case sheet and band macro of the finished watch (timeandwatches.com listing, 2015)
 
 ## Numbers
 
@@ -49,6 +50,7 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
 | seconds at 6 o’clock: 120 divisions, every fifth heavier | seen in photographs | counted on two photographs of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
 | front dial: radii round the 6 o’clock axis, the windows of 4 and 8 o’clock, the upper right sector | estimated | printed marks of a straight photograph of the front in the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html); about ±0.5 mm in place far from the centre; recorded in checks/landmarks.json |
+| case band: angles of the pushers, slides, crown-position window and flush crown | estimated | degrees and tolerances in checks/landmarks.json, compared with the model by checks/landmarks.py; the flush crown to about 4°, the others to about 2°; which control does what is from the annotated diagrams; sizes are not measured |
 
 ## What moves the hands
 

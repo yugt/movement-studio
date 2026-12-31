@@ -29,5 +29,12 @@
   "windows": { "weekday": [[-24.7, -15.3], [6.4, 3.2]], "month": [[24.7, -15.3], [6.4, 3.2]], "year": [[0.1, -27.75], [9.2, 3.1]] },
   "lines": [["six, inner edge of the date numbers", [0, -20.6], 13.13], ["six, seconds outer", [0, -20.6], 11.3], ["six, seconds inner", [0, -20.6], 10.6]],
   "sector": { "axis": [28.3, 14.5], "strokes": [[-25.5, 11.18], [-45.6, 10.99], [-67.6, 10.36], [-90.3, 9.43], [-31.9, 8.75], [-63.3, 8.8], [-87.6, 8.84], [-64.1, 6.5], [-88.0, 6.45]] }
+ },
+ "band": {
+  "source": "https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html (straight-on press views, its annotated function diagrams and eight-view case sheet)",
+  "method": "degrees counter-clockwise from 3 o'clock seen from the front. Pushers and slides: where the outline of the straight-on front and back views stands out of the case circle (the two agree within 2.1 deg). Window: camera pose fitted to the macro of the two alarm slides. Flush crown: no step in either outline; angle from the diagrams, where it is popped out (317), and a camera pose fitted to the three-quarter view (322). All are estimates.",
+  "angles": { "slide_alarm": [24.5, 2], "slide_night": [48.8, 2], "crown_window": [77.9, 3], "pusher_chrono": [90, 1], "pusher_split": [115, 2], "slide_strike": [138.2, 2], "slide_side": [184, 2], "slide_repeater": [295.3, 2], "knob_setting": [320, 4] },
+  "crown_radius_max": 49.6,
+  "crown_gap_min": 0.2
  }
 }

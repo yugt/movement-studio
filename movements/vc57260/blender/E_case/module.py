@@ -63,7 +63,7 @@ band = M.part('case_band', '表壳壳身', 'photo')
 band.lathe(half_prof(-1, -.2), mat='polish', a=180); band.lathe(half_prof(1, 2.8), mat='polish', a=180)
 band.prism(arc(RB, 92, 448)+arc(RI, 448, 92), 0.2, 2.8, (), 'polish', 0)
 
-# ---- slides, pushers, small crown and flush correctors on the band
+# ---- slides, pushers, crown-position window and flush crown on the band; angles measured on photographs (checks/landmarks.json "band")
 def onband(a, pts, dr=0.):
     """pts = [(u along the band, v above it)] -> outline in x, y"""
     return [((RB+dr+v)*math.cos(RAD(a)+u/RB), (RB+dr+v)*math.sin(RAD(a)+u/RB)) for u, v in pts]
@@ -80,22 +80,34 @@ def slide(n, zh, a, L=5.9, h=3.25):
     top = top+[(-u, v) for u, v in top[::-1][1:]]
     p.prism(onband(a, [(-L, -.1), (L, -.1)]+top), -h, h, (), 'polish', .6)
     M.fits(n, 'case_band')
-for n, zh, a in (('slide_repeater', '报时拨柄', 143), ('slide_strike', '鸣时选择拨柄', 127), ('slide_night', '静音拨柄', 47), ('slide_alarm', '闹铃拨柄', 30), ('slide_side', '侧面拨柄', 183)):
+for n, zh, a in (('slide_repeater', '报时拨柄', 295), ('slide_strike', '鸣时选择拨柄', 138), ('slide_night', '静音拨柄', 49), ('slide_alarm', '闹铃拨柄', 24.5), ('slide_side', '侧面拨柄', 183.5)):
     slide(n, zh, a)
-for n, zh, a, L in (('pusher_chrono', '计时按钮', 112.4, 5.2), ('pusher_split', '追针按钮', 63.5, 4.8)):
-    p = M.part(n, zh, 'photo'); recess(p, a, L, 2.7)
-    p.prism(onband(a, dense([(-L, -.1), (L, -.1), (L, .55), (L-.7, 1.17), (-L+.7, 1.17), (-L, .55)], 4)), -2.7, 2.7, (), 'polish', .9)
-    M.fits(n, 'case_band')
+p = M.part('pusher_split', '追针按钮', 'photo'); recess(p, 115, 5.2, 2.7)          # the chronograph's own button is in the winding crown
+p.prism(onband(115, dense([(-5.2, -.1), (5.2, -.1), (5.2, .55), (4.5, 1.17), (-4.5, 1.17), (-5.2, .55)], 4)), -2.7, 2.7, (), 'polish', .9)
+M.fits('pusher_split', 'case_band')
 
-# small knurled crown at 4 o'clock (radial axis)
-KA = 330.
-def rad(r, du=0., dz=0.): c, s = math.cos(RAD(KA)), math.sin(RAD(KA)); return (r*c-du*s, r*s+du*c, dz)
+# window showing the position of the winding stem, between the pendant and the slides: R rewinding, C sky chart and alarm, M time setting
+WA, WU, WZ = 77., 1.75, 1.6
+def atband(u, z, v): x, y = onband(WA, [(u, v)])[0]; return (x, y, z)
+win = M.part('crown_window', '柄位视窗', 'photo')
+win.prism(onband(WA, dense([(-WU, -.1), (WU, -.1), (WU, .04), (-WU, .04)], 6)), -WZ-1.2, WZ+1.2, (), 'dark', .02)
+win.tube([atband(WU*math.cos(RAD(t)), s*WZ+WU*math.sin(RAD(t)), .1) for s, t0 in ((1, 0), (-1, 180)) for t in range(t0, t0+181, 15)], .4, 'polish', True)
+for stroke in ([(-.6, -1.4), (-.6, 1.4)], [(-.6, 1.4), (.15, 1.4), (.55, 1.15), (.65, .75), (.55, .35), (.15, .1), (-.6, .1)], [(-.1, .1), (.7, -1.4)]):     # the R
+    win.tube([atband(u, z, .12) for u, z in stroke], .2, 'gold')
+M.fits('crown_window', 'case_band')
+
+# secret alarm crown, pushed home: flush in a bore of the band, double-fluted; its collar stops against the inner face of the band
+KA, KR, BORE = 320., 4.4, 4.65
+KC = math.sqrt(RI**2-4.85**2)                                                    # collar face: the rim touches the curved inner face
+def rad(r): return (r*math.cos(RAD(KA)), r*math.sin(RAD(KA)), 0.)
+band.bore(KA, BORE)
 kn = M.part('knob_setting', '下部调校钮', 'photo')
-for r0, r1, rr, m in ((49.0, 49.55, 2.9, 'polish'), (49.55, 50.4, 1.6, 'steel'), (50.4, 52.7, 2.55, 'polish'), (52.7, 53.3, 1.7, 'polish')):
-    kn.tube([rad(r0), rad(r1)], rr, m)
-for k in range(18):
-    t = RAD(20*k); kn.tube([rad(50.45, 2.6*math.cos(t), 2.6*math.sin(t)), rad(52.65, 2.6*math.cos(t), 2.6*math.sin(t))], .36, 'polish')
-M.fits('knob_setting', 'case_band'); M.fits('knob_setting', 'case_middle'); M.fits('winding_stem', 'A:stem_coupling')
+def turned(prof, flute):                                                          # (radius, distance from the watch axis)
+    kn.lathe(prof, (0, 0), 'polish', 144, axis='y', flute=flute); kn.revs[-1]['rot'] = [('z', KA-90)]
+turned([(0, 44.9), (1.5, 44.9), (1.5, 45.9), (4.85, 45.9), (4.85, KC), (KR, KC), (KR, 46.75), (KR, 47.75), (3.9, 47.75), (3.9, 48.1), (0, 48.1)], (36, .35, 4.2, 46.7, 47.8))
+turned([(0, 48.1), (KR, 48.1), (KR, 49.15), (4.15, 49.4), (0, 49.4)], (36, .35, 4.2, 48.05, 49.2))
+for r0, r1, rr in ((44.9, 45.9, 1.5), (45.9, KC, 4.85), (KC, 49.4, KR)): kn.tube([rad(r0), rad(r1)], rr, 'polish'); kn.prims[-1]['proxy'] = True
+M.fits('knob_setting', 'case_band'); M.fits('winding_stem', 'A:stem_coupling')
 for i, (a, z) in enumerate(((12, -9), (160, 9), (200, -9), (222, 9), (250, 4), (305, -8), (352, 9))):
     p = M.part(f'corrector_{i+1}', f'调校孔钉{i+1}', 'photo'); r = rband(z)
     p.tube([(*P2(r-.7, a), z), (*P2(r+.1, a), z)], 1.15, 'polish'); p.tube([(*P2(r+.1, a), z), (*P2(r+.14, a), z)], .72, 'dark'); p.tube([(*P2(r+.14, a), z), (*P2(r+.3, a), z)], .45, 'polish')
@@ -165,9 +177,13 @@ rev(cr, [(0, 57.0)]+[(R-.95, y) for y, R in ONION]+[(0, 64.25)], 'steel', 104)
 for k in range(26):                                                              # deep round gadroons
     t = RAD(360*(k+.5)/26); rr = lambda R: min(.78, R*.13)
     cr.revs.append(dict(k='tube', pts=[((R-rr(R))*math.cos(t), y, ZS+(R-rr(R))*math.sin(t)) for y, R in ONION[2:]], r=.74, mat='polish', closed=False))
-rev(cr, [(0, 64.1), (3.55, 64.1), (3.65, 64.35), (3.4, 64.6), (3.3, 65.6), (2.9, 66.15), (2.0, 66.55), (0, 66.75)], 'polish', 72)
-for y0, y1, r in ((57.25, 58.0, 4.0), (58.0, 63.0, 6.6), (63.0, 64.2, 4.2), (64.2, 66.7, 3.4)): yt(cr, y0, y1, r, 'polish')
+for y0, y1, r in ((57.25, 58.0, 4.0), (58.0, 63.0, 6.6), (63.0, 64.2, 4.2)): yt(cr, y0, y1, r, 'polish')
 M.fits('crown', 'winding_stem')
+
+# chronograph start/stop/reset: a button in the middle of the winding crown
+pc = M.part('pusher_chrono', '计时按钮', 'photo')
+rev(pc, [(0, 64.25), (3.7, 64.25), (3.7, 66.35), (3.3, 66.75), (0, 66.75)], 'polish', 72); yt(pc, 64.25, 66.75, 3.7, 'polish')
+M.fits('pusher_chrono', 'crown')
 
 bw = M.part('bow', '表环', 'photo')
 BC, BX, BY, BR_ = 64.5, 16.1, 13.5, 1.7

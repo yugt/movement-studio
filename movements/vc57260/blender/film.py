@@ -25,7 +25,7 @@ def slot(key, i, p=None):
     if i.startswith(('case_middle','post_back')): return f(4.2, 1.1, 130)
     if i.startswith('post_front'): return f(12.0, .8)
     if i.startswith('bracket'): return f(5.8, .9)
-    if i.startswith(('winding_stem','pendant','crown','bow')): return ((0,75,0), 18.0, .9)
+    if i.startswith(('winding_stem','pendant','crown','bow')) or i == 'pusher_chrono': return ((0,75,0), 18.0, .9)
     if i in ('bezel_back','crystal_back'): return b(19.4, .9, -150)
     if 'back' in i or i in ('tourbillon_bezel','sky_disc'): return b(18.7, .9, -120)
     if i in ('bezel_front','crystal_front'): return f(22.4, .9, 150)
