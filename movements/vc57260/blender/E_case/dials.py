@@ -253,9 +253,9 @@ for tag, zh, c, angs in (('ul', '左上扇形', SEC_UL, (71, 90)), ('ur', '右�
 # ============================================================ back dial, plate z -17.2..-17.6, print on -17.6
 STAR = AX['back_star']
 BL, BR = AX['back_left'], AX['back_right']                       # named from the front: BL is seen on the RIGHT of the back view
-GAUGE = (0.0, 0.6)
+GAUGE = tuple(BACK_DIAL['gauge']['pivot'])                       # concentric with the dial: the sun hand turns on it and reads the outer ring
 V_STAR = tuple(BACK_DIAL['star']); V_L, V_R = (-BR[0], BR[1]), (-BL[0], BL[1])           # viewer coords of the back face
-V_TB = (0., TB[1]); FAN_L, FAN_R = (-11.0, -10.5), (11.0, -10.5)
+FANS = BACK_DIAL['fans']; V_TB = (0., TB[1]); FAN_L, FAN_R = (-FANS['pivot'][0], FANS['pivot'][1]), tuple(FANS['pivot'])
 bd = M.part('dial_back', '背面表盘', 'photo')
 bd.prism(full(42.6), -17.6, -17.2, [circ(*TB, 12.6, 120)]+[circ(*q, STUB, 40) for q in (STAR, BL, BR, GAUGE)], 'dial', .08)
 F2 = Face(bd, -17.6, -1)
@@ -322,6 +322,7 @@ F2.poly(circ(*V_STAR, 11.25, 144), 'dial', .26, [hole1, hole2], h0=.16)
 F2.ring(V_STAR, 11.17, .12, 'dial', .26)
 F2.outline(hole1, .13, 'silver', .3, .16); F2.outline(hole2, .13, 'silver', .3, .16)
 for t, a, r in (('N', 0, 6.95), ('E', 270, 9.7), ('W', 90, 9.7)): F2.text(t, Q(V_STAR, r, a), 1.5, h=.33, h0=.26)
+F2.text('S', Q(V_STAR, 13.8, 180), 1.3)                           # below the mask, between the hours 23 and 1, without a pointer
 for a, r in ((0, 5.45), (270, 8.3), (90, 8.3)):
     F2.outline([Q(Q(V_STAR, r, a), .7, a+180), Q(Q(V_STAR, r, a), .65, a+60), Q(Q(V_STAR, r, a), .65, a-60)], .17, h=.31, h0=.26)
 # ---- side dials
@@ -339,28 +340,31 @@ F2.ring(V_R, 7.1, .12)
 for i, t in enumerate(['JAN', 'MAR', 'MAY', 'JUL', 'SEP', 'NOV']*2):
     a = 30*i; F2.curved(t, V_R, 5.65, a, 1.05, flip=90 < a < 270, wide=.62); F2.disc(Q(V_R, 5.65, a+15), .18, n=10)
 F2.ring(V_R, 4.31, .14)
-# ---- 15-0-15 equation gauge under the sky disc
-V_G = (0., GAUGE[1])
-F2.arc(V_G, 5.3, 132, 228, .14)
-for i in range(31):
-    a = 132+3.2*i; F2.tick(V_G, 5.3 if i % 5 == 0 else 5.6, 6.75, a, .18 if i % 5 == 0 else .1)
-F2.text('-0+', (0, V_G[1]-4.35), 1.1, font='B')
-F2.text('15', Q(V_G, 7.9, 128), 1.3, 45); F2.text('15', Q(V_G, 7.9, 232), 1.3, -45)
-# ---- the two fans beside the tourbillon (sunrise / day length, sunset / night length)
-for sx, c in ((-1, FAN_L), (1, FAN_R)):
-    K = .92
-    m = (lambda a: a) if sx > 0 else (lambda a: 360-a)          # a given for the right-hand fan (clockwise 88..160)
-    edge = [c]+[Q(c, 16.3*K, m(88+72*i/24)) for i in range(25)]
-    F2.outline(edge, .15)
-    for r in (13.4, 8.0): F2.arc(c, r*K, *sorted((m(92), m(156))), .11)
-    for i in range(43): F2.tick(c, 13.4*K, (14.5 if i % 6 == 0 else 14.0)*K, m(93+1.5*i), .16 if i % 6 == 0 else .09)
-    for i in range(31): F2.tick(c, 8.0*K, (7.1 if i % 6 == 0 else 7.45)*K, m(93+2.1*i), .14 if i % 6 == 0 else .09)
-    for i in range(7):
-        a = 95+9.6*i; F2.curved(str(9+i), c, 15.25*K, m(a), 1.15, flip=True)
-    for i, t in enumerate(['4', '5', '6', '7'] if sx < 0 else ['16', '17', '18', '19']):
-        F2.curved(t, c, 9.35*K, m(97+15*i), 1.3, flip=True)
-    F2.curved('DAY LENGTH' if sx < 0 else 'NIGHT LENGTH', c, 11.55*K, m(122), 1.05, font='B', flip=True)
-    F2.curved('SUNRISE' if sx < 0 else 'SUNSET', c, 6.0*K, m(124), .95, font='B', flip=True)
+# ---- equation of time under the sky disc: minutes -15..+16 (params.json, back_dial.gauge: the page reads the same), no arc under the ticks
+# the radii are .825 of the measured ones: the model's tourbillon opening reaches 1.6 mm higher than in the photograph
+V_G = (0., GAUGE[1]); EQ = BACK_DIAL['gauge']; G0, G1, G5 = EQ['marks']
+for m in range(EQ['minutes'][0], EQ['minutes'][1]+1):
+    F2.tick(V_G, G0, G5 if m % 5 == 0 else G1, 180+EQ['deg_per_minute']*m, .16 if m % 5 == 0 else .11)
+F2.text('-0+', (0, V_G[1]-3.6), 1., font='B')
+F2.text('15', Q(V_G, 6.9, 135), 1.2, 45); F2.text('15', Q(V_G, 6.9, 225), 1.2, -45)
+# ---- the two fans beside the tourbillon (sunrise / day length, sunset / night length); scales: params.json, back_dial.fans, which the page reads too
+def spread(t, c, r, a, cap, span):                              # a word filling the measured angle
+    w = sum(.42 if ch == ' ' else GL['B'][ch]['a'] for ch in t)*cap
+    F2.curved(t, c, r, a, cap, font='B', flip=True, wide=math.radians(span)*r/w)
+NUDGE = {('l', 4): 3., ('r', 16): 4.5, ('r', 19): 4.5}          # end figures printed off their marks, clear of the border
+for sx, k, c in ((-1, 'l', FAN_L), (1, 'r', FAN_R)):
+    m = (lambda a: a) if sx > 0 else (lambda a: 360-a)          # a given for the right-hand fan (clockwise from 12)
+    A0, A1 = FANS['from'], FANS['to']
+    def side(r, a, sg): return a+sg*math.degrees(math.asin(.6/r))        # straight borders .6 outside the end marks, short of the pivot
+    F2.outline([Q(c, r, m(side(r, A0, -1)+(side(r, A1, 1)-side(r, A0, -1))*i/n)) for r, n, I in ((17.0, 32, range(33)), (4.45, 16, range(16, -1, -1))) for i in I], .14)
+    for ring, r0, major, r1, num, cap in (('outer', 13.48, 12.6, 14.57, 15.67, 1.55), ('inner', 7.42, 6.55, 8.38, 9.56, 1.6)):
+        S = FANS[ring]; n = S['divisions']; at = lambda i: A0+(A1-A0)*i/n
+        for i in range(n+1):
+            big = (i-S['tick'][k]) % FANS['per_hour'] == 0; F2.tick(c, major if big else r0, r1, m(at(i)), .16 if big else .12)
+        for i in range(S['tick'][k], n+1, FANS['per_hour']):
+            h = S['hour'][k]+(i-S['tick'][k])//FANS['per_hour']; F2.curved(str(h), c, num, m(at(i)+NUDGE.get((k, h), 0.)), cap, flip=True)
+    spread('DAY LENGTH' if sx < 0 else 'NIGHT LENGTH', c, 11.6, m(126), 1.05, 42 if sx < 0 else 49)
+    spread('SUNRISE' if sx < 0 else 'SUNSET', c, 5.5, m(122 if sx < 0 else 128), 1.05, 50 if sx < 0 else 47)
 # ---- small apertures (centres: params.json, back_dial; the page writes into them)
 WIN = BACK_DIAL['windows']; DN, LY, GRE, DAY = (tuple(WIN[k]) for k in ('daynight', 'leap', 'gre', 'day'))
 F2.disc(DN, 1.55, 'gold', .12, n=40); F2.ring(DN, 1.85, .45, 'silver', .24)
@@ -408,7 +412,7 @@ def pair(n, zh, q, angs, lens):
 pair('hand_back_right', '背左盘', BR, (41, 119), (10.2, 7.9))            # seen on the left; lengths as in the photograph
 pair('hand_back_left', '背右盘', BL, (194, 271), (10.2, 5.6))            # seen on the right
 h = Hand('hand_back_day', '背左盘星期针', BR, -17.92, -17.74, 271, 'gold', sg=-1); h.sym(leaf(5.9, .6))      # lowest of three
-h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(6.3, .4))
+h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(5.2, .4))
 h = Hand('hand_back_sun', '太阳针', GAUGE, -18.73, -18.59, 110, 'gold', sg=-1, ro=1.15, src='photo')
 h.sym([(.8, .26), (14, .3), (30, .16), (37.4, .04)])
 h.bar(-10.2, -.8, .34)
@@ -416,10 +420,10 @@ sun = (-11.7, 0.)
 h.p.ring(h.T(*sun), 1.0, 1.55, -18.73, -18.59, 'gold', .04)
 for k in range(12):
     t = RAD(30*k); h.poly([(sun[0]+r*math.cos(t+d), r*math.sin(t+d)) for r, d in ((1.45, -.2), (2.15, 0), (1.45, .2))])
-for tag, zh, sx, c, angs in (('l', '日出扇形', -1, FAN_L, (209, 263)), ('r', '日落扇形', 1, FAN_R, (151, 97))):
+for tag, zh, sx, c, angs in (('l', '日出扇形', -1, FAN_L, (206, 256)), ('r', '日落扇形', 1, FAN_R, (101, 155))):
     q = (-c[0], c[1])
-    stub(f'stub_back_fan_{tag}', zh+'针轴', q, -18.45, -17.2, s=-1, r=.95); M.fits(f'stub_back_fan_{tag}', 'dial_back')
-    for i, (a, L, z) in enumerate(zip(angs, (11.8, 7.8), ((-18.12, -17.95), (-18.36, -18.18)))):
+    stub(f'stub_back_fan_{tag}', zh+'针轴', q, -18.39, -17.2, s=-1, r=.95, cap=.12); M.fits(f'stub_back_fan_{tag}', 'dial_back')      # the cap stays under the sun hand
+    for i, (a, L, z) in enumerate(zip(angs, (14.2, 7.8), ((-18.12, -17.95), (-18.36, -18.18)))):
         h = Hand(f'hand_back_fan_{tag}{i+1}', f'{zh}指针{i+1}', q, *z, a, 'gold', sg=-1); h.sym(leaf(L, .5))
 
 M.fits('tourbillon_bezel', 'dial_back')

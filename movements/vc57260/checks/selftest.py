@@ -21,6 +21,8 @@ try:
     run('minute hand 5 % slow', site('minute', 'hand_minute: day / 10,', 'hand_minute: day / 10.5,'), 1, 'hand_minute')
     run('flyback hand with a shorter sweep', site('chrono', 'CHRONO.zero - CHRONO.sweep * s / 60', 'CHRONO.zero - 130 * s / 60'), 1, 'hand_chrono')
     run('flyback hand a degree off its scale', site('offset', 'hand_split: 360 - CHRONO.zero', 'hand_split: 361 - CHRONO.zero'), 1, 'scale: hand_split')
+    run('second time zone minute hand on local time', site('zone', 'hand_back_right_long: zone / 10', 'hand_back_right_long: day / 10'), 1, 'hand_back_right_long in Asia/Kolkata')
+    run('sunset hand an hour off its fan', site('fan', "fan('r', 'inner', o.set)", "fan('r', 'inner', o.set + 1)"), 1, 'scale: hand_back_fan_r2')
     run('date hand one day off', site('date', '173 * (d.getDate() - 1) / 30', '173 * d.getDate() / 30'), 1, 'date off scale')
     run('week number one too high', site('week', '/ 6048e5) + 1 }', '/ 6048e5) + 2 }'), 1, 'week 53')
     run('weekday hand missing', site('drop', drop='hand_back_day'), 1, 'hand_back_day')
