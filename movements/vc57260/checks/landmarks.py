@@ -1,4 +1,4 @@
-"""The dials against measurements from photographs (landmarks.json), seen straight on: ring centres and radii, window centres and the pivots of both faces.
+"""The dials and the case band against measurements from photographs (landmarks.json), seen straight on: ring centres and radii, window centres and the pivots of both faces.
 python -B checks/landmarks.py [--selftest]      prints every residual, fails above the stated tolerance"""
 import json, math, sys
 from pathlib import Path
@@ -56,6 +56,22 @@ def residuals(M, want):
     for n, f, q in zip(names, fit, Q): out.append(('front', 'pivot '+n, (f.real, f.imag), tuple(q), abs(f-complex(*q)), front['tolerance_mm']))
     return out
 
+def band(M, want):
+    """the controls on the case band: their angles, and the flush crown in its bore -> [(landmark, measured, modelled, ok)]"""
+    out = []; w = want['band']
+    for name, (a, tol) in w['angles'].items():
+        p = M.parts.get(name)
+        if not p: out.append((name, a, None, False)); continue
+        pts = [v[:2] for q in p.prims for v in q.get('ext') or q.get('pts')]
+        got = math.degrees(math.atan2(*np.mean(pts, 0)[::-1])) % 360; out.append((name, a, got, abs((got-a+180) % 360-180) <= tol))
+    crown, case = M.parts['knob_setting'], M.parts['case_band']
+    far = max(v for q in crown.revs for _, v in q['prof']); out.append(('crown flush, outer radius', w['crown_radius_max'], far, far <= w['crown_radius_max']))
+    holes = {(d, r) for q in case.prims for d, z, r, *_ in q.get('bore', ())}                  # every solid of the band must be cut, or the crown is buried in it
+    head = max(r for q in crown.revs for r, v in q['prof'] if v > 46.83)
+    gap = min(r for _, r in holes)-head if holes and all(q.get('bore') for q in case.prims) else -head
+    out.append(('crown gap in the band', w['crown_gap_min'], gap, gap >= w['crown_gap_min']-1e-9))
+    return out
+
 def load():
     return CK.load('E_case'), json.loads((here/'landmarks.json').read_text())
 
@@ -73,6 +89,15 @@ def selftest():
     ok &= any('zodiac' in n for n in over()); print('one calendar ring 1.5 % large:', over())
     M, want = load(); a = M.parts['stub_hour'].axis; M.parts['stub_hour'].axis = (a[0]+1., a[1])
     ok &= 'pivot stub_hour' in over(); print('one front pivot 1 mm sideways:', over())
+    def off(M, want): return [r[0] for r in band(M, want) if not r[3]]
+    M, want = load(); ok &= not off(M, want)
+    for q in M.parts['slide_repeater'].prims: q['ext'] = [(x*math.cos(.1)-y*math.sin(.1), x*math.sin(.1)+y*math.cos(.1)) for x, y in q['ext']]
+    ok &= off(M, want) == ['slide_repeater']; print('one slide 5.7 deg round:', off(M, want))
+    M, want = load()
+    for q in M.parts['case_band'].prims: q.pop('bore')
+    ok &= off(M, want) == ['crown gap in the band']; print('band without the bore:', off(M, want))
+    M, want = load(); q = M.parts['knob_setting'].revs[-1]; q['prof'] = [(r, v+1.5 if v > 49 else v) for r, v in q['prof']]
+    ok &= off(M, want) == ['crown flush, outer radius']; print('crown 1.5 mm proud:', off(M, want))
     print('SELFTEST', 'PASS' if ok else 'FAIL'); return ok
 
 if __name__ == '__main__':
@@ -81,6 +106,8 @@ if __name__ == '__main__':
     for face, name, m, got, d, tol in R: print(f'{face:5s} {name:34s} measured {show(m):16s} model {show(got):16s} residual {d:.2f} mm{"  OVER "+str(tol) if d > tol else ""}')
     other = want['back']['second_estimate']['pivots']
     print('not judged, second estimate of the rear pivots:', ', '.join(f"{n} {math.dist(q, (-M.parts[n].axis[0], M.parts[n].axis[1])):.2f} mm" for n, q in other.items()))
-    bad = [r for r in R if r[4] > r[5]]
+    B = band(M, want)
+    for name, m, got, ok in B: print(f'band  {name:34s} measured {m:<16g} model {"missing" if got is None else f"{got:<16.2f}"}{"" if ok else "  OVER"}')
+    bad = [r for r in R if r[4] > r[5]]+[r for r in B if not r[3]]
     worst = {f: max(r[4] for r in R if r[0] == f) for f in ('back', 'front')}
-    print('RESULT', f'FAIL ({len(bad)})' if bad else f"PASS: {len(R)} residuals, largest {worst['back']:.2f} mm on the back, {worst['front']:.2f} mm on the front"); sys.exit(bool(bad))
+    print('RESULT', f'FAIL ({len(bad)})' if bad else f"PASS: {len(R)} residuals and {len(B)} band checks, largest {worst['back']:.2f} mm on the back, {worst['front']:.2f} mm on the front"); sys.exit(bool(bad))

@@ -51,6 +51,10 @@ class Part:
         if axis == 'z': s.prims.append(q)
         else: q.update(axis=axis, at_xz=tuple(xy)); s.revs.append(q)
         return s
+    def bore(s, deg, r, z=0., r0=44., r1=52.):
+        """a round hole of radius r, radial at angle deg and height z, through every solid the part has so far"""
+        for q in s.prims+s.revs: q['bore'] = q.get('bore', [])+[(deg, z, r, r0, r1)]
+        return s
     def text(s, txt, xy, size, z0, z1, deg=0., mat='ink', font='sans', mirror=False): s.prims.append(dict(k='text', s=txt, xy=tuple(xy), size=size, z0=z0, z1=z1, deg=deg, mat=mat, font=font, mirror=mirror)); return s
 class Module:
     def __init__(s, key): s.key, s.parts, s.meshes, s.touch, s.ground = key, {}, [], set(), []

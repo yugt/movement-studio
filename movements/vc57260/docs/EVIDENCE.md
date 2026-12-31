@@ -10,9 +10,9 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | striking work | 19 | 0 | 59 |
 | chronograph | 96 | 17 | 18 |
 | calendars | 119 | 0 | 49 |
-| case, dials, hands | 83 | 0 | 16 |
+| case, dials, hands | 84 | 0 | 16 |
 | tourbillon | 11 | 0 | 3 |
-| **all 629** | 429 | 17 | 183 |
+| **all 630** | 430 | 17 | 183 |
 
 ## Sources
 
@@ -23,6 +23,7 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 - **S5** press photographs of both dials, set to 10 July 2015
 - **P1** patent EP 3112956 B1, retrograde split-seconds chronograph (figures; whether the watch follows it exactly is not confirmed)
 - **S6** film of the watch by The Watches TV, 2015 (youtube ubHre0yMH_c), for looking only
+- **S7** straight-on views, annotated function diagrams, eight-view case sheet and band macro of the finished watch (timeandwatches.com listing, 2015)
 
 ## Numbers
 
@@ -45,6 +46,7 @@ Made by `tools/evidence.py`. One line for every part: [evidence.csv](evidence.cs
 | chronograph scales: 300 divisions in 60 s (fifths of a second) | seen in photographs | the [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) they were taken from calls it a retrograde fifths of a second chronograph |
 | chronograph scales: sweep 138.5°, 0 at 159° (right) and 201° (left) | estimated | ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here |
 | week ring of the back dial: 52 divisions, every fourth heavier | seen in photographs | [listing](https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html) |
+| case band: angles of the pushers, slides, crown-position window and flush crown | estimated | degrees and tolerances in checks/landmarks.json, compared with the model by checks/landmarks.py; the flush crown to about 4°, the others to about 2°; which control does what is from the annotated diagrams; sizes are not measured |
 
 ## What moves the hands
 

@@ -194,7 +194,8 @@ function lotOf(id, material, body) {
   const side = body.low + body.high > 0 ? "_front" : "_back";
   if (id === "static_D") return id + side;
   const inner = Math.min(Math.abs(body.low), Math.abs(body.high));
-  const onDial = printed.has(material) || (inner >= 17 && body.radius < 43);
+  // nothing of a dial reaches the case band (the gold letter in its window does)
+  const onDial = body.radius < 43 && (printed.has(material) || inner >= 17);
   return onDial ? id + side : id;
 }
 

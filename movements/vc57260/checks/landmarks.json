@@ -19,5 +19,12 @@
   "method": "pivot centres read in pixels (x right, y down) from the straight front view, 1200 px wide, in that listing. Rotation and scale are fitted to the pivots themselves, so only their arrangement is tested, not their size.",
   "tolerance_mm": 0.35,
   "pixels": { "centre_cap": [601.0, 768.6], "stub_hour": [598.4, 581.0], "stub_left": [430.6, 772.6], "stub_right": [772.3, 768.5], "stub_six": [603.0, 949.4] }
+ },
+ "band": {
+  "source": "https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html (straight-on press views, its annotated function diagrams and eight-view case sheet)",
+  "method": "degrees counter-clockwise from 3 o'clock seen from the front. Pushers and slides: where the outline of the straight-on front and back views stands out of the case circle (the two agree within 2.1 deg). Window: camera pose fitted to the macro of the two alarm slides. Flush crown: no step in either outline; angle from the diagrams, where it is popped out (317), and a camera pose fitted to the three-quarter view (322). All are estimates.",
+  "angles": { "slide_alarm": [24.5, 2], "slide_night": [48.8, 2], "crown_window": [77.9, 3], "pusher_chrono": [90, 1], "pusher_split": [115, 2], "slide_strike": [138.2, 2], "slide_side": [184, 2], "slide_repeater": [295.3, 2], "knob_setting": [320, 4] },
+  "crown_radius_max": 49.6,
+  "crown_gap_min": 0.2
  }
 }
