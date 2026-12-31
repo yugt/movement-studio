@@ -41,7 +41,7 @@ fourth = arbor('fourth_wheel', '秒轮', 'photo', P4, r4, -12.3)
 wheel(fourth, 36, m3, -8.2, -7.4, 6); wheel(fourth, 10, m2, -6.6, -5.4)
 M.mesh('third_wheel', 'fourth_wheel', 0, 1)
 drive = arbor('drive_wheel', '陀飞轮驱动轮', 'photo', D, rd, -13.0)
-wheel(drive, 12, m3, -8.4, -7.2); wheel(drive, DRIVE_TEETH, DRIVE_M, *DRIVE_Z)
+wheel(drive, 12, m3, -8.4, -7.2); wheel(drive, DRIVE_TEETH, DRIVE_M, *DRIVE_Z, phase=.75)      # clocked to the cage gear along the turned line of centres
 M.mesh('fourth_wheel', 'drive_wheel', 0, 0)
 extra = arbor('train_wheel_outer', '外侧传动轮', 'photo', PE, re_, -12.3)
 wheel(extra, 15, m3, -8.4, -7.2); wheel(extra, 40, .25, -11.3, -10.55, 5)

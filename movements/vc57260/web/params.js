@@ -4,6 +4,7 @@ export const BACK = new Set(["hand_back_star","hand_back_gauge","hand_back_sun",
 export const SHAFT = {"drive_hour":"hand_hour","stub_hour":"hand_hour","centre_arbor":"hand_minute","centre_cap":"hand_minute","drive_six":"hand_seconds","stub_six":"hand_seconds","chrono_tube":"hand_chrono","split_tube":"hand_split","drive_left":"hand_left_long","stub_left":"hand_left_long","drive_right":"hand_right_long","stub_right":"hand_right_long","drive_back_star":"hand_back_star","stub_back_star":"hand_back_star","drive_back_right":"hand_back_right_long","stub_back_right":"hand_back_right_long","drive_back_left":"hand_back_left_long","stub_back_left":"hand_back_left_long"};
 export const BACK_WINDOWS = {"daynight":[-21.1,21.5],"leap":[20.5,21.45],"gre":[-22.5,14.5],"day":[22.55,14.65]};
 export const FRONT_WINDOWS = {"hebrew":{"at":[24.7,-15.3],"size":[6.4,3.2],"inset":0.15},"year":{"at":[0,-27.75],"size":[2.3,3.1],"inset":0.2}};
+export const TOURBILLON = [0,-19.8];
 export const GAUGE = {"minutes":[-15,16],"deg_per_minute":3.04};
 export const FANS = {"from":94.3,"to":159.5,"per_hour":6,"outer":{"divisions":40,"tick":{"l":1,"r":3},"hour":{"l":9,"r":9}},"inner":{"divisions":22,"tick":{"l":0,"r":0},"hour":{"l":4,"r":16}}};
 export const CHRONO = {"zero":159,"sweep":138.5};

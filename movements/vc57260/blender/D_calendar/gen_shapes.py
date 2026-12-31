@@ -3,7 +3,8 @@ import json, math, os
 from shapely.geometry import Point, Polygon, LineString, box
 from shapely.ops import unary_union
 from layout import *
-TB = (0, -18.6); D_FEET = [pol((0, 0), 34.6, a) for a in (75, 10, -50, -125, 155)]
+from contract import TB
+D_FEET = [pol((0, 0), 34.6, a) for a in (75, 10, -50, -125, 155)]
 disc = lambda q, r: Point(q).buffer(r, 24)
 def smooth(pts, n=6):
     P = pts; N = len(P); out = []

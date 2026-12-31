@@ -10,6 +10,7 @@ export const BACK = new Set({short([k for k, v in H.items() if v['back']]+['sky_
 export const SHAFT = {short({s: k for k, v in H.items() for s in v['shaft']})};
 export const BACK_WINDOWS = {short(P['back_dial']['windows'])};
 export const FRONT_WINDOWS = {short(P['front_dial']['windows'])};
+export const TOURBILLON = {short(P['back_dial']['tourbillon'])};
 export const GAUGE = {short({k: P['back_dial']['gauge'][k] for k in ('minutes', 'deg_per_minute')})};
 export const FANS = {short({k: v for k, v in P['back_dial']['fans'].items() if k != 'pivot'})};
 export const CHRONO = {short({k: P['chrono_scale'][k] for k in ('zero', 'sweep')})};

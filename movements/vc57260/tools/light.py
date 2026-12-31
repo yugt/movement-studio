@@ -4,6 +4,7 @@ import bpy, sys, os, json, math, struct
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SRC = ROOT+'/blender'; OUT = ROOT+'/build/light'; sys.path.insert(0, SRC)
 import film_story as F, look, spring
+from contract import TB
 from mathutils import Matrix, Vector
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; ctx = F.setup(sc); O = ctx['O']; FR = 466
 F.apply(ctx, FR); s = F.shot_at(ctx, FR); t = (FR-s['f0'])/30; root, loc, q = F.view(s, t); keys = [k for k in O if k in s['_on']]
@@ -58,7 +59,7 @@ for o in sc.objects:
 W = sc.world.node_tree; lp = [n for n in W.nodes if n.type == 'LIGHT_PATH'][0]; mix = [n for n in W.nodes if n.type == 'MIX_SHADER'][0]
 for l in list(mix.inputs[0].links): W.links.remove(l)
 mix.inputs[0].default_value = 0.
-cd = bpy.data.cameras.new('pano'); pc = bpy.data.objects.new('pano', cd); sc.collection.objects.link(pc); cd.type = 'PANO'; cd.panorama_type = 'EQUIRECTANGULAR'; pc.location = root @ Vector((0, -18.6, -7.95)); pc.rotation_euler = (math.pi/2, 0, 0); cd.clip_start = .1; cd.clip_end = 4000; sc.camera = pc
+cd = bpy.data.cameras.new('pano'); pc = bpy.data.objects.new('pano', cd); sc.collection.objects.link(pc); cd.type = 'PANO'; cd.panorama_type = 'EQUIRECTANGULAR'; pc.location = root @ Vector((*TB, -7.95)); pc.rotation_euler = (math.pi/2, 0, 0); cd.clip_start = .1; cd.clip_end = 4000; sc.camera = pc
 r = sc.render; r.resolution_x, r.resolution_y = 2048, 1024; r.use_motion_blur = False; sc.cycles.samples = 32; sc.cycles.use_denoising = False; sc.cycles.pixel_filter_type = 'BOX'; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; r.filepath = OUT+'/env.exr'; bpy.ops.render.render(write_still=True)
 im = bpy.data.images.load(OUT+'/env.exr'); a = np.array(im.pixels[:], 'f4').reshape(1024, 2048, 4)[::-1, :, :3]; print('ENV max', a.max(), 'mean', a.mean((0, 1)))
 def rgbe(a, fp):

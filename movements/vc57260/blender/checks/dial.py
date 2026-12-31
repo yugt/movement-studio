@@ -126,6 +126,12 @@ def rear_scales(M):
             if [v for v, _ in have] != [h for h, _ in want] or any(abs(x-y) > 5 for (_, x), (_, y) in zip(have, want)): found.append(F(f'dial E:dial_back: {k} fan, {ring} figures {[v for v, _ in have]} are not at their marks'))
     return found
 
+def opening(M, gap=.05):
+    """nothing is printed on the back dial inside the tourbillon opening (params.json, back_dial) or within gap of its polished edge"""
+    c, r = C.TB, C.BACK_DIAL['opening']; q = M.parts['dial_back']
+    near = min((math.dist(v, c) for p in q.prims+q.revs if p['k'] == 'prism' and p['mat'] != 'dial' for v in p['ext']), default=1e9)
+    return [F(f'dial E:dial_back: print comes {near-r:.3f} mm to the tourbillon opening')] if near < r+gap else []
+
 def back_hands(M, gap=.05):
     """no back hand may come within gap of a stub, of another hand or of the glass, anywhere it can travel; hands on one axis are stacked and only have to miss each other in height"""
     import check as CK
@@ -153,7 +159,7 @@ def back_hands(M, gap=.05):
     return found
 
 def audit():
-    M = load('E_case'); return check(M)+scales(M)+six(M)+rear_scales(M)+back_hands(M)
+    M = load('E_case'); return check(M)+scales(M)+six(M)+rear_scales(M)+opening(M)+back_hands(M)
 
 def selftest():
     for wrong in (False, True):
@@ -185,6 +191,9 @@ def selftest():
     for centre, r1, needle in (((0, C.BACK_DIAL['gauge']['pivot'][1]), C.BACK_DIAL['gauge']['marks'][1], 'equation'), ((C.BACK_DIAL['fans']['pivot'][0], C.BACK_DIAL['fans']['pivot'][1]), 8.38, 'r fan, inner')):      # one mark missing
         E = load('E_case'); prims = E.parts['dial_back'].prims; del prims[next(k for k, q in enumerate(prims) if marks([q], centre, r1, True))]
         assert any(needle in x[1] for x in rear_scales(E)), needle
+    assert not opening(load('E_case')), opening(load('E_case'))
+    E = load('E_case'); q = next(q for q in E.parts['dial_back'].prims if q['k'] == 'prism' and q['mat'] == 'ink'); q['ext'] = [(C.TB[0]+x*.01, C.TB[1]+C.BACK_DIAL['opening']+y*.01) for x, y in q['ext']]
+    assert any('tourbillon opening' in x[1] for x in opening(E)), opening(E)
     E = load('E_case'); cap = E.parts['stub_back_fan_r'].prims[-1]; cap['z0'] -= .1          # the cap as it was, into the sun hand
     assert any('hand_back_sun can touch stub_back_fan_r' in x[1] for x in back_hands(E)), back_hands(E)
 

@@ -255,9 +255,9 @@ STAR = AX['back_star']
 BL, BR = AX['back_left'], AX['back_right']                       # named from the front: BL is seen on the RIGHT of the back view
 GAUGE = tuple(BACK_DIAL['gauge']['pivot'])                       # concentric with the dial: the sun hand turns on it and reads the outer ring
 V_STAR = tuple(BACK_DIAL['star']); V_L, V_R = (-BR[0], BR[1]), (-BL[0], BL[1])           # viewer coords of the back face
-FANS = BACK_DIAL['fans']; V_TB = (0., TB[1]); FAN_L, FAN_R = (-FANS['pivot'][0], FANS['pivot'][1]), tuple(FANS['pivot'])
+FANS = BACK_DIAL['fans']; OPEN_R = BACK_DIAL['opening']; FAN_L, FAN_R = (-FANS['pivot'][0], FANS['pivot'][1]), tuple(FANS['pivot'])
 bd = M.part('dial_back', '背面表盘', 'photo')
-bd.prism(full(42.6), -17.6, -17.2, [circ(*TB, 12.6, 120)]+[circ(*q, STUB, 40) for q in (STAR, BL, BR, GAUGE)], 'dial', .08)
+bd.prism(full(42.6), -17.6, -17.2, [circ(*TB, OPEN_R-.06, 120)]+[circ(*q, STUB, 40) for q in (STAR, BL, BR, GAUGE)], 'dial', .08)
 F2 = Face(bd, -17.6, -1)
 # ---- outer calendar: day ticks, months with dates, zodiac, seasons (radii estimated from a press photograph: checks/landmarks.json)
 RO, RD, RM, RZ, RS = 39.45, 38.7, 36.6, 34.5, 32.5             # rim; inner ends of the day ticks, the months, the zodiac; the season ring
@@ -341,12 +341,11 @@ for i, t in enumerate(['JAN', 'MAR', 'MAY', 'JUL', 'SEP', 'NOV']*2):
     a = 30*i; F2.curved(t, V_R, 5.65, a, 1.05, flip=90 < a < 270, wide=.62); F2.disc(Q(V_R, 5.65, a+15), .18, n=10)
 F2.ring(V_R, 4.31, .14)
 # ---- equation of time under the sky disc: minutes -15..+16 (params.json, back_dial.gauge: the page reads the same), no arc under the ticks
-# the radii are .825 of the measured ones: the model's tourbillon opening reaches 1.6 mm higher than in the photograph
 V_G = (0., GAUGE[1]); EQ = BACK_DIAL['gauge']; G0, G1, G5 = EQ['marks']
 for m in range(EQ['minutes'][0], EQ['minutes'][1]+1):
     F2.tick(V_G, G0, G5 if m % 5 == 0 else G1, 180+EQ['deg_per_minute']*m, .16 if m % 5 == 0 else .11)
-F2.text('-0+', (0, V_G[1]-3.6), 1., font='B')
-F2.text('15', Q(V_G, 6.9, 135), 1.2, 45); F2.text('15', Q(V_G, 6.9, 225), 1.2, -45)
+F2.text('-0+', (0, V_G[1]-4.4), 1.2, font='B')
+F2.text('15', Q(V_G, 8.3, 135), 1.4, 45); F2.text('15', Q(V_G, 8.3, 225), 1.4, -45)
 # ---- the two fans beside the tourbillon (sunrise / day length, sunset / night length); scales: params.json, back_dial.fans, which the page reads too
 def spread(t, c, r, a, cap, span):                              # a word filling the measured angle
     w = sum(.42 if ch == ' ' else GL['B'][ch]['a'] for ch in t)*cap
@@ -376,7 +375,7 @@ F2.text('2', DAY, 1.6, font='B', h=.14)
 
 # polished 45 degree chamfer of the tourbillon opening, flush with the dial
 tr = M.part('tourbillon_bezel', '陀飞轮窗圈', 'photo')
-tr.lathe([(12.0, -17.2), (12.6, -17.2), (12.66, -17.62), (12.52, -17.66)], xy=TB, mat='polish', a=144)
+tr.lathe([(11.95, -17.2), (OPEN_R-.06, -17.2), (OPEN_R, -17.62), (OPEN_R-.14, -17.66)], xy=TB, mat='polish', a=144)
 
 # sky disc: navy, constellation lines and stars, the month scale round its rim
 sky = M.part('sky_disc', '星空盘', 'photo', axis=STAR)
@@ -412,7 +411,7 @@ def pair(n, zh, q, angs, lens):
 pair('hand_back_right', '背左盘', BR, (41, 119), (10.2, 7.9))            # seen on the left; lengths as in the photograph
 pair('hand_back_left', '背右盘', BL, (194, 271), (10.2, 5.6))            # seen on the right
 h = Hand('hand_back_day', '背左盘星期针', BR, -17.92, -17.74, 271, 'gold', sg=-1); h.sym(leaf(5.9, .6))      # lowest of three
-h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(5.2, .4))
+h = Hand('hand_back_gauge', '时差指针', GAUGE, -18.56, -18.38, 163, 'gold', sg=-1, ro=1.0); h.sym(leaf(6.3, .4))
 h = Hand('hand_back_sun', '太阳针', GAUGE, -18.73, -18.59, 110, 'gold', sg=-1, ro=1.15, src='photo')
 h.sym([(.8, .26), (14, .3), (30, .16), (37.4, .04)])
 h.bar(-10.2, -.8, .34)

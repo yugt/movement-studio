@@ -45,6 +45,7 @@ and the camera solve are consistent, not that the renders match the metal.
 
 - The tourbillon **cage axis** against the opening: one view puts the jewel 0.5 mm above the opening's centre,
   the oblique `tw_005` is consistent with concentric at a plausible jewel height. Listed, not judged.
+  The model makes the two concentric: a design choice consistent with these views, not a measurement.
 - The band and season ring radii are listed without a model value (compare by hand with `BAND` and `RS` in
   `blender/E_case/dials.py`).
 - Hand lengths, the crown window, the setting knob, anything on the case's thickness.

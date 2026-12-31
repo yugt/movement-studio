@@ -229,7 +229,7 @@ def model_values(root, views):
             for e in lines:                                                                              # a drawn mark is the quad p+n, p-n, q-n, q+n
                 along, mid = np.subtract(e[2], e[1]), np.mean(e, 0)-centre; r = sorted(math.dist(q, centre) for q in e); a, b = (r[0]+r[1])/2, (r[2]+r[3])/2
                 if lo < a and b < hi and b-a > .2 and abs(mid[0]*along[1]-mid[1]*along[0]) < .03*np.linalg.norm(mid)*np.linalg.norm(along): ends.append((a, b))
-            if ends: v[name+'_in.r'] = float(np.median([a for a, _ in ends])); v[name+'_out.r'] = float(max(b for _, b in ends))
+            if ends: v[name+'_in.r'] = float(np.median([a for a, _ in ends])); v[name+'_out.r'] = float(np.median([b for _, b in ends]))
         small = []                                                                                         # a window: the middle of the sills around it, or of the drums seen in it
         for q in dial.prims:
             if q['k'] == 'prism' and (q['mat'] == 'silver' or q['mat'] == 'dial' and not q.get('holes')):

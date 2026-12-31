@@ -5,17 +5,18 @@
   "method": "2000 px photograph rectified to the dial plane; printed rings fitted (coplanar, so no parallax); scale from the outer calendar ring, 39.45 mm, which is therefore not a test of it; viewer coordinates of the back (x right, y up), mm from the dial centre. About +-0.2 mm, and up to 3 % more if the scale were taken from the 98 mm case instead.",
   "tolerance_mm": 0.25,
   "pivots": { "stub_back_left": [22.55, 1.6], "stub_back_right": [-22.55, 1.6], "stub_back_star": [0, 16.1], "hand_back_gauge": [-0.03, -0.06], "hand_back_fan_l1": [-11.15, -10.0], "hand_back_fan_r1": [11.15, -10.0] },
-  "about_scales": "fan and equation pivots: the point the printed radial marks aim at (the raised hubs look about 0.2 mm off it). marks: [name, centre, inner radius, outer radius, first and last clockwise angle, number of marks]",
+  "about_scales": "fan and equation pivots: the point the printed radial marks aim at (the raised hubs look about 0.2 mm off it). marks: [name, centre, inner radius, outer radius, first and last clockwise angle, number of marks, and where given the outer end of the longer marks among them]",
   "marks": [
     ["day length scale", [-11.15, -10.0], 13.48, 14.57, 200.6, 265.8, 41], ["sunrise scale", [-11.15, -10.0], 7.42, 8.38, 200.8, 265.55, 23],
     ["night length scale", [11.15, -10.0], 13.48, 14.57, 94.25, 159.7, 41], ["sunset scale", [11.15, -10.0], 7.42, 8.38, 94.21, 159.67, 23],
-    ["equation scale", [0, 0], 5.41, 6.57, 134.24, 228.36, 32, "radii not judged: the model draws this scale closer to its pivot, because its tourbillon opening reaches about 1.6 mm higher than in the photograph"]
+    ["equation scale", [0, 0], 5.41, 6.57, 134.24, 228.36, 32, 7.15]
   ],
   "lines": [
    ["calendar, day ticks", [0, 0], 38.72], ["calendar, months", [0, 0], 36.59], ["calendar, zodiac", [0, 0], 34.5], ["calendar, seasons", [0, 0], 32.51],
    ["left subdial, outer", [-22.55, 1.6], 10.45], ["left subdial, track", [-22.55, 1.6], 9.66], ["left subdial, names", [-22.55, 1.6], 7.18], ["left subdial, inner", [-22.55, 1.6], 4.31],
    ["right subdial, outer", [22.55, 1.6], 10.45], ["right subdial, track", [22.55, 1.6], 9.66], ["right subdial, names", [22.55, 1.6], 7.18], ["right subdial, inner", [22.55, 1.6], 4.31]
   ],
+  "opening": { "about": "the polished edge of the tourbillon opening; means of two shots, calibration/results.json (between-shot sd about .12 mm)", "centre": [0.08, -19.84], "radius": 12.43 },
   "bands": [["date band, inner edge", [0, 16.1], 15.68], ["date band, outer edge", [0, 16.1], 18.4]],
   "windows": { "day and night": [-21.1, 21.5], "leap year": [20.5, 21.45], "city": [-22.5, 14.5], "day number": [22.55, 14.65] },
   "second_estimate": { "source": "GitHub issue yugt/movement-studio#1, a 1200 px photograph, registered on the same ring", "pivots": { "stub_back_left": [22.5, 1.4], "stub_back_right": [-22.7, 1.4], "stub_back_star": [0, 16.0] } }

@@ -4,7 +4,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { build, pack } from './bvh.js';
 import { clock, hebrew, iso, abroad, raw, pose, twist, balance } from './motion.js';
-import { BACK_WINDOWS, FRONT_WINDOWS } from './params.js';
+import { BACK_WINDOWS, FRONT_WINDOWS, TOURBILLON } from './params.js';
 import { sound, toggle, audible, log } from './sound.js';
 import { strike, joints, clockwork, DRAWN_AT, state, striking } from './strike.js';
 
@@ -144,7 +144,7 @@ function fit() {
 wire(); fit();
 
 // ---- looking around: the studio stands still, the watch is turned in it, as in the film
-const VIEWS = { front: { yaw: -18, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, back: { yaw: 162, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, tourbillon: { yaw: 186, pitch: 12, at: [0, -18.6, -14], h: 16, w: 16 }, inside: { yaw: -20, pitch: 14, at: [0, 0, 0], h: 54, w: 52 }, strike: { yaw: 30, pitch: 21, at: [-4, -13, -4], h: 29, w: 37 } };
+const VIEWS = { front: { yaw: -18, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, back: { yaw: 162, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, tourbillon: { yaw: 186, pitch: 12, at: [...TOURBILLON, -14], h: 16, w: 16 }, inside: { yaw: -20, pitch: 14, at: [0, 0, 0], h: 54, w: 52 }, strike: { yaw: 30, pitch: 21, at: [-4, -13, -4], h: 29, w: 37 } };
 const f = Math.tan(camera.fov * Math.PI / 360), far = v => Math.max(v.h / f, v.w / (f * camera.aspect)), go = { yaw: 0, pitch: 0, D: 400, at: [0, 0, 0] }, now = { yaw: 0, pitch: 0, D: 400, at: [0, 0, 0] }; let bare = Q.get('hide') ||'', open = Q.get('open') === '1', where = 'front', live = true, held = Date.now();
 function look(n, jump) { where = n; const v = VIEWS[n]; let y = v.yaw; while (y - go.yaw > 180) y -= 360; while (y - go.yaw < -180) y += 360; Object.assign(go, { yaw: y, pitch: v.pitch, D: far(v), at: [...v.at] }); if (jump) Object.assign(now, go, { at: [...go.at] }); }
 if (TEST) { const [yaw, pitch, D, ...a] = (Q.get('cam') || '-18,8,450,0,8,0').split(',').map(Number); Object.assign(go, { yaw, pitch, D, at: a }); Object.assign(now, go, { at: [...a] }); } else look(VIEWS[Q.get('view')] ? Q.get('view') : 'front', true);

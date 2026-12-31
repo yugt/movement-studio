@@ -65,20 +65,24 @@ def residuals(M, want):
         for name, c, r in back[kind]:
             x, y, R = min(have, key=lambda g: math.dist(g[:2], c)+abs(g[2]-r))
             out.append(('back', name+' centre', c, (x, y), math.dist(c, (x, y)), tol)); out.append(('back', name+' radius', r, R, abs(R-r), tol))
-    for name, c, r0, r1, a0, a1, n, *held in back['marks']:                 # the ends of each printed scale, and its count; a scale with a note is judged on angles only
+    for name, c, r0, r1, a0, a1, n, *long in back['marks']:                 # the ends of each printed scale, and its count
         at = lambda r, a: (c[0]+r*math.sin(math.radians(a)), c[1]+r*math.cos(math.radians(a)))
         ticks = []
         for q in dial.prims:
             if q['k'] != 'prism' or q['mat'] != 'ink' or len(q['ext']) != 4: continue
             e = [(-x, y) for x, y in q['ext']]; u, v = [((e[i][0]+e[i+1][0])/2, (e[i][1]+e[i+1][1])/2) for i in (0, 2)]
             a = math.degrees(math.atan2(v[0]-c[0], v[1]-c[1])) % 360
-            if min(a0, a1)-2 < a < max(a0, a1)+2 and abs(math.dist(v, c)-r1) < (1.4 if held else .6) and math.dist(u, c) < math.dist(v, c) and math.dist(u, c) > r0-1.2: ticks.append((a, u, v))
+            if min(a0, a1)-2 < a < max(a0, a1)+2 and min(abs(math.dist(v, c)-r) for r in (r1, *long)) < .6 and math.dist(u, c) < math.dist(v, c) and math.dist(u, c) > r0-1.2: ticks.append((a, u, v))
         ticks.sort()
         if not ticks: ticks = [(0, (9e9, 9e9), (9e9, 9e9))]
         out.append(('back', name+' marks', n, len(ticks), abs(n-len(ticks)), 0))
         for label, a, t in (('first', min(a0, a1), ticks[0]), ('last', max(a0, a1), ticks[-1])): q = at(r1, t[0]); out.append(('back', f'{name}, {label} mark', at(r1, a), q, math.dist(at(r1, a), q), tol))
-        for label, i, r in (() if held else (('inner', 1, r0), ('outer', 2, r1))):          # the short marks are the common ones
+        for label, i, r in (('inner', 1, r0), ('outer', 2, r1)):                            # the short marks are the common ones
             got = float(np.median([math.dist(t[i], c) for t in ticks])); out.append(('back', f'{name}, {label} radius', r, got, abs(got-r), tol))
+        for r in long: got = max(math.dist(t[2], c) for t in ticks); out.append(('back', name+', long marks radius', r, got, abs(got-r), tol))
+    ring = M.parts['tourbillon_bezel'].prims[0]; c, r = want['back']['opening']['centre'], want['back']['opening']['radius']
+    at, R = (-ring['xy'][0], ring['xy'][1]), max(v for v, _ in ring['prof'])
+    out.append(('back', 'opening centre', c, at, math.dist(c, at), tol)); out.append(('back', 'opening radius', r, R, abs(R-r), tol))
     have = windows(dial)
     for name, c in back['windows'].items():
         got = min(have, key=lambda g: math.dist(g, c)); out.append(('back', 'window '+name, c, got, math.dist(c, got), tol))
@@ -152,6 +156,8 @@ def selftest():
     ok &= any('zodiac' in n for n in over()); print('one calendar ring 1.5 % large:', over())
     M, want = load(); a = M.parts['hand_back_gauge'].axis; M.parts['hand_back_gauge'].axis = (a[0], a[1]+.6)
     ok &= over() == ['pivot hand_back_gauge']; print('equation pivot 0.6 mm high:', over())
+    M, want = load(); q = M.parts['tourbillon_bezel'].prims[0]; q['xy'] = (q['xy'][0], -18.6)
+    ok &= over() == ['opening centre']; print('the opening 1.2 mm high, as it was:', over())
     M, want = load(); d = M.parts['dial_back'].prims
     for q in d:
         if q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and all(8 < -x < 30 and -27 < y < -9 for x, y in q['ext']): q['ext'] = [(x, y+.4) for x, y in q['ext']]
@@ -189,7 +195,6 @@ if __name__ == '__main__':
     for face, name, m, got, d, tol in R: print(f'{face:5s} {name:34s} measured {show(m):16s} model {show(got):16s} residual {d:.2f} mm{"  OVER "+str(tol) if d > tol else ""}')
     other = want['back']['second_estimate']['pivots']
     print('not judged, second estimate of the rear pivots:', ', '.join(f"{n} {math.dist(q, (-M.parts[n].axis[0], M.parts[n].axis[1])):.2f} mm" for n, q in other.items()))
-    for name, *_, note in (s for s in want['back']['marks'] if len(s) > 7): print(f'{name}: {note}')
     B = band(M, want)
     for name, m, got, ok in B: print(f'band  {name:34s} measured {m:<16g} model {"missing" if got is None else f"{got:<16.2f}"}{"" if ok else "  OVER"}')
     bad = [r for r in R if r[4] > r[5]]+[r for r in B if not r[3]]
