@@ -1,9 +1,12 @@
 """Exterior controls that are linked through to the movement. FAIL:
 winding: no unbroken chain stem -> right angle -> wheels -> arbor -> winding wheel -> ratchet wheels, a turning ratio that does not follow from the teeth, the right-angle teeth
 cutting each other or not engaging, the arbor without two bearings (the bores through main plate and barrel bridge);
+one-way work: a click (on a winding wheel, or holding an arbor behind the barrel bridge) whose outline does not let its ratchet turn one way and stop it the other, one whose
+free sense is not the sense its barrel drum runs in, so that it would not wind or not hold the spring, a crown direction that does not wind the barrel the README says, and a
+click that does not clear the teeth and its surroundings while it rises as the film shows it;
 repeater: at rest the finger of the slide touches the release lever's tail or anything else; over the slide's stroke the finger does not turn the lever far enough to lift
 the rack hook as the strike film needs, or it meets another part.
-Not covered: tooth strength, friction, the real tooth form of the crown teeth (straight flanks, constant section), what stops the winding (no click is simulated)."""
+Not covered: tooth strength, friction, the real tooth form of the crown teeth (straight flanks, constant section), what stops the winding, the force of the click springs."""
 import json, math
 import numpy as np
 from scipy.optimize import linprog
@@ -15,6 +18,7 @@ from shapely.ops import unary_union
 from common import *
 import check as CK
 import bearings as B
+from kit import lift
 
 DEG = .001            # mm: deeper than this two teeth cut each other
 # ---------------------------------------------------------------- right-angle pair: every tooth as a convex solid (half spaces)
@@ -113,6 +117,58 @@ def bearings(P):
     if status != 'two seats': found.append(F(f'winding arbor: {status}, needs two bearings'))
     return found
 
+# ---------------------------------------------------------------- ratchets and clicks
+WOUND = dict(great=-1, small=1)     # README: turn of the stem about +y that winds each barrel; -1 = clockwise seen from the crown end
+def at_height(p, z0, z1): return unary_union([g for g, a, b in slabs(p) if min(b, z1)-max(a, z0) > .05])
+def over(a, b): return a.intersects(b) and a.intersection(b).area > 1e-5
+def one_way(rat, click):
+    """from the outlines alone -> (sense the ratchet can turn: +1 counter-clockwise / -1, what is wrong): the other way the nose meets a steep flank"""
+    q = rat.prims[0]; axis = rat.axis; A, _, amax = click.click; pitch = 360/(len(q['ext'])/3)
+    zc = min(u['z0'] for u in click.prims), max(u['z1'] for u in click.prims); R = Polygon(q['ext'], q['holes'])
+    C = at_height(click, q['z0'], q['z1']); nose = min((v for g in getattr(C, 'geoms', [C]) for v in g.exterior.coords), key=lambda v: math.dist(v, axis))
+    tip = max(math.dist(v, axis) for v in q['ext']); wrong = []
+    if not math.dist(nose, axis) < tip-.15 or R.distance(C) > .08: return 0, f'its nose does not reach into the teeth (gap {R.distance(C):.3f} mm)'
+    if over(C, R): return 0, 'it cuts the teeth at rest'
+    out = next(o for o in (1, -1) if math.dist(rotate(Point(nose), o, origin=A).coords[0], axis) > math.dist(nose, axis))
+    def need(s, frac):
+        T = rotate(R, s*frac*pitch, origin=axis)
+        return next((i*.25 for i in range(121) if not over(rotate(C, out*i*.25, origin=A), T)), 99.)
+    rise = {s: need(s, .15) for s in (1, -1)}; full = max(need(s, f) for s in (1, -1) for f in (.1, .9))
+    free = [s for s in (1, -1) if rise[s] <= .35*full]; stop = [s for s in (1, -1) if rise[s] >= .7*full]
+    if len(free) != 1 or len(stop) != 1 or free == stop: return 0, f'it does not act one way (rise for .15 tooth: {rise[1]} and {rise[-1]} deg of {full})'
+    w = free[0]; turn = (math.degrees(math.atan2(nose[1]-axis[1], nose[0]-axis[0])-math.atan2(A[1]-axis[1], A[0]-axis[0]))+180) % 360-180
+    if turn*w <= 0 or math.dist(A, axis) <= math.dist(nose, axis)+.3: wrong.append('the stopped ratchet would pull or throw it out, not press it home')
+    for i in range(24):                                           # the film's rise, a whole tooth the free way
+        if over(rotate(C, out*lift(i/24, amax), origin=A), rotate(R, w*i/24*pitch, origin=axis)): wrong.append(f'risen {lift(i/24, amax):.1f} deg it still cuts the tooth at {i}/24 pitch'); break
+    return w, '; '.join(wrong)
+def ratchets(P):
+    found = []; least = 9.
+    for tag, stem in WOUND.items():
+        ring = P[f'A:ratchet_ring_{tag}']; runs = math.copysign(1, P[f'A:barrel_{tag}'].rate)
+        for rat, click, held in [(f'A:ratchet_{tag}', f'A:click_{tag}_{i}', False) for i in (1, 2)]+[(f'A:hold_ratchet_{tag}', f'A:hold_click_{tag}', True)]:
+            if click not in P or rat not in P: found.append(F(f'ratchets: {click if click not in P else rat} is missing')); continue
+            w, wrong = one_way(P[rat], P[click])
+            if wrong: found.append(F(f'ratchets: {click}: {wrong}'))
+            if not w: continue
+            if w != runs: found.append(F(f'ratchets: {click} lets {rat} turn {w:+d}, the barrel drum runs {runs:+.0f}: ' + ('it lets the spring run down' if held else 'it cannot wind it')))
+            if math.dist(P[rat].axis, P[f'A:barrel_{tag}'].axis) > .01 or math.dist(P[rat].axis, ring.axis) > .01: found.append(F(f'ratchets: {rat} is off the barrel axis'))
+            if not held:
+                if getattr(P[click], 'hand', None) != ring.hand: found.append(F(f'ratchets: {click} does not go round with its winding wheel'))
+                if w*math.copysign(1, ring.hand[0]) != stem: found.append(F(f'ratchets: {click}: barrel {tag} is wound by the stem turning {w*math.copysign(1, ring.hand[0]):+.0f}, the README says {stem:+d}'))
+            C = P[click]; z = min(u['z0'] for u in C.prims), max(u['z1'] for u in C.prims)
+            A, _, amax = C.click; out = -w
+            body = at_height(C, *z)
+            for n, o in P.items():                                # risen, it stays clear of what it does not ride on
+                if not n.startswith('A:') or n in (click, rat) or 'click_spring' in n or 'hold_spring' in n or n.startswith(f'A:barrel_arbor'): continue
+                G = at_height(o, *z)
+                if G.is_empty or G.distance(Point(A)) > 9: continue
+                swept = rotate(body, out*amax, origin=A)
+                if over(swept, G) and not over(body, G): found.append(F(f'ratchets: risen, {click} strikes {n}'))
+                elif not over(body, G): least = min(least, swept.distance(G))
+            print(f'{click}: lets {rat} turn {w:+d}, drum {runs:+.0f}, rest gap {P[rat].prims and Polygon(P[rat].prims[0]["ext"]).distance(at_height(C, *z)):.3f} mm')
+    print(f'ratchets: least room of a risen click {least:.3f} mm')
+    return found
+
 # ---------------------------------------------------------------- repeater
 def outline(p): return unary_union([g for g, a, b in slabs(p)])
 def turn_to_clear(mover, pivot, obstacle, way, limit=20.):
@@ -154,7 +210,7 @@ def repeater(P, kin):
 def audit(mods=None, P=None):
     mods = mods or modules(); P = P or parts(mods)
     kin = json.loads((MOD/'B_strike/strike_kin.json').read_text())
-    return chain(P, mods)+right_angle(P)+bearings(P)+repeater(P, kin)
+    return chain(P, mods)+right_angle(P)+bearings(P)+ratchets(P)+repeater(P, kin)
 
 def selftest():
     import copy
@@ -181,6 +237,20 @@ def selftest():
         for q in Q['A:main_plate'].prims:
             q['holes'] = [h for h in q['holes'] if math.dist((sum(v[0] for v in h)/len(h), sum(v[1] for v in h)/len(h)), Q['A:winding_arbor'].axis) > .1]
     fault('main plate not bored', nobore, 'no bore')
+    def mirrored(part):
+        def f(M, Q):
+            q = Q[part].prims[0]; cx, cy = Q[part].axis; a = math.atan2(q['ext'][0][1]-cy, q['ext'][0][0]-cx)   # about a root: the flanks change over
+            q['ext'] = [(cx+x*math.cos(2*a)+y*math.sin(2*a), cy+x*math.sin(2*a)-y*math.cos(2*a)) for x, y in ((u-cx, v-cy) for u, v in q['ext'])][::-1]
+        return f
+    fault('great ratchet cut like the small one', mirrored('A:ratchet_great'), 'ratchets:')
+    fault('holding ratchet cut backwards', mirrored('A:hold_ratchet_small'), 'A:hold_click_small')
+    def backwards(M, Q): Q['A:barrel_small'].rate *= -1
+    fault('strike train left running as before', backwards, 'cannot wind')
+    fault('click clear of the teeth', move('A:click_great_1', dx=.5, dy=.4), 'does not reach')
+    fault('holding click taken out', lambda M, Q: [Q.pop('A:hold_click_great')] and None, 'is missing')
+    def crown(M, Q):
+        for n in ('great', 'small'): r, ax, c = Q[f'A:ratchet_ring_{n}'].hand; Q[f'A:ratchet_ring_{n}'].hand = (-r, ax, c)
+    fault('crown directions swapped', crown, 'the README says')
     fault('finger stops short of the lever', lambda M, Q: setattr(Q['E:repeater_finger'], 'travel', .2), 'the finger turns the release lever')
     fault('finger pin lifted over the lever', move('E:repeater_finger', dz=.5), 'does not reach down')
     fault('finger into the tail at rest', move('E:repeater_finger', dx=.12, dy=.06), 'at rest the finger')

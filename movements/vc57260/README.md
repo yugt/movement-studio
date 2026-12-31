@@ -1,6 +1,6 @@
 # Vacheron Constantin Reference 57260
 
-A study of the watch in 651 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
+A study of the watch in 657 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
 
 This is an independent study, not the maker's drawings. The watch has 2826 components; what is seen in photographs, taken from a patent or inferred is listed part by part in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
@@ -30,11 +30,24 @@ npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 
 Positions measured on the published renders, with their uncertainties: [`calibration/`](calibration/README.md).
 
+## Winding
+
+The crown winds one barrel each way. Seen from the crown end:
+
+| crown turned | winds | the other winding wheel |
+|---|---|---|
+| clockwise | the going barrel (great ratchet) | strike side: its clicks ride over their ratchet |
+| counterclockwise | the striking barrel (small ratchet) | going side: its clicks ride over their ratchet |
+
+Both winding wheels mesh the same wheel, so they always turn together. Each hangs loose on its arbor and carries two clicks that drive the ratchet on the arbor's square in one sense only. The two ratchets are cut in opposite senses, as on the straight photograph of the back: seen from the back the going one is driven clockwise and the striking one counterclockwise. A barrel is wound in the sense its drum runs, so the going train runs as before and the striking train of the back half runs clockwise seen from the front (no trip or governor depends on its sense; it is not yet connected to the rack arbor of the front).
+
+That the clicks ride on the winding wheels is a reading of the photograph, supported by [this description](https://watchesbysjx.com/2015/09/explaining-the-most-complicated-timepiece-ever-the-vacheron-constantin-ref-57260-tivoli-with-57-complications.html) calling them grande sonnerie style winding clicks. What holds each arbor against its spring is not visible: a ratchet, click and spring behind the barrel bridge are inferred. `blender/checks/linkage.py` proves the action of every click from the outlines. The system that disengages the striking barrel when it is fully wound, the slipping of the springs and the winding itself on the running page are not modelled; the film shows the clockwise wind.
+
 ## Parts viewer
 
 `/vc57260/parts.html` (the last button of the running page) takes the watch apart: layers, exploded stack, numbered tray and a step by step comparison. It is static; the hands stand as modelled and the calendar windows are empty. Apart from that link the running page at `/vc57260/` does not depend on it.
 
-`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 651 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
+`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 657 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
 
 ## After a change to the model
 
@@ -51,4 +64,4 @@ Commit `public/data` with the sources. The page data carry a fingerprint of the 
 
 The mechanisms between a wheel and a hand that jumps or flies back, the setting work, and most of the levers' springs. Their wheels turn loosely on the arbors, so nothing pretends to be connected.
 
-Of the controls on the case only two reach the movement: the winding crown (stem, right angle, an arbor through the main plate, the winding wheel, both ratchet wheels) and the repeater slide (a finger to the release lever). Both linkages are inferred and checked by `blender/checks/linkage.py`; neither moves on the running page, where winding is not simulated and the slide stands still. The split-seconds pusher, the chronograph button in the winding crown, the selector slides, the flush lower crown, the bow release and the calendar correctors end at the case. The one-way action of the ratchet wheels is not simulated either; on the photograph of the back the two ratchets appear to be cut in opposite senses, the model cuts them the same way.
+Of the controls on the case only two reach the movement: the winding crown (stem, right angle, an arbor through the main plate, the winding wheel, both ratchet wheels) and the repeater slide (a finger to the release lever). Both linkages are inferred and checked by `blender/checks/linkage.py`; neither moves on the running page, where winding is not simulated and the slide stands still. The split-seconds pusher, the chronograph button in the winding crown, the selector slides, the flush lower crown, the bow release and the calendar correctors end at the case. Winding is one-way, as below.

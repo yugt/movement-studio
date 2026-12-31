@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "wound": 110,
+ "wound": -110,
  "sets": {},
  "exits": [],
  "presses": [
@@ -15,6 +15,10 @@
   [
    "A:barrel_arbor_*",
    "A:barrel_bridge"
+  ],
+  [
+   "A:barrel_arbor_*",
+   "A:hold_ratchet_*"
   ],
   [
    "A:barrel_bridge",
@@ -1634,7 +1638,8 @@
     [
      [
       "A:barrel_bridge",
-      "A:winding_lower_wheel"
+      "A:winding_lower_wheel",
+      "A:hold_*"
      ],
      0.083,
      1,
@@ -2342,7 +2347,7 @@
    "wind": [
     2.2,
     2.6,
-    110
+    -110
    ]
   },
   {

@@ -56,6 +56,11 @@ class Part:
         for q in s.prims+s.revs: q['bore'] = q.get('bore', [])+[(deg, z, r, r0, r1)]
         return s
     def text(s, txt, xy, size, z0, z1, deg=0., mat='ink', font='sans', mirror=False): s.prims.append(dict(k='text', s=txt, xy=tuple(xy), size=size, z0=z0, z1=z1, deg=deg, mat=mat, font=font, mirror=mirror)); return s
+def lift(frac, amax):
+    """how far (deg) a click has risen when its ratchet has gone `frac` of a tooth the free way from rest: up the back of the tooth, then it drops"""
+    frac %= 1.
+    return amax*min(1., frac/.86) if frac < .93 else 0.
+
 class Module:
     def __init__(s, key): s.key, s.parts, s.meshes, s.touch, s.ground = key, {}, [], set(), []
     def part(s, id, zh, src, axis=None, rate=0., group=None): assert id not in s.parts, id; p = s.parts[id] = Part(id, zh, src, axis, rate, group); return p

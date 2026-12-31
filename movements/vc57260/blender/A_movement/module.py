@@ -48,7 +48,7 @@ wheel(extra, 15, m3, -8.4, -7.2); wheel(extra, 40, .25, -11.3, -10.55, 5)
 M.mesh('fourth_wheel', 'train_wheel_outer', 0, 0)
 
 # ---- striking train
-b2 = .02
+b2 = -.02                               # clockwise from the front: the sense its ratchet winds on the photograph of the back (below)
 s1 = -b2*96/14; s2 = -s1*36/18; s3 = -s2*40/12; s4 = -s3*36/10; s5 = -s4*24/10; si = -b2*96/16
 small = M.part('barrel_small', '报时发条盒与大钢轮', 'photo', axis=BS, rate=b2)
 wheel(small, 96, k0, -8.2, -7.4, 0, 'gold', bore=1.05)
@@ -218,8 +218,23 @@ def round_gear(p, n, mat, bore, xy, z0, z1):
     prof = half+((0, rp+.9*m),)+tuple((-f, r) for f, r in half[:0:-1])
     ext = [(xy[0]+r*math.cos((i+f)*pt), xy[1]+r*math.sin((i+f)*pt)) for i in range(n) for f, r in prof]
     p.teeth.append(dict(xy=xy, teeth=n, m=m, z0=z0, z1=z1, internal=False)); p.prism(ext, z0, z1, [circ(*xy, bore, 64)], mat, .09)
-def sawtooth(xy, n, tip, root): return [polar(xy, r, (i+f)*360/n) for i in range(n) for f, r in ((0, root), (.86, tip), (.93, tip-.06))]
-def barrel_top(tag, zh, xy, nring, bore, tip, root, ns, clicks, seats):
+def sawtooth(xy, n, tip, root, w, at):
+    """w = +1: the ratchet turns freely under its clicks counter-clockwise (seen from the front) and its steep flanks face clockwise; -1 the mirror. A root of a steep flank stands at `at` deg."""
+    return [polar(xy, r, at-w*(i+f)*360/n) for i in range(n) for f, r in ((0, root), (.86, tip), (.93, tip-.06))]
+# One-way work, read off the straight photograph of the back (checks/linkage.py proves it). The two winding wheels hang loose on their arbors, mesh the same winding wheel and
+# carry the visible clicks (seats screwed to the wheel, springs running back from the other seat), so one crown direction winds one barrel and the other the other.
+# w = the sense in which the click drives its ratchet = the sense the barrel drum runs. Angles from the front, deg. joint: where seat meets click; seat screws as (deg from the joint, head radius).
+# The outline of a click, as (deg from the joint towards the nose, radius): from its round end out to the nose and back. amax: the most it rises over a tooth, deg. root: deg from the joint to the steep flank it holds.
+CLICKS = dict(
+    great=dict(w=1, joint=(35., 215.), seat=74., screw=(77, 257), amax=7.2, root=36.1,
+               out=((3.6, 9.3), (15, 8.93), (31.7, 8.43), (34.5, 8.1)), tip=(35.7, .06), inn=((24, 7.47), (12, 7.9), (3.6, 8.1)), end=(3.6, 8.7, .6), spring=(8.75, 29.)),
+    small=dict(w=-1, joint=(94.5, 274.5), seat=71.5, screw=(104, 284), amax=6.8, root=36.0,
+               out=((4.8, 6.95), (18.4, 6.7), (33, 6.2)), tip=(35.5, .1), inn=((28.5, 5.22), (22, 5.43), (7.4, 5.64), (4.8, 5.75)), end=(4.8, 6.35, .6), spring=(6.68, 23.)))
+# the clicks that hold each arbor against its spring are not on the photograph: they must be under the barrel bridge (inferred). at: joint deg.
+HOLD = dict(great=dict(at=170., n=24), small=dict(at=20., n=24))
+def barrel_top(tag, zh, xy, nring, bore, tip, root, ns):
+    K = CLICKS[tag]; w, pt = K['w'], 360/ns; at = [lambda d, r, j=j: polar(xy, r, j+w*d) for j in K['joint']]
+    phase = K['joint'][0]+w*K['root']                     # the second click stands half a turn on: with an even number of teeth it meets a flank alike
     ring = M.part(f'ratchet_ring_{tag}', f'{zh}上链大轮', 'photo', axis=xy)
     round_gear(ring, nring, 'steel', bore, xy, -13.1, BR0-.06)
     ring.ring(xy, bore, bore+.42, -13.2, -13.02, 'polish', .1); ring.ring(xy, bore+1.0, bore+1.1, -13.16, -13.08, 'polish', .03)
@@ -227,27 +242,40 @@ def barrel_top(tag, zh, xy, nring, bore, tip, root, ns, clicks, seats):
     M.mesh('winding_wheel', f'ratchet_ring_{tag}', 0, 0)
     ar = M.part(f'barrel_arbor_{tag}', f'{zh}条轴', 'inferred')
     ar.arbor(-13.0, -.8, 1.0, xy); ar.disc(xy, 1.55, -13.0, -12.55, 0, 'polish', .08)
-    ar.prism(rect(*xy, 1.7, 1.7, 12), -14.25, -12.95, (), 'polish', .2)
+    ar.prism(rect(*xy, 1.7, 1.7, K['screw'][0]-90), -14.25, -12.95, (), 'polish', .2)
     for h in ('main_plate', f'ratchet_{tag}', f'ratchet_ring_{tag}', 'barrel_bridge'): M.fits(f'barrel_arbor_{tag}', h)
     rat = M.part(f'ratchet_{tag}', f'{zh}棘轮', 'photo', axis=xy)
-    rat.prism(sawtooth(xy, ns, tip, root), -13.75, -12.55, [circ(*xy, 1.05, 32)], 'polish', .1)
+    rat.prism(sawtooth(xy, ns, tip, root, w, phase), -13.75, -12.55, [circ(*xy, 1.05, 32)], 'polish', .1)
     rat.ring(xy, 1.05, root-.22, -13.86, -13.72, 'sunray', .05)                    # sun-brushed face
-    for i, a in enumerate((100, 280)):
+    rat.wind = (w, pt)                                                              # free sense and tooth pitch, for the film and checks/linkage.py
+    for i, a in enumerate(K['screw']):
         s = f'ratchet_screw_{tag}_{i+1}'; q = M.part(s, '棘轮螺钉', 'photo'); head(q, polar(xy, 1.55, a), -13.86, .55, a, .45, sink=False); M.fits(s, f'ratchet_{tag}'); M.fits(s, f'barrel_arbor_{tag}')
-    for i, a in enumerate(clicks):                                                 # slim mirror pawl: broad pivot end, hooked nose in a tooth
+    for i, P in enumerate(at):                                                     # slim mirror pawl: round end on its seat, nose against a steep flank
         c = M.part(f'click_{tag}_{i+1}', '棘爪', 'photo'); M.fits(f'click_{tag}_{i+1}', f'ratchet_{tag}')
-        ro = bore-.25; wd = min(1.05, (ro-tip)*.55)
-        out = [polar(xy, ro-.02*j, a+4+j*4) for j in range(12)]; inn = [polar(xy, ro-wd-.02*j, a+4+j*4) for j in range(12)]
-        c.prism(out+[polar(xy, ro-.25, a+51), polar(xy, tip-.12, a+52), polar(xy, tip+.1, a+47)]+inn[9::-1], -13.4, -12.55, (), 'silver', .26)
-        c.disc(polar(xy, ro-wd/2, a+6), wd*.62, -13.55, -13.38, 0, 'silver', .14)
-        sp = M.part(f'click_spring_{tag}_{i+1}', '棘爪簧', 'photo')
-        sp.tube([(*polar(xy, ro-wd-.2-.2*math.sin(math.pi*j/10), a+8+j*3.4), -12.73) for j in range(11)], .12, 'spring'); M.fits(sp.id, c.id)
-    for i, (a0, a1) in enumerate(seats, 1):                                        # curved click seats on the wall of the well (ids click_bar_*)
-        p = M.part(f'click_bar_{tag}_{i}', '棘爪座', 'photo'); r0, r1 = bore-1.35, bore-.08
-        p.sector(xy, r0, r1, a0, a1, -13.3, -12.42, 'silver', .26)
-        for j, a in enumerate((a0+7, (a0+a1)/2, a1-7)):
-            s = f'click_bar_screw_{tag}_{i}{j}'; q = M.part(s, '压板螺钉', 'photo'); head(q, polar(xy, (r0+r1)/2, a), -13.3, .56 if j != 1 else .28, a+30+40*j, .4, sink=False); M.fits(s, p.id)
-    M.fits(f'click_bar_{tag}_1', f'ratchet_ring_{tag}'); M.fits(f'click_bar_{tag}_2', f'ratchet_ring_{tag}')
+        nose = P(K['tip'][0], root+K['tip'][1]); da, ra, rr = K['end']; A = P(da, ra)
+        c.prism([P(*q) for q in K['out']]+[nose]+[P(*q) for q in K['inn']], -13.4, -12.55, (), 'silver', .12)
+        c.disc(A, rr, -13.55, -13.38, 0, 'silver', .14)
+        c.click = (A, w, K['amax'])                                                 # pivot, sense of the ratchet it lets pass, rise
+        sp = M.part(f'click_spring_{tag}_{i+1}', '棘爪簧', 'photo'); rs, d1 = K['spring']; Q = at[1-i]     # from the far end of the other seat, round to the back of this click
+        d0 = (K['joint'][1-i]-w*K['seat']-K['joint'][i])*w % 360
+        sp.tube([(*P(d0+(d1-d0)*j/24, rs), -12.95) for j in range(25)], .12, 'spring'); M.fits(sp.id, c.id); M.fits(sp.id, f'click_bar_{tag}_{2-i}')
+    for i, P in enumerate(at, 1):                                                  # curved click seats on the wall of the well, a dowel hole at the click end
+        p = M.part(f'click_bar_{tag}_{i}', '棘爪座', 'photo'); r0, r1 = bore-(1.35 if tag == 'small' else 1.6), bore-.08; j0 = K['joint'][i-1]
+        p.sector(xy, r0, r1, *sorted((j0, j0-w*K['seat'])), -13.3, -12.42, 'silver', .26)
+        for n, (d, r) in enumerate(((-9, .28), (-26, .56), (-65, .56))):
+            a = j0+w*d; s = f'click_bar_screw_{tag}_{i}{n}'; q = M.part(s, '压板螺钉', 'photo'); head(q, polar(xy, (r0+r1)/2, a), -13.3, r, a+30+40*n, .4, sink=False); M.fits(s, p.id)
+        M.fits(p.id, f'ratchet_ring_{tag}'); M.fits(f'click_{tag}_{i}', p.id)
+    # behind the barrel bridge: the same work once more, on a seat that does not turn
+    H = HOLD[tag]; j = H['at']; P = lambda d, r: polar(xy, r, j+w*d); hp = 360/H['n']
+    hw = M.part(f'hold_ratchet_{tag}', f'{zh}止逆棘轮', 'inferred', axis=xy)
+    hw.prism(sawtooth(xy, H['n'], 3.4, 2.9, w, j+w*41.), -10.65, -9.95, [circ(*xy, 1.0, 32)], 'steel', .06)
+    M.fits(hw.id, f'barrel_arbor_{tag}'); hw.wind = (w, hp)
+    c = M.part(f'hold_click_{tag}', f'{zh}止逆棘爪', 'inferred'); A = P(3, 4.75)
+    c.prism([P(3, 5.35), P(20, 5.0), P(39, 3.9), P(40, 2.95), P(30, 3.62), P(14, 4.2), P(3, 4.2)], -10.65, -9.95, (), 'silver', .08)
+    c.disc(A, .65, -10.65, -9.95, 0, 'silver', .08); c.disc(A, .3, BR1, -9.85, 0, 'polish', .05); c.click = (A, w, 9.5)
+    sp = M.part(f'hold_spring_{tag}', f'{zh}止逆簧', 'inferred'); sp.disc(P(-14, 5.9), .4, BR1, -10.15, 0, 'polish', .05)
+    sp.tube([(*P(-14+38*n/12, 5.9-.77*math.sin(math.pi/2*n/12)), -10.3) for n in range(13)], .12, 'spring')
+    for a, b in ((c.id, 'barrel_bridge'), (sp.id, 'barrel_bridge'), (sp.id, c.id), (c.id, hw.id)): M.fits(a, b)
 win = M.part('winding_wheel', '上链过轮', 'photo', axis=W)
 round_gear(win, NW, 'steel', 1.2, W, -13.1, BR0-.06)
 win.ring(W, 1.2, WM*NW/2-1.3, -13.62, -13.05, 'silver', .18); win.ring(W, 1.2, 1.9, -13.72, -13.6, 'polish', .06)
@@ -257,8 +285,8 @@ ws = M.part('winding_core_screw', '上链轮轴金饰', 'photo'); ws.disc(W, 1.2
 for h in ('winding_wheel', 'barrel_bridge'): M.fits('winding_core_screw', h)
 g_ = M.part('winding_guard', '上链轮护板', 'photo')           # dark steel guard over the crown of the winding wheel
 g_.prism(circ(*W, 7.7, 30, 58, 122)+circ(*W, 6.65, 30, 122, 58), -13.35, BR0, (), 'spring', .15); M.fits('winding_guard', 'barrel_bridge')
-barrel_top('great', '走时', BG, NL, 9.5, 6.45, 5.55, 40, (62, 236), ((-32, 24), (146, 192)))
-barrel_top('small', '报时', BS, NS, 7.3, 4.85, 4.1, 32, (72, 252), ((-55, -14), (126, 168)))
+barrel_top('great', '走时', BG, NL, 9.5, 6.9, 6.3, 38)          # tip and root radius, teeth: measured on the photograph (38 counted on both)
+barrel_top('small', '报时', BS, NS, 7.3, 5.2, 4.75, 38)
 
 # ====================================================================== the two gold cross pieces
 def cross(tag, xy, R, rot, z0, z1, top):
@@ -356,6 +384,9 @@ wp.hand = (1., 'y', (0., ZS))
 for i, r, c in (('keyless_wheel_2', kw, (0, Y0)), ('keyless_wheel_1', -kw, KW1), ('keyless_wheel_1_post', -kw, KW1), ('winding_arbor', -kw, KW1),
                 ('winding_lower_wheel', ww, W), ('winding_core_screw', ww, W), ('winding_wheel', ww, W), *[(f'winding_screw_{n}', ww, W) for n in (1, 2, 3)],
                 ('ratchet_ring_great', -ww*NW/NL, BG), ('ratchet_ring_small', -ww*NW/NS, BS)): M.parts[i].hand = (r, 'z', c)
+for tag, c in (('great', BG), ('small', BS)):                  # the click work on a winding wheel goes round with it
+    for i, p in M.parts.items():
+        if i.startswith((f'click_{tag}_', f'click_spring_{tag}_', f'click_bar_{tag}_', f'click_bar_screw_{tag}_')): p.hand = M.parts[f'ratchet_ring_{tag}'].hand
 
 # screws that run down into the top of a pillar or foot
 for a, p in list(M.parts.items()):

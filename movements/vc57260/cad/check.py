@@ -19,7 +19,7 @@ import running; from C_chrono import clamp_kin
 chain = lambda p: getattr(p, 'chain', None); HANDS = S.json.loads((S.ROOT/'params.json').read_text())['hands']; TURNS = set(f'E:{h}' for h in HANDS)|{k for k in P if k.split(':')[1] in {s for h in HANDS.values() for s in h['shaft']}}|{'E:sky_disc'}
 TURNS -= {f'E:{h}' for h, v in HANDS.items() if v['law'] == 'set'}|{k for k in P if k.split(':')[1] in {s for v in HANDS.values() if v['law'] == 'set' for s in v['shaft']}}      # moved by hand only
 moves = lambda k: bool(P[k].rate or k in TURNS) and P[k].axis is not None
-HAND = {k: v.hand for k, v in P.items() if getattr(v, 'hand', None)}; WOUND = {k for k in HAND if not k.split(':')[1].startswith('ratchet_')}      # turned by the crown: (turns per turn of the stem, axis, centre)
+HAND = {k: v.hand for k, v in P.items() if getattr(v, 'hand', None)}; WOUND = {k for k in HAND if not k.split(':')[1].startswith(('ratchet_', 'click_'))}      # turned by the crown: (turns per turn of the stem, axis, centre); the winding wheels and the click work they carry are held, the clicks' rise is checks/linkage.py's
 CROWN = {frozenset((f'{m.key}:{x}', f'{m.key}:{y}')) for m in MODS for x, y in getattr(m, 'crown', ())}
 def wound(k, phi):
     """place of a part with the stem turned by phi degrees about +y"""
