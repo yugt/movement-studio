@@ -52,29 +52,40 @@ for i, (h, (q, zf)) in enumerate(zip(C.HAMMERS, C.HAMMER_FEET)):
     emit(id, 'prism', rings(arm)['ext'], -9.89, -9.72, [], 'polish', .05); occupy(swept(arm, q, sw), -9.89, -9.72, id)
     zk = GZ[i]; emit(id, 'disc', pin, .32, -9.82, zk+.3, 0, 'polish', .06); emit(id, 'disc', pin, .55, zk-.18, zk+.18, 0, 'polish', .08)
     occupy(swept(disc(pin, .55), q, sw), -9.82, zk+.3, id)
-# ---- gongs: six wires, stacked at the striking radius on the lower half, fanning out above
-RN = [37.56, 38.35, 39.1, 39.85, 40.55, 41.15]
-SPAN = [(-1, 302), (-1, 290), (-1, 276), (-1, 262), (-1, 246), (1, 322)]       # (direction from the block, degrees)
-GB = 308.0
-def gr(i, a):
-    """smooth radius: 37.56 for 165..335 deg, nominal between 45 and 120 deg"""
-    a %= 360
-    if 45 <= a <= 120: t = 1.
-    elif 120 < a < 165: t = (165-a)/45
-    elif 15 < a < 45: t = (a-15)/30
-    else: t = 0.
-    t = t*t*(3-2*t); return 37.56+(RN[i]-37.56)*t
-for i, (d, span) in enumerate(SPAN):
-    id = part(f'gong_{i}', '音簧', 'inferred')
-    pts = [(*pol(gr(i, GB+d*span*k/130), GB+d*span*k/130), GZ[i]) for k in range(131)]
+# ---- gongs: six wires stacked in height (hammer i reaches gong i only), each on its own two-screw foot.
+# Foot angles and the run of the wires: back photograph of the movement (S2), estimates. Heights, wire lengths, the ring behind the feet and its arm are inferred.
+# Angles here: degrees clockwise from 12 seen from the back (front math angle = that + 90).
+GFEET = (98.2, 110.8, 125.3, 154.4, 219.4, 247.6)
+# (angle, radius) from the foot to the free end; 37.56 around the hammer is what strike.json is solved with
+GPATH = [[(98.2, 37.56), (77, 37.56), (60, 37.6), (-75, 37.6)],
+         [(110.8, 37.56), (91, 37.56), (78, 38.6), (62, 38.55), (40, 38.1), (-95, 38.1)],
+         [(125.3, 37.56), (101, 37.56), (90, 39.2), (80, 39.35), (62, 38.75), (40, 38.6), (-60, 38.45), (-149, 38.0)],
+         [(154.4, 37.56), (141, 37.56), (132, 39.0), (120, 40.0), (100, 40.35), (85, 40.1), (60, 39.7), (30, 39.4), (-60, 39.9), (-153, 40.7)],
+         [(219.4, 37.56), (200, 37.56), (190, 39.3), (180, 40.3), (150, 40.6), (120, 40.9), (90, 41.15), (70, 41.15), (40, 40.6), (0, 39.95), (-30, 39.9), (-63, 40.6)],
+         [(247.6, 37.56), (268, 37.56), (292, 37.1), (437, 37.1)]]
+def gr(path, a):
+    """smoothstep from one point of the path to the next"""
+    for (a0, r0), (a1, r1) in zip(path, path[1:]):
+        if min(a0, a1) <= a <= max(a0, a1): t = (a-a0)/(a1-a0); return r0+(r1-r0)*t*t*(3-2*t)
+    return path[-1][1]
+gpt = lambda r, a: pol(r, a+90)
+def gscrew(sid, on, q, z, r, up, deg, depth): part(sid, '音簧座螺钉'); emit(sid, 'screw', q, z, r, up, deg, depth); FITS.append((sid, on))
+for i, (path, foot) in enumerate(zip(GPATH, GFEET)):
+    id = part(f'gong_{i}', '音簧', 'photo'); a0, a1 = path[0][0], path[-1][0]; n = int(abs(a1-a0)/2)+1
+    pts = [(*gpt(gr(path, a0+(a1-a0)*k/n), a0+(a1-a0)*k/n), GZ[i]) for k in range(n+1)]
     emit(id, 'tube', [[round(v, 3) for v in p] for p in pts], .24, 'steel')
-    emit(id, 'disc', pol(gr(i, GB+d*span), GB+d*span), .27, GZ[i]-.22, GZ[i]+.22, 0, 'polish', .08)
-    FITS.append((id, 'gong_block'))
-id = part('gong_block', '音簧固定座', 'inferred')
-emit(id, 'prism', rings(sect(36.62, 44.98, 303.5, 312.5))['ext'], -9.55, -4.95, [], 'steel', .25)
+    emit(id, 'disc', gpt(path[-1][1], a1), .27, GZ[i]-.22, GZ[i]+.22, 0, 'polish', .08)
+    s = 1 if a1 < a0 else -1                                                   # +1: the foot lies clockwise of its wire
+    fid = part(f'gong_foot_{i}', '音簧固定座', 'photo'); FITS += [(id, fid), (fid, 'gong_block')]
+    emit(fid, 'prism', rings(sect(37.32, 38.65, foot+90-4.4, foot+90+4.4))['ext'], GZ[i]-.25, GZ[i]+.35, [], 'brushed', .1)
+    emit(fid, 'prism', rings(sect(37.95, 38.6, *sorted((foot+90+s*1.6, foot+90+s*4.4))))['ext'], GZ[i]+.3, -4.95, [], 'steel', .08)     # its leg, clear of the other wires
+    for k, d in enumerate((-2.6, 2.6)): gscrew(f'gong_foot_screw_{2*i+k+1}', fid, gpt(38.24, foot+d), GZ[i]-.2, .36, -1, 35+50*(2*i+k), .45)     # head sunk: inside the gongs' volume
+id = part('gong_block', '音簧固定座环', 'inferred')                             # ring behind the feet (seen; section inferred), carried by the case middle
+emit(id, 'prism', rings(sect(36.7, 38.6, 96+90, 251+90))['ext'], -5.0, -4.7, [], 'steel', .08)
+emit(id, 'prism', rings(sect(38.3, 44.98, 303.5, 312.5))['ext'], -5.0, -4.7, [], 'steel', .08)
 emit(id, 'prism', rings(sect(41.9, 44.98, 300.6, 315.4))['ext'], -7.6, -4.95, [], 'steel', .2)
 for k, (r, a) in enumerate(((43.4, 303.0), (43.4, 313.0), (40.2, 308.0))):
-    z = -4.95; sid = f'gong_screw_{k+1}'; part(sid, '音簧座螺钉'); emit(sid, 'screw', pol(r, a), z, .56 if k < 2 else .5, 1, 20+60*k, .9); FITS.append((sid, 'gong_block'))
+    gscrew(f'gong_screw_{k+1}', 'gong_block', pol(r, a), -4.95 if k < 2 else -5.0, .56 if k < 2 else .5, 1 if k < 2 else -1, 20+60*k, .9 if k < 2 else .25)
 # ---- alarm work on a little bridge fixed to the case middle (sector 55..83 deg)
 id = part('alarm_bridge', '闹铃小夹板', 'photo')
 base = U(sect(43.0, 44.99, 56.5, 81.5), taper([pol(43.8, 79), pol(41.0, 75), pol(40.6, 69), pol(41.0, 60), pol(43.8, 58)], [2.4, 2.2, 1.6, 2.6, 2.4]))

@@ -1,6 +1,6 @@
 # Vacheron Constantin Reference 57260
 
-A study of the watch in 629 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
+A study of the watch in 646 parts: gears, strike, split-seconds chronograph, calendars, both dials and the three-axis tourbillon. On the page it runs in real time, shows the real date, and strikes when asked.
 
 This is an independent study, not the maker's drawings. The watch has 2826 components; what is seen in photographs, taken from a patent or inferred is listed part by part in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
@@ -32,7 +32,7 @@ npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 
 `/vc57260/parts.html` (the last button of the running page) takes the watch apart: layers, exploded stack, numbered tray and a step by step comparison. It is static; the hands stand as modelled and the calendar windows are empty. Apart from that link the running page at `/vc57260/` does not depend on it.
 
-`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 629 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
+`tools/parts.mjs` puts the packed page model into the shared mesh format (`public/cad-nominal.*`, built on demand and not committed). It makes no shapes. The model has 646 parts, but the packer merges what never moves, so the viewer shows 151 groups; the two crystals are left out. The order of removal runs from the outside in and is an estimate, not a service procedure.
 
 ## After a change to the model
 
