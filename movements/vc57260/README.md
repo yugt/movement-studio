@@ -28,6 +28,8 @@ npm run build -w vc57260        # -> movements/vc57260/dist/site
 npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 ```
 
+Positions measured on the published renders, with their uncertainties: [`calibration/`](calibration/README.md).
+
 ## Parts viewer
 
 `/vc57260/parts.html` (the last button of the running page) takes the watch apart: layers, exploded stack, numbered tray and a step by step comparison. It is static; the hands stand as modelled and the calendar windows are empty. Apart from that link the running page at `/vc57260/` does not depend on it.
