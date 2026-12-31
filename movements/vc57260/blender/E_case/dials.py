@@ -181,7 +181,7 @@ curved_cell(F1, SEC_UR, 6.45, 8.85, -100.2, -75.8); curved_cell(F1, SEC_UR, 6.45
 # one strip outside N and C, from nothing at the foot of N widening to the A at its top
 strip = [(t, -100.2+74.8*t) for t in (i/24 for i in range(25))]
 F1.outline([Q(SEC_UR, 8.85+2.33*t*(2-t), a) for t, a in strip]+[Q(SEC_UR, 8.85, a) for t, a in strip[::-1]], .13)
-for t, r, a in (('A', 10.1, -31.6), ('C', 7.7, -62), ('N', 7.75, -88)): F1.text(t, Q(SEC_UR, r, a), 1.3, -a)              # tops outward
+for t, r, a in (('A', 10.1, -31.6), ('C', 7.7, -62), ('N', 7.75, -88)): F1.text(t, Q(SEC_UR, r, a), 1.3, 0 if t == 'A' else -a)              # N and C tops outward, A upright
 
 # ============================================================ hands
 def lance(L, w, u0=.6):
