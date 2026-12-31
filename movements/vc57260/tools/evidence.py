@@ -23,7 +23,7 @@ VALUES += [(f"chronograph scales: {S['divisions']} divisions in 60 s (fifths of 
  (f"chronograph scales: sweep {S['sweep']}°, 0 at {S['zero']}° (right) and {360-S['zero']}° (left)", 'estimated', 'ellipse fitted to the scale in one of those photographs: right 158.4° to 20.0°, left 200.3° to 338.8°; made symmetric here'),
  ('week ring of the back dial: 52 divisions, every fourth heavier', 'seen in photographs', f'[listing]({LISTING})')]
 def tables():
-    rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
+    rows = [[f'{m.key}:{p.id}', ZH[m.key], p.zh, p.src, 'S2 S1' if m.key == 'E' and p.id.startswith(('post_back_', 'post_front_')) else BY.get((m.key, p.src), ''), CAVEAT.get((m.key, p.src), 'needed for the watch to work or hold together, not seen')] for m in stamp.modules() for p in m.parts.values()]
     s = io.StringIO(); w = csv.writer(s, lineterminator='\n'); w.writerow(['part', 'group', 'name', 'evidence', 'source', 'remark']); w.writerows(rows)
     n = collections.Counter((r[1], r[3]) for r in rows); t = collections.Counter(r[3] for r in rows); H = json.loads((R/'params.json').read_text())['hands']; L = collections.defaultdict(list)
     for k, v in H.items(): L[v['law']].append(v['shows'])
