@@ -90,8 +90,8 @@ dial.prism(full(42.6), 17.0, 17.5, [circ(0, 0, 1.09, 40)]+[circ(*q, STUB, 40) fo
 F1 = Face(dial, 17.5, 1)
 O = (0., 0.)
 # outer railway minute track
-F1.ring(O, 39.85, .18); F1.ring(O, 38.85, .16)                  # this, the scales inside it and the sectors: measured (calibration/), at the scale of the model's own axes
-for i in range(60): F1.tick(O, 38.85, 39.85, 6*i, .28 if i % 5 == 0 else .15)
+F1.ring(O, 40.0, .18); F1.ring(O, 39.0, .16)                  # this, the scales inside it and the sectors: measured (calibration/), at the scale of the model's own axes
+for i in range(60): F1.tick(O, 39.0, 40.0, 6*i, .28 if i % 5 == 0 else .15)
 # the two retrograde 0-60 scales in fifths of a second, the left one clockwise, the right one its mirror image (angles: params.json)
 ZERO, SWEEP, DIV, SCALE_R = (CHRONO_SCALE[k] for k in ('zero', 'sweep', 'divisions', 'radii'))
 for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
@@ -102,7 +102,7 @@ for a0, sg in ((360-ZERO, 1), (ZERO, -1)):
     for k in range(13):
         a = a0+sg*SWEEP*k/12; F1.curved(str(5*k), O, SCALE_R['figures'], a, 1.4)
 # makers' line replaced by a plain divider
-F1.arc(O, 37.9, 170, 190, .14)
+F1.arc(O, 38.05, 170, 190, .14)
 
 # ---- 12 o'clock: applied gold Roman hours, moon-age ring of 29 1/2 days, four phase apertures
 for i, t in enumerate(ROMAN):

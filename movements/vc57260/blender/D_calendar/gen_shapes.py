@@ -25,7 +25,7 @@ def free(q, obst):
             if not U.intersects(Point(p)) and math.hypot(*p) < 34.0: return p
     raise ValueError(q)
 # ---------------- front
-wheels = [(HOUR, 5.7), (H24, 11.1), (IDL, 5.7), (W62, 9.6), (LEFT, 10.8), (RIGHT, 12.3)]
+wheels = [(HOUR, 5.7), (H24, 11.1), (IDL, 5.7), (W62, 9.6), (LEFT, 11.85), (RIGHT, 12.3)]
 lay1 = [disc(c, r+1.4) for c, r, n, a in STARS.values()]+[disc(PROG[0], PROG[1]+.8), disc((0, 0), 2.4), disc(SIX, 1.8)]
 jp = {}
 for k, (d, side, L) in JUMPERS.items():
@@ -62,7 +62,7 @@ plate = disc((0, 0), 34.7).union(unary_union([LineString([pol((0, 0), 33, math.d
 opens = [[(-7, -15.5), (-2.5, -17), (3, -15), (8.5, -21), (6, -24), (1, -22.5), (-4.5, -26), (-9, -22), (-6.5, -19)], [(12, -5), (22, -6), (31, -5), (32, -11), (24, -13), (19, -10)],
          [(-33, -6), (-27, -3), (-23, -10), (-26, -16), (-30, -14)], [(-2, 7), (3, 5), (8, 9), (6, 14.5), (1, 13), (-3, 15), (-4.5, 11)], [(-18, 24), (-9, 24), (-6, 29), (-10, 32.5), (-17, 30)],
          [(14, -27), (20, -23), (27, -20), (25, -26), (18, -31)], [(17, 23), (24, 16), (30, 15), (28, 23), (21, 28)], [(-33, 2), (-27, 8), (-29, 14), (-33, 10)]]
-sup = [c for c, r, n, a in STARS.values()]+[PROG[0]]+[q for v in jp.values() for q in v]+posts_all+D_FEET+[H24, IDL, W62, LEFT, RIGHT, BIG, SL, SH, SI, (0, 0)]+[l[0][0] for l in LEVERS.values()]
+sup = [c for c, r, n, a in STARS.values()]+[PROG[0]]+[q for v in jp.values() for q in v]+posts_all+D_FEET+[H24, IDL, W62, LEFT, RIGHT, BIG, SL, SH, SI, (0, 0)]+[l[0][0] for l in LEVERS.values()]+[(-30.8, 6.6)]     # last: eccentric_1, which the left bridge's foot no longer holds up
 R = [disc(q, 2.3) for q in sup]+[disc(HOUR, 3.0), disc(SIX, 1.6), disc((0, 0), 3.2)]+[LineString([HOUR, (0, 0)]).buffer(1.3)]
 O = unary_union([Polygon(smooth(o)).difference(unary_union(R)).buffer(-.9).buffer(.9) for o in opens])
 O = unary_union([p for p in getattr(O, 'geoms', [O]) if p.area > 6])

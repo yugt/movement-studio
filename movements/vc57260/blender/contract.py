@@ -6,7 +6,7 @@ _P = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..',
 BACK_DIAL = _P['back_dial']; (_sx, _sy), (_dx, _dy) = BACK_DIAL['star'], BACK_DIAL['side']          # viewer coords of the back face; the model mirrors x
 K = 36/27.7; F = lambda x, y: (K*x, K*y); B = lambda x, y: (-K*x, K*y)          # photo grid units (front / back photo) -> mm
 TB = tuple(BACK_DIAL['tourbillon'])                                            # tourbillon axis, concentric with the dial opening (params.json)
-AX = dict(centre=(0.0, 0.0), hour=(0.0, 20.4), left=(-19.0, -.3), right=(19.0, -.3), six=(0.0, -20.6),            # front dial axes
+AX = dict(centre=(0.0, 0.0), hour=(0.0, 21.4), left=(-19.0, -.3), right=(19.0, -.3), six=(0.0, -20.6),            # front dial axes
           back_star=(0.0-_sx, _sy), back_left=(-_dx, _dy), back_right=(_dx, _dy),                                    # back dial axes (x as seen from the front; params.json)
           drive=(-15.3013,-14.4772))    # drive: 16.2 from TB (the cage gear) and still 9.1592 from A's fourth wheel, so no module changes
 # tourbillon drive: T's cage gear is 68 teeth, module .30 (pitch r 10.2) in z DRIVE_Z; A supplies the 40-tooth driver on AX['drive']

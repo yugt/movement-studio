@@ -56,13 +56,29 @@ and the camera solve are consistent, not that the renders match the metal.
   matters, but it takes the two bezels to be alike). Factor 0.970, 0.5 % from their spread; with the back's own
   1.5 % that is 1.6 % (1 sigma). Lengths x 1 in this unit would be the model's old front radii; the two routes do
   not rest on any of them. The published 98 mm diameter would give lengths still smaller (1.4 % on the back).
-- The front axes are tied to the mechanism and were placed from earlier picture estimates: they ask for 1.8 %
-  more than the factor above. The minute track, the chronograph scales and the upper sectors are **drawn at the
-  axes' scale** (the last line the tool prints), so that the print keeps its measured ratio to the axes; the
-  table's distances are from the measured values at the carried-over scale.
+- The front axes are tied to the mechanism: they ask for 2.2 % more than the factor above. The minute track, the
+  chronograph scales and the upper sectors are **drawn at the axes' scale** (the last line the tool prints), so that the
+  print keeps its measured ratio to the axes; the table's distances are from the measured values at the carried-over
+  scale. (The upper sectors were placed at the earlier 1.8 %; the 0.1 mm between the two is not redrawn.)
 - The 6 o'clock rim at 16.6 mm is only the unit the front is solved in before that transfer.
 - Origins are the dial centres. Rotation comes from printed marks.
 - `ratio` in the table is d/sigma without the scale term (position relative to the reference ring).
+
+## The hour axis (#21)
+
+At the carried-over scale the printed rings of the hour dial are centred 21.0 mm above the dial centre (21.03 straight,
+21.09 `tw_006`, 20.86 `tw_003`; 0.14 mm between shots), 21.4 at the axes' scale. The model had 20.4 (copied from a fit to
+the hands' raised pivots, whose central one is seen 0.7 mm off its print): 6 sigma against the scale fitted to the other
+three axes, while `d/s` in the table, which includes the 1.6 % of the carried-over scale, showed 1.9 before and shows 1.3
+after. The model now has 21.4. What moved with it: the motion wheel (both centre distances unchanged), the top idle wheel,
+the day wheel and its collar, date idler and steel wheels, the 24-hour wheel and its bridge, the hands, stub, dial holes
+and print. The 24-hour wheel meshes the day wheel (on the hour axis) and, by its pinion, the left dial wheel: with 10 and 70
+teeth the two centre distances (16.2 and 12.0 mm) add to 28.2 mm, less than the 28.8 mm now between the axes, so the pair is
+11 and 77 (the same ratio, module unchanged, 16.2 + 13.2 mm).
+
+Left as they are, for a later look: the **6 o'clock axis** reads 20.2 mm at the axes' scale (model 20.6) and the **side axes**
++-19.15 mm aside and level with the centre (model +-19 and 0.3 below). Against the scale fitted to the other axes that is
+large for the 6 o'clock one, whose measurement is precise.
 
 ## Not measured
 

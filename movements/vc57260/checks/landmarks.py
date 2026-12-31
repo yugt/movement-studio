@@ -178,6 +178,11 @@ def selftest():
     ok &= any('sunset' in n for n in over()); print('right fan printed 0.4 mm high:', len(over()), 'residuals over')
     M, want = load(); a = M.parts['stub_hour'].axis; M.parts['stub_hour'].axis = (a[0]+1., a[1])
     ok &= 'pivot stub_hour' in over(); print('one front pivot 1 mm sideways:', over())
+    M, want = load()
+    for q in M.parts['dial_front'].prims:                                         # the hour chapter 1 mm low, as it was (#21)
+        if q['k'] == 'prism' and q['mat'] == 'ink' and q['holes'] and math.dist(np.mean(q['ext'], 0), (0, 21.4)) < .5:
+            for loop in [q['ext']]+q['holes']: loop[:] = [(x, y-1.) for x, y in loop]
+    got = over(); ok &= len(got) == 1 and got[0].startswith('hour chapter') and got[0].endswith('centre'); print('the hour chapter 1 mm low:', got)
     M, want = load(); prims = M.parts['dial_front'].prims; cx, cy = want['front']['sector']['axis']
     prims[:] = [q for q in prims if not (q['k'] == 'prism' and q['mat'] == 'ink' and len(q['ext']) == 4 and 9.2 < math.dist(np.mean(q['ext'], 0), (cx, cy)) < 11. and np.mean(q['ext'], 0)[0] < cx-6)]
     ok &= any('sector stroke' in n for n in over()); print('the strip outside N and C missing:', over())
