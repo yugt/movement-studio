@@ -38,7 +38,7 @@ CENTRE_BRIDGE = smooth([px(*q) for q in ((363, 556), (385, 551), (410, 562), (44
 SCREWS_BB = [(560, 229, 1.05), (510, 247, 1.3), (722, 250, 1.7), (766, 275, 1.2), (287, 409, 1.25), (268, 443, 1.45), (648, 234, .85), (944, 468, 1.15), (954, 506, 1.35), (342, 385, 1.0)]
 SCREWS_CB = [(386, 586, 1.3), (486, 620, 1.15), (850, 601, 1.35)]
 # footprint of the tourbillon bridge block (module T) stands on this seat
-SEAT = [(11.75, -23.4), (14.5, -23.4), (14.5, -13.6), (11.75, -13.6)]
+SEAT = [(11.75, TB[1]-4.8), (14.5, TB[1]-4.8), (14.5, TB[1]+5.0), (11.75, TB[1]+5.0)]
 
 # lower bridge under the tourbillon (between the hammers), and the screws / jewels on it
 def _sec(r0, r1, a0, a1): return circ(0, 0, r1, 48, a0, a1)+circ(0, 0, r0, 48, a0, a1)[::-1]

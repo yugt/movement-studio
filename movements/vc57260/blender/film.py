@@ -1,6 +1,6 @@
 """Integration film, 28.5 s. blender -b --python-exit-code 1 -P film.py -- OUT GPU|CPU SAMPLES a:b|list"""
 import bpy, sys, os, math, json, time
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, running, spring
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, contract as C, look, running, spring
 from mathutils import Matrix, Vector, Quaternion
 FPS, DUR = 30, 28.5
 ss = lambda x: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1, max(0, x)))
@@ -25,7 +25,7 @@ def slot(key, i, p=None):
     if i.startswith(('case_middle','post_back')): return f(4.2, 1.1, 130)
     if i.startswith('post_front'): return f(12.0, .8)
     if i.startswith('bracket'): return f(5.8, .9)
-    if i.startswith(('winding_stem','pendant','crown','bow')): return ((0,75,0), 18.0, .9)
+    if i.startswith(('winding_stem','pendant','crown','bow')) or i == 'pusher_chrono': return ((0,75,0), 18.0, .9)
     if i in ('bezel_back','crystal_back'): return b(19.4, .9, -150)
     if 'back' in i or i in ('tourbillon_bezel','sky_disc'): return b(18.7, .9, -120)
     if i in ('bezel_front','crystal_front'): return f(22.4, .9, 150)
@@ -91,7 +91,7 @@ if __name__ == '__main__':
             if (key, n, g) not in dark: m = sl.material.copy(); c = m.node_tree.nodes['Principled BSDF'].inputs['Base Color']; c.default_value = (*[min(.8, v*g) for v in c.default_value[:3]], 1); dark[key, n, g] = m
             sl.material = dark[key, n, g]
     def view(t):                           # -> watch root, camera position, camera rotation at time t
-        root = Matrix.Rotation(math.radians(track(YAW, t)), 4, 'Z') @ base; fo = track(FOC, t); tg = (root @ Vector((0, -18.6, -9)))*fo+Vector((0, 0, track(UP, t)))*(1-fo)
+        root = Matrix.Rotation(math.radians(track(YAW, t)), 4, 'Z') @ base; fo = track(FOC, t); tg = (root @ Vector((*C.TB, -9)))*fo+Vector((0, 0, track(UP, t)))*(1-fo)
         e = math.radians(track(PIT, t)); loc = tg+Vector((0, -track(DST, t)*math.cos(e), track(DST, t)*math.sin(e))); return root, loc, (tg-loc).to_track_quat('-Z', 'Y')
     # Entrances: every part that is not there on frame 1 starts outside the picture. It keeps its landing direction and time (slot), but sets out
     # earlier and, while still far from its seat, also comes in from the nearest frame edge (a shift in the camera plane that is gone before it seats).

@@ -8,6 +8,7 @@ Each movement is an independent workspace with its own geometry, mechanical mode
 | [`seiko-7009`](movements/seiko-7009/) | Seiko 7009A · automatic, day/date | Manufacturer technical guide and registered photographs |
 | [`st-36`](movements/st-36/) | Sea-Gull ST36 · hand wound, small seconds | Reconstructed disassembly, drawings and teardown footage |
 | [`vc57260`](movements/vc57260/) | Vacheron Constantin 57260 · pocket watch, three-axis tourbillon | Press photographs and a patent; model in Python, running page in JavaScript, static parts viewer in Elm |
+| [`vc9600c`](movements/vc9600c/) | Vacheron Constantin 9600C Solaria · astronomical grand complication | Press pictures, published facts and patents; model and page in Elm |
 
 ## Run
 

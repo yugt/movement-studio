@@ -5,10 +5,10 @@ import json as _j, os as _o
 _P = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'params.json')))
 BACK_DIAL = _P['back_dial']; (_sx, _sy), (_dx, _dy) = BACK_DIAL['star'], BACK_DIAL['side']          # viewer coords of the back face; the model mirrors x
 K = 36/27.7; F = lambda x, y: (K*x, K*y); B = lambda x, y: (-K*x, K*y)          # photo grid units (front / back photo) -> mm
-TB = (0.0, -18.6)                                                              # tourbillon axis
-AX = dict(centre=(0.0, 0.0), hour=(0.0, 20.4), left=(-19.0, -.3), right=(19.0, -.3), six=(0.0, -20.6),            # front dial axes
+TB = tuple(BACK_DIAL['tourbillon'])                                            # tourbillon axis, concentric with the dial opening (params.json)
+AX = dict(centre=(0.0, 0.0), hour=(0.0, 21.4), left=(-19.0, 0.0), right=(19.0, 0.0), six=(0.0, -20.1),             # front dial axes
           back_star=(0.0-_sx, _sy), back_left=(-_dx, _dy), back_right=(_dx, _dy),                                    # back dial axes (x as seen from the front; params.json)
-          drive=(-15.65, -14.41))
+          drive=(-15.3013,-14.4772))    # drive: 16.2 from TB (the cage gear) and still 9.1592 from A's fourth wheel, so no module changes
 # tourbillon drive: T's cage gear is 68 teeth, module .30 (pitch r 10.2) in z DRIVE_Z; A supplies the 40-tooth driver on AX['drive']
 DRIVE_Z, CAGE_TEETH, DRIVE_TEETH, DRIVE_M = (-3.3, -2.6), 68, 40, .30
 CAGE_RATE = -6.0; DRIVE_RATE = -CAGE_RATE*CAGE_TEETH/DRIVE_TEETH; CENTRE_RATE = -.1        # cage 1 rev/min (inferred), minute arbor 1 rev/h
@@ -16,12 +16,13 @@ PAD_ANGLES = [round(math.degrees(math.atan2(y, x)), 1) for x, y in ((-22,22),(-3
 HAMMERS = [(*B(x, y), w*K+.6, h*K+.6, -a) for x, y, w, h, a in ((24.2,1.6,4.6,4.6,.35),(25.2,-5.3,5.2,4.6,-.05),(23.4,-11.4,4.8,4.6,-.4),(15.4,-21.4,5.2,2.8,.45),(-8.2,-23.6,6.6,3.2,-.35),(-24,-6.4,4.6,5.6,.05))]
 INF = 99.
 HANDS = _P['hands']                                           # what the hands show and where they are drawn
+FRONT_DIAL = _P['front_dial']                                 # viewer (= model) coords of the front face: the windows the page writes into
 CHRONO_SCALE = _P['chrono_scale']                             # the two retrograde scales of the chronograph hands
 # allowed volumes: (r0, r1, z0, z1[, centre, (angle0, angle1)]); a solid must lie inside the union
 ALLOW = dict(
  A=[(0, 36.0, -14.6, 0.0), ('box', -4.0, 4.0, 25.5, 36.3, 0.0, 3.2), (0, .55, 0, 18.5)],
- E=[(36.9, 50.6, -18.6, 18.6), (0, 49.5, 17.0, 25.4), (0, 49.5, -25.4, -17.2), ('pads', 33.4, 45.0, 0.0, 1.0), ('box', -18.0, 18.0, 36.3, 80.0, -7.0, 9.0), ('sector', 36.9, 53.6, -3.6, 3.6, (325, 335))],
- T=[(0, 11.45, -17.7, 1.45, TB), ('box', -13.6, 14.6, -31.5, -7.2, -13.9, -9.6)])
+ E=[(36.9, 50.6, -18.6, 18.6), (0, 49.5, 17.0, 25.4), (0, 49.5, -25.4, -17.2), ('pads', 33.4, 45.0, 0.0, 1.0), ('box', -18.0, 18.0, 36.3, 80.0, -7.0, 9.0)],
+ T=[(0, 11.45, -17.7, 1.45, TB), ('box', -13.6, 14.6, TB[1]-12.9, TB[1]+11.4, -13.9, -9.6)])
 # volumes that belong to somebody else
 KEEP = dict(
  A=[('cyl', TB, 11.55, -INF, INF, 'tourbillon')]+[('rect', h, -13.7, -9.7, 'hammer') for h in HAMMERS]+[('pads', 33.4, 45.0, 0.0, 1.0, 'case brackets')],
@@ -58,3 +59,5 @@ SPLIT_RATE = 0.0                                                                
 # strike linkage: the hammer arbors 0-4 run through the main plate to the front layer (4 also through A's lower bridge); cocked hammers need this room
 ALLOW['B'] += [(0, .65, -13.8, 4.35, q) for q, z in HAMMER_FEET[:5]]+[('rect', _grow(h, 3.2), -13.7, -9.7) for h in HAMMERS]
 ALLOW['B'] += [(34.0, 37.4, -9.9, -4.7)]
+# repeater trigger: the pin and elbow of E:repeater_finger come 0.9 mm inside the rim of the movement, over bracket 5, to B:release_lever
+ALLOW['E'] += [('sector', 35.4, 36.9, 1.2, 2.3, (-70, -59))]

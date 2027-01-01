@@ -78,9 +78,9 @@ for f in frames:
                 for h, c, d in now[j]: hit(i, ('B', j), a, b, c, d, g, h, f)
 for (i, k2), v in sorted(bad.items()): print('CLASH', i, '/', k2, 'solid-pairs', v[0], 'worst area', round(v[1], 3), 'width', round(v[2], 3), 'at frame', v[3], 'z', round(v[4], 2))
 if part == 0:
-    gongs = [s for i, p in B.items() if re.fullmatch(r'gong_\d+', i) for s in solids(p)]; worst = 0.; miss = {}
+    worst = 0.; miss = {}
     for h, times in A['strikes'].items():
-        i = f'hammer_{h}'
+        i = f'hammer_{h}'; gongs = solids(B[f'gong_{h}'])                      # its own gong, not just any
         for t in times:
             f0 = round(t*FPS); gap = min(g.distance(q) for f in range(max(0, f0-1), min(n, f0+2)) for g, a, b in place(i, f) for q, c, d in gongs if min(b, d)-max(a, c) > .02); worst = max(worst, gap)
             if gap > GAP: miss.setdefault(i, []).append((t, round(gap, 3)))
