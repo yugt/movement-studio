@@ -81,7 +81,8 @@ type alias State =
     }
 
 
-{-| The pose in which the parts are modelled: 2025-08-29 10:10, the date of the press pictures.
+{-| The pose in which the parts are modelled: 2025-08-29 10:10 with the second zone on London, as in the press
+pictures.
 -}
 rest : State
 rest =
@@ -90,7 +91,7 @@ rest =
     , chrono = 0
     , chronoOn = False
     , split = Nothing
-    , zone = 0
+    , zone = -1
     , reserve = 1
     , crown = 0
     , strike = Nothing
