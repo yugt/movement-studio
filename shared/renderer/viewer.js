@@ -29,13 +29,15 @@ function material(color, surface) {
 // decorate the built parts. A movement whose Elm has an `animate` port sends
 // {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
 // and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
-// the app before the meshes, for a movement's own ports.
+// the app before the meshes, for a movement's own ports. `deform(parts, message)`
+// may reshape parts, such as springs, on each animate message.
 export async function viewer({
   surfaces = {},
   flip = "x",
   finishes = () => null,
   ready,
   connect,
+  deform,
 } = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
@@ -199,6 +201,7 @@ export async function viewer({
   });
   animate?.subscribe((next) => {
     ({ poses, rolls } = next);
+    deform?.(parts, next);
     schedule();
   });
   app.ports.camera.subscribe(magnify);

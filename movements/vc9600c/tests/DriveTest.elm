@@ -3,6 +3,7 @@ module DriveTest exposing (suite)
 import Drive
 import Expect
 import Model
+import Show
 import Test exposing (Test, describe, test)
 
 
@@ -35,22 +36,67 @@ suite =
                         { seconds = 0, hours = 3, quarters = 2, minutes = 4, full = full }
                 in
                 Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Drive.blows (strike True)), List.length (Drive.blows (strike False)) )
-        , test "a push is held briefly and winding ends on a whole turn" <|
+        , test "a push is held briefly" <|
             \_ ->
-                let
-                    wound =
-                        Drive.wind Model.rest |> Drive.advance 1.5 0
-                in
-                Expect.equal ( Just "split", Nothing, 6 * pi )
+                Expect.equal ( Just "split", Nothing )
                     ( Maybe.map .button (Drive.chronoSplit Model.rest).press
                     , (Drive.advance 0.5 0 (Drive.chronoSplit Model.rest)).press
-                    , Drive.stemAngle wound
                     )
-        , test "a strike ends and a running chronograph cannot be reset" <|
+        , test "the watch runs 72 hours, stops, and runs again when wound" <|
             \_ ->
                 let
-                    started =
-                        Model.rest |> Drive.struck |> Drive.chronoStartStop |> Drive.advance 100 1
+                    rest =
+                        Model.rest
+
+                    down =
+                        Drive.advance 1 (80 * 3600) rest
+
+                    still =
+                        Drive.advance 1 1 down
+
+                    wound =
+                        Drive.wind still |> Drive.advance 6 1
+
+                    full =
+                        Drive.advance 7 1 wound
                 in
-                Expect.equal ( Nothing, 100 ) ( started.strike, (Drive.chronoReset started).chrono )
+                Expect.all
+                    [ \_ -> Expect.within (Expect.Absolute 1) (72 * 3600) down.running
+                    , \_ -> Expect.equal ( 0, down.running, down.civil ) ( down.reserve, still.running, still.civil )
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-6) 0.5 wound.reserve
+                    , \_ -> Expect.equal ( 1, Nothing ) ( full.reserve, full.press )
+                    ]
+                    ()
+        , test "the lower pusher steps start, stop, reset and never restarts" <|
+            \_ ->
+                let
+                    step =
+                        Drive.chronoPush >> Drive.advance 10 1
+
+                    seen s =
+                        ( s.chronoOn, round s.chrono )
+                in
+                Expect.equal [ ( True, 10 ), ( False, 10 ), ( False, 0 ), ( True, 10 ) ]
+                    (List.map (\n -> seen (List.foldl (\_ -> step) Model.rest (List.range 1 n))) [ 1, 2, 3, 4 ])
+        , test "a strike ends by itself" <|
+            \_ ->
+                Expect.equal Nothing (Model.rest |> Drive.struck |> Drive.advance 100 1).strike
+        , test "a released split hand flies back to the chronograph hand the shorter way" <|
+            \_ ->
+                let
+                    rest =
+                        Model.rest
+
+                    released =
+                        Drive.chronoSplit { rest | chrono = 70, split = Just 5 }
+
+                    at seconds =
+                        Show.split { released | press = Maybe.map (\p -> { p | seconds = seconds }) released.press }
+                in
+                Expect.all
+                    [ \_ -> Expect.within (Expect.Absolute 1.0e-9) 390 (at 0)
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-9) 405 (at 0.075)
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-9) 420 (at 0.15)
+                    ]
+                    ()
         ]

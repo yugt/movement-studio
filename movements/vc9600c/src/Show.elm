@@ -163,11 +163,33 @@ chrono s =
     6 * s.chrono
 
 
-{-| The split hand lies over the chronograph hand until it is held. It is the green one.
+{-| The split hand lies over the chronograph hand until it is held. It is the green one. Released, it flies back
+the shorter way, as its heart cam takes it.
 -}
 split : State -> Float
 split s =
-    6 * Maybe.withDefault s.chrono s.split
+    case s.split of
+        Just held ->
+            6 * held
+
+        Nothing ->
+            chrono s - flyBack s
+
+
+{-| How far the released split hand still trails the chronograph hand.
+-}
+flyBack : State -> Float
+flyBack s =
+    case s.press |> Maybe.andThen (\p -> Maybe.map (Tuple.pair p.seconds) p.released) of
+        Just ( seconds, held ) ->
+            let
+                behind =
+                    chrono s - 6 * held
+            in
+            (behind - 360 * toFloat (round (behind / 360))) * max 0 (1 - seconds / 0.15)
+
+        Nothing ->
+            0
 
 
 {-| The minute counter steps during the last second of each minute.
