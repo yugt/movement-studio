@@ -16,11 +16,12 @@ Arrangement (inferred: the maker publishes none of it):
     The weekday number and leap year discs lie above them.
   - The moon disc turns on the moon axis; the tide ring surrounds it and shows its window 4.5 to 6.3 mm out, which is
     where the measured tide aperture is. Both turn once in 59 days.
-  - The city ring turns about the second zone's arbor, as Astro.Civil builds it (4.3 to 6.4 mm, z 10.46 to 10.60),
-    with two rows of names 15 degrees apart.
+  - The city ring turns about its own axis 1.1 mm below the second zone's, as Astro.Civil builds it, with two rows
+    of names 15 degrees apart.
 
 -}
 
+import Astro.Civil
 import Json.Encode as E
 import Layout
 import Model exposing (Pose, State)
@@ -92,6 +93,9 @@ discs =
         yearAxis =
             ( 2.7, 13.7 )
 
+        city =
+            Astro.Civil.cityDisc
+
         -- Digits at 3.48, 2.96, 2.44 and 1.92 mm; the outer and inner rings are wider to close the window.
         year name ( inner, outer ) place =
             disc name yearAxis ( inner, outer ) low 270 36 (yearDigit place)
@@ -110,8 +114,8 @@ discs =
     , disc "moon" Layout.moonAxis ( 0.4, 4.4 ) middle 0 180 Show.moon
     , disc "tide" Layout.moonAxis ( 4.46, 6.3 ) middle 199 90 (\s -> Show.moon s - 270)
 
-    -- Item k is the place k hours east of London. The radii and plane are Astro.Civil's ring.
-    , Disc "astro.disc-city" (Tuple.first Layout.zoneAxis) (Tuple.second Layout.zoneAxis) 4.3 6.4 10.46 0.14 175.7 15 Show.city
+    -- Item k is the place k hours east of London. Axis, radii and plane are Astro.Civil's ring.
+    , Disc "astro.disc-city" city.x city.y city.inner city.outer city.z city.height 175.7 15 Show.city
 
     -- Item k is the ecliptic longitude of k degrees; pitch 1 degree.
     , disc "zodiac" Layout.sunAxis ( 1.3, 5.9 ) middle 180 1 Show.zodiac

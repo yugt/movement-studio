@@ -168,6 +168,21 @@ suite =
                         [ Tuple.first >> Expect.lessThan 1.0e-6
                         , Tuple.second >> Expect.lessThan 1.0e-6
                         ]
+        , test "the city ring runs with the pinion inside it" <|
+            \_ ->
+                let
+                    s =
+                        state ( 5, 3 )
+
+                    turned id =
+                        case find Civil.wheels id of
+                            Just w ->
+                                toFloat w.teeth * turnOf ("astro." ++ w.arbor) s
+
+                            Nothing ->
+                                0 / 0
+                in
+                turned "city-pinion" |> Expect.within (Absolute 1.0e-6) (turned "city-ring")
         , test "a wrong tooth count is caught" <|
             \_ ->
                 ( badMeshes planted Civil.meshes, slipping planted )

@@ -17,8 +17,6 @@ const root = resolve(import.meta.dirname, "..");
 const tolerance = 0.02;
 // Contacts that are meant to happen during a stroke and are not modelled exactly.
 const intended = {
-  "astro.zone-brake|astro.zone-sun": "the brake teeth drop into the wheel",
-  "astro.zone-brake|astro.zone-mobile": "the finger pushes the star",
   "astro.zone-jumper|astro.zone-mobile": "the star lifts the jumper",
   "astro.zone-rocker|astro.zone-spring": "the spring bends; it is drawn rigid",
 };

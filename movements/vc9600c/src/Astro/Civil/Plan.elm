@@ -99,7 +99,8 @@ ringOutside =
 
 
 
--- Correction mobile: a sixth of a turn moves the ring 20 degrees (the hand 15) and the city disc 15.
+-- Correction mobile: a sixth of a turn moves the ring 20 degrees (the hand 15). It drives the city ring at a
+-- quarter of its speed through one pair that reverses and a pinion inside the ring's teeth.
 
 
 mobileWheel : Train
@@ -109,12 +110,22 @@ mobileWheel =
 
 mobilePinion : Train
 mobilePinion =
-    { teeth = 12, module_ = 0.128 }
+    { teeth = 16, module_ = 0.128 }
 
 
 cityWheel : Train
 cityWheel =
-    { teeth = 48, module_ = 0.128 }
+    mobilePinion
+
+
+cityPinion : Train
+cityPinion =
+    { teeth = 16, module_ = 0.1 }
+
+
+cityRing : Train
+cityRing =
+    { teeth = 64, module_ = 0.1 }
 
 
 starPoints : Int
@@ -171,6 +182,39 @@ planetAxis =
 mobileAxis : Gear.Point
 mobileAxis =
     Gear.pointAt zone (distance ringOutside mobileWheel) (degrees 35)
+
+
+{-| The city ring's own axis, 1.1 below the second zone's: fitted to the names in the press picture, which stand
+11.6 degrees apart as seen from the zone axis and 15 from here.
+-}
+cityAxis : Gear.Point
+cityAxis =
+    ( 9.12, -1.07 )
+
+
+{-| Inside, the teeth; outside, the edge. Names at 3.91 and 4.74.
+-}
+cityDiscRadii : { inner : Float, outer : Float }
+cityDiscRadii =
+    { inner = 3.34, outer = 5.5 }
+
+
+{-| The arbor of the reversing wheel and the pinion inside the ring.
+-}
+cityArborAxis : Gear.Point
+cityArborAxis =
+    crossing cityAxis
+        (cityPinion.module_ * toFloat (cityRing.teeth - cityPinion.teeth) / 2)
+        mobileAxis
+        (distance mobilePinion cityWheel)
+        -1
+
+
+{-| Three posts under the bridges' front that keep the ring true.
+-}
+cityPosts : List Gear.Point
+cityPosts =
+    List.map (\a -> Gear.pointAt cityAxis (cityDiscRadii.outer + 0.17) (degrees a)) [ 90, 210, 330 ]
 
 
 distance : Train -> Train -> Float
@@ -261,13 +305,6 @@ starLevel =
 discLevel : Level
 discLevel =
     ( 10.46, 10.6 )
-
-
-{-| Read from the city window in measurements/exterior.json: 4.5 to 6.3 from the zone axis.
--}
-disc : { inner : Float, outer : Float }
-disc =
-    { inner = 4.3, outer = 6.4 }
 
 
 

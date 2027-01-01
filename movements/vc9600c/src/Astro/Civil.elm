@@ -1,4 +1,4 @@
-module Astro.Civil exposing (Pipe, hourPipe, meshes, minutePipe, parts, pivots, pose, wheels, zoneHourPipe, zoneMinutePipe)
+module Astro.Civil exposing (Pipe, cityDisc, hourPipe, meshes, minutePipe, parts, pivots, pose, wheels, zoneHourPipe, zoneMinutePipe)
 
 {-| Motion work, second time zone and world time. The drive comes from the base's centre arbor, one turn an hour.
 Angles of the wheels follow from their teeth; only the correction (`State.zone`, whole hours) comes from outside.
@@ -27,12 +27,26 @@ hourPipe =
 
 zoneMinutePipe : Pipe
 zoneMinutePipe =
-    { radius = 0.2, top = 12.1 }
+    { radius = 0.2, top = 11.5 }
 
 
 zoneHourPipe : Pipe
 zoneHourPipe =
-    { radius = 0.4, top = 11.75 }
+    { radius = 0.4, top = 11.35 }
+
+
+{-| Where the city ring turns and what it covers, for the civil face's disc layout and print.
+-}
+cityDisc : { x : Float, y : Float, inner : Float, outer : Float, z : Float, height : Float }
+cityDisc =
+    let
+        ( x, y ) =
+            Plan.cityAxis
+
+        ( from, to ) =
+            Plan.discLevel
+    in
+    { x = x, y = y, inner = Plan.cityDiscRadii.inner, outer = Plan.cityDiscRadii.outer, z = from, height = to - from }
 
 
 parts : List Part
@@ -82,10 +96,11 @@ pivots =
     [ at "civil-coupling" Plan.centre 8.29 -1 1 True
     , bridge "civil-hour-pipe" Plan.centre hourPipe.radius
     , plate "zone-minute" Plan.zone 0.15
-    , bridge "city-pipe" Plan.zone 0.62
+    , bridge "city-arbor" Plan.cityArborAxis 0.15
     , plate "zone-mobile-back" Plan.mobileAxis 0.15
     , bridge "zone-mobile-front" Plan.mobileAxis 0.15
     ]
+        ++ List.indexedMap (\i p -> at ("city-post-" ++ String.fromInt (i + 1)) p Plan.bridgeFront 1 0.15 False) Plan.cityPosts
         ++ List.map stud
             [ ( "civil-minute-stud", Plan.minuteAxis )
             , ( "zone-idler-1-stud", Plan.idler1Axis )
@@ -161,8 +176,12 @@ pose s =
         planet =
             carrier + (input - carrier) * ratio Plan.sun Plan.planet
 
-        city =
+        cityArbor =
             mobile * ratio Plan.mobilePinion Plan.cityWheel
+
+        -- The pinion is inside the ring, which therefore turns the same way.
+        city =
+            cityArbor * -(ratio Plan.cityPinion Plan.cityRing)
 
         stroke =
             ride steps
@@ -185,8 +204,8 @@ pose s =
     , ( "astro.zone-planet", Model.compose (spin Plan.zone carrier) (spin Plan.planetAxis (planet - carrier)) )
     , ( "astro.zone-carrier", spin Plan.zone carrier )
     , ( "astro.zone-mobile", spin Plan.mobileAxis mobile )
-    , ( "astro.city-wheel", spin Plan.zone city )
-    , ( "astro.disc-city", spin Plan.zone city )
+    , ( "astro.city-wheel", spin Plan.cityArborAxis cityArbor )
+    , ( "astro.disc-city", spin Plan.cityAxis city )
 
     -- The jumper backs out of the star while the brake and finger swing in.
     , ( "astro.zone-jumper", spin Plan.jumperStud (-0.37 * stroke) )

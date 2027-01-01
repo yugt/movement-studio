@@ -32,7 +32,7 @@ zoneTime p =
 
 parts : List Part
 parts =
-    centreParts ++ minuteTrain ++ zoneParts ++ correction
+    centreParts ++ minuteTrain ++ zoneParts ++ cityDrive ++ correction
 
 
 
@@ -154,7 +154,7 @@ mobileWheelPhase =
 
 cityWheelPhase : Float
 cityWheelPhase =
-    into Plan.mobileAxis Plan.mobilePinion 0 Plan.zone Plan.cityWheel
+    into Plan.mobileAxis Plan.mobilePinion 0 Plan.cityArborAxis Plan.cityWheel
 
 
 wheels : List Wheel
@@ -181,7 +181,9 @@ wheels =
     , w "zone-ring-outside" "zone-ring" Plan.zone Plan.ringOutside Plan.differentialLevel
     , w "zone-mobile-wheel" "zone-mobile" Plan.mobileAxis Plan.mobileWheel Plan.differentialLevel
     , w "zone-mobile-pinion" "zone-mobile" Plan.mobileAxis Plan.mobilePinion Plan.cityLevel
-    , w "city-wheel" "city-wheel" Plan.zone Plan.cityWheel Plan.cityLevel
+    , w "city-wheel" "city-wheel" Plan.cityArborAxis Plan.cityWheel Plan.cityLevel
+    , w "city-pinion" "city-wheel" Plan.cityArborAxis Plan.cityPinion Plan.discLevel
+    , w "city-ring" "disc-city" Plan.cityAxis Plan.cityRing Plan.discLevel
     ]
 
 
@@ -271,7 +273,7 @@ zoneParts =
         Finish.steel
         22
         (Gear.union
-            [ Gear.arbor Plan.zone Plan.arborBack [ ( 0.25, 0.15 ), ( 12.1 - Plan.arborBack - 0.25, 0.2 ) ]
+            [ Gear.arbor Plan.zone Plan.arborBack [ ( 0.25, 0.15 ), ( 11.5 - Plan.arborBack - 0.25, 0.2 ) ]
             , leaves Plan.zone Plan.zonePinion Plan.minuteLevel zonePinionPhase 0
             ]
         )
@@ -332,46 +334,61 @@ zoneParts =
             Finish.steel
             26
             (Gear.union
-                [ tube Plan.zone ( Tuple.first Plan.carrierLevel, 11.75 ) 0.23 0.4
+                [ tube Plan.zone ( Tuple.first Plan.carrierLevel, 11.35 ) 0.23 0.4
                 , lever Plan.carrierLevel [ ( Plan.zone, 0.7 ), ( Plan.planetAxis, 0.4 ) ] [ ( Plan.zone, 0.3 ) ]
                 , rod Plan.planetAxis (Tuple.first Plan.differentialLevel) 9.42 0.12
                 ]
             )
         )
-    , part "city-wheel"
-        "City pipe and wheel"
-        Finish.brushedGold
-        28
-        (Gear.union
-            [ tube Plan.zone ( Tuple.first Plan.cityLevel, Tuple.second Plan.discLevel ) 0.43 0.62
-            , gear Plan.zone Plan.cityWheel Plan.cityLevel cityWheelPhase 0.5 5
-            ]
-        )
-    , part "disc-city" "World-time city disc" Finish.black 30 cityDisc
     ]
 
 
-cityDisc : Solid
-cityDisc =
-    let
-        window i =
-            let
-                from =
-                    pi / 2 * toFloat i
 
-                arc r a b =
-                    List.map (\k -> Gear.pointAt Plan.zone r (a + (b - a) * toFloat k / 12)) (List.range 0 12)
-            in
-            arc 1.1 (from + 0.35) (from + pi / 2 - 0.35)
-                ++ arc (Plan.disc.inner - 0.2) (from + pi / 2 - 0.09) (from + 0.09)
+-- World time: the names are on a ring toothed inside, with its axis below the zone's
+
+
+cityDrive : List Part
+cityDrive =
+    let
+        post i at =
+            part ("city-post-" ++ String.fromInt (i + 1))
+                ("City ring post " ++ String.fromInt (i + 1))
+                Finish.steel
+                30
+                (rod at Plan.bridgeFront 10.62 0.15)
     in
-    Gear.plate
-        { outline = Gear.circle Plan.zone Plan.disc.outer 96
-        , holes = List.map window (List.range 0 3)
-        , bores = [ ( Plan.zone, 0.62 ) ]
-        , z = Tuple.first Plan.discLevel
-        , height = height Plan.discLevel
-        }
+    [ part "city-wheel"
+        "City ring arbor with wheel and pinion"
+        Finish.brushedGold
+        28
+        (Gear.union
+            [ rod Plan.cityArborAxis 9.55 (Tuple.second Plan.discLevel) 0.15
+            , gear Plan.cityArborAxis Plan.cityWheel Plan.cityLevel cityWheelPhase 0 0
+            , leaves Plan.cityArborAxis Plan.cityPinion Plan.discLevel cityPinionPhase 0
+            ]
+        )
+    , part "disc-city"
+        "World-time city ring"
+        Finish.black
+        30
+        (Gear.ring
+            { at = Plan.cityAxis
+            , z = Tuple.first Plan.discLevel
+            , height = height Plan.discLevel
+            , teeth = Plan.cityRing.teeth
+            , module_ = Plan.cityRing.module_
+            , phase = 0
+            , outer = Plan.cityDiscRadii.outer
+            }
+        )
+    ]
+        ++ List.indexedMap post Plan.cityPosts
+
+
+cityPinionPhase : Float
+cityPinionPhase =
+    Gear.insidePhase { at = Plan.cityAxis, teeth = Plan.cityRing.teeth, phase = 0 }
+        { at = Plan.cityArborAxis, teeth = Plan.cityPinion.teeth }
 
 
 
