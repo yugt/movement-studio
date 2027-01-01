@@ -6,7 +6,7 @@ The chronograph column wheel has three positions (reset, running, stopped), one 
 has two (free, held).
 
 While `State.press` says a pusher has just been worked, the parts travel from the state before to the state after.
-A start or reset push is taken to step reset, running, stopped in turn, as one pusher does.
+One pusher steps reset, running, stopped in turn.
 
 -}
 
@@ -52,8 +52,7 @@ progress button s =
             1
 
 
-{-| The state before the last push. A chronograph that has already run a while was not just started: the push
-was a reset that the running chronograph blocks.
+{-| The state before the last push.
 -}
 previous : State -> Main
 previous s =
@@ -62,11 +61,7 @@ previous s =
             Stopped
 
         Running ->
-            if s.chrono < 0.5 then
-                Reset
-
-            else
-                Running
+            Reset
 
         Stopped ->
             Running

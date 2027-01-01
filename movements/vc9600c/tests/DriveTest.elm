@@ -81,6 +81,26 @@ suite =
         , test "a strike ends by itself" <|
             \_ ->
                 Expect.equal Nothing (Model.rest |> Drive.struck |> Drive.advance 100 1).strike
+        , test "the strike locks out winding, including a wind already in progress" <|
+            \_ ->
+                let
+                    rest =
+                        Model.rest
+
+                    partial =
+                        { rest | reserve = 0.25 }
+
+                    strike =
+                        partial |> Drive.wind |> Drive.struck
+
+                    unlocked =
+                        strike |> Drive.advance 100 0 |> Drive.wind
+                in
+                Expect.equal ( Nothing, 0.25, Just "wind" )
+                    ( strike.press
+                    , (strike |> Drive.wind |> Drive.advance 1 0).reserve
+                    , Maybe.map .button unlocked.press
+                    )
         , test "a released split hand flies back to the chronograph hand the shorter way" <|
             \_ ->
                 let

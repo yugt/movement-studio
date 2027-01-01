@@ -6,6 +6,7 @@ rides on it, and the minute counter stepped by a finger.
 
 import Base.Chrono.Logic as Logic exposing (Main(..))
 import Base.Chrono.Plan as Plan exposing (centre, coupling, part, polar)
+import Base.Tourbillon as Tourbillon
 import Cad.Solid exposing (Solid(..))
 import Finish
 import Gear exposing (Point)
@@ -219,7 +220,7 @@ pose : State -> List ( String, Pose )
 pose s =
     let
         drive =
-            100 / 38 * 2 * pi * s.running / 60
+            -100 / 38 * (Tourbillon.angles s.running).cage
 
         arm =
             clutchAngle s

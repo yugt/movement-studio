@@ -1,4 +1,4 @@
-module Base.Going.Barrel exposing (Pack, arborAngle, parts, pivots, pose, ratchetPhase, spring, springPack, turns, wheels)
+module Base.Going.Barrel exposing (Pack, arborAngle, parts, pivots, pose, ratchetPhase, runSeconds, spring, springPack, turns, wheels)
 
 {-| Going barrel, mainspring, barrel arbor, ratchet wheel, click and click spring.
 -}
@@ -24,12 +24,17 @@ turns =
     6
 
 
-{-| The arbor is held by the click; what it gains on the drum is the wind. It stands still as long as
-`reserve` falls by 1 in 72 h of `running`.
+runSeconds : Float
+runSeconds =
+    turns * 12 * 3600
+
+
+{-| The click holds the arbor between winds. Subtract the run time already
+charged to reserve, not the drum's instantaneous recoil and release.
 -}
 arborAngle : State -> Float
 arborAngle s =
-    Train.drumAngle s.running + tau * turns * (1 - s.reserve)
+    tau * turns * (1 - s.reserve - s.running / runSeconds)
 
 
 spring : Spring.Spec {}
