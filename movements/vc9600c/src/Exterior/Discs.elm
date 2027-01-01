@@ -22,6 +22,7 @@ Arrangement (inferred: the maker publishes none of it):
 -}
 
 import Astro.Civil
+import Astro.Sun.Motion as Sun
 import Json.Encode as E
 import Layout
 import Model exposing (Pose, State)
@@ -118,7 +119,7 @@ discs =
     , Disc "astro.disc-city" city.x city.y city.inner city.outer city.z city.height 175.7 15 Show.city
 
     -- Item k is the ecliptic longitude of k degrees; pitch 1 degree.
-    , disc "zodiac" Layout.sunAxis ( 1.3, 5.9 ) middle 180 1 Show.zodiac
+    , disc "zodiac" Layout.sunAxis ( 1.3, 5.9 ) middle 180 1 Sun.zodiac
     ]
 
 

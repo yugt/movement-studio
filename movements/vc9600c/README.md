@@ -3,17 +3,20 @@
 An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, La Première
 (reference 9600C, calibre 3655). `docs/DESIGN.md` distinguishes published facts, measurements and inferences.
 
-## Scope of the first model
+## Scope of the model
 
 The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
 second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
-The 441 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+The 860 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
 
 - The repeater follows the maker's patents (`docs/STRIKE.md`): racks on snails, four hammers, four gongs. The page
   plays the blows that the racks give, with synthesized gongs. Its train, angles and speed are inferred, and so is
   the winding lock during a strike.
-- Solar indications are calculated. The solar train (`Astro.Sun`) and the two plate modules (`Base.Plates`,
-  `Astro.Plates`) are not built. Some exterior controls, including the flush correctors, are static.
+- One year wheel with closed grooves drives the solar displays (`Astro.Sun`), after a patent of the maker; its axes and
+  train are inferred.
+- Plates, bridges and jewels are made for the pivots that the mechanisms declare. Back bridges and the module's wavy
+  bridges follow photographs; the others are inferred. Every hammer arbor of the repeater is carried at both ends. Two of the eight correctors work
+  a lever; the others serve nothing in the model.
 - The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
   between head and tube at full press. This is synchronized motion, not a contact or force simulation.
 - The bake checks the rest pose. Motion tests separately sample the two cage meshes over a tooth pitch,
@@ -31,8 +34,20 @@ npm test -w vc9600c         # Elm tests and the bake tests
 npm run build -w vc9600c
 ```
 
+`docs/EVIDENCE.md` and `docs/evidence.csv` say what every part rests on; remake them with `npm run evidence -w vc9600c`
+after a part changes (a test checks); the same command updates the part count above. `docs/COMPLICATIONS.md` lists the 41 complications and the gaps.
+
 The page has Dial, Back, the exploded stack, the numbered tray and disassembly. Controls set the speed and the date
-(Geneva winter time), work the chronograph, strike the time (full or hours only, sound off by default), wind, and hide groups.
+(Geneva winter time), work the chronograph, strike the time (full or hours only, sound off by default), wind, and hide groups. Tapping a part in the exploded stack, or choosing it in the tray, shows its name, evidence
+class and source.
+
+`tests/landmarks.mjs` compares the exterior with `measurements/exterior.json` in units of each measurement's error;
+the deviations it accepts are listed with their cause in `tests/landmarks.test.mjs`.
+
+## Cover
+
+`npm run build -w vc9600c && npm run cover -w vc9600c` renders `public/cover.webp` (920 x 920) from the page itself
+(`CHROMIUM_PATH` for another Chromium). Commit the file.
 
 ## Bake
 

@@ -26,6 +26,11 @@ Hammers 1 and 4 stand where their arbors and head columns miss the chronograph's
 train runs from the shaft down past hammer 1, not through the jewels seen in the pictures, which here lie under the
 third wheel.
 
+Every arbor and spring foot has its bearing in a plate, boss or stud. The spring feet stand beside their arms, clear of
+the arbors' jewels. Hammer 2's striking spring and hammer 3's return spring run from the head's side, to keep their
+feet out of the slot for hammer 1 and out of the sweep of the shaft's pieces. Back heads stand on thin posts that pass
+the chronograph's levers. The all-or-nothing lever pivots at (-11.6, -6.9), below the arbors of hammers 1 and 2.
+
 ## Chosen here, not known
 
 - Hours sit on the lowest gong and minutes on the highest. The Westminster rack order is unchecked against a
@@ -39,7 +44,7 @@ third wheel.
 ## Known differences
 
 - With no quarters the shaft runs silently to the minute teeth (up to 7 s).
-- The slide on the case moves its full travel at every hour, and stops short of the bell crank: the case middle
-  has no passage for its nib.
+- The slide on the case moves the bell crank through a passage in the case middle, whose shape is inferred.
+  The peg of the H/M selector stands in a notch of its carriage.
 - The train turns only during the strike and snaps back to its rest angle at the end.
 - Strip springs do not bend; the striking spring does not uncoil. No crown lock.

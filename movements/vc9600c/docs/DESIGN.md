@@ -95,8 +95,7 @@ part-way change with the integer date.
 
 ## Contract
 
-This is the target division of work. `Astro.Sun`, `Base.Plates` and `Astro.Plates` are placeholders
-in the first model. See the [current scope](../README.md#scope-of-the-first-model).
+The division of work. For what is and is not built, see the [current scope](../README.md#scope-of-the-model).
 
 `Model.elm` holds the types and `Layout.elm` every number used by more than one module: axes, z bands, regions, rates.
 Only the integrating branch edits these two, `Assembly.elm` and this file. A module that needs a change asks for it in

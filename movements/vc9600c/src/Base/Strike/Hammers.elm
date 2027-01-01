@@ -41,7 +41,7 @@ hammers : List Hammer
 hammers =
     [ Hammer 1 "G sharp" (polar centre 13 204.5) 15.3 1 { z = 6.46, top = 6.95 } (bandOf 3) { z = 5.08, top = 5.38 } True
     , Hammer 2 "F sharp" (polar centre 13.5 200) 16.2 -1 (bandOf 3) (bandOf 4) { z = 6.17, top = 6.47 } False
-    , Hammer 3 "E" (polar centre 13.5 165) 16.2 1 (bandOf 2) (bandOf 1) { z = 5.8, top = 6.1 } False
+    , Hammer 3 "E" (polar centre 13.5 165) 16.2 1 (bandOf 2) (bandOf 1) { z = 5.85, top = 6.15 } False
     , Hammer 4 "B" (polar centre 12.6 142.5) 15.2 -1 { z = 5.78, top = 6.1 } (bandOf 2) { z = 4.7, top = 5 } True
     ]
 
@@ -229,6 +229,14 @@ body h =
         head =
             [ spot h (f.reach - 0.35) -0.3, spot h (f.reach + 0.35) -0.3, spot h (f.reach + 0.35) 0.3, spot h (f.reach - 0.35) 0.3 ]
 
+        -- A back head stands on a thin post that passes the chronograph's lever as the hammer swings.
+        top =
+            if h.back then
+                h.gong
+
+            else
+                a
+
         pinBand =
             if s.z < a.z then
                 ( s.z, a.z + 0.05 )
@@ -239,20 +247,14 @@ body h =
     Gear.union
         [ tube h.axis 0 0.3 (arbor h).z (arbor h).top
         , Gear.plate
-            { outline = box h.axis 0.66 (spot h (f.reach - 0.3) 0) 0.52
+            { outline = box h.axis 0.66 (spot h (f.reach - 0.15) 0) 0.52
             , holes = []
             , bores = [ weight ]
             , z = a.z
             , height = a.top - a.z
             }
-        , prism a.z
-            (if h.back then
-                h.gong.top
-
-             else
-                a.top
-            )
-            head
+        , prism top.z top.top head
+        , pin (spot h f.reach 0) 0.2 a.z top.top
         , Gear.lever
             { path = [ ( h.axis, 0.5 ), ( bend h, 0.3 ), ( f.elbow, 0.4 ) ]
             , bores = [ ( f.elbow, 0.09 ) ]
@@ -295,6 +297,54 @@ palletPose h state =
         (Model.turn f.elbow (-f.sense * degrees 75 * Kinematics.palletFold state.strike))
 
 
+{-| 1 if a spring's foot is towards the shaft end of the arm from its pin, -1 if towards the head. Hammer 2's
+striking spring and hammer 3's return spring run from the head's side: at the other end the first would stand
+in the main plate's slot for hammer 1 and the second's boss in the sweep of the shaft's pieces.
+-}
+footSide : Hammer -> Float -> Float
+footSide h way =
+    if (h.number == 2 && way > 0) || (h.number == 3 && way < 0) then
+        -1
+
+    else
+        1
+
+
+{-| Foot of a spring, set off to the side of the arm so that the arbor's jewel and boss pass beside the strip.
+-}
+springFoot : Hammer -> Float -> Point
+springFoot h way =
+    spot h
+        (pinDistance h - footSide h way * springLength h way)
+        (-way
+            * (if footSide h way > 0 then
+                0.8
+
+               else if h.number == 2 then
+                0.45
+
+               else
+                -- outside the arm's rebound
+                0.53
+              )
+        )
+
+
+{-| From foot to pin. On the head's side the foot stops short of the isolation lever (hammer 2) and of the
+gong's straight length (hammer 3).
+-}
+springLength : Hammer -> Float -> Float
+springLength h way =
+    if footSide h way > 0 then
+        1.2
+
+    else if h.number == 2 then
+        0.75
+
+    else
+        0.45
+
+
 {-| `way` is 1 for the spring that throws the hammer (it feels the lift) and -1 for the return spring.
 -}
 spring : Hammer -> Float -> Solid
@@ -309,10 +359,29 @@ spring h way =
         -- `side` points at the gong, so the lift goes the other way.
         off =
             -way * 0.18
+
+        side =
+            footSide h way
+
+        bend_ =
+            spot h (d - side * 0.15) off
+
+        free =
+            spot h
+                (d
+                    + (if side > 0 then
+                        0.8
+
+                       else
+                        -0.4
+                      )
+                )
+                off
     in
     Gear.union
-        [ prism s.z s.top (box (spot h (d - 1.6) off) 0.16 (spot h (d + 0.8) off) 0.1)
-        , pin (spot h (d - 1.6) off) 0.15 s.z s.top
+        [ prism s.z s.top (box (springFoot h way) 0.16 bend_ 0.12)
+        , prism s.z s.top (box bend_ 0.12 free 0.1)
+        , pin (springFoot h way) 0.15 s.z s.top
         ]
 
 
@@ -330,7 +399,7 @@ springPose h way state =
             way * travel * f.sense > 0
     in
     if pushing then
-        Model.turn (spot h (pinDistance h - 1.6) (-way * 0.18)) (travel / 1.6)
+        Model.turn (springFoot h way) (travel / (footSide h way * springLength h way))
 
     else
         Model.still
@@ -464,12 +533,9 @@ pivotList =
             let
                 s =
                     springs h
-
-                stud way =
-                    spot h (pinDistance h - 1.6) (-way * 0.18)
             in
             pivots (id h "hammer") h.axis 0.3 True (arbor h).z (arbor h).top
-                ++ pivots (id h "spring") (stud 1) 0.15 False s.z s.top
-                ++ pivots (id h "return_spring") (stud -1) 0.15 False s.z s.top
+                ++ pivots (id h "spring") (springFoot h 1) 0.15 False s.z s.top
+                ++ pivots (id h "return_spring") (springFoot h -1) 0.15 False s.z s.top
         )
         hammers

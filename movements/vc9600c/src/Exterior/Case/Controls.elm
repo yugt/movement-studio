@@ -1,4 +1,4 @@
-module Exterior.Case.Controls exposing (Slide, correctors, parts, pockets, pose, selectorPocket, slides)
+module Exterior.Case.Controls exposing (Slide, correctors, parts, passages, pockets, pose, selectorPocket, slides)
 
 {-| Crown, pushers, the two selectors, the repeater slide and the eight correctors.
 
@@ -8,8 +8,8 @@ the pointed lever at 139 degrees as the repeater slide.
 
 -}
 
-import Base.Chrono.Logic as Chrono
 import Cad.Solid exposing (Solid(..))
+import Exterior.Case.Links as Links
 import Exterior.Case.Shape as Shape exposing (part, polar, radial, radialPrism, sector)
 import Finish
 import Gear
@@ -38,7 +38,7 @@ hoursSelector =
 
 repeaterSlide : Slide
 repeaterSlide =
-    { id = "case_repeater_slide", from = 133.3, to = 141, pocketFrom = 127.1, pocketTo = 141.3, travel = 6 }
+    { id = "case_repeater_slide", from = 133.3, to = 141, pocketFrom = 125.6, pocketTo = 141.3, travel = Links.repeaterTravel }
 
 
 {-| The L / O selector on the case back. State has nothing to drive it.
@@ -53,36 +53,97 @@ slides =
     [ hoursSelector, repeaterSlide, loSelector ]
 
 
-{-| (angle, height) of the correctors. Five are seen in the three-quarter views, three are placed by guess.
-Heights are estimates; the one at 79 degrees stands at the second-zone rocker (Astro.Civil).
+type Serves
+    = Nothing_
+    | Sidereal
+    | Zone
+
+
+{-| (angle, height) of the correctors. Five are seen in the three-quarter views, three are placed by guess,
+heights estimated. Two reach a lever of the model; nothing in the model takes a correction from the others.
 -}
-correctors : List ( Float, Float, Evidence )
+correctors : List { angle : Float, z : Float, evidence : Evidence, serves : Serves }
 correctors =
-    [ ( 49, 7.6, Photo )
-    , ( 79, 8.8, Photo )
-    , ( 265, 6.8, Photo )
-    , ( 281, 6.8, Photo )
-    , ( 289, 6.6, Photo )
-    , ( 15, 7.6, Inferred )
-    , ( 165, 7.6, Inferred )
-    , ( 318, 7.6, Inferred )
+    [ { angle = 49, z = 7.6, evidence = Photo, serves = Nothing_ }
+    , { angle = 79, z = 8.8, evidence = Photo, serves = Zone }
+    , { angle = 265, z = 6.8, evidence = Photo, serves = Nothing_ }
+    , { angle = 281, z = 6.8, evidence = Photo, serves = Nothing_ }
+    , { angle = 289, z = 6.6, evidence = Photo, serves = Nothing_ }
+    , { angle = Links.siderealReach.angle, z = 2.45, evidence = Inferred, serves = Sidereal }
+    , { angle = 165, z = 7.6, evidence = Inferred, serves = Nothing_ }
+    , { angle = 318, z = 7.6, evidence = Inferred, serves = Nothing_ }
     ]
 
 
-corrector : Int -> ( Float, Float, Evidence ) -> Part
-corrector i ( a, z, evidence ) =
+{-| The head in its recess: stem and collar radii. The sidereal head is slimmer, to pass over a back screw.
+-}
+radii : Serves -> ( Float, Float )
+radii serves =
+    if serves == Sidereal then
+        ( 0.4, 0.55 )
+
+    else
+        ( 0.5, 0.75 )
+
+
+head : Serves -> List ( Float, Float )
+head serves =
+    let
+        ( stem, collar ) =
+            radii serves
+    in
+    [ ( stem, 21.3 ), ( stem, 21.9 ), ( collar, 21.9 ), ( collar, 22.15 ), ( 0.4, 22.3 ), ( 0, 22.35 ) ]
+
+
+corrector : Int -> { angle : Float, z : Float, evidence : Evidence, serves : Serves } -> Part
+corrector i c =
+    let
+        pin radius from =
+            radial c.angle c.z (( 0, from ) :: ( radius, from ) :: ( radius, 21.3 ) :: head c.serves)
+
+        ( source, solid ) =
+            case c.serves of
+                Nothing_ ->
+                    ( "case correctors in the three-quarter views; serves nothing in the model"
+                    , radial c.angle c.z (( 0, 21.3 ) :: head c.serves)
+                    )
+
+                Sidereal ->
+                    ( "placed for the sky chart lever; the views show no corrector this low", pin 0.35 Links.siderealReach.radius )
+
+                Zone ->
+                    ( "a corrector is seen here; it works the second-zone rocker", Gear.union [ pin 0.3 18, Links.zoneFoot c.angle ] )
+    in
     part ("case_corrector_" ++ String.fromInt (i + 1))
         ("Corrector " ++ String.fromInt (i + 1))
-        Finish.steel
-        3
-        evidence
-        "flush pins in aBlogtoWatch WW25-2 and -5"
-        (radial a z [ ( 0, 21.3 ), ( 0.5, 21.3 ), ( 0.5, 21.9 ), ( 0.75, 21.9 ), ( 0.75, 22.15 ), ( 0.45, 22.3 ), ( 0, 22.35 ) ])
+        Finish.whiteGold
+        2
+        c.evidence
+        source
+        solid
 
 
-correctorPocket : ( Float, Float, Evidence ) -> Solid
-correctorPocket ( a, z, _ ) =
-    radial a z [ ( 0, 21.3 ), ( 0.5, 21.3 ), ( 0.5, 21.9 ), ( 0.75, 21.9 ), ( 1.05, 22.3 ), ( 1.05, 22.6 ), ( 0, 22.6 ) ]
+{-| The pin's bore and the recess of the head, deep enough for the head to go in.
+-}
+correctorPockets : { angle : Float, z : Float, evidence : Evidence, serves : Serves } -> List Solid
+correctorPockets c =
+    let
+        ( stem, collar ) =
+            radii c.serves
+
+        ( bore, floor_ ) =
+            case c.serves of
+                Nothing_ ->
+                    ( [], 21.3 )
+
+                Sidereal ->
+                    ( [ radial c.angle c.z [ ( 0, 17 ), ( 0.35, 17 ), ( 0.35, 21.4 ), ( 0, 21.4 ) ] ], 21.3 )
+
+                Zone ->
+                    ( [ radial c.angle c.z [ ( 0, 17 ), ( 0.3, 17 ), ( 0.3, 21.4 ), ( 0, 21.4 ) ] ], 21.3 - Links.zoneTravel 0.5 )
+    in
+    radial c.angle c.z [ ( 0, floor_ ), ( stem, floor_ ), ( stem, 21.9 ), ( collar, 21.9 ), ( collar + 0.05, 22.3 ), ( collar + 0.05, 22.6 ), ( 0, 22.6 ) ]
+        :: bore
 
 
 type alias Pusher =
@@ -97,25 +158,53 @@ pushers =
 
 
 pusherParts : Pusher -> List Part
-pusherParts { id, name, angle } =
+pusherParts { id, name, angle, button } =
+    let
+        round =
+            radial angle pusherZ
+    in
     [ part ("case_pusher_tube_" ++ id)
         (name ++ " tube")
-        Finish.steel
+        Finish.whiteGold
         3
         Photo
         "diameter from aBlogtoWatch WW25-4, inside inferred"
-        (radial angle pusherZ [ ( 0.65, 20 ), ( 0.95, 20 ), ( 0.95, 22.3 ), ( 1.75, 22.3 ), ( 1.75, 23.0 ), ( 1.55, 23.2 ), ( 0.65, 23.2 ) ])
+        (round [ ( 0.65, 20 ), ( 0.95, 20 ), ( 0.95, 22.3 ), ( 1.75, 22.3 ), ( 1.75, 23.0 ), ( 1.55, 23.2 ), ( 1.0, 23.2 ), ( 1.0, 22.4 ), ( 0.65, 22.4 ) ])
     , part ("case_pusher_" ++ id)
         name
-        Finish.steel
+        Finish.whiteGold
         2
         Photo
-        "aBlogtoWatch WW25-4, -5"
-        (radial angle
-            pusherZ
-            [ ( 0, 18.2 ), ( 0.6, 18.2 ), ( 0.6, 23.35 ), ( 1.3, 23.35 ), ( 1.55, 23.55 ), ( 1.55, 24.2 ), ( 1.3, 24.45 ), ( 0, 24.45 ) ]
+        "aBlogtoWatch WW25-4, -5; stem inferred"
+        (round
+            [ ( 0, 18.2 ), ( 0.6, 18.2 ), ( 0.6, 20.5 ), ( 0.45, 20.5 ), ( 0.45, 20.75 ), ( 0.6, 20.75 ), ( 0.6, 23.35 ), ( 1.3, 23.35 ), ( 1.55, 23.55 ), ( 1.55, 24.2 ), ( 1.3, 24.45 ), ( 0, 24.45 ) ]
         )
+    , part ("case_nose_" ++ id)
+        (name ++ " stem end")
+        Finish.steel
+        3
+        Inferred
+        "bears on the operating lever of Base.Chrono"
+        (Links.pusherTip angle button)
+    , part ("case_push_gasket_" ++ id)
+        (name ++ " gasket")
+        Finish.black
+        3
+        Inferred
+        "usual push-piece construction"
+        (round [ ( 0.45, 20.5 ), ( 0.65, 20.5 ), ( 0.65, 20.75 ), ( 0.45, 20.75 ) ])
     ]
+        ++ List.map
+            (\( i, turn ) ->
+                part ("case_push_spring_" ++ id ++ "_" ++ String.fromInt i)
+                    (name ++ " spring")
+                    Finish.steel
+                    3
+                    Inferred
+                    "return spring; usual push-piece construction"
+                    turn
+            )
+            (Links.pusherSprings angle pusherZ)
 
 
 {-| Fluted barrel with a Maltese cross sunk in its end, hollow over the tube.
@@ -152,7 +241,7 @@ crown =
 
 crownParts : List Part
 crownParts =
-    [ part "case_crown" "Crown" Finish.steel 2 Photo "aBlogtoWatch WW25-4, -7: diameter 6.7, Maltese cross" crown
+    [ part "case_crown" "Crown" Finish.whiteGold 2 Photo "aBlogtoWatch WW25-4, -7: diameter 6.7, Maltese cross" crown
     , part "case_stem"
         "Winding stem, outer part"
         Finish.steel
@@ -162,7 +251,7 @@ crownParts =
         (radial 90 Layout.stemZ [ ( 0, 18.15 ), ( 0.6, 18.15 ), ( 0.6, 24.3 ), ( 0, 24.3 ) ])
     , part "case_crown_tube"
         "Crown tube"
-        Finish.steel
+        Finish.whiteGold
         3
         Inferred
         "usual crown construction"
@@ -206,40 +295,43 @@ hoursSelectorPart =
     in
     part hoursSelector.id
         "Strike selector (H / M)"
-        Finish.steel
+        Finish.whiteGold
         2
         Photo
         "letters in aBlogtoWatch WW25-5; its role is inferred"
-        (Cut (Fuse [ body, knob ]) [ letter (from + 3) letterH, letter (to - 3) letterM ])
+        (Cut (Fuse ([ body, knob ] ++ Links.selectorPeg)) [ letter (from + 3) letterH, letter (to - 3) letterM ])
 
 
 repeaterSlidePart : Part
 repeaterSlidePart =
     part repeaterSlide.id
         "Repeater slide"
-        Finish.steel
+        Finish.whiteGold
         2
         Photo
         "pointed lever in aBlogtoWatch WW25-9; its role is inferred"
-        (Prism
-            { outline =
-                [ polar 21.5 133.6
-                , polar 23.2 133.6
-                , polar 24.2 133.3
-                , polar 24.0 134
-                , polar 23.2 135.2
-                , polar 22.7 136.8
-                , polar 22.55 139
-                , polar 22.4 141
-                , polar 21.5 141
-                , polar 21.5 139
-                , polar 21.5 137
-                , polar 21.5 135
-                ]
-            , holes = []
-            , zMin = 4.6
-            , height = 2.2
-            }
+        (Gear.union
+            (Prism
+                { outline =
+                    [ polar 21.5 133.6
+                    , polar 23.2 133.6
+                    , polar 24.2 133.3
+                    , polar 24.0 134
+                    , polar 23.2 135.2
+                    , polar 22.7 136.8
+                    , polar 22.55 139
+                    , polar 22.4 141
+                    , polar 21.5 141
+                    , polar 21.5 139
+                    , polar 21.5 137
+                    , polar 21.5 135
+                    ]
+                , holes = []
+                , zMin = 4.6
+                , height = 2.2
+                }
+                :: Links.repeaterLink
+            )
         )
 
 
@@ -253,7 +345,7 @@ loSelectorPart =
     in
     part loSelector.id
         "Selector (L / O)"
-        Finish.steel
+        Finish.whiteGold
         1
         Photo
         "aBlogtoWatch WW25-7; its role is unknown"
@@ -286,7 +378,17 @@ pockets =
         :: List.map (\p -> bore p.angle pusherZ) pushers
         ++ slot hoursSelector 5.17 7.23
         :: slot repeaterSlide 4.57 6.83
-        :: List.map correctorPocket correctors
+        :: List.concatMap correctorPockets correctors
+
+
+{-| The ways through the wall of the repeater slide's nib and of the selector's peg. A second cut of the
+case middle: fused with the pockets they overlap, Open CASCADE loses the pockets.
+-}
+passages : List Solid
+passages =
+    [ sector { r0 = 18, r1 = 22.05, a = repeaterSlide.pocketFrom + 6, b = 142.6, z0 = 6.75, z1 = 7.6 }
+    , sector { r0 = 17.9, r1 = 21.5, a = 225.2, b = 228.8, z0 = 5.4, z1 = 5.8 }
+    ]
 
 
 parts : List Part
@@ -297,19 +399,7 @@ parts =
         ++ List.indexedMap corrector correctors
 
 
-{-| The slide is pushed in half a second, held while the racks fall, and springs back.
--}
-pushed : Maybe Strike -> Float
-pushed =
-    Maybe.map (\s -> clamp 0 1 (min (s.seconds / 0.5) ((1.8 - s.seconds) / 0.8))) >> Maybe.withDefault 0
-
-
-slid : Slide -> Float -> ( String, Pose )
-slid slide fraction =
-    ( slide.id, Model.turn ( 0, 0 ) (degrees slide.travel * fraction) )
-
-
-{-| A pose cannot turn about the stem, so the crown only moves out and in.
+{-| The repeater slide rides on the bell crank of the strike; the selector turns with the hours-only setting.
 -}
 pose : State -> List ( String, Pose )
 pose state =
@@ -317,23 +407,25 @@ pose state =
         out =
             Model.shift (0.8 * toFloat state.crown) 0
 
-        -- Inferred: 0.10 mm of the 0.15 mm between head and tube.
-        depress p =
-            let
-                ( x, y ) =
-                    polar (-0.1 * Chrono.push p.button state) p.angle
-            in
-            ( "case_pusher_" ++ p.id, Model.shift x y )
+        correct i c =
+            if c.serves == Zone then
+                Just ( "case_corrector_" ++ String.fromInt (i + 1), Links.correctorPose state c.angle )
+
+            else
+                Nothing
     in
     [ ( "case_crown", out )
     , ( "case_stem", out )
-    , slid repeaterSlide (pushed state.strike)
-    , slid hoursSelector
-        (if state.hoursOnly then
-            1
+    , ( repeaterSlide.id, Model.turn ( 0, 0 ) (degrees (Links.repeaterTurn state)) )
+    , ( hoursSelector.id
+      , Model.turn ( 0, 0 )
+            (if state.hoursOnly then
+                degrees hoursSelector.travel
 
-         else
-            0
-        )
+             else
+                0
+            )
+      )
     ]
-        ++ List.map depress pushers
+        ++ List.concatMap (\p -> Links.pusherPoses state p.id p.angle p.button) pushers
+        ++ List.filterMap identity (List.indexedMap correct correctors)

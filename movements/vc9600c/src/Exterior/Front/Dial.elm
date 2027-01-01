@@ -4,6 +4,8 @@ module Exterior.Front.Dial exposing (encode, pieces)
 Outlines of the apertures and markers are measured (measurements/exterior.json).
 -}
 
+import Astro.Sun.Motion as Motion
+import Astro.Sun.Plan as Plan
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
 import Gear exposing (Point)
@@ -184,22 +186,47 @@ counters =
     ]
 
 
+{-| Clear of the sun ring's lugs, which run beside the dial.
+-}
+flangeBore : Float
+flangeBore =
+    Plan.sunLugs.outer + 0.005
+
+
+{-| An arc slot through the lip for each lug that only swings.
+-}
+lugSlots : List Solid
+lugSlots =
+    let
+        slot lug shown half =
+            let
+                rest =
+                    shown Model.rest + lug.bearing
+            in
+            prism 10.9 0.2 (sector ( 0, 0 ) (lug.radius - half) (lug.radius + half) (rest + lug.least - 1) (rest + lug.most + 1))
+    in
+    [ slot Plan.lugs.sunrise Motion.sunrise 0.15
+    , slot Plan.lugs.sunset Motion.sunset 0.15
+    , slot Plan.lugs.dayLength Motion.dayLength 0.035
+    ]
+
+
 {-| Crystal edge radius 19.7; the upper face carries the minute track.
 -}
 flange : Piece
 flange =
     still "flange" "Flange with minute track" "Dial" 20 0x0026272B Photo "radii measured; section inferred" <|
-        -- The calendar and solar counters reach over its thin inner lip.
-        (\lip -> Cut lip [ opening Layout.calendarAxis calendarRadius, opening Layout.sunAxis sunRadius ])
+        -- The calendar and solar counters reach over its thin inner lip, which the lugs of the sun rings pass through.
+        (\lip -> Cut lip ([ opening Layout.calendarAxis calendarRadius, opening Layout.sunAxis sunRadius ] ++ lugSlots))
         <|
             Revolve
                 { profile =
-                    [ ( 17.22, 0 )
+                    [ ( flangeBore, 0 )
                     , ( 19.7, 0 )
                     , ( 19.7, 0.72 )
                     , ( 18.82, 0.72 )
                     , ( 18.82, 0.04 )
-                    , ( 17.22, 0.04 )
+                    , ( flangeBore, 0.04 )
                     ]
                 , x = 0
                 , y = 0

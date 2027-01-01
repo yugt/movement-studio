@@ -44,7 +44,7 @@ port picked : (Int -> msg) -> Sub msg
 
 
 type alias Entry =
-    { number : Int, id : String, name : String, group : String, level : Int }
+    { number : Int, id : String, name : String, group : String, level : Int, evidence : String, source : String }
 
 
 type alias Flags =
@@ -112,15 +112,26 @@ type Msg
     | Sound
 
 
+{-| The layer that shows and hides a part: the strap goes with the case that holds it.
+-}
+layer : Entry -> String
+layer part =
+    if part.group == "Strap" then
+        "Exterior.Case"
+
+    else
+        part.group
+
+
 groups : List Entry -> List String
 groups =
     List.foldl
         (\p found ->
-            if List.member p.group found then
+            if List.member (layer p) found then
                 found
 
             else
-                found ++ [ p.group ]
+                found ++ [ layer p ]
         )
         []
 
@@ -146,7 +157,7 @@ layerName group =
             "Repeater"
 
         "Base.Stars" ->
-            "Sidereal train and power reserve"
+            "Sidereal and reserve"
 
         "Base.Tourbillon" ->
             "Tourbillon"
@@ -220,7 +231,7 @@ send m =
                     ( "tray", m.parts, [] )
 
                 Face _ ->
-                    ( "face", List.filter (\p -> not (Layers.isHidden p.group m.layers)) m.parts, [] )
+                    ( "face", List.filter (\p -> not (Layers.isHidden (layer p) m.layers)) m.parts, [] )
     in
     ( m
     , render
@@ -410,6 +421,17 @@ shortcut m key =
             Nothing
 
 
+{-| What is known of a part: its evidence class and where it comes from.
+-}
+facts : Entry -> List (Html msg)
+facts part =
+    [ Html.strong [] [ text part.name ]
+    , Ui.spec "Layer" (layerName part.group)
+    , Ui.spec "Evidence" part.evidence
+    , Html.p [] [ text part.source ]
+    ]
+
+
 controls : Model -> List (Html Msg)
 controls m =
     let
@@ -517,7 +539,7 @@ view m =
                     Exploded.panel
                         { modes = modes, steps = m.steps, current = Maybe.map (.first >> .number) current, reference = reference, inspect = Inspect, metal = m.metal, finish = Finish }
                         (Exploded.study "Disassembly" "Compare the isolated component with its place in the assembly.")
-                        (div [ class "details" ] [ text (Maybe.map .name current |> Maybe.withDefault "") ])
+                        (div [ class "details part-facts" ] (Maybe.map (.first >> facts) current |> Maybe.withDefault []))
 
         paired items =
             div [ class "paired" ] (items ++ [ Exploded.switch modes ])
@@ -565,7 +587,7 @@ view m =
         if m.notes then
             [ Ui.notes Profile.name
                 Notes
-                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized and solar displays calculated; their trains and the main plates are not modelled. Times are Geneva winter time."
+                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized. Times are Geneva winter time."
                 , Ui.spec "Modelled parts" (String.fromInt (List.length m.parts))
                 ]
             ]

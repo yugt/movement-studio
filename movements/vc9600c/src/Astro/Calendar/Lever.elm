@@ -297,19 +297,22 @@ unit =
             , screw "grand-lever-spring-screw" "grand lever spring screw" (Tuple.first spring) 9.5
             , part "idler" "24-hour reduction wheel of 40 with its pinion" Finish.brushedGold 9.2 <|
                 union
-                    [ shaft idlerAxis [ ( foot, 0.16 ), ( 9.36, 0 ) ]
-                    , pinion idlerAxis 8.76 10 0.1 0
+                    [ tube idlerAxis 8.63 9.35 0.16 studBore
+                    , Gear.pinion { at = idlerAxis, z = 8.76, height = thick, leaves = 10, module_ = 0.1, phase = 0, bore = studBore }
                     , Gear.wheel { at = idlerAxis, z = 9.1, height = 0.25, teeth = 40, module_ = 0.1, phase = idlerPhase, bore = 0.14, arms = 5 }
                     ]
             , part "transfer" "midnight arbor transfer wheel" Finish.brushedGold 8.76 <|
-                union [ shaft transfer [ ( foot, 0.15 ), ( 8.86, 0 ) ], wheelSolid transfer 8.76 12 0.1 transferPhase 0.13 ]
+                union [ tube transfer 8.63 (8.76 + thick) 0.15 studBore, wheelSolid transfer 8.76 12 0.1 transferPhase 0.13 ]
             , part "midnight" "midnight arbor: wheel of 30, moon pinion and lifting finger" Finish.steel 8.76 <|
                 union
-                    [ shaft midnight [ ( foot, 0.15 ), ( 9.52, 0 ) ]
-                    , pinion midnight 8.64 10 0.1 0
+                    [ tube midnight 8.63 9.52 0.16 studBore
+                    , Gear.pinion { at = midnight, z = 8.64, height = thick, leaves = 10, module_ = 0.1, phase = 0, bore = studBore }
                     , wheelSolid midnight 8.76 30 0.1 midnightPhase 0.13
                     , Gear.lever { path = [ ( midnight, 0.4 ), ( pin Model.rest.civil, 2 * pinRadius ) ], bores = [ ( midnight, 0.13 ) ], z = 9.4, height = 0.12 }
                     ]
+            , part "midnight-stud" "midnight wheel stud" Finish.steel 8.76 (stud midnight 9.52)
+            , part "idler-stud" "24-hour wheel stud" Finish.steel 8.76 (stud idlerAxis 9.35)
+            , part "transfer-stud" "transfer wheel stud" Finish.steel 8.76 (stud transfer (8.76 + thick))
             , part "cam" "48-month programme cam on its wheel of 48" Finish.steel 9.4 <|
                 union
                     [ shaft cam [ ( foot, 0.22 ), ( head, 0 ) ]
@@ -334,9 +337,9 @@ unit =
             ]
     , pivots =
         pivotPair "cam" cam 0.22
-            ++ [ pivot "idler-back" idlerAxis foot -1 0.16 True
-               , pivot "transfer-back" transfer foot -1 0.15 True
-               , pivot "midnight-back" midnight foot -1 0.15 True
+            ++ [ pivot "midnight-stud" midnight foot -1 studBore False
+               , pivot "idler-stud" idlerAxis foot -1 studBore False
+               , pivot "transfer-stud" transfer foot -1 studBore False
                , pivot "grand-lever" leverPivot foot -1 0.1 False
                , pivot "grand-lever-spring" (Tuple.first spring) foot -1 0.1 False
                ]
