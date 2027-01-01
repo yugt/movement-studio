@@ -115,7 +115,7 @@ export function finish(entry, color) {
   // The star face's sapphires are smoke dark; the crystals are only glass.
   if (color === sapphire)
     return entry.module === "Exterior.Back"
-      ? clear(0x03050a, 0.22, 0.2)
+      ? clear(0x03050a, 0.42, 0.2)
       : glass();
   return finishes[color]?.(color) ?? null;
 }

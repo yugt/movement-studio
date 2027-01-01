@@ -89,10 +89,14 @@ and the sun works mesh with it. No module uses another's arbor otherwise.
 
 ## Displays
 
-`Show.elm` gives the angle of every display. Hands and discs are posed from it. A mechanism computes its own angle from
-its train and cams, and a test holds it to `Show`.
+`Show.elm` supplies reference readings. The date and week hands follow their arbors through the last minute of
+the day, including the extra steps at short month ends. Compare their settled readings with `Show`, not a
+part-way change with the integer date.
 
 ## Contract
+
+This is the target division of work. `Base.Strike`, `Astro.Sun`, `Base.Plates` and `Astro.Plates` are placeholders
+in the first model. See the [current scope](../README.md#scope-of-the-first-model).
 
 `Model.elm` holds the types and `Layout.elm` every number used by more than one module: axes, z bands, regions, rates.
 Only the integrating branch edits these two, `Assembly.elm` and this file. A module that needs a change asks for it in
@@ -119,9 +123,10 @@ A module exposes `parts : List Part`, `pose : State -> List ( String, Pose )`, `
 
 ## Motion
 
-Every pose is a pure function of `State`. Wheels turn by their tooth numbers; what a hand shows follows from the part
-that drives it. Jumps, racks, hammers and levers are functions of their cam or snail. A strike is a list of blows read
-from the racks' fall on the snails, and the sound plays that list: picture, sound and mechanism cannot differ.
+Every pose is a pure function of `State`. The cage, going train and first coupling share the escapement release
+angle, including recoil. Only the balance clock and the remaining run time advance uniformly. The civil reading
+and engaged chronograph accumulate the change in cage angle at six degrees per indicated second.
+`Drive.blows` computes a list of blows from the time at activation, not from physical racks or snails.
 A `Pose` is a planar rigid motion with a lift, so poses compose (the escape wheel rides the tourbillon cage).
 
 ## Print
@@ -129,7 +134,9 @@ A `Pose` is a planar rigid motion with a lift, so poses compose (the escape whee
 Lettering and scales are not solids. `src/prints/*.js` draw them in millimetres on a canvas that the renderer lays on
 the face of a named part, and they move with that part. Positions come from the layout in the baked metadata.
 
-## Checks
+## Verification targets
+
+These are design goals, not a record of completed checks. For example, there is no internal strike motion to test yet.
 
 1. Arithmetic: whole teeth, one module per mesh, centre distances, rates, reserve.
 2. Solids: every part valid and single; no two parts share volume at rest beyond declared fits, each with a reason.
@@ -138,5 +145,5 @@ the face of a named part, and they move with that part. Positions come from the 
    against published ephemeris values for Geneva.
 5. Exterior: dial features against `measurements/exterior.json` in units of their error.
 
-Each check has a planted fault that it must catch. Evidence per part is generated into `EVIDENCE.md` from the parts.
+Use planted faults to check that a test can fail. The CAD manifest records each part's evidence and source.
 Evidence classes: **official** (the maker states it), **photo** (seen or measured in a picture), **patent**, **inferred**.

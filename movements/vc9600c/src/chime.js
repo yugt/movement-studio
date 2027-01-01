@@ -8,7 +8,7 @@ const partials = [
 
 export function gongs(app) {
   let context, output;
-  let on = true;
+  let on = false;
   document.addEventListener(
     "click",
     (event) => {
