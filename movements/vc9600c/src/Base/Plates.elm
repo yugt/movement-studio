@@ -1,4 +1,4 @@
-module Base.Plates exposing (bearings, blocked, mainPlate, meshes, parts, pieces, pivots, pose, studs, wheels)
+module Base.Plates exposing (bearings, blocked, carried, declared, mainPlate, meshes, ownPin, parts, pieces, pivots, pose, studded, wheels)
 
 {-| Main plate, bridges, cocks, screws, jewels and case clamps of the base movement, made from the pivots the
 base modules declare. From the back: the back bridges on pillars to the train bridges, the train bridges on
@@ -138,6 +138,17 @@ frontPiece id name outline screws =
 backPieces : List Piece
 backPieces =
     let
+        ratchet =
+            backPiece 9 "ratchet" "Ratchet bridge, cal. 3655" Plan.backRatchetOutline Plan.backRatchetScrews
+
+        -- the ratchet wheel shows on both sides of the bar that bears the barrel arbor
+        window from to =
+            let
+                arc radius a b =
+                    List.map (\i -> Gear.pointAt Layout.barrelAxis radius (degrees (a + (b - a) * toFloat i / 16))) (List.range 0 16)
+            in
+            prism 1 1.8 (arc 3.3 from to ++ arc 1.2 to from)
+
         counterbored p =
             { p | holes = [ ( photoJewelAt, photoJewelRadius ) ] }
 
@@ -145,7 +156,7 @@ backPieces =
             backPiece 0 "tourbillon" "Tourbillon bridge" Plan.backTourbillonOutline Plan.backTourbillonScrews
     in
     [ backPiece 9 "barrel" "Barrel and sidereal cock" Plan.backBarrelOutline Plan.backBarrelScrews
-    , backPiece 9 "ratchet" "Ratchet bridge, cal. 3655" Plan.backRatchetOutline Plan.backRatchetScrews
+    , { ratchet | cuts = [ window 20 160, window 200 340 ] }
     , backPiece 9 "cock-s" "Train cock, S-shaped" Plan.backTrainOutline Plan.backTrainScrews
     , backPiece 9 "centre" "Chronograph bridge, tri-arm" Plan.backCentreOutline Plan.backCentreScrews
     , counterbored (backPiece 9 "jewels" "Repeater bridge, \"204 jewels\"" Plan.backJewelsOutline Plan.backJewelsScrews)
