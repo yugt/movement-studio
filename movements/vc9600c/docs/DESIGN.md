@@ -59,12 +59,14 @@ In plan (front view), what each module may use, besides its own arbors passing t
 |---|---|
 | `Base.Tourbillon` | radius 5.3 round (0, -12.35), z 1.3 to 6.9 |
 | `Base.Going` | going barrel, radius 6.3 round (11.3, 0), z 5.05 to 7.50; the train at z 3.80 to 4.95; winding and setting work x over 3.5, y -4.5 to 4.5, z 1.80 to 4.95 outside what the train takes |
-| `Base.Stars` | sidereal train and power reserve: x over 3, y over 4.7, z 1.80 to 4.95, and toothed rings at z 0.70 to 1.03 that turn the sky disc (radius 10.6 to 11.45) and the reserve ring (radius 15.3 to 17) |
+| `Base.Stars` | sidereal train and power reserve: x over 3, y over 4.7, z 1.80 to 4.95, and at z 0.70 to 1.03 the sky wheel on the centre (radius under 2.5, hidden by the star figures; its pipe, radius 0.62 to 0.85, carries the sky chart), its intermediate wheels in the same quarter, and a toothed ring (radius 15.3 to 17) that turns the reserve disc by its skirt |
 | `Base.Chrono` | z 1.80 to 3.15: radius 4.6 round the centre; the strip to the tourbillon; x under 3 and y over 4 as far as the minute counter; the left lower quarter with the column wheel at (-10.4, -7.7) |
 | `Base.Strike` | z 5.75 to 7.50 everywhere except the going barrel, the tourbillon and radius 2 round the centre below z 6; strike barrel at (-11.84, 0), z 3.20 to 7.50; back hammers near (-12.4, 9.2) and (-14, -6) in the chronograph band outside radius 12; gongs in the case recess |
 
 The centre arbor of the going train turns once an hour and ends in a coupling at z 8.10 to 8.16. Strike snails are driven
 from it (quarter and minute snails on it, hour star stepped by it).
+
+On the centre, from the inside: chronograph arbor (radius 0.30), split tube (0.38 to 0.55), pipe of the sky chart (0.62 to 0.85).
 
 ## Module works
 
