@@ -47,11 +47,17 @@ aside bearing ( x, y ) =
     y * cos bearing - x * sin bearing
 
 
-{-| How far out along a bearing a rod's flat end touches a round nose.
+tipHalf : Float
+tipHalf =
+    0.2
+
+
+{-| How far out along a bearing a rod's flat end touches a round nose: to one
+side of the nose, it is a corner of the end that touches.
 -}
 contact : Float -> Point -> Float
 contact bearing nose =
-    along bearing nose + sqrt (max 0 (noseRadius ^ 2 - aside bearing nose ^ 2))
+    along bearing nose + sqrt (max 0 (noseRadius ^ 2 - max 0 (abs (aside bearing nose) - tipHalf) ^ 2))
 
 
 {-| The rod of a corrector, whose control ends at radius `from`: out of the flank
@@ -66,10 +72,10 @@ rodSolid o c =
         end =
             contact o.bearing (noseAt c)
                 + (if c.level == 51 then
-                    0.23
+                    0.2
 
                    else
-                    0.15
+                    0.13
                   )
 
         bar z a b =
@@ -83,7 +89,7 @@ rodSolid o c =
         tip z a b =
             Kit.prism z
                 { outline =
-                    [ corner a -0.2, corner b -0.2, corner b 0.2, corner a 0.2 ]
+                    [ corner a -tipHalf, corner b -tipHalf, corner b tipHalf, corner a tipHalf ]
                 , windows = []
                 , holes = []
                 }

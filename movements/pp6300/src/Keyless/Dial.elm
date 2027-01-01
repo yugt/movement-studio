@@ -48,7 +48,7 @@ handWheel : Solid
 handWheel =
     Kit.union
         [ spur Plan.handAxis ( Plan.handTeeth, Plan.risingTeeth ) 0 (span 3.6 3.9) 0.16 0.2
-        , Gears.face { at = Plan.handAxis, contact = 0, from = 3.9, to = 4.12 }
+        , Gears.face { at = Plan.handAxis, contact = 0, from = 3.9, to = 4.1 }
         ]
 
 
@@ -162,7 +162,7 @@ alarmArbor : Solid
 alarmArbor =
     Kit.union
         [ Kit.disc Plan.alarmAxis (span 5.9 6.15) 1.9
-        , Gears.face { at = Plan.alarmAxis, contact = pi, from = 5.68, to = 5.9 }
+        , Gears.face { at = Plan.alarmAxis, contact = pi, from = 5.7, to = 5.9 }
         , Kit.disc Plan.alarmAxis (span 6.1 8.4) 0.25
         , spur Plan.alarmAxis ( 24, 24 ) 0 (span 8.15 8.35) 0.15 0
         ]
