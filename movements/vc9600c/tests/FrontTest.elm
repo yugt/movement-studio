@@ -129,7 +129,7 @@ suite =
                 , ( "leap", word "leap" 1.21 )
                 , ( "moon", word "moon" 2.45 )
                 , ( "tide", word "tide" 5.4 )
-                , ( "city", word "city" 4.3 )
+                , ( "city", word "city" 5.4 )
                 , ( "zodiac", word "zodiac" 4.9 )
                 ]
                     |> List.filter (\( name, point ) -> not (inside point (window name)))
@@ -148,7 +148,7 @@ suite =
                     d =
                         disc "city"
 
-                    -- The red index stands 15 degrees left of the middle of the window.
+                    -- The red index stands one city clockwise short of the middle of the window.
                     atIndex zone =
                         Sky.World.cities
                             |> List.filter
@@ -157,7 +157,7 @@ suite =
                                         bearing =
                                             d.window - d.pitch * toFloat hours + d.angle { rest | zone = zone }
                                     in
-                                    abs (sin (degrees (bearing - 161.5) / 2)) < 0.01
+                                    abs (sin (degrees (bearing - d.window + 15) / 2)) < 0.01
                                 )
                             |> List.map Tuple.first
                 in

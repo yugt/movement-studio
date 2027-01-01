@@ -16,8 +16,8 @@ Arrangement (inferred: the maker publishes none of it):
     The weekday number and leap year discs lie above them.
   - The moon disc turns on the moon axis; the tide ring surrounds it and shows its window 4.5 to 6.3 mm out, which is
     where the measured tide aperture is. Both turn once in 59 days.
-  - The city ring's axis is 1 mm below the second zone's arbor: with the cities 15 degrees apart, that is what puts
-    the five names read in the press picture where they are.
+  - The city ring turns about the second zone's arbor, as Astro.Civil builds it (4.3 to 6.4 mm, z 10.46 to 10.60),
+    with two rows of names 15 degrees apart.
 
 -}
 
@@ -110,9 +110,8 @@ discs =
     , disc "moon" Layout.moonAxis ( 0.4, 4.4 ) middle 0 180 Show.moon
     , disc "tide" Layout.moonAxis ( 4.46, 6.3 ) middle 199 90 (\s -> Show.moon s - 270)
 
-    -- The bore clears the second zone's arbor. Item k is the place k hours east of London.
-    -- Show.city turns the other way from the order of names in the press picture, hence the minus.
-    , disc "city" ( 9.2, -1.0 ) ( 2, 5.7 ) middle 176.5 15 (\s -> -(Show.city s))
+    -- Item k is the place k hours east of London. The radii and plane are Astro.Civil's ring.
+    , Disc "astro.disc-city" (Tuple.first Layout.zoneAxis) (Tuple.second Layout.zoneAxis) 4.3 6.4 10.46 0.14 175.7 15 Show.city
 
     -- Item k is the ecliptic longitude of k degrees; pitch 1 degree.
     , disc "zodiac" Layout.sunAxis ( 1.3, 5.9 ) middle 180 1 Show.zodiac
