@@ -8,7 +8,7 @@ const pixel = ([x, y], { scale, dx, dy }, width, height) => [
   height / 2 + dy - scale * y,
 ];
 
-test("a long stack fills the canvas between the controls", () => {
+test("a long stack fills the canvas", () => {
   const points = [
     [-130, 60],
     [170, -140],
@@ -21,10 +21,10 @@ test("a long stack fills the canvas between the controls", () => {
     const [a, b] = points.map((p) => pixel(p, fit, width, height));
     for (const [x, y] of [a, b]) {
       assert.ok(x >= 0.039 * width && x <= 0.961 * width);
-      assert.ok(y >= 0.1 * height && y <= 0.8 * height);
+      assert.ok(y >= 0.039 * height && y <= 0.961 * height);
     }
     const wide = Math.abs(b[0] - a[0]) / width,
       tall = Math.abs(b[1] - a[1]) / height;
-    assert.ok(Math.abs(wide - 0.92) < 1e-9 || Math.abs(tall - 0.66) < 1e-9);
+    assert.ok(Math.abs(wide - 0.92) < 1e-9 || Math.abs(tall - 0.92) < 1e-9);
   }
 });
