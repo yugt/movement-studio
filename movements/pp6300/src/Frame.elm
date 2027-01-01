@@ -5,6 +5,7 @@ the seats of the slice, and its jewels.
 -}
 
 import Cad.Solid exposing (Solid(..))
+import Calendar
 import Kit exposing (span)
 import Layout exposing (Arbor)
 import Part exposing (Finish(..), Fit, Part, Study)
@@ -54,6 +55,7 @@ plate =
          , hole (span (plateZ.low - 0.1) seat.high) 1.0 Layout.centre
          , hole through 0.55 Layout.centre
          ]
+            ++ Calendar.seats
             ++ List.concatMap jewelHole [ Layout.third, Layout.fourth, Layout.escape ]
         )
 
