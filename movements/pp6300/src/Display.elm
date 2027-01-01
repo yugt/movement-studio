@@ -17,6 +17,7 @@ over.
 import Calendar
 import Civil exposing (Date)
 import State exposing (Crown(..), State, StrikeMode(..))
+import Strike.Mode
 import Year
 
 
@@ -98,15 +99,8 @@ angle hand v =
             188.5 + clamp 0 1 v.strikeReserve * 164
 
         StrikeModeHand ->
-            case v.mode of
-                Silent ->
-                    244
-
-                Grande ->
-                    223
-
-                Petite ->
-                    205
+            -- The mechanism's cam sets the hand: 223 is grande sonnerie.
+            223 - Strike.Mode.handAngle (slideOf v.mode) * 180 / pi
 
         CrownPositionHand ->
             case v.crown of
@@ -141,6 +135,19 @@ angle hand v =
 turned : Float -> Float
 turned radians =
     radians * 180 / pi
+
+
+slideOf : StrikeMode -> Float
+slideOf mode =
+    case mode of
+        Silent ->
+            -1
+
+        Grande ->
+            0
+
+        Petite ->
+            1
 
 
 {-| Hours and minutes of the day as the train counts them: once a vibration,

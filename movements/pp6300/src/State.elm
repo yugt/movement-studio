@@ -92,6 +92,7 @@ type alias State =
     , striking : Maybe Striking
     , calendar : Setting
     , press : Maybe Press
+    , slide : Maybe Float -- the strike slide between its detents: -1 silence, 0 grande, 1 petite
     }
 
 
@@ -109,6 +110,7 @@ initial seconds =
     , striking = Nothing
     , calendar = setTrue seconds
     , press = Nothing
+    , slide = Nothing
     }
 
 

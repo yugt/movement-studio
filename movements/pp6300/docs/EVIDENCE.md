@@ -3,7 +3,7 @@
 Generated from the parts by `npm run evidence -w pp6300`; do not edit. The class is that of the strongest claim
 the note makes; everything not named in a note is our design. Source keys are those of `CREDITS.md`.
 
-303 parts: 1 official, 110 photo, 54 patent, 0 report, 138 inferred.
+417 parts: 22 official, 121 photo, 72 patent, 0 report, 202 inferred.
 
 ## Case
 
@@ -316,6 +316,125 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `calendar-moon-corrector-stud` | Moon corrector post | inferred |  | the case position is measured; the lever is ours |
 | `calendar-moon-corrector-spring-stud` | Moon corrector spring post | inferred |  | the case position is measured; the lever is ours |
 | `calendar-plate` | Calendar module plate | inferred |  |  |
+
+## Strike
+
+| Part | Name | Class | Source | Note |
+| --- | --- | --- | --- | --- |
+| `strike-minute-snail` | Minute snail, four arms of fourteen steps, on the centre tube | inferred |  | turns with the hands |
+| `strike-surprise` | Surprise piece | inferred |  | holds back the first minute of each quarter until the quarter begins |
+| `strike-quarter-snail` | Quarter snail | patent | CH706 | quarter snail 85 on the cannon pinion; steps are ours |
+| `strike-quarter-nut` | Quarter nut with four lifts and the hour finger | patent | CH706 | nut 3 with four lifts 5 |
+| `strike-hour-snail` | Hour snail of twelve steps on its star of twelve | patent | CH706 | hour snail 29 on hour star 30 |
+| `strike-hour-stud` | Hour star stud | inferred |  |  |
+| `strike-hour-jumper` | Hour star jumper | patent | CH706 | jumper 31 |
+| `strike-hour-jumper-post` | Hour jumper post | inferred |  |  |
+| `strike-trigger-rocker` | Trigger rocker | patent | CH706 | trigger rocker 8 with lift 22, in one piece here |
+| `strike-trigger-pawl` | Trigger pawl | patent | CH706 | pawl 13 with beak 17 |
+| `strike-trigger-post` | Trigger rocker post | inferred |  |  |
+| `strike-repeater-lever` | Repeater lever from the pusher in the crown | patent | CH706 | lever 70; its shape is ours |
+| `strike-manual-rocker` | Manual trigger rocker | patent | CH706 | manual rocker 73 |
+| `strike-manual-pawl` | Manual pawl | patent | CH706 | pawl 78 |
+| `strike-repeater-post` | Repeater lever post | inferred |  |  |
+| `strike-manual-post` | Manual rocker post | inferred |  |  |
+| `strike-mode-lever` | Mode lever with slot and rack | patent | CH706 | control lever 36 with rack 38 |
+| `strike-mode-slide-link` | Link from the case's slide to the mode lever | inferred |  | the way from the slide's tongue past the gongs to the lever |
+| `strike-mode-disc` | Mode disc with its cams | patent | CH706 | toothed disc 40 with cams 41 and 60; radii are ours |
+| `strike-mode-jumper` | Mode jumper | patent | CH706 | jumper 45 |
+| `strike-hour-stop` | Hour stop rocker | patent | CH706 | hour stop rocker 48 |
+| `strike-isolation-rocker` | Isolation rocker | patent | CH704 | isolation rocker 61 pushed by lift 64 |
+| `strike-indicator-lever` | Mode hand lever | patent | CH706 | lever 57 with sector 56 and feeler 59 |
+| `strike-mode-arbor` | Mode hand arbor and pinion | patent | CH706 | indicator pinion 54 |
+| `strike-mode-disc-post` | Mode disc post | inferred |  |  |
+| `strike-mode-lever-post` | Mode lever post | inferred |  |  |
+| `strike-mode-jumper-post` | Mode jumper post | inferred |  |  |
+| `strike-hour-stop-post` | Hour stop post | inferred |  |  |
+| `strike-isolation-post` | Isolation rocker post | inferred |  |  |
+| `strike-indicator-post` | Mode hand lever post | inferred |  |  |
+| `strike-reserve-cam` | Isolator cam of the strike reserve | inferred |  | to be geared to the strike reserve |
+| `strike-reserve-cam-post` | Isolator cam post | inferred |  |  |
+| `strike-isolator-lever` | Isolator lever | inferred |  | carries the flag of the window at half past one |
+| `strike-isolator-white` | Isolator flag, white | photo | EXT | white while strikes are enabled |
+| `strike-isolator-red` | Isolator flag, red | photo | EXT | red when striking is blocked |
+| `strike-hour-piece` | Hour piece: twelve lifting teeth and pinion | inferred |  | rack steps gathered a lift at a time; the patent shows a pinion on the strike arbor |
+| `strike-quarter-piece` | Quarter piece: high, low and middle lifting teeth | inferred |  | three rows of three teeth, one for each hammer |
+| `strike-minute-piece` | Minute piece | inferred |  | fourteen lifts at most |
+| `strike-hour-rocker` | Hour rocker with feeler and rack | patent | CH706 | hour rocker 26: feeler 28, rack 32 on the strike arbor's pinion |
+| `strike-quarter-rocker` | Quarter rocker | inferred |  | its feeler on the quarter snail; not drawn in the patent |
+| `strike-minute-rocker` | Minute rocker | inferred |  | its feeler on the minute snail; not drawn in the patent |
+| `strike-hour-rocker-post` | Hour rocker post | inferred |  |  |
+| `strike-minute-rocker-post` | Minute rocker post | inferred |  |  |
+| `strike-quarter-rocker-post` | Quarter rocker post | inferred |  |  |
+| `strike-arbor` | Strike arbor, pinion, first wheel and release ratchet | patent | CH706 | strike arbor 7 with release ratchet 6; teeth and sizes are ours |
+| `strike-hammer-low` | Hammer, low | photo | SJX | a polished sickle beside the governor; pivot and pin are ours |
+| `strike-spring-low` | Hammer spring, low | inferred |  |  |
+| `strike-counter-spring-low` | Counter-spring, low | inferred |  |  |
+| `strike-spring-stud-low` | Hammer spring stud, low | inferred |  |  |
+| `strike-counter-stud-low` | Counter-spring stud, low | inferred |  |  |
+| `strike-hammer-middle` | Hammer, middle | photo | SJX | a polished sickle beside the governor; pivot and pin are ours |
+| `strike-spring-middle` | Hammer spring, middle | inferred |  |  |
+| `strike-counter-spring-middle` | Counter-spring, middle | inferred |  |  |
+| `strike-spring-stud-middle` | Hammer spring stud, middle | inferred |  |  |
+| `strike-counter-stud-middle` | Counter-spring stud, middle | inferred |  |  |
+| `strike-hammer-high` | Hammer, high | photo | SJX | a polished sickle beside the governor; pivot and pin are ours |
+| `strike-spring-high` | Hammer spring, high | inferred |  |  |
+| `strike-counter-spring-high` | Counter-spring, high | inferred |  |  |
+| `strike-spring-stud-high` | Hammer spring stud, high | inferred |  |  |
+| `strike-counter-stud-high` | Counter-spring stud, high | inferred |  |  |
+| `strike-gongs` | Three gongs on their common foot | official | M63 | three gongs; lengths, section and foot are ours |
+| `strike-drum` | Strikework barrel drum | inferred |  | Layout: 80 teeth |
+| `strike-spring-upper` | Strikework mainspring, upper | inferred |  |  |
+| `strike-cover` | Differential cover washer | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-sun-1` | Differential sun to the sonnerie | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-carrier` | Differential carrier | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-planet-a` | Differential planet A | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-planet-b` | Differential planet B | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-pin-a` | Planet pin A | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-pin-b` | Planet pin B | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-cage` | Bearing cage | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-1` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-2` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-3` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-4` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-5` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-6` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-bearing-ball-7` | Bearing ball | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-outer-race` | Bearing outer ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-retainer` | Bearing retaining ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-inner-race` | Bearing inner ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-sun-2` | Differential sun to the date repeater | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-barrel` | Strikework barrels, twin | official | M63 | a double barrel; sizes are ours |
+| `strike-spring-lower` | Strikework mainspring, lower | inferred |  |  |
+| `strike-barrel-arbor` | Strikework barrel arbor | inferred |  |  |
+| `strike-wheel-2` | Strike second wheel and pinion | inferred |  | Layout: teeth and module |
+| `strike-wheel-3` | Strike third wheel and pinion | inferred |  | Layout: teeth and module |
+| `strike-wheel-4` | Strike fourth wheel and pinion | inferred |  | Layout: teeth and module |
+| `strike-governor` | Governor arbor and pinion | inferred |  | Layout: teeth and module |
+| `strike-governor-carrier` | Governor carrier | photo | SJX | S-shaped carrier with polished ends |
+| `strike-governor-weight-a` | Governor weight | photo | SJX | two gold weights |
+| `strike-governor-spring-a` | Governor spring | photo | SJX | two straight wire springs |
+| `strike-governor-weight-b` | Governor weight | photo | SJX | two gold weights |
+| `strike-governor-spring-b` | Governor spring | photo | SJX | two straight wire springs |
+| `strike-governor-drum` | Governor drum | photo | P363 | a drum 3.7 mm in radius |
+| `strike-train-bridge` | Strike train bridge | inferred |  | the 36-750 bridges are under the calendar work and not visible piece by piece |
+| `strike-train-bridge-pillar-1` | Strike train bridge pillar | inferred |  |  |
+| `strike-train-bridge-screw-1` | Strike train bridge screw | inferred |  |  |
+| `strike-train-bridge-pillar-2` | Strike train bridge pillar | inferred |  |  |
+| `strike-train-bridge-screw-2` | Strike train bridge screw | inferred |  |  |
+| `strike-jewel-strike-lifter-lower` | Jewel, strike-lifter, bridge | inferred |  | size |
+| `strike-jewel-strike-2-lower` | Jewel, strike-2, bridge | inferred |  | size |
+| `strike-jewel-strike-3-lower` | Jewel, strike-3, bridge | inferred |  | size |
+| `strike-barrel-bridge` | Strikework barrel bridge | inferred |  | the 36-750 bridges are under the calendar work and not visible piece by piece |
+| `strike-barrel-bridge-pillar-1` | Strikework barrel bridge pillar | inferred |  |  |
+| `strike-barrel-bridge-screw-1` | Strikework barrel bridge screw | inferred |  |  |
+| `strike-barrel-bridge-pillar-2` | Strikework barrel bridge pillar | inferred |  |  |
+| `strike-barrel-bridge-screw-2` | Strikework barrel bridge screw | inferred |  |  |
+| `strike-jewel-strike-barrel-lower` | Jewel, strike-barrel, bridge | inferred |  | size |
+| `strike-jewel-strike-2-upper` | Jewel, strike-2, plate | inferred |  | size |
+| `strike-jewel-strike-3-upper` | Jewel, strike-3, plate | inferred |  | size |
+| `strike-jewel-strike-4-upper` | Jewel, strike-4, plate | inferred |  | size |
+| `strike-jewel-governor-upper` | Jewel, governor, plate | inferred |  | size |
+| `strike-jewel-strike-barrel-upper` | Jewel, strike-barrel, plate | inferred |  | size |
 
 ## Going
 

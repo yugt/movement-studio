@@ -11,6 +11,7 @@ import Layout exposing (Arbor)
 import Part exposing (Finish(..), Fit, Part, Study)
 import Pose exposing (Pose)
 import State exposing (State)
+import Strike
 
 
 plateZ : Layout.Span
@@ -57,6 +58,7 @@ plate =
          ]
             ++ Calendar.seats
             ++ List.concatMap jewelHole [ Layout.third, Layout.fourth, Layout.escape ]
+            ++ Strike.seats
         )
 
 
