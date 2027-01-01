@@ -41,6 +41,7 @@ function material(color, surface) {
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
 // A case that turns in its lugs names a point on that axis as `pivot`. `flags`
 // joins the Elm flags.
+// `scrollTray` lets a tray of very many parts scroll.
 // `fitStack` scales the exploded stack to what it shows, for a long one.
 // `finishes(entry, color)` may return a part's own material, and `ready` may
 // decorate the built parts. A movement whose Elm has an `animate` port sends
@@ -55,6 +56,7 @@ export async function viewer({
   flip = "x",
   pivot,
   fitStack = false,
+  scrollTray = false,
   flags = {},
   finishes = () => null,
   ready,
@@ -120,10 +122,14 @@ export async function viewer({
       stack = mode === "stack";
     const pulse = flash(layer);
     if (pulse) schedule();
-    const slot = tray ? trayLayout(labels, parts.length, width, height) : null;
+    const slot = tray
+      ? trayLayout(labels, parts.length, width, height, scrollTray)
+      : null;
     if (!tray) {
       labels.style.gridTemplateColumns = "";
       labels.style.gridTemplateRows = "";
+      labels.style.overflowY = "";
+      labels.style.pointerEvents = "";
     }
     const chosen = parts.filter((p) => selected.includes(p.entry.id));
     const focus = new T.Box3();
@@ -272,6 +278,7 @@ export async function viewer({
     turn = angle;
     schedule();
   });
+  if (scrollTray) labels.addEventListener("scroll", schedule);
   gestures(host, {
     zoom: magnify,
     drag(x, y, pan) {

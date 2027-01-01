@@ -28,6 +28,7 @@ viewer({
   flip: "y",
   pivot: [0, 0, 5.35],
   fitStack: true,
+  scrollTray: true,
   flags: { query: [...new URLSearchParams(location.search)] },
   ready: (parts) =>
     parts.forEach((part) => {
