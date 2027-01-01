@@ -23,6 +23,7 @@ numbers and descriptions derived from them are kept.
 | MO | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/ | silence-mode isolation |
 | SPX | https://static.patek.com/pdf/pressreleases/en/2011_PatekPhilippe_Ref_Oscillomax.pdf | Spiromax: flat spring with the Patek terminal curve |
 | CH708001 | https://patents.google.com/patent/CH708001A2/fr | calendar module: year train tooth counts, roles of the trigger rocker, grand lever, month lever, jumpers and year correctors |
+| CH703635 | https://patents.google.com/patent/CH703635B1/fr | alarm: 24-hour setting train through a differential, trigger cam and wheel of 84, flag in a window; layout and other counts are ours |
 | CH706 | https://patents.google.com/patent/CH706080B1/fr | strikework release, hour rocker and snail, mode slide, disc and cams |
 | CH704 | https://patents.google.com/patent/CH704950B1/fr | isolation of the grande sonnerie in silence |
 ### Going side
@@ -35,6 +36,15 @@ bridges, the shape of the Gyromax weights and the day and night disc. The third
 arbor stands 0.08 mm farther from the centre than first planned, with slightly
 different modules on it, so that the centre arbor passes the third wheel and the
 centre wheel passes the strikework's barrel.
+
+### Alarm and date repeater
+
+The manual (M63) gives the alarm's behaviour (quarter steps, two minutes early,
+no other strike while armed, window white to red) and the date repeater's blows
+(high-low for each ten, one high for each remaining day). The release lever with
+two noses, the star of twelve on the minute wheel, the flag, the slide, the
+snails, feelers, idler and take-off pinion are our design; the setting train
+follows CH703635 with the counts noted on its parts.
 
 ## Patents and maker documents
 

@@ -214,6 +214,34 @@ spring a =
         (Kit.drill a.level [ ( from, 0.12 ) ])
 
 
+{-| The take-off from the differential's second output: a pinion of 8 leaves on
+`Layout.strikeDateOutput`, which turns only while the date sounds.
+-}
+takeOffAxis : Point
+takeOffAxis =
+    let
+        w =
+            Layout.strikeDateOutput
+    in
+    polar ( w.arbor.x, w.arbor.y ) (w.mod * toFloat (w.teeth + 8) / 2) (degrees 135)
+
+
+takeOff : Solid
+takeOff =
+    let
+        w =
+            Layout.strikeDateOutput
+
+        phase =
+            Cycloid.meshPhase { line = degrees 135, phase = Layout.phase w, n = w.teeth, m = 8 }
+    in
+    prism w.z
+        (Cycloid.cadOutline (Cycloid.full 8) (Cycloid.full w.teeth) (w.mod * 4)
+            |> List.map (Kit.rotate phase >> Kit.add takeOffAxis)
+        )
+        [ ( takeOffAxis, 0.2 ) ]
+
+
 part : String -> String -> Finish -> Part.Evidence -> Solid -> Part
 part id name finish evidence solid =
     Part.new { id = id, name = name, finish = finish, evidence = evidence } solid
@@ -235,6 +263,9 @@ parts =
     , part "date-repeater-idler" "Idler from the date star's gear" Brass (ours "72 teeth") idler
     , part "date-repeater-idler-stud" "Idler stud" Steel (ours "") (stud idlerAxis 2.28 2.85 0.3)
     ]
+        ++ [ part "date-repeater-take-off" "Take-off pinion on the differential's second output" Steel (ours "8 teeth; its train to the feelers' racks is not modelled") takeOff
+           , part "date-repeater-take-off-stud" "Take-off pinion stud" Steel (ours "") (stud takeOffAxis Layout.strikeDateOutput.z.low 3.4 0.2)
+           ]
         ++ armParts "tens" tensArm
         ++ armParts "units" unitsArm
 
@@ -246,20 +277,12 @@ held =
     -0.03
 
 
-{-| The feeler's swing: held, fallen onto its snail at the release, and brought
-back a step as each of its blows is struck, by `done`.
+{-| The feeler's swing with `steps` still to give back, `fallen` of the way
+down from where it is held.
 -}
-swing : Feeler -> { fallen : Float, depth : Int, done : Int } -> Float
-swing f o =
-    let
-        resting =
-            toFloat (o.depth - o.done) * f.step
-    in
-    if o.done >= o.depth && o.done > 0 then
-        held
-
-    else
-        held + (resting - held) * o.fallen
+swing : Feeler -> Float -> Float -> Float
+swing f fallen steps =
+    held + (steps * f.step - held) * fallen
 
 
 pose : State -> List ( String, Pose )
@@ -268,33 +291,28 @@ pose state =
         turn =
             Reading.snailTurn state
 
-        now =
-            Moment.sounding state
-                |> Maybe.andThen
-                    (\s ->
-                        if s.kind == DateRepeat then
-                            Just s
-
-                        else
-                            Nothing
-                    )
+        -- How far the differential's second output has run: it gathers the
+        -- feelers, the tens first, two lifts to each.
+        moment =
+            Moment.at state
 
         ( tensSwing, unitsSwing ) =
-            case now of
-                Just s ->
-                    let
-                        ( t, u ) =
-                            Reading.read turn
+            case moment.sounding of
+                Just sounding ->
+                    if sounding.kind == DateRepeat then
+                        let
+                            ( t, u ) =
+                                Reading.read turn
 
-                        struck =
-                            List.length (List.filter (\b -> b.at <= s.elapsed) s.blows)
+                            fallen =
+                                clamp 0 1 (sounding.elapsed / Plan.fallTime)
+                        in
+                        ( swing Reading.tens fallen (toFloat t - clamp 0 (toFloat t) (moment.dateLifts / 2))
+                        , swing Reading.units fallen (toFloat u - clamp 0 (toFloat u) (moment.dateLifts - toFloat (2 * t)))
+                        )
 
-                        fallen =
-                            clamp 0 1 (s.elapsed / Plan.fallTime)
-                    in
-                    ( swing Reading.tens { fallen = fallen, depth = t, done = min t (struck // 2) }
-                    , swing Reading.units { fallen = fallen, depth = u, done = clamp 0 u (struck - 2 * t) }
-                    )
+                    else
+                        ( held, held )
 
                 Nothing ->
                     ( held, held )
@@ -312,6 +330,9 @@ pose state =
     in
     [ ( "date-repeater-snails", Pose.turn snailAt turn )
     , ( "date-repeater-idler", Pose.turn idlerAxis (-turn * 10 / toFloat idlerTeeth) )
+    , ( "date-repeater-take-off"
+      , Pose.turn takeOffAxis (moment.dateLifts * pi / 60 * toFloat Layout.strikeDateOutput.teeth / 8)
+      )
     , arm "tens" tensSwing
     , arm "units" unitsSwing
     ]

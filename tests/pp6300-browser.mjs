@@ -183,6 +183,23 @@ test("pp6300 strikes through its controls", async (t) => {
   await page.waitForTimeout(1500);
   assert.equal((await heard()).length, 13);
 
+  // The date pusher: the 14th is one high-low pair and four single blows.
+  await open("?at=2026-03-14T10:08:00&play=0");
+  await button("5×").click();
+  await button("Press the date pusher").click();
+  assert.deepEqual(await blows(6), [HIGH, LOW, HIGH, HIGH, HIGH, HIGH]);
+
+  // The alarm set for 7:00 strikes the time at 6:58 and puts itself off.
+  await open("?at=2026-03-14T06:57:58&play=0&mode=grande");
+  await button("Off").click();
+  await button("5×").click();
+  assert.deepEqual(await blows(28), [
+    ...Array(6).fill(LOW),
+    ...Array(3).fill([HIGH, LOW, MIDDLE]).flat(),
+    ...Array(13).fill(HIGH),
+  ]);
+  await button("Off").waitFor();
+
   // The slide travels to silence and the mode hand with it.
   const place = () => page.evaluate(() => window.study.pose("slide")[5]);
   const hand = () => angle(page, "mode-hand");
