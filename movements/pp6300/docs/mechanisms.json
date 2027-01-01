@@ -1,0 +1,1199 @@
+{
+  "patents": [
+    {
+      "number": "CH706080B1",
+      "title": "Strike-mode selection",
+      "filed": "2008-02-26",
+      "published": "2013-08-15",
+      "url": "https://patents.google.com/patent/CH706080B1/fr",
+      "use": "stated"
+    },
+    {
+      "number": "CH704950B1",
+      "title": "Isolation of the sonnerie trigger in silence",
+      "filed": "2008-02-26",
+      "published": "2012-11-30",
+      "url": "https://patents.google.com/patent/CH704950B1/fr",
+      "use": "stated"
+    },
+    {
+      "number": "CH703635B1",
+      "title": "Alarm that strikes the alarm time",
+      "filed": "2011-08-04",
+      "published": "2016-04-29",
+      "url": "https://patents.google.com/patent/CH703635B1/fr",
+      "use": "likely"
+    },
+    {
+      "number": "CH703615B1",
+      "title": "Alarm with a repeater (earlier sister, not read)",
+      "filed": "2010-08-18",
+      "published": "2014-12-15",
+      "url": "https://patents.google.com/patent/CH703615B1/fr",
+      "use": "unknown"
+    },
+    {
+      "number": "CH708001A2",
+      "title": "Perpetual calendar with four-digit year",
+      "filed": "2013-04-30",
+      "published": "2014-10-31",
+      "url": "https://patents.google.com/patent/CH708001A2/fr",
+      "use": "likely"
+    },
+    {
+      "number": "CH707181A2",
+      "title": "Jumping seconds (ref. 6301)",
+      "filed": "2012-11-14",
+      "published": "2014-05-15",
+      "url": "https://patents.google.com/patent/CH707181A2/fr",
+      "use": "no"
+    },
+    {
+      "number": "CH689337A5",
+      "title": "Carillon repeater",
+      "filed": "1996-09-03",
+      "published": "1999-02-26",
+      "url": "https://patents.google.com/patent/CH689337A5/fr",
+      "use": "unknown"
+    },
+    {
+      "number": "CH709069A2",
+      "title": "Hour snail following a time zone",
+      "filed": "2013-12-24",
+      "published": "2015-06-30",
+      "url": "https://patents.google.com/patent/CH709069A2/fr",
+      "use": "unknown"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "strike-mode",
+      "patent": "CH706080B1",
+      "evidence": "patent",
+      "parts": [
+        {
+          "ref": "3",
+          "name": "nut with four lifts on the cannon pinion"
+        },
+        {
+          "ref": "8",
+          "name": "trigger rocker"
+        },
+        {
+          "ref": "13",
+          "name": "pawl"
+        },
+        {
+          "ref": "22",
+          "name": "trigger lift"
+        },
+        {
+          "ref": "6",
+          "name": "trigger ratchet"
+        },
+        {
+          "ref": "7",
+          "name": "strike arbor"
+        },
+        {
+          "ref": "26",
+          "name": "hour rocker"
+        },
+        {
+          "ref": "29",
+          "name": "hour snail",
+          "steps": 12
+        },
+        {
+          "ref": "30",
+          "name": "hour star",
+          "teeth": 12
+        },
+        {
+          "ref": "32",
+          "name": "hour rack",
+          "teeth": 21,
+          "note": "counted, plus or minus 2"
+        },
+        {
+          "ref": "33",
+          "name": "rack pinion",
+          "teeth": 23
+        },
+        {
+          "ref": "85",
+          "name": "quarter snail",
+          "steps": 4
+        },
+        {
+          "ref": "C",
+          "name": "mode slider"
+        },
+        {
+          "ref": "36",
+          "name": "control lever"
+        },
+        {
+          "ref": "40",
+          "name": "mode disc"
+        },
+        {
+          "ref": "41",
+          "name": "mode and isolation cam",
+          "steps": 3
+        },
+        {
+          "ref": "60",
+          "name": "indicator cam",
+          "steps": 3
+        },
+        {
+          "ref": "45",
+          "name": "jumper"
+        },
+        {
+          "ref": "48",
+          "name": "hour stop rocker"
+        },
+        {
+          "ref": "57",
+          "name": "indicator lever"
+        },
+        {
+          "ref": "54",
+          "name": "indicator pinion"
+        },
+        {
+          "ref": "53",
+          "name": "mode hand"
+        },
+        {
+          "ref": "P",
+          "name": "repeat pusher"
+        },
+        {
+          "ref": "70",
+          "name": "repeat lever"
+        },
+        {
+          "ref": "73",
+          "name": "manual trigger rocker"
+        },
+        {
+          "ref": "78",
+          "name": "manual pawl"
+        }
+      ],
+      "connections": [
+        {
+          "from": "3",
+          "to": "22",
+          "kind": "cam"
+        },
+        {
+          "from": "22",
+          "to": "8",
+          "kind": "lever",
+          "note": "elastic link 23"
+        },
+        {
+          "from": "8",
+          "to": "13",
+          "kind": "lever"
+        },
+        {
+          "from": "13",
+          "to": "6",
+          "kind": "clutch"
+        },
+        {
+          "from": "6",
+          "to": "7",
+          "kind": "clutch"
+        },
+        {
+          "from": "29",
+          "to": "26",
+          "kind": "cam"
+        },
+        {
+          "from": "30",
+          "to": "29",
+          "kind": "gear",
+          "note": "fixed together"
+        },
+        {
+          "from": "32",
+          "to": "33",
+          "kind": "rack"
+        },
+        {
+          "from": "26",
+          "to": "32",
+          "kind": "lever",
+          "note": "same part"
+        },
+        {
+          "from": "33",
+          "to": "7",
+          "kind": "gear"
+        },
+        {
+          "from": "C",
+          "to": "36",
+          "kind": "lever"
+        },
+        {
+          "from": "36",
+          "to": "40",
+          "kind": "rack"
+        },
+        {
+          "from": "40",
+          "to": "41",
+          "kind": "gear",
+          "note": "fixed together"
+        },
+        {
+          "from": "40",
+          "to": "60",
+          "kind": "gear",
+          "note": "fixed together"
+        },
+        {
+          "from": "45",
+          "to": "41",
+          "kind": "lever"
+        },
+        {
+          "from": "41",
+          "to": "48",
+          "kind": "cam"
+        },
+        {
+          "from": "48",
+          "to": "26",
+          "kind": "clutch",
+          "note": "petite sonnerie"
+        },
+        {
+          "from": "85",
+          "to": "48",
+          "kind": "cam",
+          "note": "full hour releases the hours"
+        },
+        {
+          "from": "60",
+          "to": "57",
+          "kind": "cam"
+        },
+        {
+          "from": "57",
+          "to": "54",
+          "kind": "rack"
+        },
+        {
+          "from": "54",
+          "to": "53",
+          "kind": "gear"
+        },
+        {
+          "from": "P",
+          "to": "70",
+          "kind": "lever"
+        },
+        {
+          "from": "70",
+          "to": "73",
+          "kind": "lever"
+        },
+        {
+          "from": "73",
+          "to": "78",
+          "kind": "lever"
+        },
+        {
+          "from": "78",
+          "to": "6",
+          "kind": "clutch"
+        },
+        {
+          "from": "73",
+          "to": "48",
+          "kind": "lever",
+          "note": "pin 82"
+        }
+      ],
+      "states": [
+        "grande: stop face 51 clear of pin 35",
+        "petite: face 51 holds pin 35 during quarters 1-3",
+        "silence: trigger isolated (see strike-isolation)"
+      ],
+      "sequence": [
+        "a lift of nut (3) raises trigger lift (22) and rocker (8)",
+        "rocker (8) drops off the lift",
+        "pawl (13) turns ratchet (6): strike released",
+        "hour rocker (26) falls on snail (29) unless stopped by (48)",
+        "train rewinds the racks and strikes"
+      ]
+    },
+    {
+      "id": "strike-isolation",
+      "patent": "CH704950B1",
+      "evidence": "patent",
+      "parts": [
+        {
+          "ref": "41",
+          "name": "mode cam with isolation lift 64"
+        },
+        {
+          "ref": "61",
+          "name": "isolation rocker"
+        },
+        {
+          "ref": "13",
+          "name": "pawl with pin 16"
+        },
+        {
+          "ref": "6",
+          "name": "trigger ratchet"
+        },
+        {
+          "ref": "8",
+          "name": "trigger rocker"
+        },
+        {
+          "ref": "22",
+          "name": "trigger lift"
+        },
+        {
+          "ref": "3",
+          "name": "nut"
+        }
+      ],
+      "connections": [
+        {
+          "from": "41",
+          "to": "61",
+          "kind": "cam"
+        },
+        {
+          "from": "61",
+          "to": "13",
+          "kind": "lever"
+        },
+        {
+          "from": "13",
+          "to": "6",
+          "kind": "clutch",
+          "note": "out of mesh in silence"
+        },
+        {
+          "from": "13",
+          "to": "8",
+          "kind": "lever",
+          "note": "carries the rocker away"
+        },
+        {
+          "from": "8",
+          "to": "22",
+          "kind": "lever"
+        },
+        {
+          "from": "3",
+          "to": "22",
+          "kind": "cam",
+          "note": "out of reach in silence"
+        }
+      ],
+      "states": [
+        "coupled: rocker 61 on pin 67",
+        "isolated: pawl off ratchet, lift 22 off the nut path"
+      ],
+      "sequence": [
+        "lift 64 turns rocker (61)",
+        "pusher 65 lifts pawl (13) off ratchet (6)",
+        "pawl then moves rocker (8), taking lift (22) clear of nut (3)"
+      ]
+    },
+    {
+      "id": "alarm",
+      "patent": "CH703635B1",
+      "evidence": "patent",
+      "parts": [
+        {
+          "ref": "25",
+          "name": "hour wheel",
+          "teeth": 72
+        },
+        {
+          "ref": "48",
+          "name": "idler",
+          "teeth": 25
+        },
+        {
+          "ref": "49",
+          "name": "differential carrier",
+          "teeth": 72
+        },
+        {
+          "ref": "51",
+          "name": "differential input with alarm hand"
+        },
+        {
+          "ref": "52",
+          "name": "differential output"
+        },
+        {
+          "ref": "24",
+          "name": "alarm trigger wheel, 1 turn per 24 h",
+          "teeth": 84
+        },
+        {
+          "ref": "58",
+          "name": "setting stem"
+        },
+        {
+          "ref": "26",
+          "name": "stop cam"
+        },
+        {
+          "ref": "27",
+          "name": "trigger cam"
+        },
+        {
+          "ref": "30",
+          "name": "trigger rocker"
+        },
+        {
+          "ref": "38",
+          "name": "alarm button"
+        },
+        {
+          "ref": "32",
+          "name": "on-off flag"
+        },
+        {
+          "ref": "41",
+          "name": "stop rocker"
+        },
+        {
+          "ref": "45",
+          "name": "train blocking rocker"
+        },
+        {
+          "ref": "1",
+          "name": "governor pinion"
+        },
+        {
+          "ref": "73",
+          "name": "secondary trigger rocker"
+        },
+        {
+          "ref": "78",
+          "name": "quarter nut",
+          "steps": 4
+        },
+        {
+          "ref": "5",
+          "name": "hour rack"
+        },
+        {
+          "ref": "8",
+          "name": "quarter piece"
+        },
+        {
+          "ref": "18",
+          "name": "minute piece"
+        },
+        {
+          "ref": "7",
+          "name": "hour snail",
+          "steps": 12
+        },
+        {
+          "ref": "14",
+          "name": "quarter snail",
+          "steps": 4
+        },
+        {
+          "ref": "22",
+          "name": "minute snail",
+          "steps": 60
+        }
+      ],
+      "connections": [
+        {
+          "from": "25",
+          "to": "48",
+          "kind": "gear"
+        },
+        {
+          "from": "48",
+          "to": "49",
+          "kind": "gear"
+        },
+        {
+          "from": "49",
+          "to": "52",
+          "kind": "gear",
+          "note": "planet 53"
+        },
+        {
+          "from": "51",
+          "to": "52",
+          "kind": "gear",
+          "note": "setting path"
+        },
+        {
+          "from": "58",
+          "to": "51",
+          "kind": "gear",
+          "note": "idlers 88, 59, 60, 61; crown half out"
+        },
+        {
+          "from": "52",
+          "to": "24",
+          "kind": "gear"
+        },
+        {
+          "from": "24",
+          "to": "26",
+          "kind": "lever",
+          "note": "pin 28"
+        },
+        {
+          "from": "24",
+          "to": "27",
+          "kind": "lever",
+          "note": "pin 28"
+        },
+        {
+          "from": "38",
+          "to": "30",
+          "kind": "lever",
+          "note": "control rocker 37"
+        },
+        {
+          "from": "30",
+          "to": "32",
+          "kind": "lever"
+        },
+        {
+          "from": "27",
+          "to": "30",
+          "kind": "cam"
+        },
+        {
+          "from": "26",
+          "to": "41",
+          "kind": "cam"
+        },
+        {
+          "from": "41",
+          "to": "45",
+          "kind": "clutch"
+        },
+        {
+          "from": "18",
+          "to": "45",
+          "kind": "clutch",
+          "note": "hook 67"
+        },
+        {
+          "from": "45",
+          "to": "1",
+          "kind": "clutch"
+        },
+        {
+          "from": "78",
+          "to": "73",
+          "kind": "cam"
+        },
+        {
+          "from": "73",
+          "to": "30",
+          "kind": "clutch",
+          "note": "holds until the minute"
+        },
+        {
+          "from": "30",
+          "to": "5",
+          "kind": "clutch",
+          "note": "pin 12a"
+        },
+        {
+          "from": "30",
+          "to": "8",
+          "kind": "clutch",
+          "note": "pin 8b"
+        },
+        {
+          "from": "30",
+          "to": "18",
+          "kind": "clutch",
+          "note": "pin 18b"
+        },
+        {
+          "from": "7",
+          "to": "5",
+          "kind": "cam"
+        },
+        {
+          "from": "14",
+          "to": "8",
+          "kind": "cam"
+        },
+        {
+          "from": "22",
+          "to": "18",
+          "kind": "cam"
+        },
+        {
+          "from": "18",
+          "to": "30",
+          "kind": "lever",
+          "note": "pin 72 resets"
+        }
+      ],
+      "states": [
+        "off: rocker 30 at rest, train blocked by hook 67",
+        "armed: rocker 30 middle, pieces held, train blocked by spring 44",
+        "firing: rocker 30 low, train free"
+      ],
+      "sequence": [
+        "press (38): rocker (30) to middle, flag (32) shows on",
+        "trigger cam (27) notch arrives minutes before",
+        "nut (78) drops the finger of (73) one minute before the quarter in the patent; the watch does it two minutes before",
+        "pieces (5, 8, 18) fall on snails (7, 14, 22)",
+        "stop rocker (41) frees the train: time struck",
+        "minute piece (18) resets rocker (30)"
+      ]
+    },
+    {
+      "id": "year-and-leap",
+      "patent": "CH708001A2",
+      "evidence": "patent",
+      "parts": [
+        {
+          "ref": "1",
+          "name": "24-hour wheel"
+        },
+        {
+          "ref": "2",
+          "name": "instantaneous snail cam with day finger"
+        },
+        {
+          "ref": "3",
+          "name": "trigger rocker and extension"
+        },
+        {
+          "ref": "7",
+          "name": "grand lever"
+        },
+        {
+          "ref": "8",
+          "name": "date idler",
+          "teeth": 31
+        },
+        {
+          "ref": "9",
+          "name": "date star",
+          "teeth": 31
+        },
+        {
+          "ref": "11",
+          "name": "month star and month cam",
+          "teeth": 12
+        },
+        {
+          "ref": "12",
+          "name": "four-year cam",
+          "steps": 4,
+          "note": "two cycles per turn, 8 years"
+        },
+        {
+          "ref": "13",
+          "name": "four-year pinion",
+          "teeth": 8
+        },
+        {
+          "ref": "14",
+          "name": "year (December) cam"
+        },
+        {
+          "ref": "15",
+          "name": "day-31 cam"
+        },
+        {
+          "ref": "16",
+          "name": "first year lever"
+        },
+        {
+          "ref": "17",
+          "name": "second year lever"
+        },
+        {
+          "ref": "18",
+          "name": "year lever"
+        },
+        {
+          "ref": "19",
+          "name": "driving click"
+        },
+        {
+          "ref": "20",
+          "name": "year star",
+          "teeth": 8
+        },
+        {
+          "ref": "21",
+          "name": "wheel",
+          "teeth": 12
+        },
+        {
+          "ref": "22",
+          "name": "wheel and pinion",
+          "teeth": 14,
+          "note": "pinion of 7 inferred"
+        },
+        {
+          "ref": "23",
+          "name": "wheel",
+          "teeth": 15
+        },
+        {
+          "ref": "24",
+          "name": "year wheel with one thick tooth",
+          "teeth": 10
+        },
+        {
+          "ref": "30",
+          "name": "units pinion and disc",
+          "teeth": 10
+        },
+        {
+          "ref": "30.1",
+          "name": "tens pinion and disc",
+          "teeth": 10
+        },
+        {
+          "ref": "30.2",
+          "name": "idler",
+          "teeth": 10
+        },
+        {
+          "ref": "30.3",
+          "name": "idler with thick tooth",
+          "teeth": 10
+        },
+        {
+          "ref": "30.4",
+          "name": "hundreds pinion and disc",
+          "teeth": 10
+        },
+        {
+          "ref": "30.5",
+          "name": "idler with thick tooth",
+          "teeth": 10
+        },
+        {
+          "ref": "30.6",
+          "name": "thousands pinion and disc",
+          "teeth": 10
+        },
+        {
+          "ref": "33",
+          "name": "forward year corrector"
+        },
+        {
+          "ref": "34",
+          "name": "backward year corrector"
+        },
+        {
+          "ref": "39",
+          "name": "corrector pinion",
+          "teeth": 10
+        },
+        {
+          "ref": "31",
+          "name": "isolator"
+        }
+      ],
+      "connections": [
+        {
+          "from": "1",
+          "to": "2",
+          "kind": "lever",
+          "note": "pin in arc slot"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "kind": "cam"
+        },
+        {
+          "from": "3",
+          "to": "7",
+          "kind": "lever",
+          "note": "via control 6"
+        },
+        {
+          "from": "7",
+          "to": "8",
+          "kind": "lever"
+        },
+        {
+          "from": "8",
+          "to": "9",
+          "kind": "gear"
+        },
+        {
+          "from": "7",
+          "to": "11",
+          "kind": "cam",
+          "note": "month length"
+        },
+        {
+          "from": "12",
+          "to": "7",
+          "kind": "cam",
+          "note": "February length"
+        },
+        {
+          "from": "11",
+          "to": "14",
+          "kind": "cam",
+          "note": "fixed together"
+        },
+        {
+          "from": "9",
+          "to": "15",
+          "kind": "cam",
+          "note": "fixed together"
+        },
+        {
+          "from": "14",
+          "to": "16",
+          "kind": "cam"
+        },
+        {
+          "from": "15",
+          "to": "17",
+          "kind": "cam"
+        },
+        {
+          "from": "16",
+          "to": "17",
+          "kind": "lever"
+        },
+        {
+          "from": "17",
+          "to": "18",
+          "kind": "lever"
+        },
+        {
+          "from": "18",
+          "to": "19",
+          "kind": "lever"
+        },
+        {
+          "from": "3",
+          "to": "19",
+          "kind": "lever",
+          "note": "carries the click"
+        },
+        {
+          "from": "19",
+          "to": "20",
+          "kind": "clutch",
+          "note": "once a year, on the slow rise"
+        },
+        {
+          "from": "20",
+          "to": "21",
+          "kind": "gear"
+        },
+        {
+          "from": "21",
+          "to": "22",
+          "kind": "gear"
+        },
+        {
+          "from": "22",
+          "to": "23",
+          "kind": "gear"
+        },
+        {
+          "from": "23",
+          "to": "24",
+          "kind": "gear"
+        },
+        {
+          "from": "24",
+          "to": "13",
+          "kind": "gear"
+        },
+        {
+          "from": "13",
+          "to": "12",
+          "kind": "gear",
+          "note": "fixed together"
+        },
+        {
+          "from": "24",
+          "to": "30",
+          "kind": "gear"
+        },
+        {
+          "from": "24",
+          "to": "30.1",
+          "kind": "gear",
+          "note": "thick tooth only"
+        },
+        {
+          "from": "30.1",
+          "to": "30.2",
+          "kind": "gear"
+        },
+        {
+          "from": "30.2",
+          "to": "30.3",
+          "kind": "gear"
+        },
+        {
+          "from": "30.3",
+          "to": "30.4",
+          "kind": "gear",
+          "note": "thick tooth only"
+        },
+        {
+          "from": "30.4",
+          "to": "30.5",
+          "kind": "gear"
+        },
+        {
+          "from": "30.5",
+          "to": "30.6",
+          "kind": "gear",
+          "note": "thick tooth only"
+        },
+        {
+          "from": "33",
+          "to": "39",
+          "kind": "clutch"
+        },
+        {
+          "from": "34",
+          "to": "39",
+          "kind": "clutch"
+        },
+        {
+          "from": "39",
+          "to": "23",
+          "kind": "gear"
+        },
+        {
+          "from": "31",
+          "to": "16",
+          "kind": "clutch",
+          "note": "holds levers clear during the jump"
+        },
+        {
+          "from": "3",
+          "to": "31",
+          "kind": "lever"
+        }
+      ],
+      "states": [
+        "ordinary day: year levers idle",
+        "31 December: click 19 active"
+      ],
+      "sequence": [
+        "December: lever (16) drops into (14)",
+        "31 December: lever (17) drops into (15), lever (18) arms click (19)",
+        "slow rise of rocker (3): click turns star (20) a quarter turn",
+        "wheel (24) steps once: units and leap cam follow",
+        "stop 19.4 disarms the click",
+        "midnight: rocker falls, calendar jumps"
+      ]
+    },
+    {
+      "id": "date-repeater",
+      "patent": null,
+      "evidence": "inferred",
+      "parts": [
+        {
+          "ref": "pusher",
+          "name": "date pusher",
+          "note": "official"
+        },
+        {
+          "ref": "date-star",
+          "name": "perpetual calendar date star",
+          "teeth": 31
+        },
+        {
+          "ref": "tens-snail",
+          "name": "tens of the date",
+          "steps": 4
+        },
+        {
+          "ref": "units-snail",
+          "name": "units of the date",
+          "steps": 10
+        },
+        {
+          "ref": "tens-piece",
+          "name": "lifts high and low hammers in pairs"
+        },
+        {
+          "ref": "units-piece",
+          "name": "lifts the high hammer"
+        },
+        {
+          "ref": "differential",
+          "name": "feeds sonnerie or date strike",
+          "note": "official"
+        },
+        {
+          "ref": "barrels",
+          "name": "twin strikework barrels",
+          "note": "official"
+        },
+        {
+          "ref": "date-train",
+          "name": "date strike arbor and hammers"
+        }
+      ],
+      "connections": [
+        {
+          "from": "date-star",
+          "to": "tens-snail",
+          "kind": "gear"
+        },
+        {
+          "from": "date-star",
+          "to": "units-snail",
+          "kind": "gear"
+        },
+        {
+          "from": "tens-snail",
+          "to": "tens-piece",
+          "kind": "cam"
+        },
+        {
+          "from": "units-snail",
+          "to": "units-piece",
+          "kind": "cam"
+        },
+        {
+          "from": "pusher",
+          "to": "tens-piece",
+          "kind": "lever"
+        },
+        {
+          "from": "pusher",
+          "to": "units-piece",
+          "kind": "lever"
+        },
+        {
+          "from": "barrels",
+          "to": "differential",
+          "kind": "gear"
+        },
+        {
+          "from": "differential",
+          "to": "date-train",
+          "kind": "gear"
+        },
+        {
+          "from": "date-train",
+          "to": "tens-piece",
+          "kind": "rack"
+        },
+        {
+          "from": "date-train",
+          "to": "units-piece",
+          "kind": "rack"
+        }
+      ],
+      "states": [
+        "idle",
+        "striking; blocked while another strike runs or the alarm is armed"
+      ],
+      "sequence": [
+        "press the pusher",
+        "feelers read the tens and units snails",
+        "one high-low pair per ten",
+        "one high blow per remaining day"
+      ]
+    }
+  ],
+  "figureLayouts": [
+    {
+      "id": "CH706080-fig4",
+      "patent": "CH706080B1",
+      "rotated": true,
+      "axes": {
+        "4": [940, 447],
+        "7": [583, 397],
+        "9": [737, 693],
+        "14": [562, 563],
+        "22a": [787, 577],
+        "27": [815, 716],
+        "29": [904, 593],
+        "37": [1266, 777],
+        "40": [1071, 731],
+        "49": [1035, 612],
+        "54": [933, 751],
+        "58": [990, 692],
+        "62": [959, 871]
+      }
+    },
+    {
+      "id": "CH708001-fig1",
+      "patent": "CH708001A2",
+      "rotated": false,
+      "axes": {
+        "1": [392, 825],
+        "6": [413, 988],
+        "3": [394, 1051],
+        "7": [693, 793],
+        "8": [640, 983],
+        "9": [786, 1024],
+        "11": [903, 751]
+      }
+    },
+    {
+      "id": "CH708001-fig5",
+      "patent": "CH708001A2",
+      "rotated": false,
+      "axes": {
+        "20": [617, 902],
+        "21": [656, 832],
+        "22": [759, 825],
+        "23": [834, 773],
+        "39": [911, 838],
+        "24": [817, 672],
+        "13": [891, 661],
+        "30": [738, 660]
+      }
+    },
+    {
+      "id": "CH703635-fig4a",
+      "patent": "CH703635B1",
+      "rotated": false,
+      "axes": {
+        "25": [467, 877],
+        "48": [525, 772],
+        "49": [467, 667],
+        "24": [340, 573],
+        "61": [574, 710],
+        "60": [646, 741],
+        "59": [672, 802],
+        "88": [745, 831]
+      }
+    }
+  ]
+}
