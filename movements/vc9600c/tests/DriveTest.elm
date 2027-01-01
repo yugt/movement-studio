@@ -1,5 +1,6 @@
 module DriveTest exposing (suite)
 
+import Base.Strike as Strike
 import Drive
 import Expect
 import Model
@@ -36,6 +37,19 @@ suite =
                         { seconds = 0, hours = 3, quarters = 2, minutes = 4, full = full }
                 in
                 Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Drive.blows (strike True)), List.length (Drive.blows (strike False)) )
+        , test "audio and playback follow the mechanism in both modes" <|
+            \_ ->
+                let
+                    check full =
+                        let
+                            k =
+                                { seconds = 0, hours = 12, quarters = 3, minutes = 14, full = full }
+                        in
+                        Expect.equal
+                            ( Strike.duration k, Strike.blows k |> List.map (\b -> ( b.time, 4 - b.hammer )) )
+                            ( Drive.strikeDuration k, Drive.blows k )
+                in
+                Expect.all [ always (check True), always (check False) ] ()
         , test "a push is held briefly" <|
             \_ ->
                 Expect.equal ( Just "split", Nothing )

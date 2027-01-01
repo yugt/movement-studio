@@ -16,6 +16,7 @@ chronograph press is here, one function each.
 -}
 
 import Base.Going.Barrel exposing (runSeconds)
+import Base.Strike as StrikeMechanism
 import Base.Tourbillon as Tourbillon
 import Model exposing (State, Strike)
 import Time
@@ -179,59 +180,16 @@ struck s =
             }
 
 
-
--- The Westminster phrases as gongs 0 (B, lowest), 1 (E), 2 (F sharp), 3 (G sharp).
-
-
-phrases : Int -> List (List Int)
-phrases quarters =
-    case quarters of
-        1 ->
-            [ [ 3, 2, 1, 0 ] ]
-
-        2 ->
-            [ [ 1, 3, 2, 0 ], [ 1, 2, 3, 1 ] ]
-
-        3 ->
-            [ [ 3, 1, 2, 0 ], [ 0, 2, 3, 1 ], [ 3, 2, 1, 0 ] ]
-
-        _ ->
-            []
-
-
-{-| (seconds from the start, gong) of every hammer blow.
+{-| The mechanism numbers hammers from high to low, audio indexes gongs from low to high.
 -}
 blows : Strike -> List ( Float, Int )
 blows k =
-    let
-        row start step gongs =
-            List.indexedMap (\i g -> ( start + step * toFloat i, g )) gongs
-
-        after list start =
-            List.reverse list |> List.head |> Maybe.map (Tuple.first >> (+) 1.4) |> Maybe.withDefault start
-
-        hours =
-            row 0.3 1.1 (List.repeat k.hours 0)
-
-        quarters =
-            List.foldl
-                (\phrase done -> done ++ row (after done (after hours 0)) 0.55 phrase)
-                []
-                (phrases k.quarters)
-
-        minutes =
-            row (after quarters (after hours 0)) 0.7 (List.repeat k.minutes 3)
-    in
-    if k.full then
-        hours ++ quarters ++ minutes
-
-    else
-        hours
+    StrikeMechanism.blows k |> List.map (\b -> ( b.time, 4 - b.hammer ))
 
 
 strikeDuration : Strike -> Float
-strikeDuration k =
-    (List.reverse (blows k) |> List.head |> Maybe.map Tuple.first |> Maybe.withDefault 0) + 2
+strikeDuration =
+    StrikeMechanism.duration
 
 
 
