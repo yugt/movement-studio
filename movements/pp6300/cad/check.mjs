@@ -20,6 +20,7 @@ import {
 } from "./model.mjs";
 import { provedApart, readSurface } from "./near.mjs";
 import { openPool } from "./pool.mjs";
+import { checkSupport } from "./support.mjs";
 
 const exact = process.argv.includes("--exact");
 const force = process.argv.includes("--force");
@@ -126,6 +127,20 @@ try {
     console.error(problems.join("\n"));
     process.exitCode = 1;
   } else console.log("no interference");
+  from = clock();
+  const support = await checkSupport({
+    parts,
+    boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
+    samples,
+    roots: ["main-plate"],
+    apart,
+  });
+  console.log(`support (${seconds(from)}):`);
+  for (const [what, ids] of [
+    ["floating", support.floating],
+    ["held only through a mesh or a follower", support.unheld],
+  ])
+    console.log(`  ${what}: ${ids.length ? ids.join(", ") : "none"}`);
   // A full run keeps only what it used.
   known.clear();
   for (const [key, shared] of used) known.set(key, shared);

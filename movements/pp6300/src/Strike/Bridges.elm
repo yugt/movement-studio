@@ -34,6 +34,8 @@ type alias Bridge =
     , name : String
     , arms : List (List Point)
     , bearings : List ( Arbor, { radius : Float, hole : Float } )
+    , bores : List ( Point, Float ) -- plain holes, with no jewel
+    , bosses : List ( Point, Float )
     , pillars : List Point
     }
 
@@ -55,6 +57,8 @@ train =
         , ( Layout.strike2, { radius = 0.65, hole = 0.15 } )
         , ( Layout.strike3, { radius = 0.65, hole = 0.15 } )
         ]
+    , bores = []
+    , bosses = []
     , pillars = [ a, b ]
     }
 
@@ -71,7 +75,9 @@ barrel =
     { id = "strike-barrel-bridge"
     , name = "Strikework barrel bridge"
     , arms = [ [ a, at Layout.strikeBarrel, b ] ]
-    , bearings = [ ( Layout.strikeBarrel, { radius = 1.1, hole = 0.3 } ) ]
+    , bearings = []
+    , bores = [ ( at Layout.strikeBarrel, 0.78 ), ( ( 9.2, 7.1 ), 0.16 ) ]
+    , bosses = [ ( at Layout.strikeBarrel, 1.55 ) ]
     , pillars = [ a, b ]
     }
 
@@ -89,12 +95,14 @@ bridgeSolid b =
         (Kit.union
             (List.map arm b.arms
                 ++ List.map boss b.bearings
+                ++ List.map (\( p, radius ) -> Kit.disc p level radius) b.bosses
                 ++ List.map (\p -> Kit.disc p level 1.1) b.pillars
             )
         )
         (Kit.drill level
             (List.map (\( arbor, size ) -> ( at arbor, size.radius )) b.bearings
                 ++ List.map (\p -> ( p, 0.3 )) b.pillars
+                ++ b.bores
             )
         )
 

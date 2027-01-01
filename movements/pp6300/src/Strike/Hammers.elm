@@ -51,6 +51,7 @@ type alias Spec =
     , gong : Float
     , pinLevel : Span
     , bearing : Float -- of the pin from the strike arbor
+    , elbow : Float -- from the strike arbor, where the arm turns in to the pin
     , end : Float -- the bearing at which its gong ends, degrees
     , spring : { stud : Point, along : Float } -- the hammer spring's
     , counter : { stud : Point, along : Float }
@@ -67,6 +68,7 @@ low =
     , gong = 4.45
     , pinLevel = z 8.12 8.38
     , bearing = Pieces.pinBearing.low
+    , elbow = 2.9
     , end = 340
     , spring = { stud = ( -12.12, 5.98 ), along = 2 }
     , counter = { stud = ( -10.28, 10.11 ), along = 2 }
@@ -83,6 +85,7 @@ middle =
     , gong = 5.1
     , pinLevel = z 8.38 8.51
     , bearing = Pieces.pinBearing.middle
+    , elbow = 2.9
     , end = 312
     , spring = { stud = ( -14.33, 4.36 ), along = 2 }
     , counter = { stud = ( -11.91, 8.76 ), along = 2 }
@@ -99,6 +102,7 @@ high =
     , gong = 5.75
     , pinLevel = z 8.51 8.77
     , bearing = Pieces.pinBearing.high
+    , elbow = 2.7
     , end = 284
     , spring = { stud = ( -11.05, 9.28 ), along = 2.2 }
     , counter = { stud = ( -13.88, 4.85 ), along = 2 }
@@ -177,7 +181,7 @@ hammer s =
             headAt s
 
         elbow =
-            polar centre 2.9 s.bearing
+            polar centre s.elbow s.bearing
 
         halfway =
             ( (Tuple.first s.staff + Tuple.first head) / 2, (Tuple.second s.staff + Tuple.second head) / 2 )

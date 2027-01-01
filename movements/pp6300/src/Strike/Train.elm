@@ -5,9 +5,10 @@ their drum to the strike arbor and on to the centrifugal governor, and the
 governor.
 
 The drum gives one turn for ten of the arbor. The two springs drive the carrier
-of the differential, whose other sun is held while the strikework draws, so that
-the carrier turns half as far as the drum. The held sun is the second output,
-for the date repeater's strike.
+of the differential. While the sonnerie draws, the other sun is held by a detent
+on its wheel, `Layout.strikeDateOutput`, and the carrier turns half as far as
+the drum. For the date repeater the detent is lifted: the drum stands, held by
+the governed train, and that wheel turns instead, 3 degrees a lift.
 
 -}
 
@@ -17,6 +18,7 @@ import Kit.Wheel
 import Layout exposing (Arbor, Wheel)
 import Part exposing (Finish(..), Part)
 import Pose exposing (Pose)
+import Strike.Follow as Follow
 import Strike.Moment exposing (Moment)
 import Strike.Shape exposing (Span, arcPoints, part, post, prism, strip, z)
 import Watch.Cycloid as Cycloid
@@ -40,23 +42,6 @@ at a =
 barrelAxis : Point
 barrelAxis =
     at Layout.strikeBarrel
-
-
-{-| The radius of the barrel arbor: Layout's 1.2 is the room it takes, which the
-differential's tube must share.
--}
-barrelStaff : Float
-barrelStaff =
-    0.6
-
-
-strike2Pinion : Wheel
-strike2Pinion =
-    let
-        w =
-            Layout.strike2Pinion
-    in
-    { w | z = z 7.25 7.5 }
 
 
 {-| The turn of each arbor from the strike arbor's lifts.
@@ -103,7 +88,7 @@ barrelBox : Solid
 barrelBox =
     Kit.union
         [ Kit.tube barrelAxis (z 3.92 6.84) 5.9 5.6
-        , Kit.tube barrelAxis (z 3.92 4.05) 5.7 barrelStaff
+        , Kit.tube barrelAxis (z 3.92 4.05) 5.7 0.78
         ]
 
 
@@ -117,14 +102,14 @@ carrier =
 -}
 mainspring : Float -> Solid
 mainspring level =
-    Kit.tube barrelAxis (z (level - 0.24) (level + 0.24)) 5.4 2.6
+    Kit.tube barrelAxis (z (level - 0.24) (level + 0.24)) 5.6 2.6
 
 
 barrelArbor : Solid
 barrelArbor =
     Kit.arbor barrelAxis
         [ { radius = 0.3, from = 3.45, to = 3.9 }
-        , { radius = barrelStaff, from = 3.9, to = 7.3 }
+        , { radius = Layout.strikeBarrel.staff, from = 3.9, to = 7.3 }
         , { radius = 0.3, from = 7.3, to = 7.95 }
         ]
 
@@ -206,13 +191,63 @@ sun1 =
 
 heldSun : Solid
 heldSun =
+    let
+        out =
+            Layout.strikeDateOutput
+    in
     Cut
         (Kit.union
             [ prism (z 4.9 5.17) (gear barrelAxis 24 10 phases.sun2) []
             , Kit.disc barrelAxis (z 4.72 4.9) 2.9
+
+            -- Down through the barrels' floor and the bridge to the output wheel.
+            , Kit.disc barrelAxis (z out.z.low 4.72) 0.78
+            , Kit.Wheel.wheel { bore = 0 } out
             ]
         )
-        (Kit.drill (z 4.72 5.17) [ ( barrelAxis, 0.62 ) ])
+        -- It bears on the barrel arbor's lower pivot below the floor.
+        (Kit.drill (z 3.9 5.17) [ ( barrelAxis, 0.62 ) ]
+            ++ Kit.drill (z out.z.low 3.9) [ ( barrelAxis, 0.3 ) ]
+        )
+
+
+detentPivot : Point
+detentPivot =
+    ( 9.2, 7.1 )
+
+
+{-| The turn that lifts the detent out of the output wheel's teeth.
+-}
+detentLift : Float
+detentLift =
+    let
+        nose =
+            detentNose
+
+        away a =
+            Follow.dist (Follow.spin detentPivot a nose) barrelAxis
+    in
+    if away 0.2 > away -0.2 then
+        0.2
+
+    else
+        -0.2
+
+
+detentNose : Point
+detentNose =
+    polar barrelAxis (1.92 - 0.05) (degrees -7.5)
+
+
+detent : Solid
+detent =
+    Cut
+        (Kit.union
+            [ strip (z 3.22 3.38) [ ( detentPivot, 0.25 ), ( detentNose, 0.05 ) ]
+            , Kit.disc detentPivot (z 3.22 3.38) 0.35
+            ]
+        )
+        (Kit.drill (z 3.22 3.38) [ ( detentPivot, 0.16 ) ])
 
 
 planet : Float -> Float -> Span -> Solid
@@ -296,7 +331,7 @@ secondArbor =
         0.3
         3.45
         7.65
-        [ Kit.Wheel.wheel { bore = 0 } strike2Pinion
+        [ Kit.Wheel.wheel { bore = 0 } Layout.strike2Pinion
         , Kit.Wheel.spoked { bore = 0, spokes = 4, hub = 0.6, arm = 0.3, rim = 0.35 } Layout.strike2Wheel
         ]
 
@@ -461,8 +496,12 @@ pose m =
         turn c a =
             Pose.turn c a
 
+        -- The date repeater's output, and the carrier midway between the two.
+        date =
+            -m.dateLifts * pi / 60
+
         barrel =
-            w.drum / 2
+            (w.drum + date) / 2
 
         differential id =
             ( id, turn barrelAxis w.drum )
@@ -475,8 +514,8 @@ pose m =
         bearings =
             case planetBearings of
                 a :: b :: _ ->
-                    [ ( "strike-planet-a", planetPose a (-0.7 * w.drum) )
-                    , ( "strike-planet-b", planetPose b (1.7 * w.drum) )
+                    [ ( "strike-planet-a", planetPose a (barrel - (w.drum - barrel) * 2.4) )
+                    , ( "strike-planet-b", planetPose b (barrel - (date - barrel) * 2.4) )
                     ]
 
                 _ ->
@@ -486,8 +525,8 @@ pose m =
             List.indexedMap
                 (\i a ->
                     ( "strike-bearing-ball-" ++ String.fromInt (i + 1)
-                    , Pose.move (Tuple.first (polar barrelAxis ballCircle (a + barrel / 2)) - Tuple.first (polar barrelAxis ballCircle a))
-                        (Tuple.second (polar barrelAxis ballCircle (a + barrel / 2)) - Tuple.second (polar barrelAxis ballCircle a))
+                    , Pose.move (Tuple.first (polar barrelAxis ballCircle (a + (barrel + date) / 2)) - Tuple.first (polar barrelAxis ballCircle a))
+                        (Tuple.second (polar barrelAxis ballCircle (a + (barrel + date) / 2)) - Tuple.second (polar barrelAxis ballCircle a))
                         0
                     )
                 )
@@ -529,7 +568,18 @@ pose m =
     , ( "strike-pin-b", turn barrelAxis barrel )
     , ( "strike-outer-race", turn barrelAxis barrel )
     , ( "strike-retainer", turn barrelAxis barrel )
-    , ( "strike-cage", turn barrelAxis (barrel / 2) )
+    , ( "strike-sun-2", turn barrelAxis date )
+    , ( "strike-inner-race", turn barrelAxis date )
+    , ( "strike-cage", turn barrelAxis ((barrel + date) / 2) )
+    , ( "strike-date-detent"
+      , Pose.turn detentPivot
+            (if m.dateLifts > 0 then
+                detentLift
+
+             else
+                0
+            )
+      )
     , ( "strike-wheel-2", turn (at Layout.strike2) w.two )
     , ( "strike-wheel-3", turn (at Layout.strike3) w.three )
     , ( "strike-wheel-4", turn (at Layout.strike4) w.four )
@@ -595,7 +645,9 @@ parts =
         ++ [ barrelPart "strike-outer-race" "Bearing outer ring" Steel (official of19) outerRace
            , barrelPart "strike-retainer" "Bearing retaining ring" Steel (official of19) retainer
            , barrelPart "strike-inner-race" "Bearing inner ring" Steel (official of19) innerRace
-           , barrelPart "strike-sun-2" "Differential sun to the date repeater" Steel (official of19) heldSun
+           , barrelPart "strike-sun-2" "Differential sun and output wheel to the date repeater" Steel (official of19) heldSun
+           , barrelPart "strike-date-detent" "Detent of the date repeater output" Steel (inferred "lifted by the date repeater's release") detent
+           , part "strike-date-detent-post" "Detent post" Steel (inferred "") (post detentPivot (z 3.22 3.9) 0.16)
            , barrelPart "strike-barrel" "Strikework barrels, twin" Gilt (Part.evidence Part.Official "M63" "a double barrel; sizes are ours") barrelBox
            , barrelPart "strike-spring-lower" "Strikework mainspring, lower" Steel (inferred "") (mainspring 4.35)
            , barrelPart "strike-barrel-arbor" "Strikework barrel arbor" Steel (inferred "") barrelArbor

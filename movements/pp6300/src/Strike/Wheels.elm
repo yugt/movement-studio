@@ -14,6 +14,7 @@ import Strike.Moment exposing (Moment)
 import Strike.Release as Release
 import Strike.Shape exposing (arcPoints, part, patent, post, prism, strip, z)
 import Strike.Snails as Snails
+import Strike.Stop as Stop
 
 
 inferred : String -> Part.Evidence
@@ -104,8 +105,11 @@ drives the hour star.
 nut : Solid
 nut =
     Kit.union
-        [ prism (z 9.16 9.27) Release.nutOutline [ ( origin, bore ) ]
-        , Kit.tube origin (z 9.16 9.39) 0.9 bore
+        [ -- Button 86, on an arm over everything else on the centre tube.
+          strip (z 9.4 9.5) [ ( polar origin 0.78 Stop.buttonBearing, 0.11 ), ( Stop.button, 0.12 ) ]
+        , Kit.disc Stop.button (z 9.4 9.5) 0.12
+        , prism (z 9.16 9.27) Release.nutOutline [ ( origin, bore ) ]
+        , Kit.tube origin (z 9.16 9.4) 0.9 bore
         , strip (z 9.28 9.39)
             [ ( polar origin 0.86 Snails.fingerBearing, 0.18 )
             , ( polar origin (Snails.fingerReach - 0.14) Snails.fingerBearing, 0.14 )
@@ -193,7 +197,7 @@ parts =
     [ part "strike-minute-snail" "Minute snail, four arms of fourteen steps, on the centre tube" Steel (inferred "turns with the hands") minuteSnail
     , part "strike-surprise" "Surprise piece" Steel (inferred "holds back the first minute of each quarter until the quarter begins") surprise
     , part "strike-quarter-snail" "Quarter snail" Steel (patent "quarter snail 85 on the cannon pinion; steps are ours") quarterSnail
-    , part "strike-quarter-nut" "Quarter nut with four lifts and the hour finger" Steel (patent "nut 3 with four lifts 5") nut
+    , part "strike-quarter-nut" "Quarter nut with four lifts, button 86 and the hour finger" Steel (patent "nut 3 with four lifts 5") nut
     , part "strike-hour-snail" "Hour snail of twelve steps on its star of twelve" Steel (patent "hour snail 29 on hour star 30") hourSnail
     , part "strike-hour-stud" "Hour star stud" Steel (inferred "") hourStud
     , part "strike-hour-jumper" "Hour star jumper" Steel (patent "jumper 31") jumper

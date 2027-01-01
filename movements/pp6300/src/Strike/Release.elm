@@ -1,4 +1,4 @@
-module Strike.Release exposing (nutOutline, parts, pose)
+module Strike.Release exposing (nutOutline, parts, pose, press)
 
 {-| The release: the trigger rocker 8 with its pawl on the arbor's ratchet,
 lifted and dropped by the quarter nut and held clear of it in silence; and the
@@ -16,6 +16,7 @@ import Strike.Follow as Follow
 import Strike.Moment exposing (Moment)
 import Strike.Shape exposing (arcPoints, centre, part, patent, post, prism, strip, z)
 import Strike.Snails as Snails
+import Strike.Stop as Stop
 
 
 inferred : String -> Part.Evidence
@@ -177,66 +178,41 @@ triggerAngle m pusher =
 -- Repeater
 
 
-leverAxis : Point
-leverAxis =
-    ( 7.2, 2.2 )
-
-
-{-| The end of the stem's side, which the pusher in the crown drives.
--}
-leverInput : Point
-leverInput =
-    ( 9.2, -0.3 )
-
-
-leverEnd : Point
-leverEnd =
-    ( 3.1, 5.5 )
-
-
-manualAxis : Point
-manualAxis =
-    ( 2.6, 8.7 )
-
-
-manualTail : Point
-manualTail =
-    ( 3.36, 5.78 )
-
-
 manualTip : Point
 manualTip =
-    polar centre 1.38 (Follow.angleOf centre manualAxis)
+    polar centre 1.38 (Follow.angleOf centre Stop.manual.axis)
 
 
 manualPawlAxis : Point
 manualPawlAxis =
-    polar centre 2.3 (Follow.angleOf centre manualAxis + 0.2)
+    polar centre 2.3 (Follow.angleOf centre Stop.manual.axis + 0.2)
 
 
 repeaterLever : Solid
 repeaterLever =
     Cut
         (Kit.union
-            [ strip (z 9.16 9.27) [ ( leverAxis, 0.4 ), ( leverInput, 0.25 ) ]
-            , strip (z 9.16 9.27) [ ( leverAxis, 0.4 ), ( leverEnd, 0.16 ) ]
-            , Kit.disc leverAxis (z 9.16 9.27) 0.45
+            [ strip (z 9.16 9.27) [ ( Stop.lever.axis, 0.4 ), ( Stop.lever.input, 0.25 ) ]
+            , strip (z 9.16 9.27) [ ( Stop.lever.axis, 0.4 ), ( Stop.lever.end, 0.16 ) ]
+            , Kit.disc Stop.lever.axis (z 9.16 9.27) 0.45
             ]
         )
-        (Kit.drill (z 9.16 9.27) [ ( leverAxis, 0.2 ) ])
+        (Kit.drill (z 9.16 9.27) [ ( Stop.lever.axis, 0.2 ) ])
 
 
 manualRocker : Solid
 manualRocker =
     Cut
         (Kit.union
-            [ strip (z 9.16 9.27) [ ( manualAxis, 0.35 ), ( manualTail, 0.16 ) ]
-            , strip (z 9.16 9.27) [ ( manualAxis, 0.3 ), ( manualPawlAxis, 0.18 ) ]
+            [ strip (z 9.16 9.27) [ ( Stop.manual.axis, 0.35 ), ( Stop.manual.tail, 0.16 ) ]
+            , strip (z 8.77 8.9) [ ( Stop.manual.axis, 0.15 ), ( Stop.manual.armEnd, 0.15 ) ]
+            , Kit.disc Stop.manual.axis (z 8.77 9.16) 0.4
+            , strip (z 9.16 9.27) [ ( Stop.manual.axis, 0.3 ), ( manualPawlAxis, 0.18 ) ]
             , Kit.disc manualPawlAxis (z 9.25 9.39) 0.1
-            , Kit.disc manualAxis (z 9.16 9.27) 0.4
+            , Kit.disc Stop.manual.axis (z 9.16 9.27) 0.4
             ]
         )
-        (Kit.drill (z 9.16 9.27) [ ( manualAxis, 0.2 ) ])
+        (Kit.drill (z 8.77 9.27) [ ( Stop.manual.axis, 0.2 ) ])
 
 
 manualPawl : Solid
@@ -250,32 +226,15 @@ press : Moment -> Float
 press m =
     case m.sounding of
         Just s ->
-            if s.kind == Repeater && s.elapsed < 0.45 then
-                sin (pi * s.elapsed / 0.45)
+            -- In before the racks are let fall, and out again once they have.
+            if s.kind == Repeater then
+                clamp 0 1 (min (s.elapsed / 0.1) ((0.5 - s.elapsed) / 0.08))
 
             else
                 0
 
         Nothing ->
             0
-
-
-leverAngle : Moment -> Float
-leverAngle m =
-    -0.13 * press m
-
-
-manualAngle : Moment -> Float
-manualAngle m =
-    let
-        end =
-            Follow.spin leverAxis (leverAngle m) leverEnd
-    in
-    Follow.lift
-        { pivot = manualAxis, pin = manualTail, radius = 0.16, limit = senseOut manualAxis manualTail leverEnd * 0.5 }
-        [ Kit.circle end 0.16 24
-        , List.map (Follow.spin leverAxis (leverAngle m)) (Kit.Lever.bar [ ( leverAxis, 0.4 ), ( leverEnd, 0.16 ) ])
-        ]
 
 
 parts : List Part
@@ -286,8 +245,8 @@ parts =
     , part "strike-repeater-lever" "Repeater lever from the pusher in the crown" Steel (patent "lever 70; its shape is ours") repeaterLever
     , part "strike-manual-rocker" "Manual trigger rocker" Steel (patent "manual rocker 73") manualRocker
     , part "strike-manual-pawl" "Manual pawl" Steel (patent "pawl 78") manualPawl
-    , part "strike-repeater-post" "Repeater lever post" Steel (inferred "") (post leverAxis (z 8.1 9.27) 0.2)
-    , part "strike-manual-post" "Manual rocker post" Steel (inferred "") (post manualAxis (z 8.1 9.27) 0.2)
+    , part "strike-repeater-post" "Repeater lever post" Steel (inferred "") (post Stop.lever.axis (z 8.1 9.27) 0.2)
+    , part "strike-manual-post" "Manual rocker post" Steel (inferred "") (post Stop.manual.axis (z 8.1 9.27) 0.2)
     ]
 
 
@@ -298,11 +257,11 @@ pose m o =
             triggerAngle m o.pusher
 
         manual =
-            manualAngle m
+            Stop.manual.turn (press m)
     in
     [ ( "strike-trigger-rocker", Pose.turn triggerAxis trigger )
     , ( "strike-trigger-pawl", pawlPose { axis = triggerAxis, angle = trigger, pivot = pawlAxis, tip = pawlTip, ratchet = o.ratchet } )
-    , ( "strike-repeater-lever", Pose.turn leverAxis (leverAngle m) )
-    , ( "strike-manual-rocker", Pose.turn manualAxis manual )
-    , ( "strike-manual-pawl", pawlPose { axis = manualAxis, angle = manual, pivot = manualPawlAxis, tip = manualTip, ratchet = o.ratchet } )
+    , ( "strike-repeater-lever", Pose.turn Stop.lever.axis (Stop.manual.leverTurn (press m)) )
+    , ( "strike-manual-rocker", Pose.turn Stop.manual.axis manual )
+    , ( "strike-manual-pawl", pawlPose { axis = Stop.manual.axis, angle = manual, pivot = manualPawlAxis, tip = manualTip, ratchet = o.ratchet } )
     ]
