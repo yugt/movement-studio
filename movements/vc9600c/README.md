@@ -19,9 +19,10 @@ The 860 modelled parts and their removal order describe this assembly, not the m
   a lever; the others serve nothing in the model.
 - The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
   between head and tube at full press. This is synchronized motion, not a contact or force simulation.
-- The bake checks the rest pose. Motion tests separately sample the two cage meshes over a tooth pitch,
-  their phase during both beats, the external pusher strokes and calendar changes. These checks do not
-  establish interference-free motion for every possible combination of controls.
+- The bake checks the rest pose. `npm run check:motion -w vc9600c` then cuts all parts in 1829 sampled states (running,
+  midnights, a year, zones, winding and setting, chronograph, strike) and finds no collision deeper than 0.02 mm beyond
+  the contacts listed with their reasons in `cad/contacts.mjs`; `npm test` runs every third state. Motion between the
+  samples is not covered, and strip springs are drawn rigid.
 
 ## Run
 
