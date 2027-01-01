@@ -29,3 +29,16 @@ d3-celestial is under the BSD 3-Clause licence, reproduced as it requires:
 > SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 > THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
 > IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## Exterior
+
+Measurements are in `measurements/` (numbers only), their meaning in `docs/EXTERIOR.md`. The pictures are renders by the
+maker, reproduced by the press, copyright of their owners; none is stored or redistributed here.
+
+- `aBlogtoWatch WW25-4, -7`: front and back, the main sources.
+  https://www.ablogtowatch.com/ (Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, March 2025)
+- `Swisswatches movement-2`: three-quarter back view, for heights. https://swisswatches-magazine.com/
+- `SJX` front and back (same renders, smaller), used to look, not to measure. https://watchesbysjx.com/
+
+Case 45 x 14.99 mm and the 5 mm Earth are the maker's figures as published by those sites. The roles of the flank
+controls, the crystal edge and the moon's arbor are inferred.

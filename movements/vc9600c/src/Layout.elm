@@ -41,19 +41,19 @@ moduleBack =
 
 calendarAxis : Axis
 calendarAxis =
-    ( 0, 10.3 )
+    ( 0, 10.37 )
 
 
 zoneAxis : Axis
 zoneAxis =
-    ( 8.85, 0 )
+    ( 8.78, 0 )
 
 
 sunAxis : Axis
 sunAxis =
-    ( 0, -10.2 )
+    ( 0, -10.12 )
 
 
 moonAxis : Axis
 moonAxis =
-    ( -8.85, 0 )
+    ( -8.86, 0 )
