@@ -40,12 +40,12 @@ test("the 57260 parts viewer peels, explodes and steps through the watch", async
     new URL("../", home + "parts.html").href,
   );
 
-  await button("表壳、表圈与按钮").click();
-  await button("Show 正面表盘").waitFor();
-  await button("Show 背面表盘").waitFor();
+  await button("Case, bezels and push-pieces").click();
+  await button("Show Front dial").waitFor();
+  await button("Show Rear dial").waitFor();
   await button("Flip movement").click();
   await page.waitForURL("**?tab=back");
-  await button("Show 正面表盘").waitFor();
+  await button("Show Front dial").waitFor();
 
   await button("Exploded").click();
   await page.waitForURL("**?tab=exploded");
@@ -65,12 +65,12 @@ test("the 57260 parts viewer peels, explodes and steps through the watch", async
   await page.setViewportSize({ width: 1040, height: 760 });
 
   // Any member of a grouped removal leads to its step.
-  await page.getByRole("button", { name: /棘爪 3$/ }).click();
+  await page.getByRole("button", { name: /Pawl 3$/ }).click();
   await page.waitForURL("**?tab=disassembly");
   await page.waitForFunction(
     () =>
       document.querySelector(".step-controls strong")?.textContent ===
-      "拨杆与棘爪",
+      "Trip lever and pawl",
   );
   const progress = page.getByLabel("Disassembly step", { exact: true });
   assert.equal(await progress.getAttribute("max"), "146");
@@ -78,7 +78,7 @@ test("the 57260 parts viewer peels, explodes and steps through the watch", async
   await page.waitForFunction(
     () =>
       document.querySelector(".step-controls strong")?.textContent ===
-      "主夹板、桥板与固定件",
+      "Main plate, bridges and fixed parts",
   );
   assert.ok(await button("Next part").isDisabled());
   assert.deepEqual(errors, []);
@@ -91,10 +91,10 @@ test("the running 57260 page still starts and changes its view", async (t) => {
   });
   await page.goto(home);
   await page.waitForFunction(() => window.info?.frames > 1);
-  const back = page.getByRole("button", { name: "背面", exact: true });
+  const back = page.getByRole("button", { name: "Back", exact: true });
   await back.click();
-  await page.waitForSelector('button[aria-label="背面"][aria-pressed="true"]');
-  await page.getByRole("link", { name: "零件分解", exact: true }).click();
+  await page.waitForSelector('button[aria-label="Back"][aria-pressed="true"]');
+  await page.getByRole("link", { name: "Part by part", exact: true }).click();
   await page.waitForURL("**/parts.html*");
   await page.waitForSelector("watch-stage canvas");
   assert.deepEqual(errors, []);
