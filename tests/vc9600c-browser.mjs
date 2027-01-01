@@ -39,7 +39,7 @@ for (const [device, viewport] of [
     await page.goto(server.resolvedUrls.local[0] + "?tab=back");
     const { parts } = await (await manifest).json();
     const ids = new Set(parts.map((part) => part.id));
-    assert.ok(ids.size >= 373, "partial CAD bundle");
+    assert.ok(ids.size >= 854, "partial CAD bundle");
     for (const id of [
       "date-hand",
       "back-sky-disc",
@@ -81,6 +81,9 @@ for (const [device, viewport] of [
     await button("Dial").click();
     await page.waitForURL("**?tab=dial");
     if (device === "phone") await button("Toggle side panel").click();
+    // the strap has no layer of its own: it goes with the case
+    await button("Hide Case").waitFor();
+    assert.equal(await button("Hide Strap").count(), 0);
     await button("Hide Hands").click();
     await button("Show Hands").click();
     if (device === "phone") await button("Toggle side panel").click();
@@ -100,6 +103,12 @@ for (const [device, viewport] of [
     await page.waitForURL("**?tab=disassembly");
     const step = page.getByLabel("Disassembly step", { exact: true });
     assert.equal(await step.inputValue(), "2");
+    if (device === "phone") await button("Toggle side panel").click();
+    const facts = page.locator(".part-facts");
+    await facts.getByText(parts[1].name, { exact: true }).waitFor();
+    await facts.getByText(parts[1].evidence, { exact: true }).waitFor();
+    await facts.getByText(parts[1].source, { exact: true }).waitFor();
+    if (device === "phone") await button("Toggle side panel").click();
     await button("Next part").click();
     await page.waitForFunction(
       () =>

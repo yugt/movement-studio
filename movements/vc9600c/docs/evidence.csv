@@ -1,0 +1,855 @@
+id,name,module,class,source
+hour-hand,Hour hand,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+minute-hand,Minute hand,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+zone-hour-hand,Second zone hour hand,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+zone-minute-hand,Second zone minute hand,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+date-hand,"Date hand, serpentine",Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+date-ring,Date hand's red ring,Exterior.Front,photo,size measured from the picture
+week-hand,Week needle,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+week-hand-tip,Week needle's green tip,Exterior.Front,photo,colour and length from the picture
+declination-needle,Declination needle,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+height-needle,Height needle,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+culmination-needle,Culmination needle,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+equation-needle,Equation of time needle,Exterior.Front,photo,"length, width and shape measured; thickness inferred"
+earth,Earth dome,Exterior.Front,official,"5 mm Earth (maker); height limited by the hands, inferred"
+sun-ball,"Sun, gold hemisphere",Exterior.Front,photo,position measured; radius about 0.7
+maltese-cross,"Maltese cross, applied",Exterior.Front,photo,"position measured, size from the picture"
+marker-1,Applied marker at 1,Exterior.Front,photo,position and size measured
+marker-2,Applied marker at 2,Exterior.Front,photo,position and size measured
+marker-3,Applied marker at 3,Exterior.Front,photo,position and size measured
+marker-4,Applied marker at 4,Exterior.Front,photo,position and size measured
+marker-5,Applied marker at 5,Exterior.Front,photo,position and size measured
+marker-7,Applied marker at 7,Exterior.Front,photo,position and size measured
+marker-8,Applied marker at 8,Exterior.Front,photo,position and size measured
+marker-9,Applied marker at 9,Exterior.Front,photo,position and size measured
+marker-10,Applied marker at 10,Exterior.Front,photo,position and size measured
+marker-11,Applied marker at 11,Exterior.Front,photo,position and size measured
+calendar-counter,Perpetual calendar counter,Exterior.Front,photo,outline measured on the press front picture
+zone-counter,Second time zone counter,Exterior.Front,photo,outline measured on the press front picture
+moon-counter,Moon counter with aperture shutters,Exterior.Front,photo,outline measured on the press front picture
+sun-counter,Solar counter,Exterior.Front,photo,outline measured on the press front picture
+dial,"Dial, black sunray",Exterior.Front,photo,outline and apertures from the press front picture
+sun-ring,Sapphire sun ring,Exterior.Front,official,rotating sapphire ring carrying the sun (maker); radii inferred
+day-length-ring,Day-length ring,Exterior.Front,photo,radii measured; extent from the picture
+sunrise-marker,Sunrise marker,Exterior.Front,photo,position measured
+sunset-marker,Sunset marker,Exterior.Front,photo,position measured
+day-length-marker,Day-length marker,Exterior.Front,photo,position measured
+flange,Flange with minute track,Exterior.Front,photo,radii measured; section inferred
+sunrise-ring,Sunrise ring,Exterior.Front,inferred,white below the sunrise triangle in the picture
+sunset-ring,Sunset ring,Exterior.Front,inferred,grey above the sunset triangle in the picture
+astro.sun-sun-roller-1,Sun ring roller 1,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sun-roller-2,Sun ring roller 2,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sun-ring,"Sun ring, internally toothed",Astro.Sun,inferred,ring shown by Exterior.Front; toothed carrier ours
+astro.sun-day-length-roller-1,Day-length ring roller 1,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-day-length-roller-2,Day-length ring roller 2,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-day-length-ring,"Day-length ring, internally toothed",Astro.Sun,inferred,ring shown by Exterior.Front; toothed carrier ours
+astro.cal-weekday-cock,weekday-number disc cock and stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.disc-weekday,weekday-number disc with toothed rim,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.cal-leap-cock,leap-year disc cock and stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.disc-leap,leap-year disc with toothed rim,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.sun-sunset-roller-1,Sunset ring roller 1,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sunset-roller-2,Sunset ring roller 2,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sunset-ring,"Sunset ring, internally toothed",Astro.Sun,inferred,ring shown by Exterior.Front; toothed carrier ours
+astro.sun-sunrise-roller-1,Sunrise ring roller 1,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sunrise-roller-2,Sunrise ring roller 2,Astro.Sun,inferred,"ring guide, ours"
+astro.sun-sunrise-ring,"Sunrise ring, internally toothed",Astro.Sun,inferred,ring shown by Exterior.Front; toothed carrier ours
+astro.disc-day,day disc,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-month,month disc,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-moon,moon disc,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-tide,tide ring,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-zodiac,Zodiac and season disc with its toothed rim,Astro.Sun,inferred,size of Exterior.Discs; rim ours
+astro.disc-year-1,year units ring,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-year-10,year tens ring,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-year-100,year hundreds ring,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.disc-year-1000,year thousands ring,Astro.Calendar,inferred,axis and size from Exterior.Discs; window from a press picture
+astro.boss-astro.sun-zodiac-boss,Zodiac disc boss,Astro.Plates,inferred,carries the zodiac disc; ours
+astro.plate-sun,Sun works bridge,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.sun-first-front,"Jewel, astro.sun-first-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-zodiac-2-front,"Jewel, astro.sun-zodiac-2-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-height-pipe-front,"Jewel, astro.sun-height-pipe-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-sun-screw-1,"Sun works bridge, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sun-pillar-1,"Sun works bridge, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sun-pin-1,"Sun works bridge, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sun-screw-2,"Sun works bridge, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sun-pillar-2,"Sun works bridge, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sun-pin-2,"Sun works bridge, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sun-screw-3,"Sun works bridge, screw 3",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sun-pillar-3,"Sun works bridge, pillar 3",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sun-pin-3,"Sun works bridge, steady pin 3",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunrise,Sunrise bridge,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.sun-tropical-2-front,"Jewel, astro.sun-tropical-2-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-ring-shaft-front,"Jewel, astro.sun-ring-shaft-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-a-front,"Jewel, astro.sun-sunrise-a-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-b-front,"Jewel, astro.sun-sunrise-b-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-shaft-front,"Jewel, astro.sun-sunrise-shaft-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-sunrise-screw-1,"Sunrise bridge, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunrise-pillar-1,"Sunrise bridge, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunrise-pin-1,"Sunrise bridge, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunrise-screw-2,"Sunrise bridge, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunrise-pillar-2,"Sunrise bridge, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunrise-pin-2,"Sunrise bridge, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunrise-screw-3,"Sunrise bridge, screw 3",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunrise-pillar-3,"Sunrise bridge, pillar 3",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunrise-pin-3,"Sunrise bridge, steady pin 3",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunset,Sunset and day-length bridge,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.sun-sunset-a-front,"Jewel, astro.sun-sunset-a-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunset-b-front,"Jewel, astro.sun-sunset-b-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunset-shaft-front,"Jewel, astro.sun-sunset-shaft-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-a-front,"Jewel, astro.sun-day-length-a-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-b-front,"Jewel, astro.sun-day-length-b-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-shaft-front,"Jewel, astro.sun-day-length-shaft-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-sunset-screw-1,"Sunset and day-length bridge, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunset-pillar-1,"Sunset and day-length bridge, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunset-pin-1,"Sunset and day-length bridge, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunset-screw-2,"Sunset and day-length bridge, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunset-pillar-2,"Sunset and day-length bridge, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunset-pin-2,"Sunset and day-length bridge, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-sunset-screw-3,"Sunset and day-length bridge, screw 3",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-sunset-pillar-3,"Sunset and day-length bridge, pillar 3",Astro.Plates,inferred,pillar to the plate below
+astro.plate-sunset-pin-3,"Sunset and day-length bridge, steady pin 3",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-week,"Calendar bridge, day and week",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.cal-weekday-drive-front,"Jewel, astro.cal-weekday-drive-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-day-front,"Jewel, astro.cal-day-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-cam-front,"Jewel, astro.cal-cam-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-week-screw-1,"Calendar bridge, day and week, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-week-pillar-1,"Calendar bridge, day and week, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-week-pin-1,"Calendar bridge, day and week, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-week-screw-2,"Calendar bridge, day and week, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-week-pillar-2,"Calendar bridge, day and week, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-week-pin-2,"Calendar bridge, day and week, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-month,"Calendar bridge, month and leap year",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.cal-leap-drive-front,"Jewel, astro.cal-leap-drive-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-month-front,"Jewel, astro.cal-month-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-month-screw-1,"Calendar bridge, month and leap year, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-month-pillar-1,"Calendar bridge, month and leap year, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-month-pin-1,"Calendar bridge, month and leap year, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-month-screw-2,"Calendar bridge, month and leap year, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-month-pillar-2,"Calendar bridge, month and leap year, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-month-pin-2,"Calendar bridge, month and leap year, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-moon,"Moon bridge, three-armed",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-astro.cal-moon-second-front,"Jewel, astro.cal-moon-second-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-moon-front,"Jewel, astro.cal-moon-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-moon-screw-1,"Moon bridge, three-armed, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-moon-pillar-1,"Moon bridge, three-armed, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-moon-pin-1,"Moon bridge, three-armed, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-moon-screw-2,"Moon bridge, three-armed, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-moon-pillar-2,"Moon bridge, three-armed, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-moon-pin-2,"Moon bridge, three-armed, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-moon-screw-3,"Moon bridge, three-armed, screw 3",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-moon-pillar-3,"Moon bridge, three-armed, pillar 3",Astro.Plates,inferred,pillar to the plate below
+astro.plate-moon-pin-3,"Moon bridge, three-armed, steady pin 3",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-world,Civil and world-time bridge,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+jewel-civil-hour-pipe,"Jewel, civil-hour-pipe",Astro.Plates,inferred,bearing for a declared pivot
+jewel-zone-minute-front,"Jewel, zone-minute-front",Astro.Plates,inferred,bearing for a declared pivot
+jewel-city-arbor,"Jewel, city-arbor",Astro.Plates,inferred,bearing for a declared pivot
+jewel-zone-mobile-front,"Jewel, zone-mobile-front",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-world-screw-1,"Civil and world-time bridge, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-world-pillar-1,"Civil and world-time bridge, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-world-pin-1,"Civil and world-time bridge, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-world-screw-2,"Civil and world-time bridge, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-world-pillar-2,"Civil and world-time bridge, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-world-pin-2,"Civil and world-time bridge, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-world-screw-3,"Civil and world-time bridge, screw 3",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-world-pillar-3,"Civil and world-time bridge, pillar 3",Astro.Plates,inferred,pillar to the plate below
+astro.plate-world-pin-3,"Civil and world-time bridge, steady pin 3",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-ring-right,Right ring-roller cock,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-right-screw-1,"Right ring-roller cock, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-right-pillar-1,"Right ring-roller cock, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-ring-right-pin-1,"Right ring-roller cock, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-ring-right-screw-2,"Right ring-roller cock, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-right-pillar-2,"Right ring-roller cock, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-ring-right-pin-2,"Right ring-roller cock, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-ring-left,Left ring-roller cock,Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-left-screw-1,"Left ring-roller cock, screw 1",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-left-pillar-1,"Left ring-roller cock, pillar 1",Astro.Plates,inferred,pillar to the plate below
+astro.plate-ring-left-pin-1,"Left ring-roller cock, steady pin 1",Astro.Plates,inferred,locates the bridge on its pillar
+astro.plate-ring-left-screw-2,"Left ring-roller cock, screw 2",Astro.Plates,inferred,arrangement after the module photograph (MOVEMENT.md); outline ours
+astro.plate-ring-left-pillar-2,"Left ring-roller cock, pillar 2",Astro.Plates,inferred,pillar to the plate below
+astro.plate-ring-left-pin-2,"Left ring-roller cock, steady pin 2",Astro.Plates,inferred,locates the bridge on its pillar
+astro.bush-astro.cal-week-front,"Bush, astro.cal-week-front",Astro.Plates,inferred,bearing for a declared pivot where a jewel setting has no room
+astro.cal-year-stud,year stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-day,"Wheel of one turn a day, 60 and pinion 8",Astro.Sun,inferred,tropical train of docs/PATENTS.md; axis ours
+astro.sun-height-pipe,"Height and declination pipe, pinion of 24",Astro.Sun,patent,"pinion coaxial with the year wheel, CH719613B1; pipe sizes ours"
+astro.cal-week-jumper-screw,week jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-equation-lever,Equation lever with sector and finger,Astro.Sun,patent,sector levers of CH719613B1; shape ours
+astro.sun-tropical-2,"Second tropical wheel, 89 and pinion 13",Astro.Sun,inferred,tropical train of docs/PATENTS.md; axis ours
+astro.sun-equation-pipe,"Equation and culmination pipe, pinion of 12",Astro.Sun,patent,"pinion coaxial with the year wheel, CH719613B1; pipe sizes ours"
+astro.cal-thousands-drive-jumper-screw,year thousands jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-thousands-drive-spring-screw,year thousands jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-moon-second,moon train second wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-moon-wheel,moon wheel of 135 teeth on its arbor,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-week-pipe,week star of 52 on the week hand's pipe,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-week-jumper,week jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-feeler-screw,month-end feeler screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-grand-lever-screw,grand lever screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-grand-lever-spring-screw,grand lever spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-year-thousands,"year thousands pipe, wheel and arms",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-height-lever,Height lever with two sectors and finger,Astro.Sun,patent,sector levers of CH719613B1; shape ours
+astro.sun-tropical-1,"First tropical wheel, 44 and pinion 10",Astro.Sun,inferred,tropical train of docs/PATENTS.md; axis ours
+astro.sun-zodiac-2,"Second zodiac idler, up to the disc",Astro.Sun,inferred,arrangement ours
+astro.sun-sunrise-idler,Sunrise idler,Astro.Sun,inferred,arrangement ours
+astro.sun-sunrise-shaft,Sunrise ring shaft,Astro.Sun,inferred,arrangement ours
+astro.sun-sunset-idler,Sunset idler,Astro.Sun,inferred,arrangement ours
+astro.sun-sunset-shaft,Sunset ring shaft,Astro.Sun,inferred,arrangement ours
+astro.sun-day-length-idler,Day-length idler,Astro.Sun,inferred,arrangement ours
+astro.sun-day-length-shaft,Day-length ring shaft,Astro.Sun,inferred,arrangement ours
+astro.sun-day-stud,"Wheel of one turn a day, 60 and pinion 8: stud",Astro.Sun,inferred,arrangement ours
+astro.sun-sunrise-idler-stud,Sunrise idler: stud,Astro.Sun,inferred,arrangement ours
+astro.sun-sunset-idler-stud,Sunset idler: stud,Astro.Sun,inferred,arrangement ours
+astro.sun-day-length-idler-stud,Day-length idler: stud,Astro.Sun,inferred,arrangement ours
+astro.sun-earth-pin,Earth dome's pin and pinion of 24,Astro.Sun,patent,"pinion coaxial with the year wheel, CH719613B1; pipe sizes ours"
+astro.cal-leap-jumper-screw,leap-year jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-leap-spring-screw,leap-year jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-feeler,month-end feeler on the date snail,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-grand-lever,"grand lever with its nose, tail and click posts",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-grand-lever-spring,grand lever spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-cam,48-month programme cam on its wheel of 48,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-thousands-drive,year thousands carry wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-thousands-drive-stud,year thousands wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-thousands-drive-jumper,year thousands jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-thousands-drive-spring,year thousands jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-month-jumper-screw,month jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-month-spring-screw,month jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive-jumper-screw,year hundreds jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive-spring-screw,year hundreds jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-weekday-drive,weekday disc drive,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-leap-drive,leap-year star and drive wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-jumper-screw,date jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-spring-screw,date jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-jumper-screw,day jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-spring-screw,day jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-leap-jumper,leap-year jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-leap-spring,leap-year jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-idler,24-hour reduction wheel of 40 with its pinion,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-year-hundreds,"year hundreds pipe, wheel and arms",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-first,"Sun works first arbor: 20 on the hour wheel, 10 and 32",Astro.Sun,inferred,arrangement ours
+astro.sun-zodiac-1,"First zodiac idler, two pinions of 12",Astro.Sun,inferred,arrangement ours
+astro.sun-zodiac-1-stud,"First zodiac idler, two pinions of 12: stud",Astro.Sun,inferred,arrangement ours
+astro.cal-month-arbor,"month star of 12, year fingers and cam pinion",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-month-jumper,month jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-month-spring,month jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive-jumper-screw,year tens jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive-spring-screw,year tens jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive,year hundreds carry wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive-stud,year hundreds wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive-jumper,year hundreds jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-hundreds-drive-spring,year hundreds jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-year-wheel,"Year wheel of 97 teeth with five grooves: height and equation in front, sunrise, sunset and day length behind",Astro.Sun,patent,"CH719613B1; the fifth groove, sizes and Geneva radii ours"
+astro.cal-date-arbor,"date star of 31 with its finger and snail, on the date hand's arbor",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-arbor,"day star of 7, week finger and weekday wheel",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-jumper,date jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-spring,date jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-jumper,day jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-spring,day jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-date-click,date click of the grand lever,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-day-click,day click of the grand lever,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-year-tens,"year tens pipe, wheel and arms",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive-jumper-screw,year units jumper screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive-spring-screw,year units jumper spring screw,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive,year tens carry wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive-stud,year tens wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive-jumper,year tens jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-tens-drive-spring,year tens jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-moon-first,moon train first wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-moon-first-stud,moon train first wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-ring-idler-1,First idler of the sun ring,Astro.Sun,inferred,arrangement ours
+astro.sun-ring-idler-2,Second idler of the sun ring,Astro.Sun,inferred,arrangement ours
+astro.sun-ring-shaft,Shaft of the sun ring,Astro.Sun,inferred,arrangement ours
+astro.sun-sunrise-b,"Sunrise second arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.sun-sunset-b,"Sunset second arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.sun-day-length-b,"Day-length second arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.cal-transfer,midnight arbor transfer wheel,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-midnight,"midnight arbor: wheel of 30, moon pinion and lifting finger",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-midnight-stud,midnight wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-idler-stud,24-hour wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-transfer-stud,transfer wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-year-units,"year units pipe, wheel and arms",Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive,year idler,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive-stud,year units wheel stud,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive-jumper,year units jumper,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.cal-units-drive-spring,year units jumper spring,Astro.Calendar,inferred,inferred: no patent or picture shows the calendar's inside
+astro.sun-year-stud,"Year wheel stud, bored for the Earth's pin",Astro.Sun,inferred,ours
+astro.sun-front-stud,Front lever stud,Astro.Sun,inferred,ours
+astro.sun-sunrise-stud,Sunrise lever stud,Astro.Sun,inferred,ours
+astro.sun-sunset-stud,Sunset lever stud,Astro.Sun,inferred,ours
+astro.sun-day-length-stud,Day-length lever stud,Astro.Sun,inferred,ours
+astro.sun-sunrise-lever,Sunrise lever with sector and finger,Astro.Sun,patent,sector levers of CH719613B1; shape ours
+astro.sun-sunset-lever,Sunset lever with sector and finger,Astro.Sun,patent,sector levers of CH719613B1; shape ours
+astro.sun-day-length-lever,Day-length lever with sector and finger,Astro.Sun,patent,sector levers of CH719613B1; shape ours
+astro.sun-sunrise-a,"Sunrise first arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.sun-sunset-a,"Sunset first arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.sun-day-length-a,"Day-length first arbor, pinion and wheel",Astro.Sun,inferred,arrangement ours
+astro.sun-tropical-1-stud,"First tropical wheel, 44 and pinion 10: stud",Astro.Sun,inferred,arrangement ours
+astro.sun-ring-idler-1-stud,First idler of the sun ring: stud,Astro.Sun,inferred,arrangement ours
+astro.sun-ring-idler-2-stud,Second idler of the sun ring: stud,Astro.Sun,inferred,arrangement ours
+astro.plate-module,Module plate,Astro.Plates,inferred,36 mm published movement diameter; openings and screw places ours
+jewel-civil-coupling,"Jewel, civil-coupling",Astro.Plates,inferred,bearing for a declared pivot
+jewel-zone-minute,"Jewel, zone-minute",Astro.Plates,inferred,bearing for a declared pivot
+jewel-zone-mobile-back,"Jewel, zone-mobile-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-date-back,"Jewel, astro.cal-date-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-weekday-drive-back,"Jewel, astro.cal-weekday-drive-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-leap-drive-back,"Jewel, astro.cal-leap-drive-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-day-back,"Jewel, astro.cal-day-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-month-back,"Jewel, astro.cal-month-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-cam-back,"Jewel, astro.cal-cam-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-moon-second-back,"Jewel, astro.cal-moon-second-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.cal-moon-back,"Jewel, astro.cal-moon-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-first-back,"Jewel, astro.sun-first-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-tropical-2-back,"Jewel, astro.sun-tropical-2-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-zodiac-2-back,"Jewel, astro.sun-zodiac-2-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-ring-shaft-back,"Jewel, astro.sun-ring-shaft-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-a-back,"Jewel, astro.sun-sunrise-a-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-b-back,"Jewel, astro.sun-sunrise-b-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunrise-shaft-back,"Jewel, astro.sun-sunrise-shaft-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunset-a-back,"Jewel, astro.sun-sunset-a-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunset-b-back,"Jewel, astro.sun-sunset-b-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-sunset-shaft-back,"Jewel, astro.sun-sunset-shaft-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-a-back,"Jewel, astro.sun-day-length-a-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-b-back,"Jewel, astro.sun-day-length-b-back",Astro.Plates,inferred,bearing for a declared pivot
+jewel-astro.sun-day-length-shaft-back,"Jewel, astro.sun-day-length-shaft-back",Astro.Plates,inferred,bearing for a declared pivot
+astro.plate-module-screw-1,Module plate screw 1,Astro.Plates,inferred,module held to the base; screw places ours
+astro.plate-module-screw-2,Module plate screw 2,Astro.Plates,inferred,module held to the base; screw places ours
+astro.plate-module-screw-3,Module plate screw 3,Astro.Plates,inferred,module held to the base; screw places ours
+astro.plate-module-screw-4,Module plate screw 4,Astro.Plates,inferred,module held to the base; screw places ours
+astro.plate-module-screw-5,Module plate screw 5,Astro.Plates,inferred,module held to the base; screw places ours
+astro.plate-module-screw-6,Module plate screw 6,Astro.Plates,inferred,module held to the base; screw places ours
+astro.disc-city,World-time city ring,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.city-post-1,City ring post 1,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.city-post-2,City ring post 2,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.city-post-3,City ring post 3,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-jumper,Star jumper,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.zone-brake,Brake lever with finger,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.city-wheel,City ring arbor with wheel and pinion,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-rocker,Corrector rocker,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.zone-spring,Rocker return spring,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-mobile,Correction mobile with star,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.zone-carrier,Planet carrier and zone hour pipe,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.zone-ring,"Differential ring, toothed inside and out",Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.zone-planet,Differential planet,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.hour-wheel,"Hour wheel, pipe and 24-hour drive wheel",Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-sun,Differential sun wheel and pinion,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.minute-wheel,Minute wheel and pinion,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-1,Zone minute idler 1,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-2,Zone minute idler 2,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-3,Zone minute idler 3,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-local-wheel,Local minute wheel and pinion,Astro.Civil,patent,"EP4361738A1: differential, star and brake; teeth and shapes inferred"
+astro.cannon,Cannon pinion and minute arbor,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.minute-stud,Minute wheel stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-1-stud,Zone idler stud 1,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-2-stud,Zone idler stud 2,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-idler-3-stud,Zone idler stud 3,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-minute,Zone minute arbor and pinion,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-local-stud,Local minute wheel stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-jumper-stud,Star jumper stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-brake-stud,Brake lever stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-rocker-stud,Corrector rocker stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.zone-spring-stud,Rocker spring stud,Astro.Civil,inferred,inferred: docs/DESIGN.md module works
+astro.coupling-driven,"Coupling, driven member",Astro.Civil,patent,"CH719732B1: one sliding coupling, unequal pins; Monochrome: sapphire"
+astro.coupling-driver,"Coupling, driving member with three pins",Astro.Civil,patent,"CH719732B1: one sliding coupling, unequal pins; Monochrome: sapphire"
+case_screw_1,Case back screw 1,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_2,Case back screw 2,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_3,Case back screw 3,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_4,Case back screw 4,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_5,Case back screw 5,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_6,Case back screw 6,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_7,Case back screw 7,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_screw_8,Case back screw 8,Exterior.Case,photo,"Swisswatches movement-2, aBlogtoWatch WW25-7"
+case_back,Case back,Exterior.Case,photo,aBlogtoWatch WW25-7; heights Swisswatches movement-2
+case_selector_lo,Selector (L / O),Exterior.Case,photo,aBlogtoWatch WW25-7; its role is unknown
+case_crystal_back,Back sapphire crystal,Exterior.Case,photo,edge read in aBlogtoWatch WW25-7; 0.6 thick as reported
+case_crown,Crown,Exterior.Case,photo,"aBlogtoWatch WW25-4, -7: diameter 6.7, Maltese cross"
+case_pusher_upper,Upper push-piece,Exterior.Case,photo,"aBlogtoWatch WW25-4, -5; stem inferred"
+case_pusher_lower,Lower push-piece,Exterior.Case,photo,"aBlogtoWatch WW25-4, -5; stem inferred"
+case_selector_hm,Strike selector (H / M),Exterior.Case,photo,letters in aBlogtoWatch WW25-5; its role is inferred
+case_repeater_slide,Repeater slide,Exterior.Case,photo,pointed lever in aBlogtoWatch WW25-9; its role is inferred
+case_corrector_1,Corrector 1,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
+case_corrector_2,Corrector 2,Exterior.Case,photo,a corrector is seen here; it works the second-zone rocker
+case_corrector_3,Corrector 3,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
+case_corrector_4,Corrector 4,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
+case_corrector_5,Corrector 5,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
+case_corrector_6,Corrector 6,Exterior.Case,inferred,placed for the sky chart lever; the views show no corrector this low
+case_corrector_7,Corrector 7,Exterior.Case,inferred,case correctors in the three-quarter views; serves nothing in the model
+case_corrector_8,Corrector 8,Exterior.Case,inferred,case correctors in the three-quarter views; serves nothing in the model
+case_gasket_back,Back crystal gasket,Exterior.Case,inferred,a crystal needs a seal
+case_gasket_middle,Case back gasket,Exterior.Case,inferred,a case back needs a seal
+case_stem,"Winding stem, outer part",Exterior.Case,inferred,joins the crown to the keyless work
+case_crown_tube,Crown tube,Exterior.Case,inferred,usual crown construction
+case_crown_gasket,Crown gasket,Exterior.Case,inferred,usual crown construction
+case_pusher_tube_upper,Upper push-piece tube,Exterior.Case,photo,"diameter from aBlogtoWatch WW25-4, inside inferred"
+case_nose_upper,Upper push-piece stem end,Exterior.Case,inferred,bears on the operating lever of Base.Chrono
+case_push_gasket_upper,Upper push-piece gasket,Exterior.Case,inferred,usual push-piece construction
+case_push_spring_upper_0,Upper push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_upper_1,Upper push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_upper_2,Upper push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_upper_3,Upper push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_pusher_tube_lower,Lower push-piece tube,Exterior.Case,photo,"diameter from aBlogtoWatch WW25-4, inside inferred"
+case_nose_lower,Lower push-piece stem end,Exterior.Case,inferred,bears on the operating lever of Base.Chrono
+case_push_gasket_lower,Lower push-piece gasket,Exterior.Case,inferred,usual push-piece construction
+case_push_spring_lower_0,Lower push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_lower_1,Lower push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_lower_2,Lower push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_push_spring_lower_3,Lower push-piece spring,Exterior.Case,inferred,return spring; usual push-piece construction
+case_middle,Case middle,Exterior.Case,photo,Swisswatches movement-2; bore and gong recess from docs/DESIGN.md
+case_lug_upper_left,Lug upper left,Exterior.Case,photo,outline from aBlogtoWatch WW25-4; side curve from the three-quarter views
+case_lug_upper_right,Lug upper right,Exterior.Case,photo,outline from aBlogtoWatch WW25-4; side curve from the three-quarter views
+case_lug_lower_left,Lug lower left,Exterior.Case,photo,outline from aBlogtoWatch WW25-4; side curve from the three-quarter views
+case_lug_lower_right,Lug lower right,Exterior.Case,photo,outline from aBlogtoWatch WW25-4; side curve from the three-quarter views
+case_strap_bar_top,Strap bar top,Exterior.Case,inferred,holds the strap
+case_strap_bar_bottom,Strap bar bottom,Exterior.Case,inferred,holds the strap
+case_strap_top,Strap end top,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_top_outer_left,Strap stitching top outer left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_top_inner_left,Strap stitching top inner left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_top_outer_right,Strap stitching top outer right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_top_inner_right,Strap stitching top inner right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_strap_bottom,Strap end bottom,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_bottom_outer_left,Strap stitching bottom outer left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_bottom_inner_left,Strap stitching bottom inner left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_bottom_outer_right,Strap stitching bottom outer right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_stitch_bottom_inner_right,Strap stitching bottom inner right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
+case_bezel,Bezel,Exterior.Case,photo,aBlogtoWatch WW25-4: polished from radius 20.5 to 22.5
+case_gasket_front,Front crystal gasket,Exterior.Case,inferred,a crystal needs a seal
+case_crystal_front,Front sapphire crystal,Exterior.Case,inferred,domed to reach the published 14.99 mm
+back-chrono-hand,Chronograph seconds hand and pinion pipe,Exterior.Back,photo,press picture; section inferred
+back-triangle-disc,Star counter triangle disc,Exterior.Back,photo,press picture
+back-star-disc,Star counter hour disc,Exterior.Back,photo,press picture
+back-split-hand,Split-seconds hand and tube,Exterior.Back,photo,press picture; section inferred
+back-reserve-cover,Power-reserve channel ring,Exterior.Back,photo,press picture
+back-sky-disc,"Sky chart, tinted sapphire disc",Exterior.Back,official,published: two superimposed tinted sapphire discs; radius measured
+back-sky-bezel,White segmented ring with red edge,Exterior.Back,photo,press picture
+back-hour-ring,"Sky-hours ring, sapphire",Exterior.Back,photo,press picture; fixed is inferred
+back-seconds-ring,Chronograph seconds ring,Exterior.Back,photo,press picture
+back-month-ring,Month ring,Exterior.Back,photo,press picture; fixed is inferred
+back-shade-disc,"Horizon shade, tinted sapphire disc",Exterior.Back,inferred,second disc of the pair; taken as fixed to Geneva's horizon
+back-reserve-disc,"Power-reserve disc, green and red",Exterior.Back,inferred,one turning disc behind the channel
+back-counter-disc,Chronograph 60-minute counter disc,Exterior.Back,photo,press picture; depth inferred
+tourbillon-hub-screw-1,Cage wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-hub-screw-2,Cage wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-hub-screw-3,Cage wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-hub-screw-4,Cage wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-counterpoise-screw-1,Counterpoise screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-counterpoise-screw-2,Counterpoise screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-pillar-screw-back-1,Rear pillar screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-pillar-screw-back-2,Rear pillar screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+plate-tourbillon,Tourbillon bridge,Base.Plates,inferred,the maker's tourbillon bridge is only seen removed; shape chosen
+jewel-tourbillon-cage-back,"Jewel, tourbillon-cage-back",Base.Plates,inferred,bearing for a declared pivot
+plate-tourbillon-screw-1,"Tourbillon bridge, screw 1",Base.Plates,inferred,the maker's tourbillon bridge is only seen removed; shape chosen
+plate-tourbillon-pillar-1,"Tourbillon bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-tourbillon-pin-1,"Tourbillon bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-tourbillon-screw-2,"Tourbillon bridge, screw 2",Base.Plates,inferred,the maker's tourbillon bridge is only seen removed; shape chosen
+plate-tourbillon-pillar-2,"Tourbillon bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-tourbillon-pin-2,"Tourbillon bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+tourbillon-counterpoise,Steel counterpoise on the cage wheel,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-back-arbor,Rear cage pivot,Base.Tourbillon,inferred,inferred from the train and the room left
+plate-front-barrel,Barrel bridge,Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-barrel-screw-1,"Barrel bridge, screw 1",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-barrel-pillar-1,"Barrel bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-front-barrel-pin-1,"Barrel bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-barrel-screw-2,"Barrel bridge, screw 2",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-barrel-pillar-2,"Barrel bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-front-barrel-pin-2,"Barrel bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-barrel-screw-3,"Barrel bridge, screw 3",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-barrel-pillar-3,"Barrel bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-front-barrel-pin-3,"Barrel bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-centre,Repeater rack bridge,Base.Plates,inferred,hidden front bridge; shape chosen
+jewel-centre_front,"Jewel, centre_front",Base.Plates,inferred,bearing for a declared pivot
+plate-front-centre-screw-1,"Repeater rack bridge, screw 1",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-centre-pillar-1,"Repeater rack bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-front-centre-pin-1,"Repeater rack bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-centre-screw-2,"Repeater rack bridge, screw 2",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-centre-pillar-2,"Repeater rack bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-front-centre-pin-2,"Repeater rack bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-centre-screw-3,"Repeater rack bridge, screw 3",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-centre-pillar-3,"Repeater rack bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-front-centre-pin-3,"Repeater rack bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-strike,Repeater bridge,Base.Plates,inferred,hidden front bridge; shape chosen
+jewel-strike_shaft_front,"Jewel, strike_shaft_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_4_front,"Jewel, strike_hammer_4_front",Base.Plates,inferred,bearing for a declared pivot
+plate-front-strike-screw-1,"Repeater bridge, screw 1",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-strike-pillar-1,"Repeater bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-front-strike-pin-1,"Repeater bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-strike-screw-2,"Repeater bridge, screw 2",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-strike-pillar-2,"Repeater bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-front-strike-pin-2,"Repeater bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-front-strike-screw-3,"Repeater bridge, screw 3",Base.Plates,inferred,hidden front bridge; shape chosen
+plate-front-strike-pillar-3,"Repeater bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-front-strike-pin-3,"Repeater bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-stud-minute-rack,Stud of the minute rack,Base.Plates,inferred,stud for a declared pivot
+plate-stud-latch,Stud of the latch,Base.Plates,inferred,stud for a declared pivot
+plate-stud-all-or-nothing-piece,Stud of the all-or-nothing piece,Base.Plates,inferred,stud for a declared pivot
+plate-stud-flange,Stud of the flange,Base.Plates,inferred,stud for a declared pivot
+strike_hammer_1,"Hammer, hammer 1 (G sharp)",Base.Strike,patent,CH719609B1; the back pair's place after ablo_WW25-14
+strike_weight_1,"Gold weight, hammer 1 (G sharp)",Base.Strike,photo,"gold weights on steel hammers, reported by SJX; shape inferred"
+strike_pallet_1,"Lifting pallet, hammer 1 (G sharp)",Base.Strike,inferred,the pallet that gives way on the fall
+strike_spring_1,"Striking spring, hammer 1 (G sharp)",Base.Strike,patent,CH719609B1 (11)
+strike_return_spring_1,"Return spring, hammer 1 (G sharp)",Base.Strike,patent,CH719609B1 (13)
+strike_stops_1,"Stop piece, hammer 1 (G sharp)",Base.Strike,patent,"CH719609B1 (15, 17, 19)"
+strike_hammer_4,"Hammer, hammer 4 (B)",Base.Strike,patent,CH719609B1; the back pair's place after ablo_WW25-14
+strike_weight_4,"Gold weight, hammer 4 (B)",Base.Strike,photo,"gold weights on steel hammers, reported by SJX; shape inferred"
+strike_pallet_4,"Lifting pallet, hammer 4 (B)",Base.Strike,inferred,the pallet that gives way on the fall
+strike_spring_4,"Striking spring, hammer 4 (B)",Base.Strike,patent,CH719609B1 (11)
+strike_return_spring_4,"Return spring, hammer 4 (B)",Base.Strike,patent,CH719609B1 (13)
+strike_stops_4,"Stop piece, hammer 4 (B)",Base.Strike,patent,"CH719609B1 (15, 17, 19)"
+tourbillon-drive-wheel,"Cage wheel, 100 teeth",Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-balance-jewel-back,Rear balance jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+ratchet_wheel,"Ratchet wheel, 84 teeth",Base.Going,photo,"press pictures, MOVEMENT.md"
+click,Click,Base.Going,inferred,proposed train and keyless work
+click_screw,Click screw,Base.Going,inferred,proposed train and keyless work
+click_spring,Click spring,Base.Going,inferred,proposed train and keyless work
+click_spring_screw,Click spring screw,Base.Going,inferred,proposed train and keyless work
+crown_idler,"Crown idler, pinion of 22",Base.Going,photo,"press pictures, MOVEMENT.md"
+strike_shaft,Repeater shaft,Base.Strike,patent,CH719884A2 (16)
+strike_mainspring,Striking spring,Base.Strike,patent,"CH719884A2, drawn wound as at rest"
+strike_ratchet,Ratchet,Base.Strike,patent,CH719884A2 (201)
+strike_barrel_wheel,"Strike wheel, 84",Base.Strike,patent,CH719884A2 (205); 84 teeth inferred
+strike_pawl_stud,Pawl stud,Base.Strike,patent,CH719884A2
+strike_pawl,Pawl,Base.Strike,patent,CH719884A2
+strike_pawl_spring,Pawl spring,Base.Strike,patent,CH719884A2 (203)
+strike_wheel_1,"Strike train, first wheel",Base.Strike,inferred,train of MOVEMENT.md
+strike_wheel_2,"Strike train, second wheel",Base.Strike,inferred,train of MOVEMENT.md
+strike_governor,Governor rotor,Base.Strike,patent,CH719884A2 (22); flyweights inferred
+strike_governor_drum,Governor drum,Base.Strike,inferred,the flyweights brake against it
+strike_gong_1,"Gong, hammer 1 (G sharp)",Base.Strike,patent,CH719664B1; section and path inferred
+strike_gong_2,"Gong, hammer 2 (F sharp)",Base.Strike,patent,CH719664B1; section and path inferred
+strike_gong_3,"Gong, hammer 3 (E)",Base.Strike,patent,CH719664B1; section and path inferred
+strike_gong_4,"Gong, hammer 4 (B)",Base.Strike,patent,CH719664B1; section and path inferred
+strike_gong_holder,Gong holder,Base.Strike,patent,CH719664B1 (11)
+tourbillon-cross,Maltese-cross cage,Base.Tourbillon,photo,press photo of the removed tourbillon
+crown_wheel,Crown wheel,Base.Going,inferred,proposed train and keyless work
+winding_transfer_1,"Winding wheel, first",Base.Going,inferred,proposed train and keyless work
+winding_transfer_2,"Winding wheel, second",Base.Going,inferred,proposed train and keyless work
+strike_hammer_2,"Hammer, hammer 2 (F sharp)",Base.Strike,patent,CH719609B1; the back pair's place after ablo_WW25-14
+strike_weight_2,"Gold weight, hammer 2 (F sharp)",Base.Strike,photo,"gold weights on steel hammers, reported by SJX; shape inferred"
+strike_pallet_2,"Lifting pallet, hammer 2 (F sharp)",Base.Strike,inferred,the pallet that gives way on the fall
+strike_spring_2,"Striking spring, hammer 2 (F sharp)",Base.Strike,patent,CH719609B1 (11)
+strike_return_spring_2,"Return spring, hammer 2 (F sharp)",Base.Strike,patent,CH719609B1 (13)
+strike_stops_2,"Stop piece, hammer 2 (F sharp)",Base.Strike,patent,"CH719609B1 (15, 17, 19)"
+strike_hammer_3,"Hammer, hammer 3 (E)",Base.Strike,patent,CH719609B1; the back pair's place after ablo_WW25-14
+strike_weight_3,"Gold weight, hammer 3 (E)",Base.Strike,photo,"gold weights on steel hammers, reported by SJX; shape inferred"
+strike_pallet_3,"Lifting pallet, hammer 3 (E)",Base.Strike,inferred,the pallet that gives way on the fall
+strike_spring_3,"Striking spring, hammer 3 (E)",Base.Strike,patent,CH719609B1 (11)
+strike_return_spring_3,"Return spring, hammer 3 (E)",Base.Strike,patent,CH719609B1 (13)
+strike_stops_3,"Stop piece, hammer 3 (E)",Base.Strike,patent,"CH719609B1 (15, 17, 19)"
+tourbillon-stud,Hairspring stud,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-hairspring,Hairspring,Base.Tourbillon,photo,press photo of the removed tourbillon
+intermediate,Intermediate wheel and pinion,Base.Going,inferred,proposed train and keyless work
+third,Third wheel and pinion,Base.Going,inferred,proposed train and keyless work
+centre_wheel,"Centre wheel and pinion, friction pipe",Base.Going,inferred,proposed train and keyless work
+stem,Winding stem,Base.Going,inferred,proposed train and keyless work
+sliding_pinion,Sliding pinion,Base.Going,inferred,proposed train and keyless work
+winding_pinion,Winding pinion,Base.Going,inferred,proposed train and keyless work
+setting_corner,Setting wheel at the stem,Base.Going,inferred,proposed train and keyless work
+setting_wheel_1,"Setting wheel, first",Base.Going,inferred,proposed train and keyless work
+setting_wheel_2,"Setting wheel, second",Base.Going,inferred,proposed train and keyless work
+setting_wheel_3,"Setting wheel, third",Base.Going,inferred,proposed train and keyless work
+setting_wheel_4,"Setting wheel, fourth",Base.Going,inferred,proposed train and keyless work
+crown_lock,Crown lock lever for the strike,Base.Going,inferred,proposed train and keyless work
+crown_lock_stud,Crown lock stud,Base.Going,inferred,proposed train and keyless work
+strike_hour_piece,"Hour piece, 12 teeth",Base.Strike,patent,"CH719884A2 (40, 402)"
+strike_quarter_piece,"Quarter piece, four tooth planes",Base.Strike,patent,CH719884A2 (50); Westminster slots from PATENTS.md 6
+strike_minute_piece,"Minute piece, 14 teeth and 15 bases",Base.Strike,patent,"CH719884A2 (100, 1006)"
+strike_hook,Quarter-minute hook,Base.Strike,patent,CH719884A2 (510)
+strike_flange,Hook flange,Base.Strike,patent,"CH719885B1 (130, 150)"
+strike_latch,All-or-nothing latch,Base.Strike,patent,CH719884A2 (462)
+strike_all_or_nothing,All-or-nothing lever,Base.Strike,patent,CH719884A2 (46); path inferred
+strike_release_cam,All-or-nothing cam,Base.Strike,patent,CH719884A2 (114); shape inferred
+strike_isolation_lever,Hours-only isolation lever,Base.Strike,patent,CH720109B1 (700)
+strike_selector,Selector carriage,Base.Strike,patent,CH720110B1 (714); H/M slide at 228 degrees
+strike_selector_clips,Selector clip layer,Base.Strike,patent,"CH720110B1 (722, 724)"
+strike_selector_pin_1,Selector pin 1,Base.Strike,patent,CH720110B1 (720)
+strike_selector_pin_2,Selector pin 2,Base.Strike,patent,CH720110B1 (720)
+strike_winding_pinion,Winding pinion,Base.Strike,patent,CH719884A2 (14)
+strike_release_lever,Release lever with winding rack,Base.Strike,patent,"CH719884A2 (10, 102)"
+strike_release_link,Release link,Base.Strike,inferred,carries the slide's push past the tourbillon
+strike_bell_crank,Release bell crank,Base.Strike,inferred,lies under the slide at 139 degrees
+strike_quarter_rack,Quarter feeler and rack,Base.Strike,patent,"CH719884A2 (60, 600, 602)"
+strike_minute_rack,Minute feeler and rack,Base.Strike,patent,"CH719884A2 (110, 1100, 1102)"
+strike_hour_feeler,Hour feeler,Base.Strike,patent,"CH719884A2 (104, 106)"
+strike_snail_sleeve,Snail sleeve,Base.Strike,inferred,carries the snails on the centre arbor
+strike_star_finger,Star finger,Base.Strike,inferred,steps the hour star once an hour
+strike_quarter_snail,Quarter snail,Base.Strike,patent,CH719884A2 (65); steps computed from the feeler
+strike_minute_snail,"Minute snail, four arms",Base.Strike,patent,"CH719883B1 (120, 1200)"
+strike_surprise,Surprise with meander spring,Base.Strike,patent,"CH719883B1 (200, 2002, 2004)"
+strike_hour_star,Hour star,Base.Strike,patent,CH719884A2 (44)
+strike_hour_snail,Hour snail,Base.Strike,patent,CH719884A2 (42); steps computed from the feeler
+strike_hour_stud,Hour star stud,Base.Strike,inferred,the star turns on it
+tourbillon-pillar-1,Cage pillar,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pillar-2,Cage pillar,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-collet,Hairspring collet,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-balance-weight-1,Balance weight,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-balance-weight-2,Balance weight,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-balance-weight-3,Balance weight,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-balance-weight-4,Balance weight,Base.Tourbillon,photo,press photo of the removed tourbillon
+centre_staff,Centre staff and module coupling,Base.Going,inferred,proposed train and keyless work
+yoke,Yoke,Base.Going,inferred,proposed train and keyless work
+setting_lever,Setting lever,Base.Going,inferred,proposed train and keyless work
+detent_spring,Setting lever detent spring,Base.Going,inferred,proposed train and keyless work
+yoke_stud,Yoke stud,Base.Going,inferred,proposed train and keyless work
+setting_lever_stud,Setting lever stud,Base.Going,inferred,proposed train and keyless work
+detent_spring_stud,Detent spring stud,Base.Going,inferred,proposed train and keyless work
+tourbillon-staff,Balance staff,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-balance,Silicon balance,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-balance-rim,Gold balance rim,Base.Tourbillon,photo,press photo of the removed tourbillon
+barrel_drum,"Going barrel drum, 96 teeth",Base.Going,inferred,proposed train and keyless work
+mainspring,Going mainspring,Base.Going,inferred,proposed train and keyless work
+barrel_arbor,Going barrel arbor,Base.Going,inferred,proposed train and keyless work
+tourbillon-lever-cock,Lever and escape wheel cock,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pallet-jewel-back,Rear pallet jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-escape-jewel-back,Rear escape wheel jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+barrel_cover,Going barrel cover,Base.Going,inferred,proposed train and keyless work
+tourbillon-roller,Roller table,Base.Tourbillon,inferred,inferred from the train and the room left
+sidereal-sky-wheel,Sky wheel and chart pipe,Base.Stars,inferred,inferred train
+sidereal-idler,Sky wheel idler and arbor,Base.Stars,inferred,inferred train
+reserve-ring,Power-reserve ring and skirt,Base.Stars,inferred,inferred differential
+tourbillon-banking-pin-1,Banking pin,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-banking-pin-2,Banking pin,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-impulse-pin,Impulse jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-fork,Pallet fork and staff,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pallet-entry,Entry pallet stone,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pallet-exit,Exit pallet stone,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-escape-wheel,"Escape wheel, 15 teeth, and pinion of 6",Base.Tourbillon,photo,press photo of the removed tourbillon
+plate-barrel,Barrel and sidereal cock,Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-sidereal-arbor-1-back,"Jewel, sidereal-arbor-1-back",Base.Plates,inferred,bearing for a declared pivot
+jewel-sidereal-arbor-2-back,"Jewel, sidereal-arbor-2-back",Base.Plates,inferred,bearing for a declared pivot
+jewel-reserve-carrier-back,"Jewel, reserve-carrier-back",Base.Plates,inferred,bearing for a declared pivot
+plate-barrel-screw-1,"Barrel and sidereal cock, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-barrel-pillar-1,"Barrel and sidereal cock, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-barrel-pin-1,"Barrel and sidereal cock, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-barrel-screw-2,"Barrel and sidereal cock, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-barrel-pillar-2,"Barrel and sidereal cock, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-barrel-pin-2,"Barrel and sidereal cock, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-barrel-screw-3,"Barrel and sidereal cock, screw 3",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-barrel-pillar-3,"Barrel and sidereal cock, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-barrel-pin-3,"Barrel and sidereal cock, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-ratchet,"Ratchet bridge, cal. 3655",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-ratchet-screw-1,"Ratchet bridge, cal. 3655, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-ratchet-pillar-1,"Ratchet bridge, cal. 3655, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-ratchet-pin-1,"Ratchet bridge, cal. 3655, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-ratchet-screw-2,"Ratchet bridge, cal. 3655, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-ratchet-pillar-2,"Ratchet bridge, cal. 3655, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-ratchet-pin-2,"Ratchet bridge, cal. 3655, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-ratchet-screw-3,"Ratchet bridge, cal. 3655, screw 3",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-ratchet-pillar-3,"Ratchet bridge, cal. 3655, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-ratchet-pin-3,"Ratchet bridge, cal. 3655, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-cock-s,"Train cock, S-shaped",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-chrono-coupling-1-back,"Jewel, chrono-coupling-1-back",Base.Plates,inferred,bearing for a declared pivot
+plate-cock-s-screw-1,"Train cock, S-shaped, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-cock-s-pillar-1,"Train cock, S-shaped, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-cock-s-pin-1,"Train cock, S-shaped, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-cock-s-screw-2,"Train cock, S-shaped, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-cock-s-pillar-2,"Train cock, S-shaped, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-cock-s-pin-2,"Train cock, S-shaped, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-cock-s-screw-3,"Train cock, S-shaped, screw 3",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-cock-s-pillar-3,"Train cock, S-shaped, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-cock-s-pin-3,"Train cock, S-shaped, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-centre,"Chronograph bridge, tri-arm",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-chrono-counter-finger-back,"Jewel, chrono-counter-finger-back",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-split-tube-back,"Jewel, chrono-split-tube-back",Base.Plates,inferred,bearing for a declared pivot
+jewel-sidereal-arbor-3-back,"Jewel, sidereal-arbor-3-back",Base.Plates,inferred,bearing for a declared pivot
+jewel-sidereal-idler,"Jewel, sidereal-idler",Base.Plates,inferred,bearing for a declared pivot
+plate-centre-screw-1,"Chronograph bridge, tri-arm, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-centre-pillar-1,"Chronograph bridge, tri-arm, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-centre-pin-1,"Chronograph bridge, tri-arm, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-centre-screw-2,"Chronograph bridge, tri-arm, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-centre-pillar-2,"Chronograph bridge, tri-arm, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-centre-pin-2,"Chronograph bridge, tri-arm, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-centre-screw-3,"Chronograph bridge, tri-arm, screw 3",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-centre-pillar-3,"Chronograph bridge, tri-arm, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-centre-pin-3,"Chronograph bridge, tri-arm, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-jewels,"Repeater bridge, ""204 jewels""",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-jewels-screw-1,"Repeater bridge, ""204 jewels"", screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-jewels-pillar-1,"Repeater bridge, ""204 jewels"", pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-jewels-pin-1,"Repeater bridge, ""204 jewels"", steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-jewels-screw-2,"Repeater bridge, ""204 jewels"", screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-jewels-pillar-2,"Repeater bridge, ""204 jewels"", pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-jewels-pin-2,"Repeater bridge, ""204 jewels"", steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-jewels-screw-3,"Repeater bridge, ""204 jewels"", screw 3",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-jewels-pillar-3,"Repeater bridge, ""204 jewels"", pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-jewels-pin-3,"Repeater bridge, ""204 jewels"", steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-lower,"Lower cock, wavy",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-lower-screw-1,"Lower cock, wavy, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-lower-pillar-1,"Lower cock, wavy, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-lower-pin-1,"Lower cock, wavy, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-lower-screw-2,"Lower cock, wavy, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-lower-pillar-2,"Lower cock, wavy, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-lower-pin-2,"Lower cock, wavy, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-chain,Chronograph lever cock,Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-chain-screw-1,"Chronograph lever cock, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-chain-pillar-1,"Chronograph lever cock, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-chain-pin-1,"Chronograph lever cock, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-chain-screw-2,"Chronograph lever cock, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-chain-pillar-2,"Chronograph lever cock, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-chain-pin-2,"Chronograph lever cock, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-counter,Minute counter cock,Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-counter_arbor_back,"Jewel, counter_arbor_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-counter-idler-back,"Jewel, chrono-counter-idler-back",Base.Plates,inferred,bearing for a declared pivot
+plate-counter-screw-1,"Minute counter cock, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-counter-pillar-1,"Minute counter cock, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-counter-pin-1,"Minute counter cock, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-counter-screw-2,"Minute counter cock, screw 2",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+plate-counter-pillar-2,"Minute counter cock, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-counter-pin-2,"Minute counter cock, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-jewel-204,"Large jewel of the ""204 jewels"" bridge",Base.Plates,photo,jewel seen in the press pictures (jewel17); no arbor of this model reaches it
+chrono-split-tube,Split-seconds tube,Base.Chrono,inferred,carries the split hand round the chronograph arbor (docs/DESIGN.md)
+chrono-clamp-stud,Split clamp stud,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-column-cap,Column-wheel cap with Maltese cross,Base.Chrono,photo,press pictures
+chrono-split-column-cap,Split column-wheel cap,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+sidereal-arbor-3,"Sky pinion, friction arbor",Base.Stars,inferred,inferred train
+reserve-stop-pin,Power-reserve stop pin,Base.Stars,inferred,inferred differential
+reserve-carrier,"Planet carrier, arbor and output wheel",Base.Stars,inferred,inferred differential
+tourbillon-front-plate,Front cage bridge,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-balance-jewel-front,Front balance jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pallet-jewel-front,Front pallet jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-escape-jewel-front,Front escape wheel jewel,Base.Tourbillon,inferred,inferred from the train and the room left
+chrono-counter-arbor,Minute-counter arbor,Base.Chrono,inferred,carries the 60-minute disc
+chrono-split-wheel,Split-seconds wheel,Base.Chrono,patent,CH720106B1; five spokes and radius as in press pictures
+chrono-clamp-upper,"Split clamp, first arm",Base.Chrono,patent,CH720106B1
+chrono-clamp-lower,"Split clamp, second arm",Base.Chrono,patent,CH720106B1
+sidereal-setting-star,"Sky chart setting star, 24 points",Base.Stars,inferred,inferred train
+sidereal-wheel-2,Gold wheel of 53 teeth,Base.Stars,photo,"position, size and teeth from press pictures (wheel_upper); its use here is inferred"
+sidereal-arbor-2,Second sidereal arbor and pinion,Base.Stars,inferred,inferred train
+sidereal-arbor-1,First sidereal arbor and pinion,Base.Stars,inferred,inferred train
+sidereal-corrector-screw,Corrector lever screw,Base.Stars,inferred,holds the part it passes through
+sidereal-spring-screw,Corrector spring screw,Base.Stars,inferred,holds the part it passes through
+tourbillon-pillar-screw-front-1,Front pillar screw,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-pillar-screw-front-2,Front pillar screw,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-lever-cock-screw-1,Lever cock screw,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-lever-cock-screw-2,Lever cock screw,Base.Tourbillon,inferred,inferred from the train and the room left
+chrono-coupling-1,First coupling wheel and arbor,Base.Chrono,inferred,"proposed train, measurements/architecture.py"
+chrono-coupling-2,"Second coupling wheel, on the clutch",Base.Chrono,inferred,"proposed train; a lateral clutch is assumed, none is published"
+chrono-split-heart,Split-seconds heart,Base.Chrono,patent,CH720106B1
+chrono-split-lever,Split lever and roller,Base.Chrono,patent,CH720106B1
+chrono-split-spring,Split lever spring,Base.Chrono,patent,CH720106B1
+chrono-isolator-screw,Isolator lever screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-column-wheel,Chronograph column wheel,Base.Chrono,photo,position and cross cap in press pictures; six columns follow from three states
+chrono-split-column-wheel,Split column wheel,Base.Chrono,patent,CH720106B1 (about eight columns); its place is inferred
+chrono-brake-screw,Brake screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-brake-spring-screw,Brake spring screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+sidereal-corrector-lever,Sky chart corrector lever,Base.Stars,inferred,the maker states eight case correctors; which of them sets the chart is not known
+sidereal-corrector-spring,Corrector lever return spring,Base.Stars,inferred,return spring of the corrector lever
+reserve-arbor-wheel,Reserve wheel on the barrel arbor,Base.Stars,inferred,inferred differential
+reserve-sun,"Sun wheel, tube and pinion",Base.Stars,inferred,inferred differential
+tourbillon-fixed-wheel,"Fixed wheel, 72 teeth",Base.Tourbillon,photo,press photo of the removed tourbillon
+chrono-arbor,Chronograph arbor,Base.Chrono,inferred,inside the split-seconds tube (docs/DESIGN.md)
+chrono-isolator-wheel,Isolator wheel and pin,Base.Chrono,patent,CH720106B1
+chrono-isolator-lever,Isolator lever,Base.Chrono,patent,CH720106B1
+chrono-brake,Brake,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-hammer-screw,Reset hammer screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-counter-hammer-screw,Minute-counter hammer screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-hammer-lever-screw,Hammer operating lever screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-column-jumper-screw,Column-wheel jumper screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-column-jumper-screw,Split column-wheel jumper screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-clutch-spring-screw,Clutch spring screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-hammer-spring-screw,Hammer spring screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-brake-spring,Brake spring,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-pusher-spring-screw,Start-stop lever spring screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-pusher-spring-screw,Split lever return spring screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+sidereal-wheel-1,First sidereal wheel,Base.Stars,inferred,inferred train
+reserve-planet-1,"Planet pinion, first",Base.Stars,inferred,inferred differential
+reserve-planet-2,"Planet pinion, second",Base.Stars,inferred,inferred differential
+tourbillon-cage-pinion,"Cage pinion, 12 leaves",Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-cock-screw-1,Fixed-wheel cock screw,Base.Tourbillon,inferred,inferred from the train and the room left
+tourbillon-cock-screw-2,Fixed-wheel cock screw,Base.Tourbillon,inferred,inferred from the train and the room left
+chrono-wheel,"Chronograph wheel, 100 teeth",Base.Chrono,photo,a centre wheel under the split-seconds wheel in press pictures; teeth proposed
+chrono-clutch-lever,Clutch lever,Base.Chrono,inferred,a lateral clutch is assumed; none is published
+chrono-hammer,Reset hammer,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-counter-hammer,Minute-counter hammer,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-hammer-lever,Hammer operating lever,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-pusher-lever-screw,"Start, stop and reset lever screw",Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-pusher-lever-screw,Split-seconds lever screw,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-column-jumper,Column-wheel jumper,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-column-jumper,Split column-wheel jumper,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-clutch-spring,Clutch spring,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-hammer-spring,Hammer spring,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-pusher-spring,Start-stop lever spring,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-pusher-spring,Split lever return spring,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+sidereal-wheel-3,"Third sidereal wheel, friction fit",Base.Stars,inferred,inferred train
+sidereal-friction-spring,Friction spring of the third wheel,Base.Stars,inferred,inferred train
+reserve-ring-wheel,Differential ring wheel,Base.Stars,inferred,inferred differential
+reserve-idler,Reserve idler and stud,Base.Stars,inferred,inferred differential
+tourbillon-fixed-cock,Fixed-wheel cock,Base.Tourbillon,inferred,inferred from the train and the room left
+chrono-reset-heart,Chronograph reset heart,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-counter-heart,Minute-counter reset heart,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-pusher-lever,"Start, stop and reset lever",Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-split-pusher-lever,Split-seconds lever,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+reserve-barrel-wheel,Reserve wheel and sleeve on the barrel,Base.Stars,inferred,inferred differential
+tourbillon-fixed-screw-1,Fixed wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-fixed-screw-2,Fixed wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+tourbillon-fixed-screw-3,Fixed wheel screw,Base.Tourbillon,photo,press photo of the removed tourbillon
+chrono-finger,Minute-counter finger,Base.Chrono,inferred,usual chronograph construction; place and shape chosen for this model
+chrono-counter-wheel,"Minute-counter wheel, 60 teeth",Base.Chrono,photo,toothed disc under the counter in a press picture; teeth follow from one a minute
+chrono-counter-finger-wheel,Finger wheel,Base.Chrono,inferred,carries the finger's step towards the counter
+chrono-counter-idler,Minute-counter intermediate wheel,Base.Chrono,inferred,sets the counter's direction
+plate-train-winding,Winding and setting bridge,Base.Plates,inferred,hidden train bridge; split and shape chosen
+jewel-sidereal-arbor-1-front,"Jewel, sidereal-arbor-1-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-reserve-sun-tube,"Jewel, reserve-sun-tube",Base.Plates,inferred,bearing for a declared pivot
+jewel-reserve-idler,"Jewel, reserve-idler",Base.Plates,inferred,bearing for a declared pivot
+jewel-intermediate_back,"Jewel, intermediate_back",Base.Plates,inferred,bearing for a declared pivot
+plate-train-winding-screw-1,"Winding and setting bridge, screw 1",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-winding-pillar-1,"Winding and setting bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-train-winding-pin-1,"Winding and setting bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-winding-screw-2,"Winding and setting bridge, screw 2",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-winding-pillar-2,"Winding and setting bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-train-winding-pin-2,"Winding and setting bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-winding-screw-3,"Winding and setting bridge, screw 3",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-winding-pillar-3,"Winding and setting bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-train-winding-pin-3,"Winding and setting bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-winding-screw-4,"Winding and setting bridge, screw 4",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-winding-pillar-4,"Winding and setting bridge, pillar 4",Base.Plates,inferred,pillar to the plate below
+plate-train-winding-pin-4,"Winding and setting bridge, steady pin 4",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-centre,Train bridge,Base.Plates,inferred,hidden train bridge; split and shape chosen
+jewel-chrono-coupling-1-front,"Jewel, chrono-coupling-1-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-arbor-front,"Jewel, chrono-arbor-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-counter-front,"Jewel, chrono-counter-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-counter-finger-front,"Jewel, chrono-counter-finger-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-counter-idler-front,"Jewel, chrono-counter-idler-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-centre_back,"Jewel, centre_back",Base.Plates,inferred,bearing for a declared pivot
+plate-train-centre-screw-1,"Train bridge, screw 1",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-centre-pillar-1,"Train bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-train-centre-pin-1,"Train bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-centre-screw-2,"Train bridge, screw 2",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-centre-pillar-2,"Train bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-train-centre-pin-2,"Train bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-centre-screw-3,"Train bridge, screw 3",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-centre-pillar-3,"Train bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-train-centre-pin-3,"Train bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-chrono,Chronograph lever bridge,Base.Plates,inferred,hidden train bridge; split and shape chosen
+jewel-strike_first_back,"Jewel, strike_first_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_second_back,"Jewel, strike_second_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_governor_back,"Jewel, strike_governor_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_shaft_back,"Jewel, strike_shaft_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-third_back,"Jewel, third_back",Base.Plates,inferred,bearing for a declared pivot
+plate-train-chrono-screw-1,"Chronograph lever bridge, screw 1",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-chrono-pillar-1,"Chronograph lever bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
+plate-train-chrono-pin-1,"Chronograph lever bridge, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-chrono-screw-2,"Chronograph lever bridge, screw 2",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-chrono-pillar-2,"Chronograph lever bridge, pillar 2",Base.Plates,inferred,pillar to the plate below
+plate-train-chrono-pin-2,"Chronograph lever bridge, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-chrono-screw-3,"Chronograph lever bridge, screw 3",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-chrono-pillar-3,"Chronograph lever bridge, pillar 3",Base.Plates,inferred,pillar to the plate below
+plate-train-chrono-pin-3,"Chronograph lever bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
+plate-train-chrono-screw-4,"Chronograph lever bridge, screw 4",Base.Plates,inferred,hidden train bridge; split and shape chosen
+plate-train-chrono-pillar-4,"Chronograph lever bridge, pillar 4",Base.Plates,inferred,pillar to the plate below
+plate-train-chrono-pin-4,"Chronograph lever bridge, steady pin 4",Base.Plates,inferred,locates the bridge on its pillar
+plate-stud-isolation-lever,Stud of the isolation lever,Base.Plates,inferred,stud for a declared pivot
+plate-stud-release-lever,Stud of the release lever,Base.Plates,inferred,stud for a declared pivot
+plate-stud-quarter-rack,Stud of the quarter rack,Base.Plates,inferred,stud for a declared pivot
+plate-stud-cam,Stud of the cam,Base.Plates,inferred,stud for a declared pivot
+plate-stud-bell-crank,Stud of the bell crank,Base.Plates,inferred,stud for a declared pivot
+plate-clamp-bar-1,Case clamp 1,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-screw-1,Case clamp screw 1,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-bar-2,Case clamp 2,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-screw-2,Case clamp screw 2,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-bar-3,Case clamp 3,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-screw-3,Case clamp screw 3,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-bar-4,Case clamp 4,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-clamp-screw-4,Case clamp screw 4,Base.Plates,inferred,case clamp; the photographs show screw posts on the case middle
+plate-main,Main plate,Base.Plates,inferred,"main plate; openings for the barrel, the tourbillon, the back hammers and the gong"
+jewel-strike_first_front,"Jewel, strike_first_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_second_front,"Jewel, strike_second_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_governor_front,"Jewel, strike_governor_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_3_back,"Jewel, strike_hammer_3_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-sidereal-arbor-2-front,"Jewel, sidereal-arbor-2-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-sidereal-arbor-3-front,"Jewel, sidereal-arbor-3-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-tourbillon-cage-front,"Jewel, tourbillon-cage-front",Base.Plates,inferred,bearing for a declared pivot
+jewel-intermediate_front,"Jewel, intermediate_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-third_front,"Jewel, third_front",Base.Plates,inferred,bearing for a declared pivot
