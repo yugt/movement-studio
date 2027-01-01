@@ -1,0 +1,71 @@
+# vc9600c
+
+An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, La Première
+(reference 9600C, calibre 3655). `docs/DESIGN.md` distinguishes published facts, measurements and inferences.
+
+## Scope of the first model
+
+The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
+second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
+The 373 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+
+- The repeater slide and selector move and the page synthesizes the strike. `Base.Strike` has no internal parts
+  yet. The winding lock during a strike is an inferred control rule.
+- Solar indications are calculated. The solar train (`Astro.Sun`) and the two plate modules (`Base.Plates`,
+  `Astro.Plates`) are not built. Some exterior controls, including the flush correctors, are static.
+- The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
+  between head and tube at full press. This is synchronized motion, not a contact or force simulation.
+- The bake checks the rest pose. Motion tests separately sample the two cage meshes over a tooth pitch,
+  their phase during both beats, the external pusher strokes and calendar changes. These checks do not
+  establish interference-free motion for every possible combination of controls.
+
+## Run
+
+From the repository root, with `elm` on the path (`nix develop`, or `node_modules/.bin`):
+
+```sh
+npm run dev -- vc9600c      # then open /vc9600c/
+npm run elm -w vc9600c      # after Elm edits; bakes only what changed
+npm test -w vc9600c         # Elm tests and the bake tests
+npm run build -w vc9600c
+```
+
+The page has Dial, Back, the exploded stack, the numbered tray and disassembly. Controls set the speed and the date
+(Geneva winter time), work the chronograph, strike the time (full or hours only, sound off by default), wind, and hide groups.
+
+## Bake
+
+`npm run bake:cad -w vc9600c` (or `node cad/bake.mjs`) writes `public/cad-nominal.*`, which is not committed. Each solid
+is cached in `elm-stuff/cad-cache` by its shape and the kernel source, and each overlap test by the pair, so a change
+rebuilds only what it touched. It uses up to four worker threads (`CAD_WORKERS`).
+
+`node cad/bake.mjs --only Base.Going,Back` bakes only those modules or part groups, into a partial bundle that the page
+can show. Every bad solid (invalid, empty, or in several pieces) and every overlap is listed; the exit code is 1.
+Two parts may share volume only if `src/Fits.elm` lists the pair with a limit in mm³ and a reason.
+
+`npm run export:step -w vc9600c` writes `dist/vc9600c.step`.
+
+## Add to a module
+
+A module exposes `parts`, `pose`, `pivots`, `wheels` and `meshes`; `src/Assembly.elm` joins them.
+
+- Solids: `src/Gear.elm` (wheels, pinions, rings, star, ratchet and column wheels, snails, arbors, screws, jewels,
+  bridges, levers). Each function is documented in one line.
+- Colour: a value of `src/Finish.elm`; it also selects the material.
+- Level: the exploded layer, rising from back to front. Front parts come off from the highest level down, then the
+  case, then the back from the lowest level up. This is the part numbering.
+- Pose: a planar motion relative to `Model.rest`, which must be still. Parts turned by the stem are listed in
+  `Assembly.turnedByStem`.
+- Controls: `src/Drive.elm` holds what the buttons and the clock do to the State, including the strike's blows.
+- New numbers of `Layout.elm` that a print needs go into `CadExport.layout`.
+
+## Prints
+
+Any file `src/prints/*.js` that exports a list of drawings is picked up; see `src/prints/example.js`. A drawing is
+`{ part, side, radius or box, center, z, resolution, draw(ctx, layout) }` and moves with its part. The context is in
+millimetres with y up, as seen from the side printed. Helpers are in `src/prints/kit.js`.
+
+## Browser test
+
+`node --test tests/vc9600c-browser.mjs` after a build (also part of `npm run test:browser`) loads the shipped CAD
+bundle on desktop and phone viewports. `CHROMIUM_PATH` names another Chromium than Playwright's own.

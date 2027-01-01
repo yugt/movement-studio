@@ -1,10 +1,10 @@
 {
  "A": {
-  "fourth_wheel": 8.9583,
-  "third_wheel": 8.625,
-  "centre_arbor": 3.75,
-  "barrel_great": 2.2321,
-  "train_wheel_outer": 3.5,
+  "fourth_wheel": 1.875,
+  "third_wheel": 1.5,
+  "centre_arbor": 4.6324,
+  "barrel_great": 2.0536,
+  "train_wheel_outer": 20.5,
   "strike_idle_wheel": 20.1562,
   "strike_wheel_1": 1.0714,
   "strike_wheel_2": 6.6667,
@@ -13,7 +13,7 @@
   "strike_governor": 3.75,
   "ratchet_ring_great": 1.9167,
   "ratchet_ring_small": 4.8134,
-  "keyless_wheel_1": 11.25
+  "keyless_wheel_1": 19.6875
  },
  "B": {
   "snail_arbor": 6.7969,

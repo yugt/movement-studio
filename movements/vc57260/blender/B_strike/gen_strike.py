@@ -111,7 +111,7 @@ def pawl(i):
 def stop_pin(i): return pol(R, RT+2.1, P[i]+3.9-math.degrees(.38/(RT+2.1)))
 def body(i, c, w): v = pv(i); return unary_union([bar(c, v, w, .42), bar(v, stop_pin(i), .4, .26)])
 def pallet(i): c = HP[i]; return unary_union([Point(c).buffer(1.15, 24), body(i, c, .8)]).difference(Point(c).buffer(.64, 24))
-LV = {3: pol(R, 25.6, P[3]-OFF[3]), 4: pol(R, 27.75, P[4]-OFF[4])}; LO = {3: 27.3, 4: 30.1}                                # lever pivots, radius of the outer end
+LV = {3: pol(R, 25.6, P[3]-OFF[3]), 4: pol(R, 28.75, P[4]-OFF[4])}; LO = {3: 27.3, 4: 30.7}                                # lever pivots, radius of the outer end; post 4 stands outside the tourbillon's base ring
 def lever(i): c = LV[i]; return unary_union([Point(c).buffer(1.05, 24), body(i, c, .75), bar(c, pol(R, LO[i], P[i]-OFF[i]), .7, .4)]).difference(Point(c).buffer(.46, 24))
 def trip_rigid(i):
     """what the hammer's front piece can touch: pallet / lever plate with its two pins, as really drawn"""

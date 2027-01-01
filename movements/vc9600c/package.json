@@ -1,0 +1,21 @@
+{
+  "name": "vc9600c",
+  "version": "1.0.0",
+  "studio": {
+    "title": "Vacheron Constantin 9600C Solaria",
+    "summary": "Calibre 3655 · sun and star displays, Westminster repeater, split seconds"
+  },
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix ../.. run dev -- vc9600c",
+    "elm": "node cad/bake.mjs --ensure && elm make src/Main.elm --output=public/elm.js",
+    "build": "npm run elm -- --optimize && vite build --base=./ --outDir=dist/site",
+    "test": "elm-test && node --test tests/*.test.mjs",
+    "format:check": "prettier --check \"src/**/*.{js,css}\" \"cad/*.mjs\" \"tests/*.mjs\" index.html",
+    "bake:cad": "node cad/bake.mjs",
+    "verify:cad": "node cad/bake.mjs",
+    "export:step": "node cad/bake.mjs --step"
+  }
+}

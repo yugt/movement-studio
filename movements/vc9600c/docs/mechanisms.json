@@ -1,0 +1,753 @@
+[
+  {
+    "id": "repeater-release",
+    "source": "CH719884A2, EP4307054, CH719885B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "release lever 10 and rack 102",
+        "role": "winds shaft 16"
+      },
+      {
+        "name": "hour feeler 104",
+        "role": "stops on 12-step hour snail 42"
+      },
+      {
+        "name": "cam 114 and locking lever 46",
+        "role": "all-or-nothing: latch 462 frees quarter piece hook 502"
+      },
+      {
+        "name": "striking spring, ratchet 201, train 24",
+        "role": "drives strike, free on winding"
+      }
+    ],
+    "ratios": {
+      "hourSnailSteps": 12
+    },
+    "sequence": [
+      "lever winds shaft and hour piece",
+      "hour feeler stops on snail",
+      "further travel turns cam 114 and unlatches quarter piece",
+      "racks fall",
+      "spring turns shaft back"
+    ]
+  },
+  {
+    "id": "repeater-racks",
+    "source": "CH719884A2, CH719885B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "shaft 16",
+        "role": "common axis of all three racks"
+      },
+      {
+        "name": "hour piece 40 with pin 402",
+        "role": "12 teeth, picks up quarter piece"
+      },
+      {
+        "name": "quarter piece 50",
+        "role": "four tooth planes, spring 51, minute hook 510"
+      },
+      {
+        "name": "minute piece 100",
+        "role": "14 strike teeth, 15 hook bases 1006"
+      },
+      {
+        "name": "flange 130 on bridge 150",
+        "role": "small radius couples, large radius frees the hook; set by eccentric 158"
+      },
+      {
+        "name": "quarter feeler 60 and minute feeler 110",
+        "role": "read snails 65 and 120"
+      }
+    ],
+    "ratios": {
+      "hourTeeth": 12,
+      "minuteTeeth": 14,
+      "hookBases": 15
+    },
+    "sequence": [
+      "coupled at rest",
+      "both fall, flange lifts hook, minute piece falls alone",
+      "hours strike",
+      "pin 402 takes quarter piece",
+      "hook drops into a base and takes minute piece",
+      "quarters then minutes strike"
+    ]
+  },
+  {
+    "id": "surprise",
+    "source": "CH719883B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "quarter snail 65",
+        "role": "4 steps"
+      },
+      {
+        "name": "surprise 200",
+        "role": "4 arms, step 2001 lengthens minute 0"
+      },
+      {
+        "name": "meander spring 2004",
+        "role": "integral, to quarter snail"
+      },
+      {
+        "name": "minute snail 120 with pin 1200 in slot 2002",
+        "role": "4 arms of 14 steps"
+      },
+      {
+        "name": "surprise jumper 122",
+        "role": "pushes surprise when a strike starts in minute 0"
+      }
+    ],
+    "ratios": {
+      "minuteSteps": [4, 15]
+    },
+    "sequence": [
+      "strike in first minute of a quarter",
+      "jumper advances surprise",
+      "beak rests on step 0",
+      "spring returns surprise"
+    ]
+  },
+  {
+    "id": "westminster",
+    "source": "CH719884A2 (four planes); standard tune",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "quarter rack planes",
+        "role": "one per hammer, 12 slots"
+      },
+      {
+        "name": "hammers 1-4",
+        "role": "G#, F#, E, B"
+      }
+    ],
+    "ratios": {
+      "blowsPerQuarter": [4, 8, 12],
+      "changes": {
+        "1": [1, 2, 3, 4],
+        "2": [3, 1, 2, 4],
+        "3": [3, 2, 1, 3],
+        "4": [1, 3, 2, 4],
+        "5": [4, 2, 1, 3]
+      },
+      "quarters": [["1"], ["5", "1"], ["4", "5", "1"]]
+    },
+    "sequence": ["q1: change 1", "q2: changes 5, 1", "q3: changes 4, 5, 1"]
+  },
+  {
+    "id": "hours-only",
+    "source": "CH720109B1, CH720110B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "isolation lever 700",
+        "role": "nose 704 blocks a quarter tooth"
+      },
+      {
+        "name": "carriage 714 with slide 716",
+        "role": "selector sliding on pins 720"
+      },
+      {
+        "name": "clip layer 722",
+        "role": "two snap positions"
+      }
+    ],
+    "ratios": {
+      "positions": 2
+    },
+    "sequence": [
+      "slide moves arm 728",
+      "lever nose enters quarter path",
+      "quarter piece held, minute piece stays hooked to it",
+      "only hours strike"
+    ]
+  },
+  {
+    "id": "hammer",
+    "source": "CH719609B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "hammer 3 with pin 9",
+        "role": "pivots on axis 5"
+      },
+      {
+        "name": "striking spring 11 on stop 15",
+        "role": "throws hammer, then rests"
+      },
+      {
+        "name": "return spring 13 on stop 17",
+        "role": "weak, brings hammer back"
+      }
+    ],
+    "ratios": {},
+    "sequence": [
+      "lift against spring 11",
+      "spring 11 lands on stop 15, hammer flies on",
+      "hits gong carrying spring 13",
+      "spring 13 returns it to the gap"
+    ]
+  },
+  {
+    "id": "gongs",
+    "source": "CH719664B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "gong heel 3a",
+        "role": "stacked on holder 11 on casing ring 13"
+      },
+      {
+        "name": "elbow 3e",
+        "role": "vibration node"
+      },
+      {
+        "name": "straight length 3d",
+        "role": "radial to hammer axis 7, ridge face, >= 2 mm"
+      },
+      {
+        "name": "arc 3b",
+        "role": "resonant part"
+      },
+      {
+        "name": "hammer axes 7",
+        "role": "four, inside the gong circle"
+      }
+    ],
+    "ratios": {
+      "gongs": 4
+    },
+    "sequence": [
+      "hammer strikes perpendicular to straight length",
+      "sound passes to casing ring"
+    ]
+  },
+  {
+    "id": "governor",
+    "source": "inferred (CH719885B1 fig. 2 shows it)",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "train 24",
+        "role": "multiplies from shaft"
+      },
+      {
+        "name": "centrifugal governor 22",
+        "role": "limits blow rate"
+      }
+    ],
+    "ratios": {},
+    "sequence": ["spring unwinds", "flyweights brake"]
+  },
+  {
+    "id": "crown-lock",
+    "source": "inferred",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "sensing lever",
+        "role": "reads striking shaft at rest"
+      },
+      {
+        "name": "blocking finger",
+        "role": "holds stem or setting train"
+      }
+    ],
+    "ratios": {},
+    "sequence": ["shaft leaves rest", "finger blocks", "shaft home, freed"]
+  },
+  {
+    "id": "split-seconds-isolator",
+    "source": "CH720106B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "chronograph wheel 9 and heart 11 on tube 7",
+        "role": "run with chronograph"
+      },
+      {
+        "name": "split wheel 5 on arbor 3",
+        "role": "split hand"
+      },
+      {
+        "name": "split lever 39",
+        "role": "roller on heart"
+      },
+      {
+        "name": "column wheel 42",
+        "role": "commands"
+      },
+      {
+        "name": "clamp 45, pads 47",
+        "role": "hold split wheel"
+      },
+      {
+        "name": "isolator wheel 49 with pin 55",
+        "role": "lifts lever 39"
+      },
+      {
+        "name": "isolator lever 51",
+        "role": "turns wheel 49"
+      }
+    ],
+    "ratios": {},
+    "sequence": [
+      "column wheel steps",
+      "clamp closes",
+      "lever 51 turns wheel 49, pin lifts roller off heart",
+      "next step: clamp opens, roller returns to heart, hand catches up"
+    ]
+  },
+  {
+    "id": "year-cams",
+    "source": "CH719613B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "board 1",
+        "role": "one turn per tropical year, rim 6"
+      },
+      {
+        "name": "groove 8",
+        "role": "Sun height"
+      },
+      {
+        "name": "groove 10",
+        "role": "equation of time"
+      },
+      {
+        "name": "groove 12",
+        "role": "sunrise"
+      },
+      {
+        "name": "groove 14",
+        "role": "sunset"
+      },
+      {
+        "name": "levers 26, 36 on pivot 40",
+        "role": "single arm with sector"
+      },
+      {
+        "name": "levers 56, 66",
+        "role": "two arm with sector"
+      }
+    ],
+    "ratios": {
+      "turnsPerTropicalYear": 1
+    },
+    "sequence": [
+      "year wheel turns",
+      "each finger follows its groove",
+      "sectors drive hands"
+    ]
+  },
+  {
+    "id": "declination-culmination-daylength",
+    "source": "inferred from CH719613B1 outputs",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "second output of height lever",
+        "role": "declination and Earth"
+      },
+      {
+        "name": "equation output with offset scale",
+        "role": "culmination 12:35.4 minus equation"
+      },
+      {
+        "name": "differential",
+        "role": "sunset minus sunrise"
+      }
+    ],
+    "ratios": {
+      "latitudeDeg": 46.2,
+      "longitudeDegEast": 6.14,
+      "obliquityDeg": 23.44
+    },
+    "sequence": ["height = 43.8 + declination"]
+  },
+  {
+    "id": "running-equation",
+    "source": "CH713349A2",
+    "confidence": "medium",
+    "parts": [
+      {
+        "name": "input wheel 1.1",
+        "role": "from cannon pinion 5.1"
+      },
+      {
+        "name": "rocker 4 with planet 1.5/1.6",
+        "role": "nose 4.1 on equation cam 3"
+      },
+      {
+        "name": "output 1.2/1.3",
+        "role": "drives true-minute wheel 7"
+      }
+    ],
+    "ratios": {
+      "teeth": {
+        "5.1": 18,
+        "1.1": 120,
+        "1.6": 10,
+        "1.5": 45,
+        "1.2": 72,
+        "1.3": 56,
+        "7": 63
+      },
+      "handPerRockerAngle": 5.7778
+    },
+    "sequence": [
+      "civil minutes pass 1:1",
+      "cam swings rocker",
+      "true minute hand shifts"
+    ]
+  },
+  {
+    "id": "tropical-train",
+    "source": "CH713349A2; finer train ours",
+    "confidence": "medium",
+    "parts": [
+      {
+        "name": "7-leaf star 2.1",
+        "role": "one step a day"
+      },
+      {
+        "name": "wheels 2.2-2.6",
+        "role": "reduction"
+      },
+      {
+        "name": "cam wheel 2.7",
+        "role": "year"
+      }
+    ],
+    "ratios": {
+      "patent": [
+        [49, 55],
+        [16, 75],
+        [12, 119]
+      ],
+      "patentDays": 365.234375,
+      "fine": [
+        [8, 44],
+        [10, 89],
+        [13, 97]
+      ],
+      "fineDays": 365.242308
+    },
+    "sequence": ["daily step", "year wheel turns"]
+  },
+  {
+    "id": "module-coupling",
+    "source": "CH719732B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "driving member 7",
+        "role": "minute arbor, carries minute snail 21"
+      },
+      {
+        "name": "driven member 19",
+        "role": "under minute hand"
+      },
+      {
+        "name": "pins 27 and slot 29 or holes 30",
+        "role": "single angular position, free axially"
+      },
+      {
+        "name": "module frame 17, screws 18",
+        "role": "removable with dial and hands"
+      }
+    ],
+    "ratios": {
+      "couplingTurnsPerHour": 1
+    },
+    "sequence": [
+      "lower module",
+      "pins enter only at the right angle",
+      "screw down"
+    ]
+  },
+  {
+    "id": "second-zone-world-time",
+    "source": "EP4361738A1",
+    "confidence": "medium",
+    "parts": [
+      {
+        "name": "sun mobile 63",
+        "role": "home time input"
+      },
+      {
+        "name": "ring 64",
+        "role": "correction input"
+      },
+      {
+        "name": "carrier 611/612",
+        "role": "local hour hand 614"
+      },
+      {
+        "name": "correction mobile 8 with star 83",
+        "role": "ring and city disc"
+      },
+      {
+        "name": "rocker 9, brake lever 10",
+        "role": "brake then step"
+      }
+    ],
+    "ratios": {
+      "stepsPerTurn": 24
+    },
+    "sequence": [
+      "brake locks input 1",
+      "finger steps star",
+      "hand and city disc move 1/24"
+    ]
+  },
+  {
+    "id": "power-reserve",
+    "source": "CH721098A1",
+    "confidence": "medium",
+    "parts": [
+      {
+        "name": "differential 20",
+        "role": "winding minus unwinding"
+      },
+      {
+        "name": "pinions 40, 42 and idler 45",
+        "role": "opposite drives"
+      },
+      {
+        "name": "differential 30",
+        "role": "near cancellation, hand 50"
+      }
+    ],
+    "ratios": {
+      "pinions": 15,
+      "idler": 12,
+      "sunWheels": [43, 44],
+      "planet": 16,
+      "reduction": 252.27
+    },
+    "sequence": ["barrels move", "shaft 222 turns", "hand turns 1/252.27 of it"]
+  },
+  {
+    "id": "celestial-tracker",
+    "source": "CH710770B1, CH715167B1",
+    "confidence": "high",
+    "parts": [
+      {
+        "name": "map disc 7",
+        "role": "fixed star map"
+      },
+      {
+        "name": "horizon disc 3",
+        "role": "one turn per sidereal day"
+      },
+      {
+        "name": "indicators 11, 13",
+        "role": "split-seconds hands with index and scale"
+      },
+      {
+        "name": "scale 15",
+        "role": "hours, 15 degrees each"
+      }
+    ],
+    "ratios": {
+      "degreesPerHour": 15
+    },
+    "sequence": [
+      "start both hands",
+      "stop first on star",
+      "stop second at horizon or meridian crossing",
+      "read hours between"
+    ]
+  },
+  {
+    "id": "sidereal-train",
+    "source": "ours",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "wheels",
+        "role": "drive horizon disc and sidereal hands"
+      }
+    ],
+    "ratios": {
+      "stages": [
+        [53, 49],
+        [73, 74],
+        [78, 83]
+      ],
+      "turnsPerDay": 1.0027378949
+    },
+    "sequence": ["from 24 h wheel"]
+  },
+  {
+    "id": "three-position-stem",
+    "source": "CH720984A1",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "stem 3, pull-out 11, rocker 13",
+        "role": "select"
+      },
+      {
+        "name": "sliding pinion 23",
+        "role": "drives pinion 5, 37 or 48"
+      }
+    ],
+    "ratios": {
+      "positions": 3
+    },
+    "sequence": ["wind", "function 2", "function 3"]
+  },
+  {
+    "id": "perpetual-calendar",
+    "source": "inferred (standard 48-month)",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "48-month programme wheel",
+        "role": "notch depth sets month length"
+      },
+      {
+        "name": "grand lever",
+        "role": "feels notch"
+      },
+      {
+        "name": "date finger",
+        "role": "moves 1 to 4 teeth"
+      },
+      {
+        "name": "retrograde date hand",
+        "role": "jumps back"
+      }
+    ],
+    "ratios": {
+      "notchDepth": {
+        "31": 0,
+        "30": 1,
+        "29": 2,
+        "28": 3
+      },
+      "monthWheelTurnsPer4Years": 1
+    },
+    "sequence": [
+      "midnight lever feels notch",
+      "extra teeth at month end",
+      "month steps"
+    ]
+  },
+  {
+    "id": "four-digit-year",
+    "source": "inferred; technique CH714670B1",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "units disc",
+        "role": "step 31 December"
+      },
+      {
+        "name": "tens ring",
+        "role": "step each decade"
+      },
+      {
+        "name": "hundreds ring 0-6",
+        "role": "finger on tens ring"
+      },
+      {
+        "name": "fixed 2",
+        "role": "thousands"
+      }
+    ],
+    "ratios": {},
+    "sequence": ["year end", "carry"]
+  },
+  {
+    "id": "iso-week",
+    "source": "inferred",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "53-position wheel",
+        "role": "step each Monday"
+      },
+      {
+        "name": "long-year cam",
+        "role": "52 or 53"
+      }
+    ],
+    "ratios": {
+      "weeks": [52, 53]
+    },
+    "sequence": ["Monday step", "return to 1"]
+  },
+  {
+    "id": "week-day",
+    "source": "inferred",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "7-star",
+        "role": "one step a day"
+      }
+    ],
+    "ratios": {
+      "stages": [[12, 84]]
+    },
+    "sequence": ["midnight step"]
+  },
+  {
+    "id": "moon",
+    "source": "inferred (classic 135 teeth)",
+    "confidence": "medium",
+    "parts": [
+      {
+        "name": "135-tooth double-moon disc",
+        "role": "phase"
+      },
+      {
+        "name": "age hand",
+        "role": "one turn per lunation"
+      }
+    ],
+    "ratios": {
+      "stages": [
+        [16, 112],
+        [16, 135]
+      ],
+      "discDays": 59.0625,
+      "fineStages": [
+        [13, 37],
+        [16, 59],
+        [17, 28],
+        [12, 41]
+      ],
+      "fineDiscDays": 59.06118
+    },
+    "sequence": ["daily drive", "disc turns"]
+  },
+  {
+    "id": "tides",
+    "source": "inferred",
+    "confidence": "low",
+    "parts": [
+      {
+        "name": "spring/neap pointer",
+        "role": "two turns per lunation"
+      },
+      {
+        "name": "tide level differential",
+        "role": "24 h minus Moon"
+      }
+    ],
+    "ratios": {
+      "tideHours": 12.4206
+    },
+    "sequence": ["Moon wheel drives pointer", "differential gives high water"]
+  }
+]

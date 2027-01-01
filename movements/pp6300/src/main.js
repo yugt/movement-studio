@@ -27,16 +27,17 @@ viewer({
   flip: "y",
   pivot: [0, 0, 5.35],
   flags: { query: [...new URLSearchParams(location.search)] },
-  decorate: (part) => {
-    print(part);
-    // The dials are read through the sapphires, so these hardly veil them.
-    if (part.entry.id.startsWith("crystal-"))
-      part.pivot.children[0].children[0].userData.metal.opacity = 0.035;
-    models.set(part.entry.id, {
-      model: part.pivot.children[0],
-      center: part.center,
-    });
-  },
+  ready: (parts) =>
+    parts.forEach((part) => {
+      print(part);
+      // The dials are read through the sapphires, so these hardly veil them.
+      if (part.entry.id.startsWith("crystal-"))
+        part.pivot.children[0].children[0].userData.metal.opacity = 0.035;
+      models.set(part.entry.id, {
+        model: part.pivot.children[0],
+        center: part.center,
+      });
+    }),
 }).catch((error) => {
   document.getElementById("app").textContent = error.message;
   console.error(error);
