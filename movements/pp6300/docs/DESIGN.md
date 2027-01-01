@@ -66,6 +66,12 @@ Meeting points:
 - **Racks and hammers**: `Alarm` and `DateRepeater` let fall and gather pieces of `Strike`, or their own pieces on the same
   strike arbor; the hammers are common.
 
+## Support
+
+Every part is held: by a screw, pin or seat from the main plate, or by a bearing declared in `Frame.Supports` where one
+moving part carries another that moves otherwise. The dial feet, the calendar plate's pillars and the holder ring stand
+at the places in `Frame.Places`. `verify:cad` lists what floats or hangs only on a mesh.
+
 ## Motion
 
 `State` is plain data: running time in seconds, calendar date, second-zone offset, strike mode, isolation, alarm setting,

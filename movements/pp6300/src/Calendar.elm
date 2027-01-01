@@ -12,6 +12,7 @@ import Calendar.Motion as Motion exposing (Motion)
 import Calendar.Parts as Parts exposing (Jumper, plateLow)
 import Calendar.Plan as Plan exposing (Point, add, dir, level, near, plane, polar, sub)
 import Civil
+import Frame.Places as Places
 import Going
 import Kit exposing (span)
 import Kit.Lever
@@ -808,6 +809,7 @@ plateBody z window =
                 (( ( 0, 0 ), 0.5 )
                     :: ( Plan.at Motion.moon, 0.5 )
                     :: List.map (\( p, r ) -> ( Plan.at p, r )) bored
+                    ++ Places.calendarBores
                 )
         )
 

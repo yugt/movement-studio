@@ -47,6 +47,13 @@ centre wheel passes the strikework's barrel.
   and crown-position couplings, the isolator drive, the push rods and their travel. The differential that would feed
   the reserve couplings from each barrel's arbor and drum is not modelled.
 
+### Frame and finish
+
+From S51 come the stripes, the perlage and the wording and gilt colour of the engraving; their pitch, place and
+letter form are ours, as are the dial feet, the calendar plate's pillars, the movement holder ring and every bearing
+declared in `src/Frame/Supports.elm`. The official 108 jewels are not all modelled: 34 are, the ones the built
+mechanism turns in or works with.
+
 ## Patents and maker documents
 
 Read for `docs/PATENTS.md` and `docs/mechanisms.json`. Nothing from them is

@@ -186,14 +186,14 @@ outside =
     }
 
 
-{-| Lower edges of the exploded levels above the lowest, which is -3. The
-movement's layers are 0 (calendar face) to 6 (time face).
+{-| Lower edges of the exploded levels above the lowest, which is -3, one for
+each real layer: calendar glass; calendar dial and hands; calendar works;
+bridges; wheels; main plate and case; dial-side works; time dial and hands;
+time glass.
 -}
 levelEdges : List Float
 levelEdges =
-    [ outside.calendarCrystal.high + 0.05, outside.calendarDial.low - 0.02 ]
-        ++ List.reverse (List.map (.z >> .low) layers)
-        ++ [ height, outside.timeDial.high + 0.02, outside.timeCrystal.low - 0.05 ]
+    [ outside.calendarCrystal.high + 0.05, 0.05, 3.15, 4.1, 7.25, 8.15, outside.timeDial.low, outside.timeCrystal.low - 0.05 ]
 
 
 {-| Where a display or window sits, in the time-side frame.

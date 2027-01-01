@@ -39,7 +39,7 @@ const clock = () => performance.now();
 const seconds = (from) => ((clock() - from) / 1000).toFixed(1) + " s";
 const started = clock();
 const { parts, solids } = await describeParts();
-const { studies, fits, hidden } = await loadElm("CheckExport");
+const { studies, fits, hidden, bearings } = await loadElm("CheckExport");
 const described = seconds(started);
 
 const pool = openPool();
@@ -141,6 +141,7 @@ try {
   const support = await checkSupport({
     parts: parts.filter((p) => !hidden.includes(p.id)),
     enclosed,
+    bearings,
     boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
     samples,
     roots: ["main-plate"],
@@ -150,6 +151,7 @@ try {
   for (const [what, ids] of [
     ["floating", support.floating],
     ["held only through a mesh or a follower", support.unheld],
+    ["declared bearings that do not touch", support.stale],
   ])
     console.log(`  ${what}: ${ids.length ? ids.join(", ") : "none"}`);
   // A full run keeps only what it used.

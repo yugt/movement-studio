@@ -67,6 +67,7 @@ view m =
                 [ spec "Case / movement" "47.7 / 37 mm"
                 , spec "Movement height" "10.7 mm"
                 , spec "Modelled parts" (String.fromInt (List.length m.parts))
+                , spec "Jewels, official / modelled" (String.fromInt Profile.jewels ++ " / " ++ String.fromInt Profile.modelledJewels)
                 , p [ class "desc" ] [ text "A kinematic study. What each part's shape and place rest on is listed with the part; most hidden dimensions are estimates." ]
                 ]
 

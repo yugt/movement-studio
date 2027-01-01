@@ -1,4 +1,5 @@
 import "./style.css";
+import { finish } from "./finish.js";
 import { gongSample, installAudio } from "../../../shared/renderer/audio.js";
 import { viewer } from "../../../shared/renderer/viewer.js";
 import { print } from "./print.js";
@@ -26,10 +27,13 @@ window.study = {
 viewer({
   flip: "y",
   pivot: [0, 0, 5.35],
+  fitStack: true,
+  scrollTray: true,
   flags: { query: [...new URLSearchParams(location.search)] },
   ready: (parts) =>
     parts.forEach((part) => {
       print(part);
+      finish(part);
       // The dials are read through the sapphires, so these hardly veil them.
       if (part.entry.id.startsWith("crystal-"))
         part.pivot.children[0].children[0].userData.metal.opacity = 0.035;

@@ -392,6 +392,13 @@ hourRockerSolid =
         ]
 
 
+{-| The two lower rockers run on posts that just fill their bores.
+-}
+postRadius : Float
+postRadius =
+    0.275
+
+
 hourPost : Solid
 hourPost =
     post Snails.hourRocker.pivot (z 8.1 9.27) 0.3
@@ -406,14 +413,14 @@ minutePost =
     -- The post stands over the recess of the going train's intermediate wheel,
     -- on a foot that reaches the plate beyond it.
     Kit.union
-        [ post ( x, y ) (z 8.1 9.04) 0.26
+        [ post ( x, y ) (z 8.1 9.04) postRadius
         , strip (z 8.1 8.13) [ ( ( x, y ), 0.26 ), ( ( x + 0.75, y + 0.28 ), 0.3 ) ]
         ]
 
 
 quarterPost : Solid
 quarterPost =
-    post Snails.quarterRocker.pivot (z 8.1 9.04) 0.26
+    post Snails.quarterRocker.pivot (z 8.1 9.04) postRadius
 
 
 rockerPose : Rocker -> Float -> Pose
