@@ -3,7 +3,7 @@
 Generated from the parts by `npm run evidence -w pp6300`; do not edit. The class is that of the strongest claim
 the note makes; everything not named in a note is our design. Source keys are those of `CREDITS.md`.
 
-245 parts: 22 official, 107 photo, 18 patent, 0 report, 98 inferred.
+246 parts: 22 official, 107 photo, 18 patent, 0 report, 99 inferred.
 
 ## Case
 
@@ -142,7 +142,7 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-minute-snail` | Minute snail, four arms of fourteen steps, on the centre tube | inferred |  | turns with the hands |
 | `strike-surprise` | Surprise piece | inferred |  | holds back the first minute of each quarter until the quarter begins |
 | `strike-quarter-snail` | Quarter snail | patent | CH706 | quarter snail 85 on the cannon pinion; steps are ours |
-| `strike-quarter-nut` | Quarter nut with four lifts and the hour finger | patent | CH706 | nut 3 with four lifts 5 |
+| `strike-quarter-nut` | Quarter nut with four lifts, button 86 and the hour finger | patent | CH706 | nut 3 with four lifts 5 |
 | `strike-hour-snail` | Hour snail of twelve steps on its star of twelve | patent | CH706 | hour snail 29 on hour star 30 |
 | `strike-hour-stud` | Hour star stud | inferred |  |  |
 | `strike-hour-jumper` | Hour star jumper | patent | CH706 | jumper 31 |
@@ -220,7 +220,9 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-outer-race` | Bearing outer ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
 | `strike-retainer` | Bearing retaining ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
 | `strike-inner-race` | Bearing inner ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
-| `strike-sun-2` | Differential sun to the date repeater | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-sun-2` | Differential sun and output wheel to the date repeater | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-date-detent` | Detent of the date repeater output | inferred |  | lifted by the date repeater's release |
+| `strike-date-detent-post` | Detent post | inferred |  |  |
 | `strike-barrel` | Strikework barrels, twin | official | M63 | a double barrel; sizes are ours |
 | `strike-spring-lower` | Strikework mainspring, lower | inferred |  |  |
 | `strike-barrel-arbor` | Strikework barrel arbor | inferred |  |  |
@@ -247,7 +249,6 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-barrel-bridge-screw-1` | Strikework barrel bridge screw | inferred |  |  |
 | `strike-barrel-bridge-pillar-2` | Strikework barrel bridge pillar | inferred |  |  |
 | `strike-barrel-bridge-screw-2` | Strikework barrel bridge screw | inferred |  |  |
-| `strike-jewel-strike-barrel-lower` | Jewel, strike-barrel, bridge | inferred |  | size |
 | `strike-jewel-strike-2-upper` | Jewel, strike-2, plate | inferred |  | size |
 | `strike-jewel-strike-3-upper` | Jewel, strike-3, plate | inferred |  | size |
 | `strike-jewel-strike-4-upper` | Jewel, strike-4, plate | inferred |  | size |

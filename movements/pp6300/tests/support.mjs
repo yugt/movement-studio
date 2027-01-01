@@ -12,7 +12,7 @@ const row = (places) => ({
   })),
   boxes: new Map([["cube", [0, 0, 0, 1, 1, 1]]]),
   roots: ["plate"],
-  gap: async (a, b, rel) => Math.max(0, Math.abs(rel[4]) - 1),
+  apart: async ({ rel }) => Math.abs(rel[4]) - 1 > 0.03,
 });
 const turned = [0, 0, Math.sin(0.1), Math.cos(0.1), 0, 0, 0];
 

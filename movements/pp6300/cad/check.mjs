@@ -20,7 +20,6 @@ import {
 } from "./model.mjs";
 import { provedApart, readSurface } from "./near.mjs";
 import { openPool } from "./pool.mjs";
-import { poseKey } from "./pose.mjs";
 import { checkSupport } from "./support.mjs";
 
 const exact = process.argv.includes("--exact");
@@ -134,21 +133,7 @@ try {
     boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
     samples,
     roots: ["main-plate"],
-    async gap(a, b, rel) {
-      const key = `gap ${a} ${b} ${poseKey(rel)}`;
-      let found = known.get(key);
-      if (found === undefined) {
-        found = await pool.run({
-          kind: "gap",
-          a: shapePath(a),
-          b: shapePath(b),
-          rel,
-        });
-        known.set(key, found);
-      }
-      used.set(key, found);
-      return found;
-    },
+    apart,
   });
   console.log(`support (${seconds(from)}):`);
   for (const [what, ids] of [
