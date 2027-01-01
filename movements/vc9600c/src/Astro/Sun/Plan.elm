@@ -341,3 +341,26 @@ dayLevel =
 sunLevel : Level
 sunLevel =
     ( 10.85, 10.92 )
+
+
+{-| Where a ring of the front is joined to its toothed carrier: a lug at `radius` from the centre, `bearing`
+degrees clockwise from the ring's own zero, swinging from `least` to `most` degrees from rest through the year.
+The radii pass outside the carriers above; the bearings keep the lugs out of each other's sweep.
+-}
+type alias Lug =
+    { bearing : Float, radius : Float, least : Float, most : Float }
+
+
+lugs : { sunrise : Lug, sunset : Lug, dayLength : Lug }
+lugs =
+    { sunrise = { bearing = 10, radius = 18.3, least = -17.3, most = 36.6 }
+    , sunset = { bearing = 4, radius = 18.3, least = -37.6, most = 18 }
+    , dayLength = { bearing = 0, radius = 18.78, least = -72.7, most = 34.9 }
+    }
+
+
+{-| The sun ring turns right round, so its three lugs run inside every other ring, beside the dial.
+-}
+sunLugs : { bearings : List Float, inner : Float, outer : Float }
+sunLugs =
+    { bearings = [ 0, 120, 240 ], inner = 17.21, outer = 17.25 }

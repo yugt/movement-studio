@@ -563,7 +563,7 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
 
 
 type alias Ring =
-    { name : String, level : Level, turn : State -> Float, shaft : Point, rollers : ( Float, Float ), color : Int }
+    { name : String, level : Level, turn : State -> Float, shaft : Point, rollers : ( Float, Float ), lug : Maybe ( Plan.Lug, State -> Float ) }
 
 
 rings : List Ring
@@ -575,10 +575,42 @@ rings =
                 (\s -> bTurn t track s * toFloat Plan.ringPinion / toFloat Plan.ringTeeth)
                 t.shaft
                 rollers
-                Finish.brushed
+                (ringLug t.name)
         )
         backs
-        ++ [ Ring "sun" Plan.sunLevel (\s -> daily s) Plan.sunShaft ( -142, 8 ) Finish.brushed ]
+        ++ [ Ring "sun" Plan.sunLevel (\s -> daily s) Plan.sunShaft ( -142, 8 ) Nothing ]
+
+
+ringLug : String -> Maybe ( Plan.Lug, State -> Float )
+ringLug name =
+    case name of
+        "sunrise" ->
+            Just ( Plan.lugs.sunrise, Motion.sunrise )
+
+        "sunset" ->
+            Just ( Plan.lugs.sunset, Motion.sunset )
+
+        "day-length" ->
+            Just ( Plan.lugs.dayLength, Motion.dayLength )
+
+        _ ->
+            Nothing
+
+
+{-| The carrier's ear for the lug of its visible ring.
+-}
+ear : Ring -> Plan.Lug -> (State -> Float) -> Solid
+ear r lug shown =
+    let
+        at radius =
+            Gear.pointAt ( 0, 0 ) radius (degrees (90 - shown Model.rest - lug.bearing))
+    in
+    Gear.lever
+        { path = [ ( at (Plan.ringOuter - 0.25), 0.5 ), ( at lug.radius, 0.24 ) ]
+        , bores = []
+        , z = Tuple.first r.level
+        , height = thickness r.level
+        }
 
 
 roller : Float -> Point
@@ -612,19 +644,28 @@ ringPart : Ring -> Part
 ringPart r =
     part ("sun-" ++ r.name ++ "-ring")
         (capital r.name ++ " ring, internally toothed")
-        r.color
+        Finish.black
         r.level
         Inferred
         "ring shown by Exterior.Front; toothed carrier ours"
-        (Gear.ring
-            { at = ( 0, 0 )
-            , z = Tuple.first r.level
-            , height = thickness r.level
-            , teeth = Plan.ringTeeth
-            , module_ = Plan.ringModule
-            , phase = 0
-            , outer = Plan.ringOuter
-            }
+        (Gear.union
+            (Gear.ring
+                { at = ( 0, 0 )
+                , z = Tuple.first r.level
+                , height = thickness r.level
+                , teeth = Plan.ringTeeth
+                , module_ = Plan.ringModule
+                , phase = 0
+                , outer = Plan.ringOuter
+                }
+                :: (case r.lug of
+                        Just ( lug, shown ) ->
+                            [ ear r lug shown ]
+
+                        Nothing ->
+                            []
+                   )
+            )
         )
 
 
