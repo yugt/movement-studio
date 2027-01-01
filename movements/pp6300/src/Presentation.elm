@@ -4,6 +4,7 @@ import Civil
 import Html exposing (Html, aside, button, div, h1, p, span, text)
 import Html.Attributes exposing (attribute, class, classList)
 import Html.Events exposing (onClick)
+import Html.Lazy exposing (lazy2)
 import Profile
 import Session exposing (Entry, Model, Msg(..), groupIds, running, selected)
 import State exposing (Crown(..), StrikeMode(..))
@@ -35,7 +36,9 @@ view m =
         , repository = Just "https://github.com/yugt/movement-studio/tree/main/movements/pp6300"
         }
     , panel = panel m
-    , stage = Shell.packedStage m.page m.parts Over Inspect
+
+    -- The long lists are rebuilt only when they change, not on every beat.
+    , stage = lazy2 stage m.page m.parts
     , hud =
         [ Transport.status (Just Sync)
             Play
@@ -70,6 +73,19 @@ view m =
             text ""
         ]
     }
+
+
+stage : Navigation.Page -> List Entry -> Html Msg
+stage page parts =
+    Shell.packedStage page parts Over Inspect
+
+
+partList : List Entry -> String -> Html Msg
+partList parts group =
+    div [ class "part-list" ]
+        (List.filter (\part -> part.group == group) parts
+            |> List.map (\part -> btn "" (Inspect part.number) part.name [ span [] [ text part.name ], span [ class "class" ] [ text part.evidence.class ] ])
+        )
 
 
 clock : Model -> String
@@ -201,13 +217,7 @@ panel m =
                 , opens = \_ -> False
                 , more = \_ -> text ""
                 , description = \g -> String.fromInt (List.length (members g.id)) ++ " parts"
-                , content =
-                    \g ->
-                        div [ class "part-list" ]
-                            (List.map
-                                (\part -> btn "" (Inspect part.number) part.name [ span [] [ text part.name ], span [ class "class" ] [ text part.evidence.class ] ])
-                                (members g.id)
-                            )
+                , content = \g -> lazy2 partList m.parts g.id
                 , caption = "Controls"
                 , crown = controls m
                 }

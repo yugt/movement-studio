@@ -1,8 +1,7 @@
 # Sources and estimates
 
-The sample geometry is illustrative. Dimensions are in millimetres.
-
-List technical references, measurements, inferred dimensions, and the source and redistribution terms of any media used here.
+A study, not a reconstruction: most hidden dimensions are our design. Dimensions are in millimetres, and
+`docs/EVIDENCE.md` lists what each part rests on.
 
 ## Movement study
 

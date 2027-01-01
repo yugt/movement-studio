@@ -31,8 +31,9 @@ orchestrating branch.
 | `Year` | four-digit year train and its correctors |
 | `Frame` | main plate, bridges, cocks, screws, jewels |
 
-A module exposes `parts : List Part` and `pose : State -> List ( String, Pose )`. A `Part` has an id, a name, a group, a
-solid, a colour, an exploded level, an evidence class with a source key, and the arbor or pivot it belongs to.
+A module exposes `parts : List Part`, `pose : State -> List ( String, Pose )`, `fits` and `studies`. A `Part` has an id,
+a name, a group, a solid, where it rests, a finish, an evidence class with a source key, the arbor or pivot it belongs
+to, and any print. `Kit` holds the shapes modules share; `Modules` joins the lists, and every module is already in it.
 
 ## Motion
 
@@ -53,4 +54,5 @@ computed from the racks' fall on the snails, and the sound plays that list: pict
    plain arithmetic.
 5. Exterior: dial features against `measurements/exterior.json`, in units of their error.
 
-Each check has a planted fault. Evidence per part is generated into `EVIDENCE.md` from the parts themselves.
+Each check has a planted fault. Evidence per part is generated into `EVIDENCE.md` from the parts themselves. Checks 1
+and 4 are `npm test -w pp6300`; 2 and 3 are `npm run verify:cad -w pp6300`; check 5 comes with the dials.

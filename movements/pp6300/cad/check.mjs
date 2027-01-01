@@ -35,6 +35,13 @@ const described = seconds(started);
 
 const pool = openPool();
 const used = new Map();
+// Saved as it goes, so that an interrupted run is not lost.
+const save = () =>
+  writeFileSync(
+    memory,
+    JSON.stringify({ kernel: kernelKey, volumes: [...known] }),
+  );
+const saving = setInterval(save, 30000);
 try {
   let from = clock();
   const { entries, built } = await buildShapes(pool, solids, { force });
@@ -66,6 +73,7 @@ try {
           b: shapePath(b),
           rel,
         });
+        known.set(key, shared);
       }
       used.set(key, shared);
       return shared;
@@ -79,10 +87,11 @@ try {
     console.error(problems.join("\n"));
     process.exitCode = 1;
   } else console.log("no interference");
+  // A full run keeps only what it used.
+  known.clear();
+  for (const [key, shared] of used) known.set(key, shared);
 } finally {
+  clearInterval(saving);
   await pool.close();
-  writeFileSync(
-    memory,
-    JSON.stringify({ kernel: kernelKey, volumes: [...used] }),
-  );
+  save();
 }
