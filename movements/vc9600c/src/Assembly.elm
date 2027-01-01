@@ -1,4 +1,4 @@
-module Assembly exposing (Entry, entries, meshes, moving, parts, pivots, poses, rolling, rolls, wheels)
+module Assembly exposing (Entry, Flexed, entries, flexed, meshes, moving, parts, pivots, poses, rolling, rolls, wheels)
 
 {-| Joins the modules. `parts` is in removal order: first what comes off the front, from the top down,
 then the case, then the back, from the outside in. Within one level a module keeps its own order.
@@ -10,15 +10,16 @@ import Astro.Plates
 import Astro.Sun
 import Base.Chrono
 import Base.Going
+import Base.Going.Barrel as Barrel
 import Base.Plates
 import Base.Stars
 import Base.Strike
 import Base.Tourbillon
 import Dict
-import Drive
 import Exterior.Back
 import Exterior.Case
 import Exterior.Front
+import Layout
 import Model exposing (Mesh, Part, Pivot, Pose, State, Wheel)
 
 
@@ -120,9 +121,8 @@ comes before the part's pose.
 -}
 turnedByStem : List ( String, State -> Float )
 turnedByStem =
-    [ ( "case_crown", Drive.stemAngle )
-    , ( "case_stem", Drive.stemAngle )
-    ]
+    List.map (\id -> ( id, Base.Going.roll )) ([ "case_crown", "case_stem" ] ++ Base.Going.rolling)
+        ++ [ ( "winding_pinion", Base.Going.windingRoll ) ]
 
 
 rolling : List String
@@ -135,6 +135,31 @@ rolling =
 rolls : State -> List Float
 rolls state =
     List.map (\( _, angle ) -> angle state) turnedByStem
+
+
+{-| The two springs that change shape: what shared/renderer's `transferRibbon` and `flex` need.
+-}
+type alias Flexed =
+    { mainspring : { part : String, x : Float, y : Float, reference : Barrel.Pack, current : Barrel.Pack, phase : Float }
+    , hairspring : { part : String, x : Float, y : Float, angle : Float, rig : { inner : Float, outer : Float, start : Float, curb : Float, active : Float, sweep : Float, bend : Float, direction : Float } }
+    }
+
+
+flexed : State -> Flexed
+flexed state =
+    let
+        ( x, y ) =
+            Layout.barrelAxis
+
+        h =
+            Base.Tourbillon.hairspring
+
+        modelled =
+            Barrel.springPack 1
+    in
+    { mainspring = { part = "mainspring", x = x, y = y, reference = modelled, current = Barrel.springPack state.reserve, phase = modelled.phase }
+    , hairspring = { part = h.part, x = h.x, y = h.y, angle = h.angle state, rig = h.rig }
+    }
 
 
 {-| angle, x, y, z of every moving part, flat, in the order of `moving`.
