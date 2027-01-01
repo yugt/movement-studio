@@ -1,5 +1,5 @@
-// A part's colour (src/Finish.elm) selects its material. Brushing, perlage and
-// lacquer are drawn from model coordinates, so they stay on a moving part.
+// A part's colour (src/Finish.elm, or a module's own) selects its material. Brushing
+// and perlage are drawn from model coordinates, so they stay on a moving part.
 import * as T from "three";
 import { rubies, rubyBlend } from "../../../shared/renderer/ruby.js";
 
@@ -51,6 +51,13 @@ function grained(material, name) {
 const standard = (color, metalness, roughness, extra) =>
   new T.MeshStandardMaterial({ color, metalness, roughness, ...extra });
 
+// Polished metal reflects its own room, see `polish`.
+function polished(color, roughness = 0.12) {
+  const material = standard(color, 1, roughness);
+  material.userData.polished = true;
+  return material;
+}
+
 const clear = (color, opacity, roughness) =>
   standard(color, 0.1, roughness, {
     transparent: true,
@@ -58,24 +65,43 @@ const clear = (color, opacity, roughness) =>
     depthWrite: false,
   });
 
+// A watch glass only adds its reflections; any body colour veils the dial.
+const glass = () =>
+  standard(0x000000, 0, 0.03, {
+    transparent: true,
+    opacity: 0.6,
+    blending: T.AdditiveBlending,
+    depthWrite: false,
+  });
+
+// Black and the dark blues of the counters and flange: satin, not a mirror.
+const dark = (c) => standard(c, 0.2, 0.55);
+
 const finishes = {
-  0xb9bdc2: (c) => grained(standard(c, 0.85, 0.36), "brushed"),
-  0xa9aeb5: (c) => grained(standard(c, 0.8, 0.34), "perlage"),
-  0xd6dadf: (c) => standard(c, 0.95, 0.14),
-  0x27418f: (c) => standard(c, 0.85, 0.2),
-  0xe3c27e: (c) => standard(c, 0.95, 0.17),
-  0xc9a45c: (c) => grained(standard(c, 0.85, 0.36), "brushed"),
-  0xddebff: (c) => clear(c, 0.07, 0.03),
+  0xb9bdc2: (c) => grained(standard(c, 0.9, 0.34), "brushed"),
+  0xa9aeb5: (c) => grained(standard(c, 0.85, 0.34), "perlage"),
+  0xd6dadf: (c) => polished(c),
+  0x27418f: (c) => polished(c, 0.18),
+  0xe3c27e: (c) => polished(c),
+  0xc9a45c: (c) => grained(standard(c, 0.9, 0.32), "brushed"),
   0x3a5ba8: (c) => clear(c, 0.4, 0.08),
-  0x14151a: (c) => standard(c, 0.1, 0.12),
-  0xf1eee6: (c) => standard(c, 0.02, 0.22),
+  0x14151a: (c) => standard(c, 0, 0.6),
+  0x1b1c20: dark,
+  0x2e2f33: () => dark(0x0c0d0f),
+  0x26272b: () => dark(0x101113),
+  0x45464a: dark,
+  0xf1eee6: (c) => standard(c, 0.02, 0.35),
   0xdcdbd6: (c) => standard(c, 0.3, 0.55),
   0x5a5368: (c) => standard(c, 0.5, 0.2),
   0x8d9096: (c) => standard(c, 0.6, 0.45),
-  0xe4e2da: (c) => standard(c, 0.95, 0.16),
+  0xe4e2da: (c) => polished(c),
+  0xd9dce1: (c) => polished(c, 0.2),
+  0xdadde2: (c) => polished(c, 0.2),
   0x2db486: (c) => standard(c, 0.1, 0.14),
   0x2a2d31: (c) => clear(c, 0.45, 0.06),
 };
+
+const sapphire = 0xddebff;
 
 export function finish(entry, color) {
   if (color === 0xb0163f) {
@@ -86,5 +112,51 @@ export function finish(entry, color) {
     material.userData.isRuby = true;
     return material;
   }
+  // The star face's sapphires are smoke dark; the crystals are only glass.
+  if (color === sapphire)
+    return entry.module === "Exterior.Back"
+      ? clear(0x03050a, 0.22, 0.2)
+      : glass();
   return finishes[color]?.(color) ?? null;
+}
+
+// A dark room with a few hard-edged soft boxes. The shared stage's broad sky
+// keeps flat plates free of stripes, but leaves polished gold looking like putty.
+function room(renderer) {
+  const sky = new T.Mesh(
+    new T.SphereGeometry(10, 64, 32),
+    new T.ShaderMaterial({
+      side: T.BackSide,
+      vertexShader:
+        "varying vec3 d; void main(){d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader: `
+        varying vec3 d;
+        float box(vec3 at,float from,float to){return smoothstep(from,to,dot(normalize(d),normalize(at)));}
+        void main(){
+          vec3 n=normalize(d);
+          vec3 c=vec3(.025,.027,.03);
+          c+=vec3(.75)*box(vec3(0.,.15,1.),.55,.98);
+          c+=vec3(3.2,3.1,2.9)*box(vec3(-.6,.65,.45),.86,.93);
+          c+=vec3(2.,2.05,2.2)*box(vec3(.85,-.15,.5),.9,.94);
+          c+=vec3(1.4)*box(vec3(.1,-.95,.3),.88,.95);
+          c+=vec3(.9)*smoothstep(.07,.02,abs(n.z-.12));
+          c+=vec3(1.2)*box(vec3(-.2,.3,-1.),.8,.95);
+          gl_FragColor=vec4(c,1.);
+        }`,
+    }),
+  );
+  const generator = new T.PMREMGenerator(renderer);
+  const map = generator.fromScene(new T.Scene().add(sky), 0.01).texture;
+  generator.dispose();
+  sky.geometry.dispose();
+  sky.material.dispose();
+  return map;
+}
+
+export function polish(parts, { renderer }) {
+  const map = room(renderer);
+  for (const part of parts)
+    for (const mesh of part.pivot.children[0].children)
+      if (mesh.userData.metal.userData.polished)
+        mesh.userData.metal.envMap = map;
 }

@@ -24,7 +24,7 @@ import Watch.Disassembly as Plan
 port render : { mode : String, dial : Bool, spread : Int, metal : Bool, visible : List String, selected : List String, layer : String, moving : List String, rolling : List String, stemZ : Float } -> Cmd msg
 
 
-port animate : { poses : List Float, rolls : List Float } -> Cmd msg
+port animate : { poses : List Float, rolls : List Float, flexed : Assembly.Flexed } -> Cmd msg
 
 
 port chime : List { seconds : Float, gong : Int } -> Cmd msg
@@ -124,6 +124,51 @@ groups =
         []
 
 
+{-| Part groups are named by the module authors; a module's own name is put in words here.
+-}
+layerName : String -> String
+layerName group =
+    case group of
+        "Exterior.Case" ->
+            "Case"
+
+        "Exterior.Back" ->
+            "Star face"
+
+        "Base.Going" ->
+            "Going train"
+
+        "Base.Chrono" ->
+            "Chronograph"
+
+        "Base.Strike" ->
+            "Repeater"
+
+        "Base.Stars" ->
+            "Sidereal train"
+
+        "Base.Tourbillon" ->
+            "Tourbillon"
+
+        "Base.Plates" ->
+            "Plates and bridges"
+
+        "Astro.Civil" ->
+            "Civil time works"
+
+        "Astro.Calendar" ->
+            "Calendar"
+
+        "Astro.Sun" ->
+            "Sun works"
+
+        "Astro.Plates" ->
+            "Module plates"
+
+        _ ->
+            group
+
+
 page : Mode -> Navigation.Page
 page mode =
     case mode of
@@ -194,7 +239,7 @@ send m =
 
 move : Model -> ( Model, Cmd Msg )
 move m =
-    ( m, animate { poses = Assembly.poses m.watch, rolls = Assembly.rolls m.watch } )
+    ( m, animate { poses = Assembly.poses m.watch, rolls = Assembly.rolls m.watch, flexed = Assembly.flexed m.watch } )
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -394,9 +439,12 @@ controls m =
         ]
     , div [ class "card watch-keys" ]
         [ key "Chronograph start or stop"
-            (Work Drive.chronoStartStop)
+            (Work Drive.chronoPush)
             (if s.chronoOn then
                 "Stop"
+
+             else if s.chrono > 0 then
+                "Reset"
 
              else
                 "Start"
@@ -407,9 +455,8 @@ controls m =
                 "Split"
 
              else
-                "Rejoin"
+                "Release"
             )
-        , key "Reset chronograph" (Work Drive.chronoReset) "Reset"
         , Html.span [ class "rule" ] []
         , button [ class "key", onClick Strike, attribute "aria-label" "Strike the time", attribute "data-sound" "" ] [ text "Strike" ]
         , Ui.choices "segmented" s.hoursOnly HoursOnly [ ( False, "Full" ), ( True, "Hours only" ) ]
@@ -461,7 +508,7 @@ view m =
             case m.mode of
                 Face back ->
                     Html.aside []
-                        [ Layers.view (not back) m.layers Select Toggle (List.map (\g -> { id = g, name = g, icon = "Layers" }) (groups m.parts))
+                        [ Layers.view (not back) m.layers Select Toggle (List.map (\g -> { id = g, name = layerName g, icon = "Layers" }) (groups m.parts))
                         , div [ class "details" ] [ Ui.btn "outline" (Go Stack) "Exploded view" [ Ui.icon "Layers", text "Exploded" ] ]
                         ]
 
