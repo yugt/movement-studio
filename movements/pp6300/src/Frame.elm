@@ -11,6 +11,7 @@ import Layout
 import Part exposing (Finish(..), Fit, Part, Study)
 import Pose exposing (Pose)
 import State exposing (State)
+import Strike
 
 
 plateZ : Layout.Span
@@ -20,7 +21,7 @@ plateZ =
 
 plate : Solid
 plate =
-    Cut (Kit.disc ( 0, 0 ) plateZ Layout.plateRadius) Going.seats
+    Cut (Kit.disc ( 0, 0 ) plateZ Layout.plateRadius) (Going.seats ++ Strike.seats)
 
 
 parts : List Part

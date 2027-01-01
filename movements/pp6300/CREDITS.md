@@ -22,6 +22,8 @@ numbers and descriptions derived from them are kept.
 | WO | https://www.watchonista.com/articles/patek-philippe-grandmaster-chime-code-name-5175 | wheel count |
 | MO | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/ | silence-mode isolation |
 | SPX | https://static.patek.com/pdf/pressreleases/en/2011_PatekPhilippe_Ref_Oscillomax.pdf | Spiromax: flat spring with the Patek terminal curve |
+| CH706 | https://patents.google.com/patent/CH706080B1/fr | strikework release, hour rocker and snail, mode slide, disc and cams |
+| CH704 | https://patents.google.com/patent/CH704950B1/fr | isolation of the grande sonnerie in silence |
 ### Going side
 
 The escapement (20 club teeth, lever of 48 degrees lift, stones spanning 4.5
