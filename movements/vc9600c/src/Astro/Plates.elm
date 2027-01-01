@@ -1,4 +1,4 @@
-module Astro.Plates exposing (bridges, meshes, modulePlate, parts, pivots, plateRadius, pose, screwTargets, served, wheels)
+module Astro.Plates exposing (bridges, meshes, modulePlate, parts, passage, pivots, plateRadius, pose, screwTargets, served, wheels)
 
 {-| Module plate, bridges, cocks, pillars, screws, pins, jewels and bushes of the astronomical module, made from the
 pivots that the civil, calendar and sun works declare. The plate is screwed to the base movement's front bridges.
@@ -9,6 +9,9 @@ import Astro.Civil
 import Astro.Plates.Plan as Plan
 import Astro.Sun
 import Cad.Solid exposing (Solid(..))
+import Exterior.Case.Controls as Controls
+import Exterior.Case.Links as Links
+import Exterior.Case.Shape exposing (polar)
 import Finish
 import Gear exposing (Point)
 import Layout
@@ -92,6 +95,46 @@ screwTargets =
     List.indexedMap (\i at -> ( "astro.plate-module-screw-" ++ String.fromInt (i + 1), at )) Plan.plateScrews
 
 
+{-| The slot at the plate's edge for the second-zone corrector's pin (radius 0.3, from radius 18 at rest), which
+travels inward when pushed: its bearing, inner end and half width.
+-}
+passage : { bearing : Float, inner : Float, half : Float }
+passage =
+    { bearing =
+        Controls.correctors
+            |> List.filter (\c -> c.serves == Controls.Zone)
+            |> List.head
+            |> Maybe.map .angle
+            |> Maybe.withDefault 0
+    , inner = 18 - Links.zoneTravel 0.5 - 0.15
+    , half = 0.4
+    }
+
+
+passageCut : Solid
+passageCut =
+    let
+        at radius side =
+            let
+                ( x, y ) =
+                    polar radius passage.bearing
+
+                ( u, v ) =
+                    polar side (passage.bearing + 90)
+            in
+            ( x + u, y + v )
+    in
+    Gear.plate
+        { outline = [ at passage.inner -passage.half, at 18.2 -passage.half, at 18.2 passage.half, at passage.inner passage.half ]
+        , holes = []
+        , bores = []
+
+        -- under the pin, which stands at 8.5
+        , z = 8.4
+        , height = 0.4
+        }
+
+
 modulePlate : Piece
 modulePlate =
     { id = "astro.plate-module"
@@ -108,7 +151,9 @@ modulePlate =
     , seat = plateFace.from
     , head = plateScrew.head
     , screws = []
-    , cuts = List.map (\at -> Gear.disc { at = at, z = plateScrew.floor, height = 1, radius = plateScrew.head + 0.03, bore = 0 }) Plan.plateScrews
+    , cuts =
+        passageCut
+            :: List.map (\at -> Gear.disc { at = at, z = plateScrew.floor, height = 1, radius = plateScrew.head + 0.03, bore = 0 }) Plan.plateScrews
     , holes =
         List.map (\at -> ( at, plateScrew.shank )) Plan.plateScrews
             ++ List.concatMap (Tuple.first >> Kit.screwHoles) bridges
