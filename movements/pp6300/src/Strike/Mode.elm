@@ -334,8 +334,8 @@ stopRocker =
             , Kit.disc Stop.axis (z 8.3 8.7) 0.45
             , strip (z 8.56 8.7) [ ( Stop.axis, 0.3 ), ( riser, 0.15 ) ]
             , Kit.disc riser (z 8.56 9.5) 0.15
-            , strip (z 9.39 9.5) [ ( riser, 0.15 ), ( polar ( 0, 0 ) 3.2 (degrees 195), 0.15 ) ]
-            , prism (z 9.39 9.5) Stop.ramp []
+            , strip (z 9.4 9.5) [ ( riser, 0.15 ), ( polar ( 0, 0 ) 3.2 (degrees 195), 0.15 ) ]
+            , prism (z 9.4 9.5) Stop.ramp []
 
             -- The tail with pin 82.
             , strip (z 8.3 8.48) [ ( Stop.axis, 0.35 ), ( Stop.pin82, 0.18 ) ]

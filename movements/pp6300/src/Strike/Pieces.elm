@@ -399,7 +399,16 @@ hourPost =
 
 minutePost : Solid
 minutePost =
-    post Snails.minuteRocker.pivot (z 8.1 9.04) 0.26
+    let
+        ( x, y ) =
+            Snails.minuteRocker.pivot
+    in
+    -- The post stands over the recess of the going train's intermediate wheel,
+    -- on a foot that reaches the plate beyond it.
+    Kit.union
+        [ post ( x, y ) (z 8.1 9.04) 0.26
+        , strip (z 8.1 8.13) [ ( ( x, y ), 0.26 ), ( ( x + 0.75, y + 0.28 ), 0.3 ) ]
+        ]
 
 
 quarterPost : Solid

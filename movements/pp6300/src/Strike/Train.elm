@@ -102,7 +102,7 @@ carrier =
 -}
 mainspring : Float -> Solid
 mainspring level =
-    Kit.tube barrelAxis (z (level - 0.24) (level + 0.24)) 5.4 2.6
+    Kit.tube barrelAxis (z (level - 0.24) (level + 0.24)) 5.6 2.6
 
 
 barrelArbor : Solid

@@ -106,10 +106,10 @@ nut : Solid
 nut =
     Kit.union
         [ -- Button 86, on an arm over everything else on the centre tube.
-          strip (z 9.38 9.5) [ ( polar origin 0.78 Stop.buttonBearing, 0.11 ), ( Stop.button, 0.12 ) ]
-        , Kit.disc Stop.button (z 9.38 9.5) 0.12
+          strip (z 9.4 9.5) [ ( polar origin 0.78 Stop.buttonBearing, 0.11 ), ( Stop.button, 0.12 ) ]
+        , Kit.disc Stop.button (z 9.4 9.5) 0.12
         , prism (z 9.16 9.27) Release.nutOutline [ ( origin, bore ) ]
-        , Kit.tube origin (z 9.16 9.39) 0.9 bore
+        , Kit.tube origin (z 9.16 9.4) 0.9 bore
         , strip (z 9.28 9.39)
             [ ( polar origin 0.86 Snails.fingerBearing, 0.18 )
             , ( polar origin (Snails.fingerReach - 0.14) Snails.fingerBearing, 0.14 )

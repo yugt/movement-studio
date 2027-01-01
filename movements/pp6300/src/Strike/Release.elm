@@ -212,7 +212,7 @@ manualRocker =
             , Kit.disc Stop.manual.axis (z 9.16 9.27) 0.4
             ]
         )
-        (Kit.drill (z 9.16 9.27) [ ( Stop.manual.axis, 0.2 ) ])
+        (Kit.drill (z 8.77 9.27) [ ( Stop.manual.axis, 0.2 ) ])
 
 
 manualPawl : Solid
