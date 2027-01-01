@@ -71,7 +71,7 @@ day = M.part('day_input', '日输入轮', 'inferred', L.HOUR, HOUR_RATE)
 wheel(day, 'day', L.HOUR, 36, m, *P1, spokes=4, hub=.34); day.prims[-1]['holes'].append(circ(*L.HOUR, .52, 32)); day.ring(L.HOUR, .52, 1.3, 13.3, 14.4, 'polish', .08)
 h24 = mobile('wheel_24h', '24小时轮', L.H24, 16.82)
 wheel(h24, 'h24', L.H24, 72, m, *P1, drv='day', spokes=6)
-pinion(h24, 'h24p', L.H24, 10, m, *P2); h24.arbor(*P2, .9)
+pinion(h24, 'h24p', L.H24, 11, m, *P2); h24.arbor(*P2, .9)
 idl = mobile('date_idler', '日历过轮', L.IDL, 16.82)
 wheel(idl, 'idl', L.IDL, 36, m, *P1, drv='day', mat='steel', spokes=4)
 pinion(idl, 'idlp', L.IDL, 10, m, *P2)
@@ -84,7 +84,7 @@ def loose(id, zh, on, q, src='inferred'):
 def bored(p, r=.53):
     for g in p.prims: g['holes'] = list(g['holes'])+[circ(*p.axis, r, 32)] if not any(math.dist(h[0], p.axis) < .9 for h in g['holes']) else g['holes']
 dl = mobile('drive_left', '左小盘驱动轴', L.LEFT, 16.97, .5); lw = loose('left_dial_wheel', '左小盘程序轮（松套）', 'drive_left', L.LEFT)
-wheel(lw, 'left', L.LEFT, 70, m, *P2, drv='h24p', spokes=6)
+wheel(lw, 'left', L.LEFT, 77, m, *P2, drv='h24p', spokes=6)
 dr = mobile('drive_right', '右小盘驱动轴', L.RIGHT, 16.97, .5); rw = loose('right_dial_wheel', '右小盘程序轮（松套）', 'drive_right', L.RIGHT)
 wheel(rw, 'right', L.RIGHT, 80, m, *P1, drv='w62p', spokes=6)
 # top plane: the large spoked wheel and the small ones

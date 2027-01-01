@@ -11,7 +11,7 @@ all others run at real time. The tourbillon has its own two clocks: "rot" (cages
 The chronograph has one (starts when it is "pressed"), the striking work one (snails end at the position strike_kin.json starts from).
 Poses depend on f only, so frames may be rendered in any order."""
 import bpy, sys, os, math, json, time, builtins, fnmatch
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, look, running, spring, split
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H+'/T_tourbillon']; import preview as V, kit, look, running, spring, split
 from mathutils import Matrix, Vector, Quaternion
 ss = lambda x: (lambda x: x*x*x*(x*(6*x-15)+10))(min(1, max(0, x)))
 TURN = lambda c, a: Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z')
@@ -395,16 +395,24 @@ def local(ctx, s, t, key, i, p):
         c = clamp_kin.table()['spring_root']
         return TURN(c, d) @ Matrix.Translation((p.axis[0]-c[0], p.axis[1]-c[1], 0))
     if key == 'A':                                                               # hand winding: ratios of the tooth counts
-        w = ctx.get('_wind', 0.)
+        w = ctx.get('_wind', 0.); O = ctx['O']; big = O['A', 'winding_wheel'][1].hand[0]
+        about = lambda c, a: Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z') @ Matrix.Translation((-c[0], -c[1], 0))
+        tag = next((t for t in ('great', 'small') if f'_{t}' in i and ('ratchet' in i or 'click' in i or 'barrel_arbor' in i)), None)
+        if tag:                                                                  # a winding wheel turns its arbor only the way its clicks bite; the other way they ride over the teeth
+            ring = O['A', f'ratchet_ring_{tag}'][1]; f, pitch = O['A', f'ratchet_{tag}'][1].wind; a = ring.hand[0]*w/big; drive = a if a*f > 0 else 0.
+            if getattr(p, 'click', None):
+                q, s_, amax = p.click; held = i.startswith('hold_'); n = O['A', f'hold_ratchet_{tag}'][1].wind[1]
+                rise = about(q, -s_*kit.lift((drive/n if held else (drive-a)/pitch)*f, amax))
+                return rise if held else about(ring.axis, a) @ rise
+            if i == f'ratchet_ring_{tag}': return TURN(p.axis, a)
+            if i in (f'ratchet_{tag}', f'hold_ratchet_{tag}'): return TURN(p.axis, drive)
+            if i == f'barrel_arbor_{tag}' or i.startswith(f'ratchet_screw_{tag}'): return about(ring.axis, drive)
+        if getattr(p, 'hand', None) and not i.startswith(('winding_wheel', 'winding_screw_')):      # the train that turns it, by the parts' own ratios
+            r, ax, c = p.hand; d = math.radians(r*w/big); o = Vector((*c, 0) if ax == 'z' else (c[0], 0, c[1]))
+            if p.axis: return TURN(p.axis, math.degrees(d))
+            return Matrix.Translation(o) @ Matrix.Rotation(d, 4, ax.upper()) @ Matrix.Translation(-o)
         if i == 'winding_wheel': return TURN(p.axis, w)
-        if i.startswith('winding_screw_'):                                       # the three eccentric screws turn with the wheel
-            c = ctx['O']['A', 'winding_wheel'][1].axis
-            return Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(w), 4, 'Z') @ Matrix.Translation((-c[0], -c[1], 0))
-        for side, c, z in (('great', (-13.9, 12.0), 90), ('small', (13.0, 15.6), 67)):
-            a = -w*44/z
-            if i in (f'ratchet_ring_{side}', f'ratchet_{side}'): return TURN(p.axis, a)
-            if i == f'barrel_arbor_{side}' or i.startswith(f'ratchet_screw_{side}'):
-                return Matrix.Translation((*c, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z') @ Matrix.Translation((-c[0], -c[1], 0))
+        if i.startswith('winding_screw_'): return about(O['A', 'winding_wheel'][1].axis, w)      # the three eccentric screws turn with the wheel
     if p.axis: return TURN(p.axis, p.rate*clock)
     return Matrix()
 

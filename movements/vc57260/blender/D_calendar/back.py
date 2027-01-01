@@ -1,7 +1,7 @@
 # ================================================================ back plate (exec'd by module.py). Outer face looks to -z.
 Q1, Q2, CK = (-16.0, -15.58), (-16.55, -16.12), (-16.9, -16.62)
 bp = M.part('plate_back', '背面天文历法夹板', 'inferred'); poly(bp, S['bplate'], -15.2, -14.7, 'plate', .12)
-bp.ring((0, -18.6), 11.72, 12.5, -15.34, -15.15, 'gold', .08)                       # chamfer ring round the tourbillon
+bp.ring(TB, 11.72, 12.5, -15.34, -15.15, 'gold', .08)                       # chamfer ring round the tourbillon
 for i, (a0, a1) in enumerate(((10, 60), (66, 116), (122, 172), (188, 232), (308, 352))):
     bp.sector((0, 0), 34.55, 35.65, a0, a1, -15.38, -15.15, 'silver', .06)
     for j in range(1, 10): bp.prism(capsule(pol((0, 0), 34.75, a0+(a1-a0)*j/10), pol((0, 0), 35.45, a0+(a1-a0)*j/10), .09), -15.44, -15.36, (), 'ink', .01)
