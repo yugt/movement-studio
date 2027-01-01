@@ -195,7 +195,7 @@ faceAngle shaft =
         r =
             sqrt (x * x + y * y)
     in
-    90 - atan2 y x * 180 / pi + asin (0.305 / r) * 180 / pi
+    90 - atan2 y x * 180 / pi + asin (0.302 / r) * 180 / pi
 
 
 {-| Degrees the slide has moved towards 12: it stays on the bell crank, which follows the strike shaft.
