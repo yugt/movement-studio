@@ -69,6 +69,7 @@ type alias Model =
     , notes : Bool
     , sound : Sound.State
     , sent : Dict String Pose
+    , sentHidden : List String
     , sentTurn : Float
     }
 
@@ -163,6 +164,7 @@ init page flags =
             , notes = False
             , sound = Sound.initial
             , sent = Dict.empty
+            , sentHidden = []
             , sentTurn = -1
             }
 
@@ -198,7 +200,7 @@ sideOf page =
 
 running : Model -> Bool
 running m =
-    m.playing || m.watch.slide /= Nothing || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
+    m.playing || m.watch.slide /= Nothing || m.watch.push /= Nothing || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
 
 
 refresh : Cmd Msg
@@ -275,12 +277,25 @@ frame m =
 
         moved =
             changed ++ rested
+
+        hidden =
+            Modules.hidden m.watch
+
+        next =
+            { m | sent = now, sentTurn = m.watch.turn, sentHidden = hidden }
+
+        move =
+            if List.isEmpty moved && m.watch.turn == m.sentTurn then
+                Cmd.none
+
+            else
+                Runtime.move (Exterior.Lugs.swing m.watch.turn) moved
     in
-    if List.isEmpty moved && m.watch.turn == m.sentTurn then
-        ( m, Cmd.none )
+    if hidden == m.sentHidden then
+        ( next, move )
 
     else
-        ( { m | sent = now, sentTurn = m.watch.turn }, Runtime.move (Exterior.Lugs.swing m.watch.turn) moved )
+        ( next, Cmd.batch [ move, render next ] )
 
 
 groupIds : Model -> List String
@@ -336,7 +351,7 @@ render m =
         , dial = (m.page == Navigation.Back) /= m.reverse
         , spread = m.spread
         , metal = m.metal
-        , visible = List.map .id visible
+        , visible = List.filter (\p -> not (List.member p.id (Modules.hidden m.watch))) visible |> List.map .id
         , selected = List.map .id chosen
         , layer = m.layers.selection
         }
@@ -525,7 +540,7 @@ update msg m =
             withWatch (\w -> { w | crown = crown }) m
 
         Zone by ->
-            withWatch (\w -> { w | zoneHours = modBy 24 (w.zoneHours + by) }) m
+            withWatch (\w -> { w | zoneHours = modBy 24 (w.zoneHours + by), push = Just { ahead = by > 0, elapsed = 0 } }) m
 
         Section section ->
             go (Navigation.Exploded section) m

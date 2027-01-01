@@ -4,20 +4,22 @@ module Display exposing
     , angle
     , fromState
     , leapCycle
-    , moonAge
     , moonDisc
     , yearDigits
     )
 
 {-| What each hand shows. A hand's angle is in degrees clockwise from twelve, as
-seen by the reader of its face, and is computed here from plain values only. Each
-hand is one line of `angle`, for the module that builds its mechanism to take
-over.
+seen by the reader of its face. Each hand is one line of `angle`, for the module
+that builds its mechanism to take over; `Going` gives the hour, minute and
+second zone hands.
 -}
 
+import Calendar
 import Civil exposing (Date)
+import Going
 import State exposing (Crown(..), State, StrikeMode(..))
 import Strike.Mode
+import Year
 
 
 type Hand
@@ -39,11 +41,12 @@ type Hand
 
 
 type alias Values =
-    { seconds : Float -- of the local day
-    , zoneHours : Int
+    { seconds : Float -- of the day, as the centre arbor's hands stand
+    , secondZone : Float -- bearing of the second zone's tube
     , date : Date
     , weekday : Int -- 0 Monday
-    , moonAge : Float -- days since new moon
+    , calendar : Calendar.Hands -- as the calendar's mechanism stands
+    , year : Float -- the year wheels' count
     , goingReserve : Float -- 0 empty, 1 full
     , strikeReserve : Float
     , mode : StrikeMode
@@ -57,12 +60,16 @@ fromState state =
     let
         day =
             floor (state.seconds / 86400)
+
+        hands =
+            Going.hands state
     in
-    { seconds = State.secondsOfDay state
-    , zoneHours = state.zoneHours
+    { seconds = hands.seconds
+    , secondZone = hands.zone
     , date = State.date state
     , weekday = Civil.weekday day
-    , moonAge = moonAge state.seconds
+    , calendar = Calendar.hands state
+    , year = Year.wheelCount state
     , goingReserve = state.reserve.going
     , strikeReserve = state.reserve.strike
     , mode = state.mode
@@ -81,13 +88,13 @@ angle hand v =
             minutes v * 6
 
         SecondZone ->
-            (hours v + toFloat v.zoneHours) / 12 * 360
+            v.secondZone
 
         AlarmSetting24 ->
             toFloat v.alarmMinutes / 1440 * 360
 
         DateTimeSide ->
-            dateBearing v.date.day
+            turned v.calendar.date
 
         GoingReserve ->
             171.5 - clamp 0 1 v.goingReserve * 164
@@ -111,22 +118,27 @@ angle hand v =
                     117
 
         Hour24 ->
-            180 + hours v / 24 * 360
+            turned v.calendar.hour24
 
         Minute24 ->
-            minutes v * 6
+            turned v.calendar.minute
 
         Weekday ->
-            toFloat v.weekday * 360 / 7
+            turned v.calendar.day
 
         Month ->
-            toFloat (v.date.month - 1) * 30
+            turned v.calendar.month
 
         DateCalendarSide ->
-            dateBearing v.date.day
+            turned v.calendar.date
 
         LeapYear ->
-            90 * (toFloat (leapCycle v.date.year - 1) + (toFloat v.date.month - 0.5) / 12)
+            turned v.calendar.leapYear
+
+
+turned : Float -> Float
+turned radians =
+    radians * 180 / pi
 
 
 slideOf : StrikeMode -> Float
@@ -142,29 +154,14 @@ slideOf mode =
             1
 
 
-{-| 31 places, with 31 at the top.
--}
-dateBearing : Int -> Float
-dateBearing day =
-    toFloat (modBy 31 day) * 360 / 31
-
-
-{-| Hours and minutes of the day as the train counts them: once a vibration,
-seven to the second.
--}
 hours : Values -> Float
 hours v =
-    beaten v.seconds / 3600
+    v.seconds / 3600
 
 
 minutes : Values -> Float
 minutes v =
-    beaten v.seconds / 60
-
-
-beaten : Float -> Float
-beaten s =
-    toFloat (floor (s * 7 + 1.0e-6)) / 7
+    v.seconds / 60
 
 
 {-| 1 to 4, and 4 is the leap year. The century rule is left to the calendar's
@@ -175,28 +172,14 @@ leapCycle year =
     modBy 4 (year - 1) + 1
 
 
-{-| Days since the new moon of 2000-01-06 18:14, at the mean month.
--}
-moonAge : Float -> Float
-moonAge seconds =
-    let
-        month =
-            29.530588 * 86400
-
-        since =
-            seconds - (10962 * 86400 + 18 * 3600 + 14 * 60)
-    in
-    (since - month * toFloat (floor (since / month))) / 86400
-
-
 {-| The bearing of one of the two moons on the time side's moon disc: hidden at
 270, full at 0 (twelve o'clock).
 -}
 moonDisc : Values -> Float
 moonDisc v =
-    -90 + 180 * v.moonAge / 29.530588
+    turned v.calendar.moon
 
 
 yearDigits : Values -> List Int
 yearDigits v =
-    List.map (\p -> modBy 10 (v.date.year // p)) [ 1000, 100, 10, 1 ]
+    List.map (floor >> modBy 10) (Year.digits v.year)

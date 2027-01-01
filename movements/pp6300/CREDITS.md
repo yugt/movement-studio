@@ -21,8 +21,21 @@ numbers and descriptions derived from them are kept.
 | ES | https://www.europastar.com/time-keeper/1004092350-patek-philippe-s-first-wristwatch-with-a-grande.html | barrels, gongs, blows per day, Silinvar |
 | WO | https://www.watchonista.com/articles/patek-philippe-grandmaster-chime-code-name-5175 | wheel count |
 | MO | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/ | silence-mode isolation |
+| SPX | https://static.patek.com/pdf/pressreleases/en/2011_PatekPhilippe_Ref_Oscillomax.pdf | Spiromax: flat spring with the Patek terminal curve |
+| CH708001 | https://patents.google.com/patent/CH708001A2/fr | calendar module: year train tooth counts, roles of the trigger rocker, grand lever, month lever, jumpers and year correctors |
 | CH706 | https://patents.google.com/patent/CH706080B1/fr | strikework release, hour rocker and snail, mode slide, disc and cams |
 | CH704 | https://patents.google.com/patent/CH704950B1/fr | isolation of the grande sonnerie in silence |
+### Going side
+
+The escapement (20 club teeth, lever of 48 degrees lift, stones spanning 4.5
+teeth), the barrel states, ratchet and click, the second-zone star, jumper,
+sliding pusher fingers, cocks and every depth are our design. From pictures
+(P363, SJX, B51) come the balance radius, the drum of 80 teeth, the run of the
+bridges, the shape of the Gyromax weights and the day and night disc. The third
+arbor stands 0.08 mm farther from the centre than first planned, with slightly
+different modules on it, so that the centre arbor passes the third wheel and the
+centre wheel passes the strikework's barrel.
+
 ## Patents and maker documents
 
 Read for `docs/PATENTS.md` and `docs/mechanisms.json`. Nothing from them is
