@@ -18,6 +18,7 @@ window.study = {
 
 viewer({
   flip: "y",
+  pivot: [0, 0, 5.35],
   flags: { query: [...new URLSearchParams(location.search)] },
   decorate: (part) => {
     print(part);

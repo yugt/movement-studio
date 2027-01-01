@@ -8,7 +8,6 @@ heights are ours, none having been measured.
 import Cad.Solid exposing (Solid(..))
 import Civil
 import Display exposing (Hand(..))
-import Exterior.Arbors as Arbors
 import Exterior.Hands as Hands exposing (Blade(..))
 import Exterior.Lettering as Lettering exposing (Tops(..))
 import Exterior.Numerals as Numerals
@@ -76,12 +75,12 @@ at a =
 
 alarmAxis : Point
 alarmAxis =
-    at Arbors.alarmDial
+    at Layout.alarmDial
 
 
 dateAxis : Point
 dateAxis =
-    at Arbors.timeDate
+    at Layout.timeDate
 
 
 prism : Span -> List Point -> Solid
@@ -173,10 +172,10 @@ holes =
     [ ( ( 0, 0 ), 1.2 )
     , ( alarmAxis, 0.45 )
     , ( dateAxis, 0.45 )
-    , ( at Arbors.goingReserve, 0.45 )
-    , ( at Arbors.strikeReserve, 0.45 )
-    , ( at Arbors.strikeMode, 0.45 )
-    , ( at Arbors.crownPosition, 0.45 )
+    , ( at Layout.goingReserve, 0.45 )
+    , ( at Layout.strikeReserve, 0.45 )
+    , ( at Layout.strikeMode, 0.45 )
+    , ( at Layout.crownPosition, 0.45 )
     ]
 
 
@@ -252,8 +251,8 @@ dialText =
         caption text x up =
             Lettering.word { at = ( x, -16.23 ), up = up, height = 0.6, width = Nothing, ink = white } text
     in
-    letters (at Arbors.strikeMode) [ ( "S", ( -10.07, -8.146 ) ), ( "G", ( -9.022, -9.301 ) ), ( "P", ( -7.971, -10.202 ) ) ]
-        ++ letters (at Arbors.crownPosition) [ ( "R", ( 7.927, -10.371 ) ), ( "A", ( 9.196, -9.424 ) ), ( "H", ( 10.059, -8.188 ) ) ]
+    letters (at Layout.strikeMode) [ ( "S", ( -10.07, -8.146 ) ), ( "G", ( -9.022, -9.301 ) ), ( "P", ( -7.971, -10.202 ) ) ]
+        ++ letters (at Layout.crownPosition) [ ( "R", ( 7.927, -10.371 ) ), ( "A", ( 9.196, -9.424 ) ), ( "H", ( 10.059, -8.188 ) ) ]
         ++ caption "SWISS" -2.32 8
         ++ caption "MADE" 1.861 -8
 
@@ -314,7 +313,7 @@ alarmPrint =
 dateRing : Solid
 dateRing =
     Cut (Kit.tube dateAxis (span top (top + 0.14)) 7 4.54)
-        (List.map (\a -> Kit.disc (at a) (span (top - 0.1) (top + 0.09)) 2.9) [ Arbors.strikeMode, Arbors.crownPosition ])
+        (List.map (\a -> Kit.disc (at a) (span (top - 0.1) (top + 0.09)) 2.9) [ Layout.strikeMode, Layout.crownPosition ])
 
 
 datePrint : List Mark
@@ -658,19 +657,19 @@ beds =
         bed arbor from =
             line 0x001D2744 0.16 (Outline.arcPoints (at arbor) 4.6 from (from + 180) 30)
     in
-    [ bed Arbors.goingReserve 0, bed Arbors.strikeReserve 180 ]
+    [ bed Layout.goingReserve 0, bed Layout.strikeReserve 180 ]
 
 
 reserveText : List Mark
 reserveText =
-    Lettering.arc { centre = at Arbors.goingReserve, radius = 2.75, bearing = 118, height = 0.74, tops = Inward, ink = white } "MOUVEMENT"
-        ++ Lettering.arc { centre = at Arbors.strikeReserve, radius = 2.75, bearing = 262, height = 0.74, tops = Outward, ink = white } "SONNERIE"
+    Lettering.arc { centre = at Layout.goingReserve, radius = 2.75, bearing = 118, height = 0.74, tops = Inward, ink = white } "MOUVEMENT"
+        ++ Lettering.arc { centre = at Layout.strikeReserve, radius = 2.75, bearing = 262, height = 0.74, tops = Outward, ink = white } "SONNERIE"
 
 
 reserves : List Part
 reserves =
-    [ reserve { id = "reserve-going", name = "Movement reserve sector", arbor = Arbors.goingReserve, from = 7.5, to = 171.5 }
-    , reserve { id = "reserve-strike", name = "Strikework reserve sector", arbor = Arbors.strikeReserve, from = 188.5, to = 352.5 }
+    [ reserve { id = "reserve-going", name = "Movement reserve sector", arbor = Layout.goingReserve, from = 7.5, to = 171.5 }
+    , reserve { id = "reserve-strike", name = "Strikework reserve sector", arbor = Layout.strikeReserve, from = 188.5, to = 352.5 }
     ]
 
 
@@ -756,17 +755,17 @@ hands =
         )
     , central { id = "hands-cap", name = "Central cap", finish = whiteGold }
         (Hands.cap { radius = 0.85, bore = 0.5, from = 11.7, to = 11.95 })
-    , small { id = "alarm-hand", name = "Alarm hand", arbor = Arbors.alarmDial, z = subHandHeight, boss = 0.8 }
+    , small { id = "alarm-hand", name = "Alarm hand", arbor = Layout.alarmDial, z = subHandHeight, boss = 0.8 }
         (Hands.blade (Blade [ ( 0, 0.75 ), ( 1.9, 0.58 ), ( 3.6, 0.52 ), ( 5.97, 0.08 ) ]))
-    , small { id = "date-hand", name = "Date hand, time side", arbor = Arbors.timeDate, z = subHandHeight, boss = 0.75 }
+    , small { id = "date-hand", name = "Date hand, time side", arbor = Layout.timeDate, z = subHandHeight, boss = 0.75 }
         (Hands.blade (Blade [ ( 0, 0.8 ), ( 2.2, 0.64 ), ( 3.5, 0.56 ), ( 5.2, 0.08 ) ]))
-    , small { id = "going-reserve-hand", name = "Movement reserve hand", arbor = Arbors.goingReserve, z = subHandHeight, boss = 0.7 }
+    , small { id = "going-reserve-hand", name = "Movement reserve hand", arbor = Layout.goingReserve, z = subHandHeight, boss = 0.7 }
         (Hands.blade (Blade [ ( 0, 0.24 ), ( 3.84, 0.18 ) ]))
-    , small { id = "strike-reserve-hand", name = "Strikework reserve hand", arbor = Arbors.strikeReserve, z = subHandHeight, boss = 0.7 }
+    , small { id = "strike-reserve-hand", name = "Strikework reserve hand", arbor = Layout.strikeReserve, z = subHandHeight, boss = 0.7 }
         (Hands.blade (Blade [ ( 0, 0.24 ), ( 3.93, 0.18 ) ]))
-    , small { id = "mode-hand", name = "Strike mode hand", arbor = Arbors.strikeMode, z = modeHeight, boss = 0.55 }
+    , small { id = "mode-hand", name = "Strike mode hand", arbor = Layout.strikeMode, z = modeHeight, boss = 0.55 }
         (Hands.blade (Blade [ ( 0, 0.34 ), ( 3.59, 0.24 ) ]))
-    , small { id = "crown-position-hand", name = "Crown position hand", arbor = Arbors.crownPosition, z = modeHeight, boss = 0.55 }
+    , small { id = "crown-position-hand", name = "Crown position hand", arbor = Layout.crownPosition, z = modeHeight, boss = 0.55 }
         (Hands.blade (Blade [ ( 0, 0.34 ), ( 3.67, 0.24 ) ]))
     ]
 
@@ -783,12 +782,12 @@ turning =
     [ ( "zone-hand", Layout.centre, SecondZone )
     , ( "hour-hand", Layout.centre, Hour )
     , ( "minute-hand", Layout.centre, Minute )
-    , ( "alarm-hand", Arbors.alarmDial, AlarmSetting24 )
-    , ( "date-hand", Arbors.timeDate, DateTimeSide )
-    , ( "going-reserve-hand", Arbors.goingReserve, GoingReserve )
-    , ( "strike-reserve-hand", Arbors.strikeReserve, StrikeReserve )
-    , ( "mode-hand", Arbors.strikeMode, StrikeModeHand )
-    , ( "crown-position-hand", Arbors.crownPosition, CrownPositionHand )
+    , ( "alarm-hand", Layout.alarmDial, AlarmSetting24 )
+    , ( "date-hand", Layout.timeDate, DateTimeSide )
+    , ( "going-reserve-hand", Layout.goingReserve, GoingReserve )
+    , ( "strike-reserve-hand", Layout.strikeReserve, StrikeReserve )
+    , ( "mode-hand", Layout.strikeMode, StrikeModeHand )
+    , ( "crown-position-hand", Layout.crownPosition, CrownPositionHand )
     ]
 
 

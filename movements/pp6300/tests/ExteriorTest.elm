@@ -7,7 +7,6 @@ calendar side as its reader sees it, and the order of the reversal.
 import Civil
 import Display exposing (Hand(..))
 import Expect
-import Exterior.Arbors as Arbors
 import Exterior.CalendarDial as CalendarDial
 import Exterior.Case as Case
 import Exterior.Lettering as Lettering exposing (Tops(..))
@@ -257,8 +256,8 @@ suite =
                         abs (d - 360 * toFloat (round (d / 360))) > 1.0e-6
                 in
                 [ off (time "hour-hand" Layout.centre) Hour
-                , off (time "date-hand" Arbors.timeDate) DateTimeSide
-                , off (time "alarm-hand" Arbors.alarmDial) AlarmSetting24
+                , off (time "date-hand" Layout.timeDate) DateTimeSide
+                , off (time "alarm-hand" Layout.alarmDial) AlarmSetting24
                 , off (cal "day-hand" Layout.weekday) Weekday
                 , off (cal "month-hand" Layout.month) Month
                 , off (cal "hour24-hand" Layout.hours24) Hour24
@@ -266,7 +265,7 @@ suite =
                     |> Expect.equal (List.repeat 6 False)
         , test "the named arbors are the layout's" <|
             \_ ->
-                [ Arbors.alarmDial, Arbors.timeDate, Arbors.goingReserve, Arbors.strikeReserve, Arbors.strikeMode, Arbors.crownPosition ]
+                [ Layout.alarmDial, Layout.timeDate, Layout.goingReserve, Layout.strikeReserve, Layout.strikeMode, Layout.crownPosition ]
                     |> List.filter ((==) Layout.centre)
                     |> Expect.equal []
         , test "the calendar side's names read the right way round from behind" <|
