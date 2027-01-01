@@ -195,7 +195,8 @@ springFoot =
     polar origin 2.72 (degrees 62)
 
 
-{-| Where the spring presses the jumper: on the back of its arm, midway.
+{-| Where the spring presses the jumper: on the back of its arm, near the elbow,
+where the wire comes down to it from outside.
 -}
 springTouch : Point
 springTouch =
@@ -207,14 +208,14 @@ springTouch =
             jumperElbow
 
         ( mx, my ) =
-            ( (qx + nx) / 2, (qy + ny) / 2 )
+            ( qx + (nx - qx) * 0.9, qy + (ny - qy) * 0.9 )
 
         long =
             sqrt ((nx - qx) ^ 2 + (ny - qy) ^ 2)
 
         -- Half widths of the arm and the wire, and a hair.
         aside =
-            0.155 + 0.05 + 0.006
+            0.143 + 0.05 + 0.006
     in
     ( mx - (ny - qy) / long * aside, my + (nx - qx) / long * aside )
 
@@ -229,6 +230,11 @@ jumperSpring =
             }
         )
         (Kit.drill starLevel [ ( springFoot, 0.12 ) ])
+
+
+jumperSpringTurn : Float -> Float
+jumperSpringTurn =
+    pressed { pivot = jumperPivot, arm = jumperElbow, foot = springFoot, tip = springTouch }
 
 
 {-| The second zone's tube with the jumper star, the 32-tooth gear and the
@@ -543,25 +549,9 @@ pusherPost p =
 
 returnSpring : Pusher -> Solid
 returnSpring p =
-    let
-        ( fx, fy ) =
-            p.foot
-
-        ( tx, ty ) =
-            p.touch
-
-        tail =
-            List.head p.tail |> Maybe.withDefault p.pivot
-
-        -- Stop the wire at the side of the tail: half widths, and a hair.
-        short =
-            0.366
-                / abs (sin (Tuple.second (away p.foot p.touch) - Tuple.second (away p.pivot tail)))
-                / Tuple.first (away p.foot p.touch)
-    in
     Kit.union
         [ Kit.Lever.lever pusherLevel
-            { path = [ ( p.foot, 0.07 ), ( ( tx + (fx - tx) * short, ty + (fy - ty) * short ), 0.05 ) ]
+            { path = [ ( p.foot, 0.07 ), ( springTip p, 0.05 ) ]
             , bosses = [ ( p.foot, 0.25 ) ]
             , holes = []
             }
@@ -572,15 +562,69 @@ returnSpring p =
 {-| The spring's turn that keeps it on a tail turned by `swing`.
 -}
 springSwing : Pusher -> Float -> Float
-springSwing p swing =
-    let
-        ( long, _ ) =
-            away p.pivot p.touch
+springSwing p =
+    pressed
+        { pivot = p.pivot
+        , arm = List.head p.tail |> Maybe.withDefault p.pivot
+        , foot = p.foot
+        , tip = springTip p
+        }
 
-        ( spring, _ ) =
-            away p.foot p.touch
+
+{-| Where the return spring's wire ends: short of the touch, at the side of the
+tail.
+-}
+springTip : Pusher -> Point
+springTip p =
+    let
+        ( fx, fy ) =
+            p.foot
+
+        ( tx, ty ) =
+            p.touch
+
+        tail =
+            List.head p.tail |> Maybe.withDefault p.pivot
+
+        -- Half widths, and a hair.
+        short =
+            0.366
+                / abs (sin (Tuple.second (away p.foot p.touch) - Tuple.second (away p.pivot tail)))
+                / Tuple.first (away p.foot p.touch)
     in
-    swing * long / spring * cos (Tuple.second (away p.pivot p.touch) - Tuple.second (away p.foot p.touch))
+    ( tx + (fx - tx) * short, ty + (fy - ty) * short )
+
+
+{-| The turn of a spring about its foot that keeps its tip as far from the line
+of an arm, as the arm turns by `swing` about its pivot, as it was built.
+-}
+pressed : { pivot : Point, arm : Point, foot : Point, tip : Point } -> Float -> Float
+pressed o swing =
+    let
+        ( _, built ) =
+            away o.pivot o.arm
+
+        ( long, from ) =
+            away o.foot o.tip
+
+        -- How far a point is to the left of the arm's line at a bearing.
+        aside bearing ( x, y ) =
+            cos bearing * (y - Tuple.second o.pivot) - sin bearing * (x - Tuple.first o.pivot)
+
+        lean =
+            asin (clamp -1 1 ((aside built o.tip - aside (built + swing) o.foot) / long))
+
+        to =
+            built
+                + swing
+                + (if cos (from - built) >= 0 then
+                    lean
+
+                   else
+                    pi - lean
+                  )
+    in
+    atan2 (sin (to - from)) (cos (to - from))
 
 
 
@@ -660,6 +704,7 @@ parts =
            , part "day-night-post" "Day and night wheel post" Steel (ours "") (post dayNightAt 0.25 10.66)
            , part "zone-jumper" "Second zone jumper" Steel (ours "") jumper |> Part.at (Pose.turn jumperPivot (jumperSwing 0))
            , part "zone-jumper-spring" "Second zone jumper spring" Steel (ours "") jumperSpring
+                |> Part.at (Pose.turn springFoot (jumperSpringTurn (jumperSwing 0)))
            , part "zone-tube" "Second zone tube, stars and gear" Steel (Part.evidence Part.Official "M63" "second time zone stepped by the + and - pushers; 12-point star and gear are ours") zoneTube
            , part "hour-wheel" "Hour wheel" Brass (ours "48 teeth") hourWheel |> Part.on Layout.centre.id
            , part "setting-wheel" "Setting wheel" Steel (ours "meshes the minute wheel; the crown turns it") setting
@@ -762,14 +807,7 @@ poses shown state =
             jumperSwing (zone - hour)
 
         spring =
-            let
-                ( long, to ) =
-                    away jumperPivot springTouch
-
-                ( wire, from ) =
-                    away springFoot springTouch
-            in
-            (swing - jumperSwing 0) * long / wire * cos (to - from)
+            jumperSpringTurn swing - jumperSpringTurn (jumperSwing 0)
 
         onHour =
             Pose.turn origin hour

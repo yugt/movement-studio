@@ -101,7 +101,7 @@ headHeight =
 
 barrelFeet : List Foot
 barrelFeet =
-    [ ( 4.4, -0.95 ), ( 13.2, -2.9 ), ( 13, -13 ), ( 2.8, -15 ) ]
+    [ ( 4.4, -0.95 ), ( 13.2, -2.9 ), ( 12.5, -12.5 ), ( 2.8, -15 ) ]
 
 
 trainFeet : List Foot
