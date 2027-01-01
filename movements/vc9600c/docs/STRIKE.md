@@ -39,7 +39,7 @@ third wheel.
 ## Known differences
 
 - With no quarters the shaft runs silently to the minute teeth (up to 7 s).
-- The slide on the case moves its full travel at every hour, and stops short of the bell crank: the case middle
-  has no passage for its nib.
+- The slide on the case moves the bell crank through a passage in the case middle, whose shape is inferred.
+  The peg of the H/M selector bears on the rim of its carriage; there is no notch for it.
 - The train turns only during the strike and snaps back to its rest angle at the end.
 - Strip springs do not bend; the striking spring does not uncoil. No crown lock.
