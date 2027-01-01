@@ -61,7 +61,7 @@ lug ( name, side, end ) =
     in
     part ("case_lug_" ++ String.replace " " "_" name)
         ("Lug " ++ name)
-        Finish.steel
+        Finish.whiteGold
         4
         Photo
         "outline from aBlogtoWatch WW25-4; side curve from the three-quarter views"
@@ -86,7 +86,7 @@ bar end =
 
 strapBar : ( String, Float ) -> Part
 strapBar ( name, end ) =
-    part ("case_strap_bar_" ++ name) ("Strap bar " ++ name) Finish.steel 5 Inferred "holds the strap" (bar end)
+    part ("case_strap_bar_" ++ name) ("Strap bar " ++ name) Finish.whiteGold 5 Inferred "holds the strap" (bar end)
 
 
 {-| Black textile with green stitching, wrapped round the bar.

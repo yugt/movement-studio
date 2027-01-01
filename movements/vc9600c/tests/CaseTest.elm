@@ -1,12 +1,17 @@
 module CaseTest exposing (suite)
 
+import Astro.Civil as Civil
+import Astro.Civil.Plan as Plan
 import Base.Chrono.Controls as Chrono
+import Base.Stars as Stars
+import Base.Strike as Strike
 import Cad.Solid exposing (Solid(..))
 import Dict
 import Drive
 import Expect
 import Exterior.Case as Case
 import Exterior.Case.Controls as Controls exposing (Slide)
+import Exterior.Case.Links as Links
 import Layout
 import Model exposing (Part, State)
 import Test exposing (Test, describe, test)
@@ -166,12 +171,241 @@ suite =
             \_ ->
                 List.any (\s -> stays { s | travel = s.travel + 10 }) Controls.slides
                     |> Expect.equal False
-        , test "the repeater slide is pushed as the strike starts and comes back" <|
+        , test "the repeater slide is pushed as the strike starts and comes back with the shaft" <|
             \_ ->
-                List.map (\s -> moved s "case_repeater_slide" > 0.05) [ rest, striking 0.8, striking 2 ]
-                    |> Expect.equal [ False, True, False ]
+                ( moved rest "case_repeater_slide"
+                , moved (striking 0.8) "case_repeater_slide" > moved (striking 8) "case_repeater_slide"
+                , moved (striking 8) "case_repeater_slide" > 0.01
+                )
+                    |> Expect.equal ( 0, True, True )
         , test "the crown pulls out and the selector follows the hours-only setting" <|
             \_ ->
                 ( moved { rest | crown = 1 } "case_crown" > 0.5, moved { rest | hoursOnly = True } "case_selector_hm" > 0.01 )
                     |> Expect.equal ( True, True )
+        , links
+        ]
+
+
+type alias Point =
+    ( Float, Float )
+
+
+{-| Corners of a flat part's solid, as drawn.
+-}
+corners : Solid -> List Point
+corners solid =
+    case solid of
+        Prism p ->
+            p.outline
+
+        Profile p ->
+            List.concat (List.concat p.loops)
+
+        Cut first _ ->
+            corners first
+
+        Fuse all ->
+            List.concatMap corners all
+
+        _ ->
+            []
+
+
+outline : List Part -> String -> List Point
+outline parts id =
+    List.concatMap (.solid >> corners) (List.filter (\p -> p.id == id) parts)
+
+
+posed : List ( String, Model.Pose ) -> String -> List Point -> List Point
+posed poses id =
+    let
+        p =
+            Dict.get id (Dict.fromList poses) |> Maybe.withDefault (Model.shift 0 0)
+    in
+    List.map (\( x, y ) -> ( x * cos p.angle - y * sin p.angle + p.x, x * sin p.angle + y * cos p.angle + p.y ))
+
+
+dot : Point -> Point -> Float
+dot ( a, b ) ( c, d ) =
+    a * c + b * d
+
+
+sub : Point -> Point -> Point
+sub ( a, b ) ( c, d ) =
+    ( a - c, b - d )
+
+
+{-| Distance from the face (between the first two corners of `tool`, its third behind it) to the nearest of the
+`other` corners that stand before or just behind it. Negative is overlap.
+-}
+gap : List Point -> List Point -> Float
+gap tool other =
+    case tool of
+        p0 :: p1 :: p2 :: _ ->
+            let
+                ( tx, ty ) =
+                    sub p1 p0
+
+                k =
+                    1 / sqrt (tx * tx + ty * ty)
+
+                n0 =
+                    ( -ty * k, tx * k )
+
+                n =
+                    if dot n0 (sub p2 p0) > 0 then
+                        ( ty * k, -tx * k )
+
+                    else
+                        n0
+
+                along v =
+                    dot ( tx * k, ty * k ) (sub v p0)
+            in
+            other
+                |> List.filter (\v -> along v > 0 && along v < 1 / k && abs (dot n (sub v p0)) < 0.6)
+                |> List.map (\v -> dot n (sub v p0))
+                |> List.minimum
+                |> Maybe.withDefault 99
+
+        _ ->
+            -99
+
+
+touching : Float -> Bool
+touching g =
+    g >= 0 && g < 0.012
+
+
+noseGaps : Bool -> String -> String -> (State -> State) -> List Float
+noseGaps stemMoves name lever press =
+    List.map
+        (\i ->
+            let
+                s =
+                    Drive.advance (toFloat i / 100) 0 (press rest)
+
+                stem =
+                    if stemMoves then
+                        Case.pose s
+
+                    else
+                        []
+            in
+            gap (posed stem ("case_nose_" ++ name) (outline Case.parts ("case_nose_" ++ name)))
+                (posed (Chrono.pose s) lever (outline Chrono.parts lever))
+        )
+        (List.range 0 40)
+
+
+{-| The finger is the last prism of the repeater slide's solid.
+-}
+nib : List Point
+nib =
+    case List.filter (\p -> p.id == "case_repeater_slide") Case.parts |> List.map .solid of
+        [ Cut (Fuse pieces) _ ] ->
+            List.reverse pieces |> List.head |> Maybe.map corners |> Maybe.withDefault []
+
+        _ ->
+            []
+
+
+struckAt : Int -> Float -> State
+struckAt hours seconds =
+    { rest | strike = Just { seconds = seconds, hours = hours, quarters = 2, minutes = 7, full = True } }
+
+
+links : Test
+links =
+    describe "Links to the mechanisms"
+        [ test "the stem ends stay on the chronograph levers through the stroke" <|
+            \_ ->
+                (noseGaps True "lower" "chrono-pusher-lever" Drive.chronoPush
+                    ++ noseGaps True "upper" "chrono-split-pusher-lever" Drive.chronoSplit
+                )
+                    |> List.filter (not << touching)
+                    |> Expect.equal []
+        , test "planted fault: a stem that does not move loses its lever" <|
+            \_ -> List.any (not << touching) (noseGaps False "lower" "chrono-pusher-lever" Drive.chronoPush) |> Expect.equal True
+        , test "the repeater slide's nib stays on the bell crank at every hour, inside its passage" <|
+            \_ ->
+                let
+                    check s =
+                        let
+                            face =
+                                posed (Case.pose s) "case_repeater_slide" nib
+
+                            angles =
+                                List.map (\( x, y ) -> 90 - atan2 y x * 180 / pi) face
+                        in
+                        touching (gap face (posed (Strike.pose s) "strike_bell_crank" (outline Strike.parts "strike_bell_crank")))
+                            && List.all (\a -> a > 131.6 && a < 142.6) angles
+                in
+                List.concatMap (\h -> List.map (struckAt h) [ 0, 0.25, 0.5, 0.8, 3, 9, 20 ]) (List.range 1 12)
+                    |> List.filter (not << check)
+                    |> Expect.equal []
+        , test "the selector's peg is at the carriage's rim and turns with it" <|
+            \_ ->
+                let
+                    only =
+                        { rest | hoursOnly = True }
+
+                    angle poses id =
+                        Dict.get id (Dict.fromList poses) |> Maybe.map .angle
+
+                    rim =
+                        outline Strike.parts "strike_selector" |> List.map (\( x, y ) -> sqrt (x * x + y * y)) |> List.maximum
+                in
+                Expect.all
+                    [ \_ -> Maybe.withDefault 0 rim |> Expect.within (Expect.Absolute 0.001) 18
+                    , \_ -> angle (Case.pose only) "case_selector_hm" |> Expect.equal (angle (Strike.pose only) "strike_selector")
+                    ]
+                    ()
+        , test "the sidereal corrector ends on the sky chart lever" <|
+            \_ ->
+                let
+                    u =
+                        ( sin (degrees Links.siderealReach.angle), cos (degrees Links.siderealReach.angle) )
+
+                    reach =
+                        outline Stars.parts "sidereal-corrector-lever" |> List.map (dot u) |> List.maximum |> Maybe.withDefault 0
+                in
+                Links.siderealReach.radius - reach |> touching |> Expect.equal True
+        , test "the zone corrector follows the rocker's button" <|
+            \_ ->
+                let
+                    u =
+                        ( sin (degrees 79), cos (degrees 79) )
+
+                    check i =
+                        let
+                            s =
+                                { rest | zone = rest.zone + toFloat i / 20 }
+
+                            button =
+                                posed (Civil.pose s) "astro.zone-rocker" [ Plan.rockerButton ]
+
+                            foot =
+                                Dict.get "case_corrector_2" (Dict.fromList (Case.pose s))
+                                    |> Maybe.map (\p -> dot u ( p.x, p.y ))
+                                    |> Maybe.withDefault 99
+
+                            across =
+                                List.map (dot ( -(Tuple.second u), Tuple.first u )) button
+                        in
+                        List.all (\b -> touching (17.851 + foot - (dot u b + 0.35))) button
+                            && List.all (\v -> v > -0.3 && v < 1.1) across
+                in
+                List.filter (not << check) (List.range 0 20) |> Expect.equal []
+        , test "the pusher spring closes from its head end and its turns never meet" <|
+            \_ ->
+                let
+                    s =
+                        Drive.advance 0.2 0 (Drive.chronoPush rest)
+
+                    travel i =
+                        moved s ("case_push_spring_lower_" ++ String.fromInt i)
+                in
+                List.map travel [ 0, 3 ]
+                    |> Expect.equal [ 0, moved s "case_pusher_lower" ]
         ]

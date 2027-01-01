@@ -1,6 +1,6 @@
 // Lettering on the back of the case. Positions are angles and radii from
 // measurements/exterior.json, clockwise from 12 as seen from the back.
-// The maker's capitals are raised; here they are drawn flat.
+// The maker's capitals are raised; they are drawn with a lit face and a shadow.
 import { arcText, circle, clock, point, polyline, serif } from "./kit.js";
 
 const at = (degrees, radius) => point(radius, clock(degrees / 360));
@@ -69,12 +69,24 @@ export default [
     radius: 22,
     center: [0, 0],
     draw(ctx) {
-      for (const [word, angle, radius, options] of words)
-        arcText(ctx, word, {
-          ...options,
-          radius,
-          angle: clock(angle / 360),
-        });
+      for (const [word, angle, radius, options] of words) {
+        const write = (color) =>
+          arcText(ctx, word, {
+            ...options,
+            color,
+            radius,
+            angle: clock(angle / 360),
+          });
+        if (options.weight !== capitals.weight) {
+          write(ink);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(0.09, 0.09);
+        write(ink);
+        ctx.restore();
+        write("#f4f5f7");
+      }
       cross(ctx, at(36.4, 20.95), 0.75);
       // The mark left of 12 is not legible enough to copy; a ring stands for it.
       circle(ctx, at(325.5, 21), 0.5, { width: 0.16, color: ink });
