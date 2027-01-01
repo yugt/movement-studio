@@ -21,6 +21,7 @@ import Exterior.Case
 import Exterior.Front
 import Layout
 import Model exposing (Mesh, Part, Pivot, Pose, State, Wheel)
+import Set
 
 
 type alias Module =
@@ -82,6 +83,33 @@ entries =
                     )
     in
     List.concatMap ordered sections
+        |> squeezed
+
+
+{-| The modules count levels as finely as they like, with gaps. The shared exploded view spreads one step per level,
+so the levels in use are ranked and brought to `explodedSteps` steps, in the same order.
+-}
+squeezed : List Entry -> List Entry
+squeezed list =
+    let
+        used =
+            Set.toList (Set.fromList (List.map (.part >> .level) list))
+
+        ranks =
+            Dict.fromList (List.indexedMap (\i level -> ( level, i )) used)
+
+        step level =
+            round (toFloat (Maybe.withDefault 0 (Dict.get level ranks)) * explodedSteps / toFloat (max 1 (List.length used - 1)))
+
+        fit part =
+            { part | level = step part.level }
+    in
+    List.map (\e -> { e | part = fit e.part }) list
+
+
+explodedSteps : Float
+explodedSteps =
+    9
 
 
 parts : List Part
