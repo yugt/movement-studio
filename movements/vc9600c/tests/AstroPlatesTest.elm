@@ -6,8 +6,8 @@ import Astro.Plates as Plates
 import Astro.Plates.Plan as Plan
 import Astro.Sun
 import Astro.Sun.Parts as SunParts
+import Base.Plates as BasePlates
 import Expect
-import Fits
 import Gear exposing (Point)
 import Layout
 import Model exposing (Pivot, State)
@@ -147,6 +147,13 @@ gap ( x, y ) ( ax, ay ) ( bx, by ) =
     sqrt ((x - ax - t * dx) ^ 2 + (y - ay - t * dy) ^ 2)
 
 
+{-| A front bridge of the base with a hole where the screw goes.
+-}
+drilled : ( Float, Float ) -> Bool
+drilled at =
+    List.any (\p -> String.startsWith "plate-front-" p.id && List.any (\( hole, _ ) -> hole == at) p.holes) BasePlates.pieces
+
+
 suite : Test
 suite =
     describe "Astro.Plates"
@@ -176,8 +183,8 @@ suite =
             \_ ->
                 Plates.screwTargets
                     |> List.filter
-                        (\( id, _ ) ->
-                            not (hasPart id && List.any (\f -> f.a == id && String.startsWith "plate-front-" f.b) Fits.fits)
+                        (\( id, at ) ->
+                            not (hasPart id && drilled at)
                         )
                     |> Expect.all
                         [ Expect.equal []

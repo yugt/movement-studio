@@ -7,7 +7,7 @@ import Plates.Kit as Kit exposing (Piece)
 import Test exposing (Test, describe, test)
 
 
-{-| The pivots that neither a plate, a boss nor a stud holds, leaving out the ends known to be out of reach.
+{-| The pivots that neither a plate, a boss nor a stud holds.
 -}
 unheld : List Pivot -> List String
 unheld pivots =
@@ -22,7 +22,7 @@ unheld pivots =
                 || (Plates.ownPin p && borne (String.replace "_front" "_back" p.id))
     in
     pivots
-        |> List.filter (\p -> not (held p || List.member p.id Plates.blocked))
+        |> List.filter (not << held)
         |> List.map .id
 
 
@@ -70,15 +70,6 @@ suite =
     describe "Base plates"
         [ test "every declared arbor end is carried" <|
             \_ -> unheld Plates.declared |> Expect.equal []
-        , test "the ends listed as out of reach are declared and really not carried" <|
-            \_ ->
-                Plates.blocked
-                    |> List.filter
-                        (\id ->
-                            not (List.any (\p -> p.id == id) Plates.declared)
-                                || List.any (\( p, _ ) -> p.id == id) Plates.bearings
-                        )
-                    |> Expect.equal []
         , test "every jewelled bearing has its ruby" <|
             \_ ->
                 Plates.bearings

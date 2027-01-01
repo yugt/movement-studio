@@ -7,7 +7,7 @@ An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria
 
 The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
 second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
-The 854 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+The 860 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
 
 - The repeater follows the maker's patents (`docs/STRIKE.md`): racks on snails, four hammers, four gongs. The page
   plays the blows that the racks give, with synthesized gongs. Its train, angles and speed are inferred, and so is
@@ -15,7 +15,7 @@ The 854 modelled parts and their removal order describe this assembly, not the m
 - One year wheel with closed grooves drives the solar displays (`Astro.Sun`), after a patent of the maker; its axes and
   train are inferred.
 - Plates, bridges and jewels are made for the pivots that the mechanisms declare. Back bridges and the module's wavy
-  bridges follow photographs; the others are inferred. Some hammer arbors of the repeater are not carried yet. Two of the eight correctors work
+  bridges follow photographs; the others are inferred. Every hammer arbor of the repeater is carried at both ends. Two of the eight correctors work
   a lever; the others serve nothing in the model.
 - The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
   between head and tube at full press. This is synchronized motion, not a contact or force simulation.

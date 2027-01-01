@@ -1,10 +1,11 @@
-module Base.Plates exposing (bearings, blocked, carried, declared, mainPlate, meshes, ownPin, parts, pieces, pivots, pose, studded, wheels)
+module Base.Plates exposing (bearings, carried, declared, mainPlate, meshes, ownPin, parts, pieces, pivots, pose, studded, wheels)
 
 {-| Main plate, bridges, cocks, screws, jewels and case clamps of the base movement, made from the pivots the
 base modules declare. From the back: the back bridges on pillars to the train bridges, the train bridges on
 pillars to the main plate; the front bridges on pillars to the main plate's other face.
 -}
 
+import Astro.Plates
 import Base.Chrono
 import Base.Going
 import Base.Plates.Plan as Plan
@@ -220,7 +221,7 @@ frontPieces =
     , { centre | cuts = [ disc ( 0, 0 ) 1.05 0 couplingFloor 9 ] }
     , frontPiece "front-strike" "Repeater bridge" Plan.frontStrikeOutline Plan.frontStrikeScrews
     ]
-        |> List.map (\p -> { p | holes = studHoles frontFace.from p })
+        |> List.map (\p -> { p | holes = studHoles frontFace.from p ++ moduleScrewHoles p })
 
 
 pieces : List Piece
@@ -307,6 +308,15 @@ holesFrom above p =
         |> List.filter (\( point, _ ) -> Kit.inside point p.outline)
 
 
+{-| Holes in `p` for the screws that hold the astronomical module's plate.
+-}
+moduleScrewHoles : Piece -> List ( Point, Float )
+moduleScrewHoles p =
+    Astro.Plates.screwTargets
+        |> List.filter (\( _, point ) -> Kit.inside point p.outline)
+        |> List.map (\( _, point ) -> ( point, 0.22 ))
+
+
 {-| The holes for the studs pressed into the face of `p` at depth `face`.
 -}
 studHoles : Float -> Piece -> List ( Point, Float )
@@ -362,21 +372,6 @@ at id =
         |> List.head
         |> Maybe.map (\p -> ( p.x, p.y ))
         |> Maybe.withDefault ( 0, 0 )
-
-
-{-| Arbor ends that no plate or boss can reach past the repeater's own levers and springs.
--}
-blocked : List String
-blocked =
-    [ "strike_hammer_1_back"
-    , "strike_hammer_1_front"
-    , "strike_hammer_2_back"
-    , "strike_hammer_2_front"
-    , "strike_hammer_3_front"
-    , "strike_hammer_4_back"
-    , "strike_return_spring_3_back"
-    , "strike_return_spring_3_front"
-    ]
 
 
 {-| Fixed studs of the repeater that are one with the spring or pin they hold: held from the back only.
@@ -486,7 +481,7 @@ studded pivot =
 
 borne : List Pivot
 borne =
-    List.filter (\p -> not (List.member p.id blocked || ownPin p || studded p)) declared
+    List.filter (\p -> not (ownPin p || studded p)) declared
 
 
 {-| Which piece bears each pivot that a plate or boss carries.
