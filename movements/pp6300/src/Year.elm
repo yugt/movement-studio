@@ -1,4 +1,4 @@
-module Year exposing (digits, fits, parts, pose, studies, studs)
+module Year exposing (digits, fits, parts, pose, studies, studs, wheelCount)
 
 {-| The four-digit year of CH 708 001: a click on the trigger rocker steps the
 year star on 31 December, and a train of wheels turns two pairs of concentric
@@ -379,7 +379,7 @@ figures c o =
                 a =
                     o.sense * degrees (36 * toFloat k)
             in
-            Text { at = polar c o.radius (o.window + a), size = 1.3, turn = a, ink = 0x004A2410, text = String.fromInt k }
+            Text { at = polar c o.radius (o.window + a), size = 1.35, turn = a, ink = 0x004A2410, text = String.fromInt k }
         )
         (List.range 0 9)
 
@@ -511,18 +511,34 @@ the click.
 -}
 leapArbor : Solid
 leapArbor =
-    bored Motion.date 0.2 -0.95 (level 5).high <|
-        Kit.union
+    Cut
+        (Kit.union
             [ wheel Motion.date phase20 8 12 5
-            , staff Motion.date 0.34 -0.95 (level 5).high
+            , Kit.revolve (Plan.at Motion.date)
+                [ ( 0.35, -0.55 )
+                , ( 0.4, -0.55 )
+                , ( 0.4, 0.1 )
+                , ( 0.34, 0.1 )
+                , ( 0.34, (level 5).high )
+                , ( 0, (level 5).high )
+                , ( 0, 0 )
+                , ( 0.35, 0 )
+                ]
             ]
+        )
+        (Kit.drill (span 0 (level 5).high) [ ( Plan.at Motion.date, 0.2 ) ])
 
 
 {-| The year star's teeth as its followers meet them.
 -}
 starRimPoints : Float -> List Point
 starRimPoints turn =
-    Plan.star Motion.date { teeth = 8, tip = gearModule * 5, root = gearModule * 2.9, phase = pi - phase20 + turn }
+    List.map (Plan.rotateAbout Motion.date turn) starTeeth
+
+
+starTeeth : List Point
+starTeeth =
+    Plan.gearPoints { at = Motion.date, teeth = 8, mate = 12, mod = gearModule, phase = phase20 }
 
 
 ratchetPoints : Float -> List Point
@@ -628,11 +644,11 @@ jumpers =
         slot o k =
             dir o.to o.from + o.sense * degrees 18 + degrees (36 * k)
     in
-    { units = Jumper "year-units-jumper" "Units" units 2.3 (degrees 108) 2.2 1 4
+    { units = Jumper "year-units-jumper" "Units" units 2.3 (degrees 108) 2 -1 4
     , tens = Jumper "year-tens-jumper" "Tens" units (pinReach reach + 0.24) (slot tensDrive 4) 2.2 -1 2
     , hundreds = Jumper "year-hundreds-jumper" "Hundreds" hundreds (pinReach reach + 0.24) (slot hundredsDrive 7) 2.2 1 2
-    , thousands = Jumper "year-thousands-jumper" "Thousands" hundreds (pinReach (10 * bigModule) + 0.24) (degrees 110) 2 1 4
-    , star = Jumper "year-star-jumper" "Year star" Motion.date 1.94 (degrees 200) 3 1 5
+    , thousands = Jumper "year-thousands-jumper" "Thousands" hundreds (pinReach (10 * bigModule) + 0.24) (degrees 118) 2 1 4
+    , star = Jumper "year-star-jumper" "Year star" Motion.date 1.94 (degrees 206) 3 1 5
     }
 
 
@@ -647,8 +663,8 @@ allJumpers =
 
 correctors : List Corrector
 correctors =
-    [ { id = "year-forward-corrector", name = "Year + corrector", which = State.YearForward, nose = ( 16.3, -8.6 ), pivot = ( 15.6, -5.8 ), bend = [], end = ( 10.2, -6.6 ), tip = polar correction 2.07 (degrees 180), star = correction, level = 2, pawlLevel = 3, flank = 1, post = Nothing }
-    , { id = "year-back-corrector", name = "Year − corrector", which = State.YearBack, nose = ( 14.9, -10.8 ), pivot = ( 12.8, -12.6 ), bend = [], end = ( 14.6, -7.4 ), tip = polar correction 2.07 (degrees 70), star = correction, level = 4, pawlLevel = 5, flank = -1, post = Nothing }
+    [ { id = "year-forward-corrector", name = "Year + corrector", which = State.YearForward, nose = ( 16.01, -8.45 ), pivot = ( 15.6, -5.8 ), bend = [], end = ( 9.65, -6.5 ), tip = polar correction 2.07 (degrees 180), star = correction, level = 2, pawlLevel = 3, flank = 1, post = Nothing, sprung = Nothing }
+    , { id = "year-back-corrector", name = "Year − corrector", which = State.YearBack, nose = ( 14.66, -10.62 ), pivot = ( 12.8, -12.6 ), bend = [], end = ( 15.6, -7.3 ), tip = polar correction 2.07 (degrees 70), star = correction, level = 4, pawlLevel = 5, flank = -1, post = Nothing, sprung = Just ( 10.6, -12.4 ) }
     ]
 
 
@@ -708,10 +724,10 @@ disc id name c solid ring =
 
 parts : List Part
 parts =
-    [ disc "units-disc" "Units disc" units (innerDisc units) { radius = 2.7, window = pi, sense = -1 }
-    , disc "tens-disc" "Tens disc" units tensRing { radius = 3.92, window = pi, sense = -1 }
-    , disc "thousands-disc" "Thousands disc" hundreds (innerDisc hundreds) { radius = 2.7, window = 0, sense = 1 }
-    , disc "hundreds-disc" "Hundreds disc" hundreds hundredsRing { radius = 3.92, window = 0, sense = 1 }
+    [ disc "units-disc" "Units disc" units (innerDisc units) { radius = 2.71, window = pi, sense = -1 }
+    , disc "tens-disc" "Tens disc" units tensRing { radius = 3.97, window = pi, sense = -1 }
+    , disc "thousands-disc" "Thousands disc" hundreds (innerDisc hundreds) { radius = 2.71, window = 0, sense = 1 }
+    , disc "hundreds-disc" "Hundreds disc" hundreds hundredsRing { radius = 3.97, window = 0, sense = 1 }
     , new "units-arbor" "Units arbor, pinion and gold star" Gilt (patent "units pinion of 10; the gold star is on the movement's calendar face") unitsArbor
     , new "thousands-arbor" "Thousands arbor and gold star" Gilt (patent "thousands pinion; form of the carry is ours") thousandsArbor
     , new "units-stud" "Right disc stud" Steel (ours "") (discStud units)
@@ -780,6 +796,13 @@ counts y =
     { units = y, tens = tens, hundreds = hundreds_, thousands = carry hundreds_ (10 * bigModule) }
 
 
+{-| The year wheels' count at a moment.
+-}
+wheelCount : State -> Float
+wheelCount state =
+    (Motion.motion state).year
+
+
 {-| The four figures in the window for a year of the mechanism: each disc's
 count, which is whole between the steps.
 -}
@@ -810,7 +833,7 @@ dropFull =
 gearOutline : Point -> Float -> List Point
 gearOutline c turn =
     -- a ten-leaf pinion as its jumper meets it
-    Plan.star c { teeth = 10, tip = gearModule * 6, root = gearModule * 3.7, phase = pi - phase30 + turn }
+    List.map (Plan.rotateAbout c turn) (Plan.gearPoints { at = c, teeth = 10, mate = 10, mod = gearModule, phase = phase30 })
 
 
 rimAt : Carry -> Float -> List Point

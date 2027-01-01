@@ -103,7 +103,7 @@ side o =
 
 reach : Spring -> Float
 reach o =
-    o.pinRadius + wireRadius + 0.006
+    o.pinRadius + wireRadius + 0.055
 
 
 anchor : Spring -> Point
@@ -129,7 +129,7 @@ spring o =
             anchor o
 
         before =
-            polar (polar (end o) -0.45 (dir o.pivot o.pin)) 0.3 (side o)
+            polar (polar (end o) -0.45 (dir o.pivot o.pin)) 0.8 (side o)
 
         middle =
             polar (polar from 0.55 (dir from before)) 0.2 (side o)
@@ -248,7 +248,19 @@ jumper j outline =
                 -1
 
         to =
-            Plan.follow { pivot = p, arm = j.arm, nose = beak, from = rest - sense * 0.5, sense = sense } outline
+            Plan.followAll { pivot = p, rounds = rounds, from = rest - sense * 0.5, sense = sense } (Plan.samples outline)
+
+        rounds =
+            { arm = j.arm, off = 0, radius = beak }
+                :: List.map
+                    (\( t, r ) ->
+                        let
+                            q =
+                                add (nose j) (Plan.sub (elbow j) (nose j) |> (\( x, y ) -> ( x * t, y * t )))
+                        in
+                        { arm = near p q, off = dir p q - rest, radius = r }
+                    )
+                    [ ( 0.25, 0.108 ), ( 0.5, 0.115 ), ( 0.75, 0.123 ), ( 1, 0.13 ) ]
     in
     to - rest
 
@@ -323,7 +335,7 @@ type alias Click =
 click : Click -> Solid
 click c =
     Plan.bar (Plan.level c.level)
-        { path = [ ( c.pivot, 0.2 ), ( c.tip, 0.07 ) ]
+        { path = [ ( c.pivot, 0.14 ), ( c.tip, 0.05 ) ]
         , bosses = [ ( c.pivot, 0.26 ), ( c.tip, 0.11 ) ]
         , holes = [ ( c.pivot, 0.12 ) ]
         }
@@ -348,6 +360,6 @@ clickPose c to outline =
                 -1
 
         heading =
-            Motion.pawl { pivot = to, length = length, nose = 0.11, from = rest - sense * 0.9, sense = sense } outline
+            Motion.pawl { pivot = to, length = length, nose = 0.11, from = rest - sense * 0.5, sense = sense } outline
     in
     Plan.pose { from = c.pivot, to = to, angle = heading - rest }

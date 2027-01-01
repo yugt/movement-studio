@@ -59,6 +59,30 @@ studPart id name c r from =
     new id name Steel (ours "") (Parts.stud c { radius = r, head = r + 0.15, from = from })
 
 
+{-| An arbor that ends in the bore of its hand's pipe, below the dial.
+-}
+post : Point -> Float -> Solid
+post c to =
+    Kit.union [ staff c 0.2 -0.55 0, staff c 0.3 0 to ]
+
+
+{-| The outer of two arbors: a thin end in its hand's pipe, round the inner
+hand's pipe, and solid from the dial's face on.
+-}
+sleeve : Point -> Float -> Float -> Solid
+sleeve c radius to =
+    Kit.revolve (Plan.at c)
+        [ ( 0.35, -0.55 )
+        , ( 0.4, -0.55 )
+        , ( 0.4, 0 )
+        , ( radius, 0 )
+        , ( radius, to )
+        , ( 0, to )
+        , ( 0, 0 )
+        , ( 0.35, 0 )
+        ]
+
+
 
 -- The 24-hour and minute subdial: three equal wheels from the centre arbor
 
@@ -114,7 +138,7 @@ centreDrive =
 -}
 centreStandIn : Solid
 centreStandIn =
-    Kit.union [ staff ( 0, 0 ) 0.5 2.9 3.4, staff ( 0, 0 ) 0.1 3.4 6.15 ]
+    Kit.union [ staff ( 0, 0 ) 0.5 2.9 3.4, staff ( 0, 0 ) 0.08 3.4 6.15 ]
 
 
 minutePhasePinion : Float
@@ -140,7 +164,7 @@ phaseHour =
 minuteArbor : Solid
 minuteArbor =
     Kit.union
-        [ staff Motion.hour 0.25 -1.15 3.05
+        [ staff Motion.hour 0.2 -0.75 3.05
         , Plan.gear { at = Motion.hour, teeth = 10, mate = 40, mod = 0.112, phase = minutePhasePinion, z = level 7, holes = [] }
         , wheel36 Motion.hour phaseMinute []
         ]
@@ -150,11 +174,11 @@ hourTube : Solid
 hourTube =
     Cut
         (Kit.union
-            [ staff Motion.hour 0.5 -0.8 (level 6).high
+            [ sleeve Motion.hour 0.5 (level 6).high
             , Plan.gear { at = Motion.hour, teeth = 60, mate = 10, mod = 0.08, phase = phaseHour, z = level 6, holes = [] }
             ]
         )
-        (Kit.drill (span -0.8 (level 6).high) [ ( Plan.at Motion.hour, 0.25 ) ])
+        (Kit.drill (span 0 (level 6).high) [ ( Plan.at Motion.hour, 0.2 ) ])
 
 
 minuteBetween : Solid
@@ -272,7 +296,7 @@ rockerRoller =
 rockerSpring : Parts.Spring
 rockerSpring =
     { pivot = Motion.rocker.pivot
-    , pin = polar Motion.rocker.pivot 3 (dir Motion.rocker.pivot rockerBend)
+    , pin = polar Motion.rocker.pivot 1.6 (dir Motion.rocker.pivot rockerBend)
     , pinRadius = 0.4
     , flank = -1
     , level = 6
@@ -312,7 +336,7 @@ rocker =
 
 dayClick : Parts.Click
 dayClick =
-    { pivot = rockerDayPivot, tip = polar Motion.day 1.9 (degrees 145), star = Motion.day, level = 2 }
+    { pivot = rockerDayPivot, tip = polar Motion.day 1.9 (degrees 85), star = Motion.day, level = 2 }
 
 
 
@@ -404,7 +428,7 @@ grandSpring =
     { pivot = Motion.grand.pivot
     , pin = polar Motion.grand.pivot 2.6 (dir Motion.grand.pivot feelerHome)
     , pinRadius = 0.45
-    , flank = -1
+    , flank = 1
     , level = 8
     }
 
@@ -459,7 +483,10 @@ dayArbor : Solid
 dayArbor =
     Kit.union
         [ Plan.prism (plane 1 2) (starOutline Motion.dayStar Motion.day 0) []
-        , staff Motion.day 0.3 -0.9 (level 2).high
+        , post Motion.day (level 2).high
+
+        -- the gold star seen over the day bridge
+        , Plan.prism (Layout.Span 0.1 0.28) (starOutline Motion.dayStar Motion.day 0) []
         ]
 
 
@@ -467,7 +494,7 @@ monthArbor : Solid
 monthArbor =
     Kit.union
         [ Plan.prism (plane 1 2) (starOutline Motion.monthStar Motion.month 0) []
-        , staff Motion.month 0.3 -0.9 3.05
+        , post Motion.month 3.05
         , Plan.prism (level 7) (Motion.monthCamOutline Mechanism.cams) []
         , Plan.prism (level 9) decemberOutline []
         ]
@@ -532,7 +559,7 @@ phaseDate =
 dateArbor : Solid
 dateArbor =
     Kit.union
-        [ staff Motion.date 0.2 -1.15 (level 9).high
+        [ staff Motion.date 0.2 -0.75 (level 9).high
         , Plan.prism (level 6) Motion.snail []
         , Plan.prism (level 7) (starOutline Motion.dateStar Motion.date 0) []
         , Plan.prism (level 8) lastOutline []
@@ -551,7 +578,7 @@ dateShaft =
 
 moonDiscRadius : Float
 moonDiscRadius =
-    4.21
+    4.26
 
 
 {-| The disc, its tube round the date shaft, and the 59-tooth star below, one
@@ -566,7 +593,7 @@ moonArbor =
     Cut
         (Kit.union
             [ Plan.prism disc (Plan.star Motion.moon { teeth = 59, tip = moonDiscRadius, root = moonDiscRadius - 0.22, phase = 0 }) []
-            , staff Motion.moon 0.26 (level 10).low disc.high
+            , staff Motion.moon 0.245 (level 10).low disc.high
             , Plan.prism (plane 10 11) (starOutline Motion.moonStar Motion.moon 0) []
             ]
         )
@@ -600,8 +627,8 @@ moonPrint =
     in
     { face = TimeFace
     , marks =
-        [ Fill { points = circle (spot 2.55 90) 1.25, ink = gold }
-        , Fill { points = circle (spot 2.55 270) 1.25, ink = gold }
+        [ Fill { points = circle (spot 2.13 90) 1.37, ink = gold }
+        , Fill { points = circle (spot 2.13 270) 1.37, ink = gold }
         ]
             ++ List.map star stars
             ++ List.map (\( r, a, s ) -> star ( r, a + 180, s )) stars
@@ -616,9 +643,9 @@ moonClick =
 moonSpring : Parts.Spring
 moonSpring =
     { pivot = Motion.moonLever.pivot
-    , pin = polar Motion.moonLever.pivot 1.7 (dir Motion.moonLever.pivot Motion.moonLever.end)
+    , pin = polar Motion.moonLever.pivot 0.8 (dir Motion.moonLever.pivot Motion.moonLever.end)
     , pinRadius = 0.22
-    , flank = -1
+    , flank = 1
     , level = 10
     }
 
@@ -694,10 +721,10 @@ monthLever =
 
 correctors : List Corrector
 correctors =
-    [ { id = "calendar-day-corrector", name = "Day corrector", which = State.DayCorrector, nose = ( -17.7, 5.2 ), pivot = ( -17, 1.2 ), bend = [], end = ( -13.2, -0.1 ), tip = polar Motion.day 1.9 (degrees 200), star = Motion.day, level = 4, pawlLevel = 2, flank = 1, post = Nothing }
-    , { id = "calendar-date-corrector", name = "Date corrector", which = State.DateCorrector, nose = ( -12.9, -13.15 ), pivot = ( -3.4, -13.4 ), bend = [], end = ( -3.6, -10.5 ), tip = polar Motion.date 3.17 (degrees 200), star = Motion.date, level = 3, pawlLevel = 7, flank = -1, post = Nothing }
-    , { id = "calendar-month-corrector", name = "Month corrector", which = State.MonthCorrector, nose = ( 18.3, -1.5 ), pivot = ( 15.6, 1.6 ), bend = [ ( 17.4, 0.6 ) ], end = ( 13.6, 2.2 ), tip = polar Motion.month 2.67 (degrees 40), star = Motion.month, level = 3, pawlLevel = 2, flank = -1, post = Nothing }
-    , { id = "calendar-moon-corrector", name = "Moon corrector", which = State.MoonCorrector, nose = ( -11.8, -14.1 ), pivot = ( -6.2, -13.3 ), bend = [], end = ( -3.5, -12.8 ), tip = polar Motion.moon 4.4 (degrees 232), star = Motion.moon, level = 51, pawlLevel = 50, flank = -1, post = Just 8.1 }
+    [ { id = "calendar-day-corrector", name = "Day corrector", which = State.DayCorrector, nose = ( -17.37, 5.1 ), pivot = ( -17, 1.2 ), bend = [], end = ( -13.2, -0.1 ), tip = polar Motion.day 1.9 (degrees 200), star = Motion.day, level = 4, pawlLevel = 2, flank = -1, post = Nothing, sprung = Nothing }
+    , { id = "calendar-date-corrector", name = "Date corrector", which = State.DateCorrector, nose = ( -12.68, -12.92 ), pivot = ( -3.4, -13.4 ), bend = [], end = ( -3.6, -10.5 ), tip = polar Motion.date 3.17 (degrees 200), star = Motion.date, level = 3, pawlLevel = 7, flank = -1, post = Nothing, sprung = Nothing }
+    , { id = "calendar-month-corrector", name = "Month corrector", which = State.MonthCorrector, nose = ( 18.04, -1.48 ), pivot = ( 15.6, 1.6 ), bend = [ ( 17.4, 0.6 ) ], end = ( 13.6, 2.2 ), tip = polar Motion.month 2.67 (degrees 40), star = Motion.month, level = 3, pawlLevel = 2, flank = -1, post = Nothing, sprung = Nothing }
+    , { id = "calendar-moon-corrector", name = "Moon corrector", which = State.MoonCorrector, nose = ( -11.62, -13.88 ), pivot = ( -6.2, -13.3 ), bend = [], end = ( -3.5, -12.8 ), tip = polar Motion.moon 4.45 (degrees 232), star = Motion.moon, level = 51, pawlLevel = 50, flank = -1, post = Just 8.1, sprung = Nothing }
     ]
 
 
@@ -1060,10 +1087,10 @@ hands state =
             x - period * toFloat (floor (x / period))
     in
     { hour24 = frac (2 * pi) (pi + 2 * pi * s / 86400)
-    , minute = 2 * pi * frac 1 (s / 3600)
+    , minute = 2 * pi * frac 1 (toFloat (floor (s * 7 + 1.0e-6)) / (7 * 3600))
     , day = frac (2 * pi) -(dayTurn m)
     , month = frac (2 * pi) -(monthTurn m)
-    , date = frac (2 * pi) (pi / 31 - dateTurn m)
+    , date = frac (2 * pi) (2 * pi / 31 - dateTurn m)
     , leapYear = frac (2 * pi) (pi / 2 * m.year - pi / 4)
     , moon = -(moonTurn m)
     }

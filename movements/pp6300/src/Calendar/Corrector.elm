@@ -26,6 +26,7 @@ type alias Corrector =
     , pawlLevel : Int
     , flank : Float -- the side of the input arm its spring lies on
     , post : Maybe Float -- a post in the main plate, from this height
+    , sprung : Maybe Point -- the end of a tail for the spring, if it cannot lie on the input arm
     }
 
 
@@ -58,7 +59,12 @@ springPin : Corrector -> Point
 springPin c =
     let
         first =
-            List.head c.bend |> Maybe.withDefault c.nose
+            case c.sprung of
+                Just other ->
+                    other
+
+                Nothing ->
+                    List.head c.bend |> Maybe.withDefault c.nose
     in
     polar c.pivot (0.6 * near c.pivot first) (dir c.pivot first)
 
@@ -121,6 +127,19 @@ parts evidence c =
                 , holes = [ ( c.pivot, 0.2 ) ]
                 }
 
+        tail =
+            case c.sprung of
+                Just to ->
+                    [ Plan.bar z
+                        { path = [ ( c.pivot, 0.2 ), ( to, 0.18 ) ]
+                        , bosses = [ ( c.pivot, 0.42 ), ( s.pin, s.pinRadius ) ]
+                        , holes = [ ( c.pivot, 0.2 ) ]
+                        }
+                    ]
+
+                Nothing ->
+                    []
+
         new id name finish solid =
             Part.new { id = c.id ++ id, name = c.name ++ name, finish = finish, evidence = evidence } solid
 
@@ -136,7 +155,7 @@ parts evidence c =
                     , post (Parts.springAt s) 0.16 from z.high Steel (c.id ++ "-spring-stud") (c.name ++ " spring post") evidence
                     ]
     in
-    [ new "" " lever" Steel (Kit.union (lever :: riser))
+    [ new "" " lever" Steel (Kit.union (lever :: riser ++ tail))
     , new "-pawl" " pawl" Steel (Parts.click (clickOf c))
     , new "-spring" " spring" Steel (Parts.spring s)
     ]

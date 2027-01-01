@@ -287,7 +287,7 @@ suite =
                             yearEnd =
                                 d.month == 12 && d.day == 31
                         in
-                        (modBy 31 (round (h.date * 31 / (2 * pi) - 0.5)) /= d.day - 1)
+                        (modBy 31 (round (h.date * 31 / (2 * pi))) /= modBy 31 d.day)
                             || (step h.month 12 /= d.month - 1)
                             || (step h.day 7 /= Civil.weekday n)
                             || (not yearEnd && leap /= modBy 4 (d.year - 1))

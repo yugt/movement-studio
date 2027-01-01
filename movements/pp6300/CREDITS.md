@@ -21,6 +21,7 @@ numbers and descriptions derived from them are kept.
 | ES | https://www.europastar.com/time-keeper/1004092350-patek-philippe-s-first-wristwatch-with-a-grande.html | barrels, gongs, blows per day, Silinvar |
 | WO | https://www.watchonista.com/articles/patek-philippe-grandmaster-chime-code-name-5175 | wheel count |
 | MO | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/ | silence-mode isolation |
+| CH708001 | https://patents.google.com/patent/CH708001A2/fr | calendar module: year train tooth counts, roles of the trigger rocker, grand lever, month lever, jumpers and year correctors |
 ## Patents and maker documents
 
 Read for `docs/PATENTS.md` and `docs/mechanisms.json`. Nothing from them is

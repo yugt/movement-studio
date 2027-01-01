@@ -144,7 +144,7 @@ lead =
 
 camRadius : List ( Float, Float )
 camRadius =
-    [ ( 0, 2.6 ), ( lead, 1 ), ( 180, 1.5 ), ( 300, 2.35 ), ( 360, 2.6 ) ]
+    [ ( 0, 2.6 ), ( lead - 14, 1 ), ( lead + 16, 1 ), ( 180, 1.5 ), ( 300, 2.35 ), ( 360, 2.6 ) ]
 
 
 interpolate : List ( Float, Float ) -> Float -> Float
@@ -407,7 +407,7 @@ monthLever : { pivot : Point, feeler : Point, click : Point }
 monthLever =
     { pivot = ( -0.5, -4.7 )
     , feeler = polar date 1.5 (degrees 25)
-    , click = ( 13.4, -1.5 )
+    , click = ( 13.6, -1.5 )
     }
 
 
@@ -457,7 +457,24 @@ an outline from `from` in the sense `sense`.
 -}
 pawl : { pivot : Point, length : Float, nose : Float, from : Float, sense : Float } -> List Point -> Float
 pawl o outline =
-    Plan.follow { pivot = o.pivot, arm = o.length, nose = o.nose, from = o.from, sense = o.sense } (Plan.samples outline)
+    Plan.followAll
+        { pivot = o.pivot
+        , rounds =
+            { arm = o.length, off = 0, radius = o.nose }
+                :: List.map
+                    (\i ->
+                        let
+                            -- down the stem, which widens towards the pivot
+                            t =
+                                1 - 0.03 * toFloat i
+                        in
+                        { arm = t * o.length, off = 0, radius = 0.058 + 0.09 * (1 - t) }
+                    )
+                    (List.range 1 20)
+        , from = o.from
+        , sense = o.sense
+        }
+        (Plan.samples outline)
 
 
 {-| A lever resting at heading `rest`, which a pin of radius sum `reach` may
@@ -819,18 +836,6 @@ motion state =
             else
                 0
 
-        -- the month and date correctors lift the lever clear of its cams
-        leverShown =
-            case press of
-                Just ( MonthCorrector, t, _ ) ->
-                    mix (bump t) grandHeading headingEnd
-
-                Just ( DateCorrector, t, _ ) ->
-                    mix (bump t) grandHeading headingEnd
-
-                _ ->
-                    grandHeading
-
         moonTurn =
             if jumping then
                 if s >= fall then
@@ -860,12 +865,12 @@ motion state =
     , moon = moonTurn
     , cam = phi
     , rocker = beta - roller.heading
-    , grand = leverShown
+    , grand = grandHeading
     , monthLever = monthLeverFor dateTurn - dir monthLever.pivot monthLever.feeler
     , yearLever = yearLeverFor monthShown dateTurn
     , moonLever = moonLever.turn grandHeading
     , link = linkPointAt beta
-    , click = dir clickLever.pivot (add clickLever.input (sub (linkPointAt beta) rocker.link)) - dir clickLever.pivot clickLever.input
+    , click = clickTurn (linkPointAt beta) (tailAt grandHeading)
     , held =
         if decemberLast now then
             0

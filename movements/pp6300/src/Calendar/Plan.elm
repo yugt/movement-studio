@@ -6,8 +6,10 @@ module Calendar.Plan exposing
     , dir
     , disc
     , follow
+    , followAll
     , gap
     , gear
+    , gearPoints
     , level
     , mesh
     , meshingCircle
@@ -203,6 +205,14 @@ gear o =
         }
 
 
+{-| That wheel's outline on the board.
+-}
+gearPoints : { at : Point, teeth : Int, mate : Int, mod : Float, phase : Float } -> List Point
+gearPoints o =
+    Cycloid.cadOutline (Cycloid.full o.teeth) (Cycloid.full o.mate) (o.mod * toFloat o.teeth / 2)
+        |> List.map (Kit.rotate o.phase >> Kit.add (at o.at) >> at)
+
+
 {-| The resting turn (in the model) of a wheel at `to` driven from `from`.
 -}
 mesh : { from : Point, to : Point, phase : Float, driver : Int, driven : Int } -> Float
@@ -268,7 +278,15 @@ turns from heading `from` in the sense `sense` until it first touches one of
 the points. This is the heading it stops at.
 -}
 follow : { pivot : Point, arm : Float, nose : Float, from : Float, sense : Float } -> List Point -> Float
-follow o points =
+follow o =
+    followAll { pivot = o.pivot, rounds = [ { arm = o.arm, off = 0, radius = o.nose } ], from = o.from, sense = o.sense }
+
+
+{-| The same for a follower made of several rounds, each `arm` from the pivot
+and `off` from the heading: a nose and the stem behind it.
+-}
+followAll : { pivot : Point, rounds : List { arm : Float, off : Float, radius : Float }, from : Float, sense : Float } -> List Point -> Float
+followAll o points =
     let
         around a =
             let
@@ -277,7 +295,7 @@ follow o points =
             in
             2 * pi * (t - toFloat (floor t))
 
-        entry ( qx, qy ) best =
+        entry round ( qx, qy ) best =
             let
                 dx =
                     qx - Tuple.first o.pivot
@@ -288,17 +306,17 @@ follow o points =
                 d =
                     sqrt (dx * dx + dy * dy)
             in
-            if d > o.arm + o.nose + 0.01 || d < abs (o.arm - o.nose) then
+            if d > round.arm + round.radius + 0.01 || d < abs (round.arm - round.radius) then
                 best
 
             else
                 let
-                    -- a little wider than the nose, for the outlines' samples
+                    -- a little wider than the round, for the outlines' samples
                     half =
-                        acos (clamp -1 1 ((o.arm * o.arm + d * d - (o.nose + 0.01) ^ 2) / (2 * o.arm * d)))
+                        acos (clamp -1 1 ((round.arm * round.arm + d * d - (round.radius + 0.01) ^ 2) / (2 * round.arm * d)))
 
                     way =
-                        around (o.sense * (atan2 dy dx - o.sense * half - o.from))
+                        around (o.sense * (atan2 dy dx - o.sense * half - o.from - round.off))
                 in
                 -- already inside: stay
                 if way > 2 * pi - 2 * half then
@@ -308,7 +326,7 @@ follow o points =
                     min best way
 
         travel =
-            List.foldl entry 7 points
+            List.foldl (\round best -> List.foldl (entry round) best points) 7 o.rounds
     in
     o.from
         + o.sense
