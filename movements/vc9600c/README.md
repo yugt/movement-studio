@@ -7,7 +7,7 @@ An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria
 
 The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
 second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
-The 854 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+The 860 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
 
 - The repeater follows the maker's patents (`docs/STRIKE.md`): racks on snails, four hammers, four gongs. The page
   plays the blows that the racks give, with synthesized gongs. Its train, angles and speed are inferred, and so is

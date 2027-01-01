@@ -463,6 +463,9 @@ plate-front-centre-pillar-3,"Repeater rack bridge, pillar 3",Base.Plates,inferre
 plate-front-centre-pin-3,"Repeater rack bridge, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
 plate-front-strike,Repeater bridge,Base.Plates,inferred,hidden front bridge; shape chosen
 jewel-strike_shaft_front,"Jewel, strike_shaft_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_1_front,"Jewel, strike_hammer_1_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_2_front,"Jewel, strike_hammer_2_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_3_front,"Jewel, strike_hammer_3_front",Base.Plates,inferred,bearing for a declared pivot
 jewel-strike_hammer_4_front,"Jewel, strike_hammer_4_front",Base.Plates,inferred,bearing for a declared pivot
 plate-front-strike-screw-1,"Repeater bridge, screw 1",Base.Plates,inferred,hidden front bridge; shape chosen
 plate-front-strike-pillar-1,"Repeater bridge, pillar 1",Base.Plates,inferred,pillar to the plate below
@@ -656,6 +659,7 @@ plate-centre-screw-3,"Chronograph bridge, tri-arm, screw 3",Base.Plates,photo,ou
 plate-centre-pillar-3,"Chronograph bridge, tri-arm, pillar 3",Base.Plates,inferred,pillar to the plate below
 plate-centre-pin-3,"Chronograph bridge, tri-arm, steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
 plate-jewels,"Repeater bridge, ""204 jewels""",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-strike_hammer_4_back,"Jewel, strike_hammer_4_back",Base.Plates,inferred,bearing for a declared pivot
 plate-jewels-screw-1,"Repeater bridge, ""204 jewels"", screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
 plate-jewels-pillar-1,"Repeater bridge, ""204 jewels"", pillar 1",Base.Plates,inferred,pillar to the plate below
 plate-jewels-pin-1,"Repeater bridge, ""204 jewels"", steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
@@ -666,6 +670,7 @@ plate-jewels-screw-3,"Repeater bridge, ""204 jewels"", screw 3",Base.Plates,phot
 plate-jewels-pillar-3,"Repeater bridge, ""204 jewels"", pillar 3",Base.Plates,inferred,pillar to the plate below
 plate-jewels-pin-3,"Repeater bridge, ""204 jewels"", steady pin 3",Base.Plates,inferred,locates the bridge on its pillar
 plate-lower,"Lower cock, wavy",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
+jewel-strike_hammer_1_back,"Jewel, strike_hammer_1_back",Base.Plates,inferred,bearing for a declared pivot
 plate-lower-screw-1,"Lower cock, wavy, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
 plate-lower-pillar-1,"Lower cock, wavy, pillar 1",Base.Plates,inferred,pillar to the plate below
 plate-lower-pin-1,"Lower cock, wavy, steady pin 1",Base.Plates,inferred,locates the bridge on its pillar
@@ -847,6 +852,7 @@ plate-main,Main plate,Base.Plates,inferred,"main plate; openings for the barrel,
 jewel-strike_first_front,"Jewel, strike_first_front",Base.Plates,inferred,bearing for a declared pivot
 jewel-strike_second_front,"Jewel, strike_second_front",Base.Plates,inferred,bearing for a declared pivot
 jewel-strike_governor_front,"Jewel, strike_governor_front",Base.Plates,inferred,bearing for a declared pivot
+jewel-strike_hammer_2_back,"Jewel, strike_hammer_2_back",Base.Plates,inferred,bearing for a declared pivot
 jewel-strike_hammer_3_back,"Jewel, strike_hammer_3_back",Base.Plates,inferred,bearing for a declared pivot
 jewel-sidereal-arbor-2-front,"Jewel, sidereal-arbor-2-front",Base.Plates,inferred,bearing for a declared pivot
 jewel-sidereal-arbor-3-front,"Jewel, sidereal-arbor-3-front",Base.Plates,inferred,bearing for a declared pivot
