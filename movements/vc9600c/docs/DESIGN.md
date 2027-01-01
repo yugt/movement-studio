@@ -95,7 +95,7 @@ part-way change with the integer date.
 
 ## Contract
 
-This is the target division of work. `Base.Strike`, `Astro.Sun`, `Base.Plates` and `Astro.Plates` are placeholders
+This is the target division of work. `Astro.Sun`, `Base.Plates` and `Astro.Plates` are placeholders
 in the first model. See the [current scope](../README.md#scope-of-the-first-model).
 
 `Model.elm` holds the types and `Layout.elm` every number used by more than one module: axes, z bands, regions, rates.
@@ -126,7 +126,7 @@ A module exposes `parts : List Part`, `pose : State -> List ( String, Pose )`, `
 Every pose is a pure function of `State`. The cage, going train and first coupling share the escapement release
 angle, including recoil. Only the balance clock and the remaining run time advance uniformly. The civil reading
 and engaged chronograph accumulate the change in cage angle at six degrees per indicated second.
-`Drive.blows` computes a list of blows from the time at activation, not from physical racks or snails.
+`Base.Strike.blows` lists the blows from the fall of the racks on their snails; the page's sound plays that list.
 A `Pose` is a planar rigid motion with a lift, so poses compose (the escape wheel rides the tourbillon cage).
 
 ## Print
@@ -136,7 +136,7 @@ the face of a named part, and they move with that part. Positions come from the 
 
 ## Verification targets
 
-These are design goals, not a record of completed checks. For example, there is no internal strike motion to test yet.
+These are design goals, not a record of completed checks.
 
 1. Arithmetic: whole teeth, one module per mesh, centre distances, rates, reserve.
 2. Solids: every part valid and single; no two parts share volume at rest beyond declared fits, each with a reason.
