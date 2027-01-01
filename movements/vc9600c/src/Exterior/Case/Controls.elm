@@ -38,7 +38,7 @@ hoursSelector =
 
 repeaterSlide : Slide
 repeaterSlide =
-    { id = "case_repeater_slide", from = 133.3, to = 141, pocketFrom = 125.6, pocketTo = 141.3, travel = Links.repeaterTravel }
+    { id = "case_repeater_slide", from = 133.3, to = 141, pocketFrom = 125.6, pocketTo = 143.9, travel = Links.repeaterTravel }
 
 
 {-| The L / O selector on the case back. State has nothing to drive it.
@@ -125,7 +125,7 @@ corrector i c =
 
 {-| The pin's bore and the recess of the head, deep enough for the head to go in.
 -}
-correctorPockets : { angle : Float, z : Float, evidence : Evidence, serves : Serves } -> List Solid
+correctorPockets : { angle : Float, z : Float, evidence : Evidence, serves : Serves } -> Solid
 correctorPockets c =
     let
         ( stem, collar ) =
@@ -134,16 +134,31 @@ correctorPockets c =
         ( bore, floor_ ) =
             case c.serves of
                 Nothing_ ->
-                    ( [], 21.3 )
+                    ( stem, 21.3 )
 
                 Sidereal ->
-                    ( [ radial c.angle c.z [ ( 0, 17 ), ( 0.35, 17 ), ( 0.35, 21.4 ), ( 0, 21.4 ) ] ], 21.3 )
+                    ( 0.35, 21.3 )
 
                 Zone ->
-                    ( [ radial c.angle c.z [ ( 0, 17 ), ( 0.3, 17 ), ( 0.3, 21.4 ), ( 0, 21.4 ) ] ], 21.3 - Links.zoneTravel 0.5 )
+                    ( 0.35, 21.3 - Links.zoneTravel 0.5 )
+
+        -- the collar goes in with the head
+        collarFloor =
+            21.9 - (21.3 - floor_)
+
+        -- one profile: Open CASCADE loses a recess fused with an overlapping bore
+        inner =
+            if c.serves == Nothing_ then
+                [ ( 0, floor_ ) ]
+
+            else
+                [ ( 0, 17 ), ( bore, 17 ), ( bore, floor_ ) ]
     in
-    radial c.angle c.z [ ( 0, floor_ ), ( stem, floor_ ), ( stem, 21.9 ), ( collar, 21.9 ), ( collar + 0.05, 22.3 ), ( collar + 0.05, 22.6 ), ( 0, 22.6 ) ]
-        :: bore
+    radial c.angle
+        c.z
+        (inner
+            ++ [ ( stem, floor_ ), ( stem, collarFloor ), ( collar, collarFloor ), ( collar + 0.05, 22.3 ), ( collar + 0.05, 22.6 ), ( 0, 22.6 ) ]
+        )
 
 
 type alias Pusher =
@@ -319,8 +334,8 @@ repeaterSlidePart =
                     , polar 24.0 134
                     , polar 23.2 135.2
                     , polar 22.7 136.8
-                    , polar 22.55 139
-                    , polar 22.4 141
+                    , polar 22.25 139
+                    , polar 22.25 141
                     , polar 21.5 141
                     , polar 21.5 139
                     , polar 21.5 137
@@ -377,8 +392,8 @@ pockets =
     bore 90 Layout.stemZ
         :: List.map (\p -> bore p.angle pusherZ) pushers
         ++ slot hoursSelector 5.17 7.23
-        :: slot repeaterSlide 4.57 6.83
-        :: List.concatMap correctorPockets correctors
+        :: slot repeaterSlide 4.55 6.85
+        :: List.map correctorPockets correctors
 
 
 {-| The ways through the wall of the repeater slide's nib and of the selector's peg. A second cut of the
@@ -386,7 +401,7 @@ case middle: fused with the pockets they overlap, Open CASCADE loses the pockets
 -}
 passages : List Solid
 passages =
-    [ sector { r0 = 18, r1 = 22.05, a = repeaterSlide.pocketFrom + 6, b = 142.6, z0 = 6.75, z1 = 7.6 }
+    [ sector { r0 = 18, r1 = 22.05, a = repeaterSlide.pocketFrom + 6, b = 144.1, z0 = 6.75, z1 = 7.6 }
     , sector { r0 = 17.9, r1 = 21.5, a = 225.2, b = 228.8, z0 = 5.4, z1 = 5.8 }
     ]
 
