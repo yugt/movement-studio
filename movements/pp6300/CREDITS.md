@@ -21,6 +21,8 @@ numbers and descriptions derived from them are kept.
 | ES | https://www.europastar.com/time-keeper/1004092350-patek-philippe-s-first-wristwatch-with-a-grande.html | barrels, gongs, blows per day, Silinvar |
 | WO | https://www.watchonista.com/articles/patek-philippe-grandmaster-chime-code-name-5175 | wheel count |
 | MO | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/ | silence-mode isolation |
+| CH706 | https://patents.google.com/patent/CH706080B1/fr | strikework release, hour rocker and snail, mode slide, disc and cams |
+| CH704 | https://patents.google.com/patent/CH704950B1/fr | isolation of the grande sonnerie in silence |
 ## Patents and maker documents
 
 Read for `docs/PATENTS.md` and `docs/mechanisms.json`. Nothing from them is

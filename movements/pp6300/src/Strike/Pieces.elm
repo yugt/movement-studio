@@ -422,12 +422,12 @@ hourPost =
 
 minutePost : Solid
 minutePost =
-    post Snails.minuteRocker.pivot (z 8.1 9.04) 0.3
+    post Snails.minuteRocker.pivot (z 8.1 9.04) 0.26
 
 
 quarterPost : Solid
 quarterPost =
-    post Snails.quarterRocker.pivot (z 8.1 9.04) 0.3
+    post Snails.quarterRocker.pivot (z 8.1 9.04) 0.26
 
 
 rockerPose : Rocker -> Float -> Pose

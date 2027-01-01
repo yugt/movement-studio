@@ -301,11 +301,15 @@ slideLink =
         ]
 
 
-{-| The way the link takes through the plate.
+{-| The way the link takes through the plate, open to its edge.
 -}
 linkSlot : Solid
 linkSlot =
-    strip (z 7.2 8.2) [ ( ( -18.125, -3 ), 0.23 ), ( ( -18.125, 2.42 ), 0.23 ) ]
+    Kit.prism (z 7.2 8.2)
+        { outline = [ ( -19.5, -3.23 ), ( -17.895, -3.23 ), ( -17.895, 2.65 ), ( -19.5, 2.65 ) ]
+        , windows = []
+        , holes = []
+        }
 
 
 {-| The disc's tooth space below it, where jumper 45 holds it.
