@@ -160,7 +160,7 @@ weekStar =
 leapStar : Star
 leapStar =
     { axis = leapDrive
-    , outline = starOutline leapDrive 4 1.5 0.6 (degrees 90 - pi / 4)
+    , outline = starOutline leapDrive 4 1.5 1.0 (degrees 90 - pi / 4)
     , turn = starTurn 1 4 leapIndex
     }
 
@@ -228,7 +228,7 @@ clickUnit c =
     { empty
         | parts =
             [ part id (c.label ++ " click of the grand lever") Finish.steel 9.0 <|
-                Gear.lever { path = [ ( q, 0.4 ), ( beakElbow c.star c.nose, 0.2 ), ( c.nose, 0.24 ) ], bores = [ ( q, 0.14 ) ], z = 9.0, height = thick }
+                Gear.lever { path = [ ( q, 0.4 ), ( beakElbow c.star c.nose, 0.2 ), ( c.nose, 0.24 ) ], bores = [ ( q, 0.11 ) ], z = 9.0, height = thick }
             ]
         , poses =
             \s ->
@@ -359,7 +359,7 @@ arbors =
         dayArbor =
             union
                 [ shaft day [ ( foot, 0.25 ), ( (discSpec "day").z, (discSpec "day").inner ), ( top "day", 0 ) ]
-                , finger day 9.54 3.65 (fingerAt day calendar (Program.weekday now) 6.5 (2 * pi / 7)) 0.23
+                , finger day 9.54 3.555 (fingerAt day calendar (Program.weekday now) 6.5 (2 * pi / 7)) 0.23
                 , starSolid day 9.0 7 1.5 0.9 (degrees 90 - pi / 7) 0.23
                 , wheelSolid day 9.24 30 dayDrive dayPhase 0.23
                 ]
@@ -367,7 +367,7 @@ arbors =
         monthArbor =
             union
                 [ shaft month [ ( foot, 0.25 ), ( (discSpec "month").z, (discSpec "month").inner ), ( top "month", 0 ) ]
-                , finger month 8.76 1.57 (fingerAt month Year.idlerAxis (monthIndex now) 11.5 (degrees 30)) 0.23
+                , finger month 8.76 1.57 (fingerAt month Year.idlerAxis (monthIndex now) 11.5 (degrees 30) + degrees 3) 0.23
                 , Gear.pinion { at = month, z = 8.88, height = thick, leaves = 12, module_ = 0.15, phase = Lever.monthPhase, bore = 0.23 }
                 , starSolid month 9.12 12 2.9 2.3 (degrees 20 - pi / 12) 0.23
                 , finger month 9.24 3.3 (fingerAt month leapDrive (monthIndex now) 11.5 (degrees 30)) 0.23
@@ -418,7 +418,7 @@ arbors =
         leapArbor =
             union
                 [ shaft leapDrive [ ( foot, 0.15 ), ( 10.9, 0 ) ]
-                , starSolid leapDrive 9.24 4 1.5 0.6 (degrees 90 - pi / 4) 0.13
+                , starSolid leapDrive 9.24 4 1.5 1.0 (degrees 90 - pi / 4) 0.13
                 , thinWheel leapDrive 32 (discSpec "leap").outer 0
                 ]
 
@@ -465,9 +465,9 @@ arbors =
           , pivots =
                 [ pivot "date-back" calendar foot -1 dateArbor.radius True
                 , pivot "week-front" calendar head 1 weekArbor.radius True
-                , pivot "weekday-drive-back" weekdayDrive foot -1 0.15 True
-                , pivot "leap-drive-back" leapDrive foot -1 0.15 True
                 ]
+                    ++ pivotPair "weekday-drive" weekdayDrive 0.15
+                    ++ pivotPair "leap-drive" leapDrive 0.15
                     ++ pivotPair "day" day 0.25
                     ++ pivotPair "month" month 0.25
           , wheels =

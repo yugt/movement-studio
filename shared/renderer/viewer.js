@@ -3,10 +3,11 @@ import { loadStage, project } from "./packed-stage.js";
 import { comparisonViews } from "./comparison.js";
 import { layerFlash, selectionEmission } from "./selection-glow.js";
 import { gestures, pickPart } from "./gestures.js";
-import { orientStack, stackTilt } from "./stack.js";
+import { orientStack, stackTilt, fitStack } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
 import { place as placePose } from "./pose.js";
+import { occlusion } from "./occlusion.js";
 
 function material(color, surface) {
   const ruby = rubies[surface];
@@ -30,7 +31,10 @@ function material(color, surface) {
 // {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
 // and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
 // the app before the meshes, for a movement's own ports. `deform(parts, message)`
-// may reshape parts, such as springs, on each animate message.
+// may reshape parts, such as springs, on each animate message. `fit` frames the
+// exploded stack by what it shows instead of by the assembled size. `cull` skips
+// the parts no pixel can show while the assembled watch is still, and
+// `minPixelRatio` lowers the 1.25 that a plain screen is otherwise drawn at.
 export async function viewer({
   surfaces = {},
   flip = "x",
@@ -38,6 +42,9 @@ export async function viewer({
   ready,
   connect,
   deform,
+  fit,
+  cull,
+  minPixelRatio,
 } = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
@@ -58,6 +65,7 @@ export async function viewer({
     describe: ({ pieces, ...entry }) => entry,
     flags: (parts) => ({ parts }),
     connect,
+    minPixelRatio,
     metal: (id, color, box, piece, turnings, entry) =>
       finishes(entry, color) ?? material(color, surfaces[id]),
   });
@@ -77,6 +85,40 @@ export async function viewer({
     height,
     queued = false;
   let rx, ry, dx, dy, zoom;
+  // What the last picture was of, and the parts it turned out not to need.
+  const unseen = cull && occlusion(renderer, scene);
+  let drawn, hidden;
+  function hideUnseen() {
+    const size = renderer.getDrawingBufferSize(new T.Vector2());
+    // The size the contact pass draws the surfaces at.
+    if (2 * Math.max(size.x, size.y) <= renderer.capabilities.maxTextureSize)
+      size.multiplyScalar(2);
+    const deformed = (p) =>
+      p.pivot.children[0].children.some(
+        (m) => m.geometry.attributes.position.version > 0,
+      );
+    const moves = new Set([...(frame.moving ?? []), ...(frame.rolling ?? [])]);
+    const moving = (p) => moves.has(p.entry.id) || deformed(p);
+    const view = String([
+      size.x,
+      size.y,
+      camera.projectionMatrix.elements,
+      root.quaternion.toArray(),
+      root.position.toArray(),
+      frame.visible,
+      [...moves],
+      parts.filter(deformed).length,
+    ]);
+    // Only a view that holds still is worth looking through.
+    if (view !== drawn) {
+      drawn = view;
+      hidden = null;
+      return;
+    }
+    hidden ??= unseen(camera, parts, moving, size.x, size.y);
+    for (const p of hidden) p.pivot.children[0].visible = false;
+    host.dataset.culled = hidden.length;
+  }
   function reset() {
     rx = ry = dx = dy = 0;
     zoom = 1;
@@ -123,6 +165,7 @@ export async function viewer({
       for (const p of parts) {
         const { pivot, entry } = p;
         pivot.visible = solo ? chosen.includes(p) : visible.includes(entry.id);
+        pivot.children[0].visible = true;
         if (!pivot.visible) continue;
         pivot.scale.setScalar(1);
         const at = posed.get(entry.id);
@@ -160,7 +203,29 @@ export async function viewer({
               : 1;
         }
       }
+      if (stack && fit && !solo) {
+        // The parts' boxes, lifted as their pivots are.
+        const boxes = parts
+          .filter((p) => p.pivot.visible)
+          .map(({ bounds, entry }) =>
+            bounds
+              .clone()
+              .translate(
+                new T.Vector3(0, 0, lift * (entry.level - (low + high) / 2)),
+              ),
+          );
+        const framed = fitStack(boxes, root.quaternion, w, h);
+        project(camera, w, h, zoom * framed.scale, dx, dy);
+        const depth = root.position.z;
+        root.position.copy(framed.center).negate().setZ(depth);
+      }
       light(stack, root.quaternion);
+      if (unseen) {
+        delete host.dataset.culled;
+        // `data-whole` on the host asks for everything, to compare pictures.
+        if (!tray && !stack && !chosen.length && !("whole" in host.dataset))
+          hideUnseen();
+      }
       finish(
         scene,
         camera,

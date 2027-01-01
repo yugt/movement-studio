@@ -1,6 +1,7 @@
 port module Main exposing (main)
 
 import Assembly
+import Base.Strike
 import Browser.Events
 import Drive
 import Html exposing (Html, button, div, h1, input, text)
@@ -27,7 +28,10 @@ port render : { mode : String, dial : Bool, spread : Int, metal : Bool, visible 
 port animate : { poses : List Float, rolls : List Float, flexed : Assembly.Flexed } -> Cmd msg
 
 
-port chime : List { seconds : Float, gong : Int } -> Cmd msg
+port chime : List { time : Float, hammer : Int } -> Cmd msg
+
+
+port strikeStarted : (Int -> msg) -> Sub msg
 
 
 port sound : Bool -> Cmd msg
@@ -43,7 +47,7 @@ port picked : (Int -> msg) -> Sub msg
 
 
 type alias Entry =
-    { number : Int, id : String, name : String, group : String, level : Int }
+    { number : Int, id : String, name : String, group : String, level : Int, evidence : String, source : String }
 
 
 type alias Flags =
@@ -71,6 +75,7 @@ type alias Model =
     , watch : State
     , playing : Bool
     , speed : Float
+    , strikeStart : Maybe Time.Posix
     , lastFrame : Maybe Time.Posix
     , soundOn : Bool
     , sidebar : Bool
@@ -99,6 +104,7 @@ type Msg
     | Focus
     | Notes
     | Escape
+    | StrikeStarted Int
     | Tick Time.Posix
     | Play
     | Speed Float
@@ -111,15 +117,26 @@ type Msg
     | Sound
 
 
+{-| The layer that shows and hides a part: the strap goes with the case that holds it.
+-}
+layer : Entry -> String
+layer part =
+    if part.group == "Strap" then
+        "Exterior.Case"
+
+    else
+        part.group
+
+
 groups : List Entry -> List String
 groups =
     List.foldl
         (\p found ->
-            if List.member p.group found then
+            if List.member (layer p) found then
                 found
 
             else
-                found ++ [ p.group ]
+                found ++ [ layer p ]
         )
         []
 
@@ -145,7 +162,7 @@ layerName group =
             "Repeater"
 
         "Base.Stars" ->
-            "Sidereal train and power reserve"
+            "Sidereal and reserve"
 
         "Base.Tourbillon" ->
             "Tourbillon"
@@ -219,7 +236,7 @@ send m =
                     ( "tray", m.parts, [] )
 
                 Face _ ->
-                    ( "face", List.filter (\p -> not (Layers.isHidden p.group m.layers)) m.parts, [] )
+                    ( "face", List.filter (\p -> not (Layers.isHidden (layer p) m.layers)) m.parts, [] )
     in
     ( m
     , render
@@ -319,6 +336,9 @@ update msg m =
         Escape ->
             ( { m | sidebar = False, focus = False, notes = False }, Cmd.none )
 
+        StrikeStarted ms ->
+            ( { m | strikeStart = Just (Time.millisToPosix ms) }, Cmd.none )
+
         Tick now ->
             let
                 dt =
@@ -331,7 +351,7 @@ update msg m =
                     else
                         0
             in
-            move { m | watch = Drive.advance dt speed m.watch, lastFrame = Just now }
+            move { m | watch = Drive.advanceFrame m.strikeStart now dt speed m.watch, lastFrame = Just now }
 
         Play ->
             ( { m | playing = not m.playing }, Cmd.none )
@@ -364,13 +384,17 @@ update msg m =
                 blows =
                     case ( m.watch.strike, watch.strike ) of
                         ( Nothing, Just strike ) ->
-                            List.map (\( seconds, gong ) -> { seconds = seconds, gong = gong }) (Drive.blows strike)
+                            List.map (\{ time, hammer } -> { time = time, hammer = hammer }) (Base.Strike.blows strike)
 
                         _ ->
                             []
             in
-            move { m | watch = watch }
-                |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, chime blows ])
+            if List.isEmpty blows then
+                ( m, Cmd.none )
+
+            else
+                move { m | watch = watch, strikeStart = Nothing }
+                    |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, chime blows ])
 
         HoursOnly on ->
             let
@@ -407,6 +431,17 @@ shortcut m key =
 
         _ ->
             Nothing
+
+
+{-| What is known of a part: its evidence class and where it comes from.
+-}
+facts : Entry -> List (Html msg)
+facts part =
+    [ Html.strong [] [ text part.name ]
+    , Ui.spec "Layer" (layerName part.group)
+    , Ui.spec "Evidence" part.evidence
+    , Html.p [] [ text part.source ]
+    ]
 
 
 controls : Model -> List (Html Msg)
@@ -516,7 +551,7 @@ view m =
                     Exploded.panel
                         { modes = modes, steps = m.steps, current = Maybe.map (.first >> .number) current, reference = reference, inspect = Inspect, metal = m.metal, finish = Finish }
                         (Exploded.study "Disassembly" "Compare the isolated component with its place in the assembly.")
-                        (div [ class "details" ] [ text (Maybe.map .name current |> Maybe.withDefault "") ])
+                        (div [ class "details part-facts" ] (Maybe.map (.first >> facts) current |> Maybe.withDefault []))
 
         paired items =
             div [ class "paired" ] (items ++ [ Exploded.switch modes ])
@@ -564,7 +599,7 @@ view m =
         if m.notes then
             [ Ui.notes Profile.name
                 Notes
-                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized and solar displays calculated; their trains and the main plates are not modelled. Times are Geneva winter time."
+                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized. Times are Geneva winter time."
                 , Ui.spec "Modelled parts" (String.fromInt (List.length m.parts))
                 ]
             ]
@@ -589,6 +624,7 @@ init destination flags =
                 , watch = Model.rest
                 , playing = True
                 , speed = 1
+                , strikeStart = Nothing
                 , lastFrame = Nothing
                 , soundOn = False
                 , sidebar = False
@@ -619,7 +655,8 @@ main =
         , subscriptions =
             \m ->
                 Sub.batch
-                    [ picked Inspect
+                    [ strikeStarted StrikeStarted
+                    , picked Inspect
                     , orbit Orbit
                     , if running m then
                         Browser.Events.onAnimationFrame Tick

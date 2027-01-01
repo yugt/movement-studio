@@ -1,4 +1,4 @@
-module Exterior.Front.Sun exposing (pieces)
+module Exterior.Front.Sun exposing (dayRingEars, pieces)
 
 {-| What stands on the solar counter, and the rings round the dial that show the sun.
 
@@ -7,16 +7,18 @@ picture lean by the same 7 degrees.
 
 -}
 
+import Astro.Sun.Motion as Motion
+import Astro.Sun.Plan as Plan
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
+import Gear exposing (union)
 import Layout
 import Model exposing (Evidence(..), State)
-import Show
 
 
 tilt : State -> Float
 tilt s =
-    Show.declination s - 90
+    Motion.declination s - 90
 
 
 {-| A low dome on the innermost arbor. Height 0.26 is all that the central hands leave.
@@ -59,24 +61,38 @@ band from to =
     sector ( 0, 0 ) 17.27 18.74 from to
 
 
+{-| The ears that hold the day-length ring in grooves of the flange wall (inferred), outside its marker's travel.
+-}
+dayRingEars : List Solid
+dayRingEars =
+    List.map (\b -> prism 11.12 0.07 (sector ( 0, 0 ) 18.72 18.95 (b - 1) (b + 1))) [ 309, 79 ]
+
+
 dayRing : Piece
 dayRing =
     still "day-length-ring" "Day-length ring" "Sun rings" 21 white Photo "radii measured; extent from the picture" <|
-        prism 11.12 0.07 (band 304 442)
+        union (prism 11.12 0.07 (band 304 442) :: dayRingEars)
+
+
+{-| A post through the flange lip, down to the ear of the ring's carrier under the dial.
+-}
+lug : Plan.Lug -> Float -> Float -> Solid
+lug l carrier underside =
+    rod (at ( 0, 0 ) l.radius l.bearing) carrier (underside + 0.01 - carrier) 0.12 0
 
 
 {-| The sunrise and sunset rings pass under the day-length ring. Each carries its triangle at one end.
 -}
 riseRing : Piece
 riseRing =
-    moving ( 0, 0 ) Show.sunrise "sunrise-ring" "Sunrise ring" "Sun rings" 20 white Inferred "white below the sunrise triangle in the picture" <|
-        prism 11.02 0.06 (band -7 66)
+    moving ( 0, 0 ) Motion.sunrise "sunrise-ring" "Sunrise ring" "Sun rings" 20 white Inferred "white below the sunrise triangle in the picture" <|
+        union [ prism 11.02 0.06 (band -7 66), lug Plan.lugs.sunrise (Tuple.second Plan.riseLevel) 11.02 ]
 
 
 setRing : Piece
 setRing =
-    moving ( 0, 0 ) Show.sunset "sunset-ring" "Sunset ring" "Sun rings" 20 0x0045464A Inferred "grey above the sunset triangle in the picture" <|
-        prism 11.02 0.06 (band -46 6)
+    moving ( 0, 0 ) Motion.sunset "sunset-ring" "Sunset ring" "Sun rings" 20 0x0045464A Inferred "grey above the sunset triangle in the picture" <|
+        union [ prism 11.02 0.06 (band -46 6), lug Plan.lugs.sunset (Tuple.second Plan.setLevel) 11.02 ]
 
 
 {-| A triangle pointing at the centre, its point at radius `tip`.
@@ -86,16 +102,36 @@ triangle tip =
     [ at ( 0, 0 ) tip 0, at ( 0, 0 ) (tip + 0.8) 1.3, at ( 0, 0 ) (tip + 0.8) -1.3 ]
 
 
-indicator : (State -> Float) -> String -> String -> Int -> Float -> Float -> Piece
-indicator angle id name color z tip =
+indicator : (State -> Float) -> String -> String -> Int -> Float -> Float -> List Solid -> Piece
+indicator angle id name color z tip under =
     moving ( 0, 0 ) angle id name "Sun rings" 21 color Photo "position measured" <|
-        prism z 0.025 (triangle tip)
+        union (prism z 0.025 (triangle tip) :: under)
+
+
+{-| The day-length triangle's own way down: a tongue past the outer edge of the rings under it.
+-}
+tongue : Solid
+tongue =
+    let
+        carrier =
+            Tuple.second Plan.dayLevel
+    in
+    prism carrier (11.2 - carrier) (sector ( 0, 0 ) 18.755 18.805 -0.5 0.5)
 
 
 sapphire : Piece
 sapphire =
-    moving ( 0, 0 ) Show.sunPosition "sun-ring" "Sapphire sun ring" "Sun rings" 22 0x00DDEBFF Official "rotating sapphire ring carrying the sun (maker); radii inferred" <|
-        rod ( 0, 0 ) 11.24 0.07 18.75 17.23
+    moving ( 0, 0 ) Motion.sunPosition "sun-ring" "Sapphire sun ring" "Sun rings" 22 0x00DDEBFF Official "rotating sapphire ring carrying the sun (maker); radii inferred" <|
+        union (rod ( 0, 0 ) 11.24 0.07 18.75 17.23 :: List.map sunLug Plan.sunLugs.bearings)
+
+
+sunLug : Float -> Solid
+sunLug bearing =
+    let
+        carrier =
+            Tuple.second Plan.sunLevel
+    in
+    prism carrier (11.25 - carrier) (sector ( 0, 0 ) Plan.sunLugs.inner Plan.sunLugs.outer (bearing - 1.2) (bearing + 1.2))
 
 
 pieces : List Piece
@@ -105,8 +141,8 @@ pieces =
     , dayRing
     , riseRing
     , setRing
-    , indicator Show.sunrise "sunrise-marker" "Sunrise marker" yellow 11.08 17.4
-    , indicator Show.sunset "sunset-marker" "Sunset marker" yellow 11.08 17.4
-    , indicator Show.dayLength "day-length-marker" "Day-length marker" red 11.19 17.98
+    , indicator Motion.sunrise "sunrise-marker" "Sunrise marker" yellow 11.08 17.4 []
+    , indicator Motion.sunset "sunset-marker" "Sunset marker" yellow 11.08 17.4 []
+    , indicator Motion.dayLength "day-length-marker" "Day-length marker" red 11.19 17.98 [ tongue ]
     , sapphire
     ]

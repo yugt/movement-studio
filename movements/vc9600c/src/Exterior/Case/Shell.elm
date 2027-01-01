@@ -31,7 +31,7 @@ screw : Int -> Float -> Part
 screw i a =
     part ("case_screw_" ++ String.fromInt (i + 1))
         ("Case back screw " ++ String.fromInt (i + 1))
-        Finish.steel
+        Finish.whiteGold
         0
         Photo
         "Swisswatches movement-2, aBlogtoWatch WW25-7"
@@ -51,7 +51,7 @@ caseBack : Part
 caseBack =
     part "case_back"
         "Case back"
-        Finish.steel
+        Finish.whiteGold
         1
         Photo
         "aBlogtoWatch WW25-7; heights Swisswatches movement-2"
@@ -83,28 +83,31 @@ caseMiddle : Part
 caseMiddle =
     part "case_middle"
         "Case middle"
-        Finish.steel
+        Finish.whiteGold
         4
         Photo
         "Swisswatches movement-2; bore and gong recess from docs/DESIGN.md"
         -- The pockets go in as one tool: cut one after another, Open CASCADE returns an empty shape.
         (Cut
-            (ring
-                [ ( 18.1, 1.4 )
-                , ( 22.3, 1.4 )
-                , ( 22.3, 9.3 )
-                , ( 21.9, 9.3 )
-                , ( 21.9, 9.65 )
-                , ( 22.3, 9.65 )
-                , ( 22.3, 9.9 )
-                , ( 18.1, 9.9 )
-                , ( 18.1, 6.55 )
-                , ( 19.75, 6.55 )
-                , ( 19.75, 3.95 )
-                , ( 18.1, 3.95 )
-                ]
+            (Cut
+                (ring
+                    [ ( 18.1, 1.4 )
+                    , ( 22.3, 1.4 )
+                    , ( 22.3, 9.3 )
+                    , ( 21.9, 9.3 )
+                    , ( 21.9, 9.65 )
+                    , ( 22.3, 9.65 )
+                    , ( 22.3, 9.9 )
+                    , ( 18.1, 9.9 )
+                    , ( 18.1, 6.55 )
+                    , ( 19.75, 6.55 )
+                    , ( 19.75, 3.95 )
+                    , ( 18.1, 3.95 )
+                    ]
+                )
+                [ Fuse (List.map (boreAt 0.45 1.3 (screwSeat + 2.4)) screwAngles ++ Controls.pockets) ]
             )
-            [ Fuse (List.map (boreAt 0.45 1.3 (screwSeat + 2.4)) screwAngles ++ Controls.pockets) ]
+            [ Fuse Controls.passages ]
         )
 
 
@@ -112,13 +115,15 @@ bezel : Part
 bezel =
     part "case_bezel"
         "Bezel"
-        Finish.steel
+        Finish.whiteGold
         6
         Photo
-        "aBlogtoWatch WW25-4: polished from radius 20.5 to 22.5"
+        "aBlogtoWatch WW25-4, -9: polished from radius 20.5 to 22.5, a groove inside its outer lip"
         (ring
-            ([ ( 19.95, 9.9 ), ( 22.5, 9.9 ) ]
-                ++ Gear.bezier 14 ( 22.5, 11.0 ) ( 22.5, 12.2 ) ( 21.6, 13.05 ) ( 20.5, 12.97 )
+            ([ ( 19.95, 9.9 ), ( 22.5, 9.9 ), ( 22.5, 10.55 ) ]
+                -- The groove reads dark or bright with the light, so it is polished metal, not a black surface.
+                ++ Gear.bezier 12 ( 22.35, 10.7 ) ( 21.9, 10.35 ) ( 21.75, 11.0 ) ( 21.8, 11.7 )
+                ++ List.drop 1 (Gear.bezier 12 ( 21.8, 11.7 ) ( 21.75, 12.5 ) ( 21.2, 13.02 ) ( 20.5, 12.97 ))
                 ++ [ ( 20.4, 12.78 ), ( 19.95, 12.78 ) ]
             )
         )

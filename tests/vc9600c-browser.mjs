@@ -35,11 +35,32 @@ for (const [device, viewport] of [
       return page.locator("watch-stage canvas").screenshot();
     };
 
+    // The picture with everything drawn, and with the unseen parts left out,
+    // must be one.
+    const sameWithout = async (what) => {
+      const viewport = page.locator("watch-stage");
+      const draw = async (whole) => {
+        await viewport.evaluate((host, whole) => {
+          host.toggleAttribute("data-whole", whole);
+          host.dispatchEvent(new WheelEvent("wheel", { deltaY: 0 }));
+        }, whole);
+        return stage();
+      };
+      const everything = await draw(true);
+      assert.equal(await viewport.getAttribute("data-culled"), null, what);
+      await draw(false);
+      const seen = await draw(false);
+      const left = Number(await viewport.getAttribute("data-culled"));
+      assert.ok(left > 100, `${what}: only ${left} parts left out`);
+      // not deepEqual: its report of two unlike pictures runs out of memory
+      assert.ok(seen.equals(everything), what);
+    };
+
     const manifest = page.waitForResponse(/cad-nominal\.json/);
     await page.goto(server.resolvedUrls.local[0] + "?tab=back");
     const { parts } = await (await manifest).json();
     const ids = new Set(parts.map((part) => part.id));
-    assert.ok(ids.size >= 373, "partial CAD bundle");
+    assert.ok(ids.size >= 854, "partial CAD bundle");
     for (const id of [
       "date-hand",
       "back-sky-disc",
@@ -57,6 +78,22 @@ for (const [device, viewport] of [
     const winter = await stage();
     await date.fill("2030-01-01T18:00");
     assert.notDeepEqual(await stage(), winter, "the sky disc did not turn");
+    // While the watch is still: a strike would move parts between the pictures.
+    await sameWithout("back");
+    await button("Dial").click();
+    await page.waitForURL("**?tab=dial");
+    const panel = async () => {
+      if (device === "phone") await button("Toggle side panel").click();
+    };
+    for (const layer of ["Hands", "Case"]) {
+      await panel();
+      await button("Hide " + layer).click();
+      await panel();
+      await sameWithout("dial without " + layer);
+      await panel();
+      await button("Show " + layer).click();
+      await panel();
+    }
 
     await button("Play").click();
     await button("Chronograph start or stop").click();
@@ -81,6 +118,9 @@ for (const [device, viewport] of [
     await button("Dial").click();
     await page.waitForURL("**?tab=dial");
     if (device === "phone") await button("Toggle side panel").click();
+    // the strap has no layer of its own: it goes with the case
+    await button("Hide Case").waitFor();
+    assert.equal(await button("Hide Strap").count(), 0);
     await button("Hide Hands").click();
     await button("Show Hands").click();
     if (device === "phone") await button("Toggle side panel").click();
@@ -100,6 +140,12 @@ for (const [device, viewport] of [
     await page.waitForURL("**?tab=disassembly");
     const step = page.getByLabel("Disassembly step", { exact: true });
     assert.equal(await step.inputValue(), "2");
+    if (device === "phone") await button("Toggle side panel").click();
+    const facts = page.locator(".part-facts");
+    await facts.getByText(parts[1].name, { exact: true }).waitFor();
+    await facts.getByText(parts[1].evidence, { exact: true }).waitFor();
+    await facts.getByText(parts[1].source, { exact: true }).waitFor();
+    if (device === "phone") await button("Toggle side panel").click();
     await button("Next part").click();
     await page.waitForFunction(
       () =>

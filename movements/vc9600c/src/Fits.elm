@@ -11,4 +11,5 @@ type alias Fit =
 
 fits : List Fit
 fits =
-    []
+    [ { a = "strike_hook", b = "strike_minute_piece", volume = 0.0005, reason = "the hook lies engaged in one of the 15 bases" }
+    ]

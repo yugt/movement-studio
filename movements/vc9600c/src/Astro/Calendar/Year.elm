@@ -26,15 +26,16 @@ type alias Figure =
     , carry : Float
     , arm : Float
     , noseArm : Float
+    , lead : Float
     }
 
 
 figures : List Figure
 figures =
-    [ Figure "units" 1 1.92 0.17 0.27 8.76 9.94 -48 0 1.4
-    , Figure "tens" 10 2.44 0.29 0.39 9.0 9.865 40 40 1.4
-    , Figure "hundreds" 100 2.96 0.41 0.51 9.24 9.79 90 90 1.4
-    , Figure "thousands" 1000 3.48 0.53 0.63 9.48 9.715 170 110 1.4
+    [ Figure "units" 1 1.92 0.17 0.27 8.76 9.94 -48 0 1.4 0
+    , Figure "tens" 10 2.44 0.29 0.39 9.0 9.865 40 40 1.4 8
+    , Figure "hundreds" 100 2.96 0.41 0.51 9.24 9.79 90 90 1.4 -6
+    , Figure "thousands" 1000 3.48 0.53 0.63 9.48 9.715 170 110 1.4 -2
     ]
 
 
@@ -78,21 +79,24 @@ driver f =
             starTurn 1 10 position
 
         pinion =
-            Gear.pinion { at = at, z = f.wheelZ, height = thick, leaves = 10, module_ = 0.2, phase = phase, bore = 0 }
+            Gear.pinion { at = at, z = f.wheelZ, height = thick, leaves = 10, module_ = 0.2, phase = phase, bore = studBore }
+
+        hub =
+            tube at 8.63 (f.wheelZ + thick) 0.16 studBore
 
         -- The units' idler is one wheel; a carry arbor has a star below its pinion, on the finger's level.
         ( starZ, solid, outline ) =
             if f.place == 1 then
                 ( f.wheelZ
-                , union [ shaft at [ ( foot, 0.15 ), ( f.wheelZ + thick, 0 ) ], pinion ]
+                , union [ hub, pinion ]
                 , Gear.toothOutline { teeth = 10, module_ = 0.2, phase = phase } at
                 )
 
             else
                 ( f.wheelZ - 0.12
                 , union
-                    [ shaft at [ ( foot, 0.15 ), ( f.wheelZ + thick, 0 ) ]
-                    , Gear.star { at = at, z = f.wheelZ - 0.12, height = 0.13, points = 10, tip = 1.0, root = 0.7, phase = phase, bore = 0 }
+                    [ hub
+                    , Gear.star { at = at, z = f.wheelZ - 0.12, height = 0.13, points = 10, tip = 1.0, root = 0.7, phase = phase, bore = studBore }
                     , pinion
                     ]
                 , starOutline at 10 1.0 0.7 phase
@@ -126,9 +130,10 @@ driver f =
                     Finish.steel
                     starZ
                     solid
+                , part (name ++ "-stud") ("year " ++ f.name ++ " wheel stud") Finish.steel starZ (stud at (f.wheelZ + thick))
                 ]
             , poses = \s -> [ turning name at (turn s) ]
-            , pivots = [ pivot name at foot -1 0.15 True ]
+            , pivots = [ pivot (name ++ "-stud") at foot -1 studBore False ]
             , wheels = [ gear (name ++ "-pinion") name at 10 0.2 f.wheelZ ]
             , meshes = [ mesh (name ++ "-pinion") ("year-" ++ f.name ++ "-wheel") ]
           }
@@ -151,7 +156,7 @@ ring f next =
         carryFinger =
             case next of
                 Just n ->
-                    [ finger yearAxis (f.wheelZ + 0.12) 1.1 (degrees n.carry + (9.5 - toFloat restDigit) * degrees 36) f.inner ]
+                    [ finger yearAxis (f.wheelZ + 0.12) 1.1 (degrees (n.carry + n.lead) + (9.5 - toFloat restDigit) * degrees 36) f.inner ]
 
                 Nothing ->
                     []
