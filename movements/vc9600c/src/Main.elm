@@ -1,6 +1,7 @@
 port module Main exposing (main)
 
 import Assembly
+import Base.Strike
 import Browser.Events
 import Drive
 import Html exposing (Html, button, div, h1, input, text)
@@ -27,7 +28,7 @@ port render : { mode : String, dial : Bool, spread : Int, metal : Bool, visible 
 port animate : { poses : List Float, rolls : List Float, flexed : Assembly.Flexed } -> Cmd msg
 
 
-port chime : List { seconds : Float, gong : Int } -> Cmd msg
+port chime : List { time : Float, hammer : Int } -> Cmd msg
 
 
 port sound : Bool -> Cmd msg
@@ -364,7 +365,7 @@ update msg m =
                 blows =
                     case ( m.watch.strike, watch.strike ) of
                         ( Nothing, Just strike ) ->
-                            List.map (\( seconds, gong ) -> { seconds = seconds, gong = gong }) (Drive.blows strike)
+                            List.map (\{ time, hammer } -> { time = time, hammer = hammer }) (Base.Strike.blows strike)
 
                         _ ->
                             []

@@ -12,7 +12,7 @@ group first next =
     case ( String.split "_" first.id, String.split "_" next.id ) of
         ( [ "pawl", n ], [ "trip", m ] ) ->
             if n == m then
-                Just "拨杆与棘爪"
+                Just "Trip lever and pawl"
 
             else
                 Nothing

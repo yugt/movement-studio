@@ -1,5 +1,5 @@
 // The running of the watch. Every wheel turns at its own rate from its tooth counts; the hands are set to the local time and date.
-import { DRAWN, BACK, SHAFT, ESC, CAM, CHRONO } from './params.js';
+import { DRAWN, BACK, SHAFT, ESC, CAM, CHRONO, GAUGE, FANS } from './params.js';
 const rad = Math.PI / 180, ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 export const balance = t => 210 * Math.sin(2 * Math.PI * 2.5 * t);
 // the escapement as solved by contact (blender/T_tourbillon/gen_escapement.py); the same rule is in running.py
@@ -24,13 +24,21 @@ export function iso(d) { const n = (d.getDay() + 6) % 7, th = Date.UTC(d.getFull
 // the two chronograph hands climb the 0-60 scales on either side together and fly back to 0 when the minute is full; the steel hands count minutes and hours
 const BACK_IN = .25, sweep = s => s < BACK_IN ? 60 + (s - 60) * ss(s / BACK_IN) : s;
 export const abroad = ms => { const x = new Date(ms); return ((x.getUTCHours() + x.getUTCMinutes() / 60 - 5) + 24) % 24; };      // the hour in the second time zone, GMT-5
+// hour h on a printed scale of a back fan: its side (l, r) and ring (outer, inner), clockwise angle as the right-hand fan has it
+export const fan = (side, ring, h) => { const S = FANS[ring]; return FANS.from + (S.tick[side] + FANS.per_hour * (h - S.hour[side])) * (FANS.to - FANS.from) / S.divisions; };
 export function clock(ms = Date.now()) {
-  const d = new Date(ms), day = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000, zone = (day + d.getTimezoneOffset() * 60 - 5 * 3600) % 86400, doy = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1;
+  const d = new Date(ms), day = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000, zone = ((day + d.getTimezoneOffset() * 60 - 5 * 3600) % 86400 + 86400) % 86400;
+  // One turn per local civil year. Count calendar dates, not elapsed hours across DST.
+  const year = d.getFullYear(), start = Date.UTC(year, 0, 1);
+  const doy = (Date.UTC(year, d.getMonth(), d.getDate()) - start) / 864e5 + 1;
+  const yearDays = (Date.UTC(year + 1, 0, 1) - start) / 864e5;
+  const annual = 360 * (doy - 1 + day / 86400) / yearDays;
   const moon = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 % 29.530589 + 29.530589) % 29.530589;
-  const o = sun(doy), w = iso(d), light = h => 95 + 9.6 * (h - 9), hour = h => 97 + 15 * (h - 4), date = 210 + 360 * (doy - 1 + day / 86400) / 365, j = hebrew(d), s = sweep(day % 60), full = Math.floor(day / 60) - 1 + ss(day % 60 / BACK_IN);
-  return { t: ((d.getDay() + 6) % 7) * 86400 + day, hands: { hand_hour: day / 120, hand_hour_zone: 281, hand_minute: day / 10, hand_seconds: day * 6, hand_chrono: CHRONO.zero - CHRONO.sweep * s / 60, hand_split: 360 - CHRONO.zero + CHRONO.sweep * s / 60, hand_left_short: 6 * full, hand_right_third: day / 120, hand_left_third: j.months === 13 ? 165.4 : 194.6, hand_right_short: 18 + 18 * j.golden, hand_six_short: 13 * ((j.year - 5775) % 19) - 117, hand_left_long: 319, hand_right_long: 137, hand_moon: moon / 29.530589 * 360, hand_date: 12 * j.date, hand_back_star: -86.5 + 173 * (d.getDate() - 1) / 30, hand_back_gauge: 180 + 3.2 * Math.max(-15.5, Math.min(15.5, o.ahead)), hand_back_right_long: day / 10, hand_back_right_short: zone / 120, hand_back_day: 360 * d.getDay() / 7,
-    hand_back_left_long: 360 * Math.min(52, w.week) / 52, hand_back_left_short: 15 * d.getMonth() + (d.getFullYear() % 2 ? 180 : 0), hand_back_fan_l1: 360 - light(o.day), hand_back_fan_l2: 360 - hour(o.rise), hand_back_fan_r1: light(24 - o.day), hand_back_fan_r2: hour(o.set - 12),
-    sky_disc: 180 - day / 240 - date, hand_back_sun: (doy + day / 86400 - 79) / 365 * 360 } };
+  const o = sun(doy), w = iso(d), j = hebrew(d), s = sweep(day % 60), full = Math.floor(day / 60) - 1 + ss(day % 60 / BACK_IN);
+  return { t: ((d.getDay() + 6) % 7) * 86400 + day, hands: { hand_hour: day / 120, hand_hour_zone: 281, hand_minute: day / 10, hand_seconds: day * 6, hand_chrono: CHRONO.zero - CHRONO.sweep * s / 60, hand_split: 360 - CHRONO.zero + CHRONO.sweep * s / 60, hand_left_short: 6 * full, hand_right_third: day / 120, hand_left_third: j.months === 13 ? 165.4 : 194.6, hand_right_short: 18 + 18 * j.golden, hand_six_short: 13 * ((j.year - 5775) % 19) - 117, hand_left_long: 319, hand_right_long: 137, hand_moon: moon / 29.530589 * 360, hand_date: 12 * j.date, hand_back_star: -86.5 + 173 * (d.getDate() - 1) / 30, hand_back_gauge: 180 + GAUGE.deg_per_minute * Math.max(GAUGE.minutes[0] - .5, Math.min(GAUGE.minutes[1] + .5, o.ahead)), hand_back_right_long: zone / 10, hand_back_right_short: zone / 120, hand_back_day: 360 * d.getDay() / 7,
+    hand_back_left_long: 360 * Math.min(52, w.week) / 52, hand_back_left_short: 15 * d.getMonth() + (d.getFullYear() % 2 ? 180 : 0), hand_back_fan_l1: 360 - fan('l', 'outer', o.day), hand_back_fan_l2: 360 - fan('l', 'inner', o.rise), hand_back_fan_r1: fan('r', 'outer', 24 - o.day), hand_back_fan_r2: fan('r', 'inner', o.set),
+    // Keep the original January 1 alignments even in a leap year.
+    sky_disc: -30 - day / 240 - annual, hand_back_sun: annual - 78 * 360 / 365 } };
 }
 export const raw = { t: 0, hands: null };                                // the pose of the film's reference pictures
 const mul = (a, b, o) => { for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
