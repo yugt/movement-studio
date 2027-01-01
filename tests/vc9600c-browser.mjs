@@ -110,9 +110,12 @@ for (const [device, viewport] of [
     await button("Chronograph start or stop").click();
     await button("Split seconds").getByText("Split").waitFor();
     await button("Split seconds").click();
-    await button("Split seconds").getByText("Rejoin").waitFor();
-    await button("Chronograph start or stop").click();
-    await button("Reset chronograph").click();
+    await button("Split seconds").getByText("Release").waitFor();
+    const pusher = button("Chronograph start or stop");
+    await pusher.getByText("Stop").click();
+    await pusher.getByText("Reset").click();
+    await pusher.getByText("Start").waitFor();
+    await button("Split seconds").click();
     await button("Split seconds").getByText("Split").waitFor();
     await button("Hours only").click();
     await button("Strike the time").click();

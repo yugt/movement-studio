@@ -439,9 +439,12 @@ controls m =
         ]
     , div [ class "card watch-keys" ]
         [ key "Chronograph start or stop"
-            (Work Drive.chronoStartStop)
+            (Work Drive.chronoPush)
             (if s.chronoOn then
                 "Stop"
+
+             else if s.chrono > 0 then
+                "Reset"
 
              else
                 "Start"
@@ -452,9 +455,8 @@ controls m =
                 "Split"
 
              else
-                "Rejoin"
+                "Release"
             )
-        , key "Reset chronograph" (Work Drive.chronoReset) "Reset"
         , Html.span [ class "rule" ] []
         , button [ class "key", onClick Strike, attribute "aria-label" "Strike the time", attribute "data-sound" "" ] [ text "Strike" ]
         , Ui.choices "segmented" s.hoursOnly HoursOnly [ ( False, "Full" ), ( True, "Hours only" ) ]

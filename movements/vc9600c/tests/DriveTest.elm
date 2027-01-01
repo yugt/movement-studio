@@ -3,6 +3,7 @@ module DriveTest exposing (suite)
 import Drive
 import Expect
 import Model
+import Show
 import Test exposing (Test, describe, test)
 
 
@@ -66,11 +67,36 @@ suite =
                     , \_ -> Expect.equal ( 1, Nothing ) ( full.reserve, full.press )
                     ]
                     ()
-        , test "a strike ends and a running chronograph cannot be reset" <|
+        , test "the lower pusher steps start, stop, reset and never restarts" <|
             \_ ->
                 let
-                    started =
-                        Model.rest |> Drive.struck |> Drive.chronoStartStop |> Drive.advance 100 1
+                    step =
+                        Drive.chronoPush >> Drive.advance 10 1
+
+                    seen s =
+                        ( s.chronoOn, round s.chrono )
                 in
-                Expect.equal ( Nothing, 100 ) ( started.strike, (Drive.chronoReset started).chrono )
+                Expect.equal [ ( True, 10 ), ( False, 10 ), ( False, 0 ), ( True, 10 ) ]
+                    (List.map (\n -> seen (List.foldl (\_ -> step) Model.rest (List.range 1 n))) [ 1, 2, 3, 4 ])
+        , test "a strike ends by itself" <|
+            \_ ->
+                Expect.equal Nothing (Model.rest |> Drive.struck |> Drive.advance 100 1).strike
+        , test "a released split hand flies back to the chronograph hand the shorter way" <|
+            \_ ->
+                let
+                    rest =
+                        Model.rest
+
+                    released =
+                        Drive.chronoSplit { rest | chrono = 70, split = Just 5 }
+
+                    at seconds =
+                        Show.split { released | press = Maybe.map (\p -> { p | seconds = seconds }) released.press }
+                in
+                Expect.all
+                    [ \_ -> Expect.within (Expect.Absolute 1.0e-9) 390 (at 0)
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-9) 405 (at 0.075)
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-9) 420 (at 0.15)
+                    ]
+                    ()
         ]

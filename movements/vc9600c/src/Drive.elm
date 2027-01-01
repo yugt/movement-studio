@@ -1,9 +1,8 @@
 module Drive exposing
     ( advance
     , blows
-    , chronoReset
+    , chronoPush
     , chronoSplit
-    , chronoStartStop
     , dateText
     , fromPosix
     , parseDate
@@ -102,7 +101,7 @@ held button =
 
 push : String -> State -> State
 push button s =
-    { s | press = Just { button = button, seconds = 0 } }
+    { s | press = Just { button = button, seconds = 0, released = Nothing } }
 
 
 {-| Turns the crown until the spring is full; modules read the winding from `reserve`.
@@ -112,36 +111,33 @@ wind =
     push "wind"
 
 
-chronoStartStop : State -> State
-chronoStartStop s =
-    push "start" { s | chronoOn = not s.chronoOn }
-
-
-{-| Only a stopped chronograph returns to zero.
+{-| The lower pusher: start, stop, reset and round again, one step of the column wheel each. A held split hand
+stays held through a reset.
 -}
-chronoReset : State -> State
-chronoReset s =
-    push "start"
-        (if s.chronoOn then
-            s
+chronoPush : State -> State
+chronoPush s =
+    push "start" <|
+        if s.chronoOn then
+            -- stopped at once, it still has to count as stopped and not as reset
+            { s | chronoOn = False, chrono = max 1.0e-3 s.chrono }
 
-         else
-            { s | chrono = 0, split = Nothing }
-        )
+        else if s.chrono > 0 then
+            { s | chrono = 0 }
+
+        else
+            { s | chronoOn = True }
 
 
+{-| The upper pusher: holds the split hand, then releases it.
+-}
 chronoSplit : State -> State
 chronoSplit s =
-    push "split"
-        { s
-            | split =
-                case s.split of
-                    Just _ ->
-                        Nothing
+    case s.split of
+        Just held_ ->
+            { s | split = Nothing, press = Just { button = "split", seconds = 0, released = Just held_ } }
 
-                    Nothing ->
-                        Just s.chrono
-        }
+        Nothing ->
+            push "split" { s | split = Just s.chrono }
 
 
 {-| Starts a strike of the time shown, unless one is sounding.
