@@ -42,3 +42,35 @@ maker, reproduced by the press, copyright of their owners; none is stored or red
 
 Case 45 x 14.99 mm and the 5 mm Earth are the maker's figures as published by those sites. The roles of the flank
 controls, the crystal edge and the moon's arbor are inferred.
+
+## Movement
+
+Press pictures and articles, used for measurement only. They belong to their owners and are not in this repository.
+
+1. SJX, https://watchesbysjx.com/2025/04/vacheron-constantin-les-cabinotiers-solaria-ultra-grand-complication.html
+2. SJX, https://watchesbysjx.com/2025/06/vacheron-constantin-solaria-interview-selmoni-bouquin.html
+3. Monochrome, https://monochrome-watches.com/vacheron-constantin-solaria-ultra-grand-complication-world-most-complicated-wristwatch-41-complications-270th-anniversary-introducing/
+4. aBlogtoWatch, https://www.ablogtowatch.com/new-release-vacheron-constantin-les-cabinotiers-solaria-ultra-grand-complication-la-premiere/
+5. Swisswatches, https://swisswatches-magazine.com/vacheron-constantin-les-cabinotiers-solaria-ultra-grande-complication/
+
+| Picture | Published by | Used for |
+|---|---|---|
+| `Vacheron-Constantin-LEs-Cabinotiers-Solaria-Ultra-Grand-Complication-WW25-14.jpg` | aBlogtoWatch | base movement, tourbillon parts |
+| the same series, `-WW25-11.jpg` | aBlogtoWatch | second angle, tourbillon cage |
+| `Vacheron-Constantin-Les-Cabinotiers-Solaria-back.jpg` | SJX | straight-on back, scale |
+| `...-solaria-ultra-grand-complication-ref-9600c-000g-231c-movement-components.webp` | Swisswatches | astronomical module |
+
+Measured numbers are in `measurements/movement.json`; heights, trains and functions marked inferred in
+`docs/MOVEMENT.md` are estimates of this study.
+
+## Patents
+
+Read on patents.google.com; summarised in our words in `docs/PATENTS.md`, no figures or text copied. Inventor
+Jean-Marie Bouquin, applicant Richemont International SA unless noted. Links: `https://patents.google.com/patent/<number>`.
+Their use in calibre 3655 is our inference.
+
+- Repeater: CH719609, CH719664, CH719883, CH719884 (EP4307054), CH719885, CH720109, CH720110
+- Split seconds: CH720106
+- Astronomy and module: CH719613, CH719732, CH710770, CH715167, CH713349
+- Time zone, power reserve, stem: EP4361738 (CH720155), CH721098, CH720984
+- Other inventors at Richemont, as technique only: CH714670 (year display, Vuillemez), EP3739395 (tides, Donzé)
