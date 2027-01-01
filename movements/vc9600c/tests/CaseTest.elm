@@ -327,7 +327,7 @@ links =
                     |> Expect.equal []
         , test "planted fault: a stem that does not move loses its lever" <|
             \_ -> List.any (not << touching) (noseGaps False "lower" "chrono-pusher-lever" Drive.chronoPush) |> Expect.equal True
-        , test "the repeater slide's nib stays on the bell crank at every hour, inside its passage" <|
+        , test "the nib never enters the bell crank and drives it from the push to the end of the strike" <|
             \_ ->
                 let
                     check s =
@@ -337,12 +337,25 @@ links =
 
                             angles =
                                 List.map (\( x, y ) -> 90 - atan2 y x * 180 / pi) face
+
+                            g =
+                                gap face (posed (Strike.pose s) "strike_bell_crank" (outline Strike.parts "strike_bell_crank"))
+
+                            seconds =
+                                Maybe.map .seconds s.strike |> Maybe.withDefault 0
+
+                            driving =
+                                seconds >= 0.5 && seconds <= 9
                         in
-                        touching (gap face (posed (Strike.pose s) "strike_bell_crank" (outline Strike.parts "strike_bell_crank")))
+                        g
+                            >= 0
+                            && (not driving || touching g)
                             && List.all (\a -> a > 131.6 && a < 144.1) angles
                 in
-                List.concatMap (\h -> List.map (struckAt h) [ 0, 0.25, 0.5, 0.8, 3, 9, 20 ]) (List.range 1 12)
+                rest
+                    :: List.concatMap (\h -> List.map (struckAt h) [ 0, 0.25, 0.5, 0.8, 3, 9, 20, 30 ]) (List.range 1 12)
                     |> List.filter (not << check)
+                    |> List.map (\s -> s.strike)
                     |> Expect.equal []
         , test "the selector's peg is at the carriage's rim and turns with it" <|
             \_ ->

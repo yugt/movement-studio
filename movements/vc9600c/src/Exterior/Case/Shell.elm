@@ -118,10 +118,12 @@ bezel =
         Finish.whiteGold
         6
         Photo
-        "aBlogtoWatch WW25-4: polished from radius 20.5 to 22.5"
+        "aBlogtoWatch WW25-4, -9: polished from radius 20.5 to 22.5, a groove inside its outer lip"
         (ring
-            ([ ( 19.95, 9.9 ), ( 22.5, 9.9 ) ]
-                ++ Gear.bezier 14 ( 22.5, 11.0 ) ( 22.5, 12.2 ) ( 21.6, 13.05 ) ( 20.5, 12.97 )
+            ([ ( 19.95, 9.9 ), ( 22.5, 9.9 ), ( 22.5, 10.55 ) ]
+                -- The groove reads dark or bright with the light, so it is polished metal, not a black surface.
+                ++ Gear.bezier 12 ( 22.35, 10.7 ) ( 21.9, 10.35 ) ( 21.75, 11.0 ) ( 21.8, 11.7 )
+                ++ List.drop 1 (Gear.bezier 12 ( 21.8, 11.7 ) ( 21.75, 12.5 ) ( 21.2, 13.02 ) ( 20.5, 12.97 ))
                 ++ [ ( 20.4, 12.78 ), ( 19.95, 12.78 ) ]
             )
         )

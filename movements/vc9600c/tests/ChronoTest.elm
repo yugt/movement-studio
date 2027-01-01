@@ -6,6 +6,7 @@ import Base.Chrono.Logic as Logic exposing (Main(..))
 import Base.Chrono.Plan as Plan
 import Base.Chrono.Split as Split
 import Dict
+import Drive
 import Expect
 import Layout
 import Model exposing (Pose, State)
@@ -208,6 +209,51 @@ suite =
                     , \_ -> (posed s "chrono-split-wheel").angle |> Expect.within (Expect.Absolute 1.0e-9) (Show.back (Show.split s))
                     ]
                     ()
+        , test "no lever beak meets a column while a column wheel steps" <|
+            \_ ->
+                let
+                    started =
+                        Drive.chronoPush rest
+
+                    split =
+                        Drive.chronoSplit (Drive.advance 7 1 started)
+
+                    stopped =
+                        Drive.chronoPush (Drive.advance 1 1 started)
+
+                    pushes =
+                        [ started
+                        , stopped
+                        , Drive.chronoPush (Drive.advance 1 1 stopped)
+                        , split
+                        , Drive.chronoSplit (Drive.advance 1 1 split)
+                        ]
+
+                    meets push seconds ( step, followers ) =
+                        let
+                            s =
+                                { push | press = Maybe.map (\p -> { p | seconds = seconds }) push.press }
+                        in
+                        followers
+                            |> List.filter
+                                (\( id, f ) ->
+                                    List.any
+                                        (\p -> Plan.pillarDistance f (step s) (apply (posed s id) p) < Plan.beak.radius - 0.01)
+                                        f.probes
+                                )
+                            |> List.map (\( id, _ ) -> ( id, seconds ))
+                in
+                pushes
+                    |> List.concatMap
+                        (\push ->
+                            List.range 0 80
+                                |> List.concatMap
+                                    (\i ->
+                                        List.concatMap (meets push (0.005 * toFloat i))
+                                            [ ( Logic.columnStep, Controls.followers ), ( Logic.splitStep, Split.followers ) ]
+                                    )
+                        )
+                    |> Expect.equal []
         , test "the clutch closes only when running" <|
             \_ ->
                 let

@@ -341,21 +341,7 @@ clearances p ids =
 
 declared : List Pivot
 declared =
-    counterArborBack :: Base.Chrono.pivots ++ Base.Strike.pivots ++ Base.Stars.pivots ++ Base.Tourbillon.pivots ++ Base.Going.pivots
-
-
-{-| The minute-counter arbor runs on through its cock to carry a disc, so no module declares this bearing.
--}
-counterArborBack : Pivot
-counterArborBack =
-    { id = "counter_arbor_back"
-    , x = Tuple.first Layout.counterAxis
-    , y = Tuple.second Layout.counterAxis
-    , z = 1.43
-    , side = -1
-    , radius = 0.5
-    , jewel = True
-    }
+    Base.Chrono.pivots ++ Base.Strike.pivots ++ Base.Stars.pivots ++ Base.Tourbillon.pivots ++ Base.Going.pivots
 
 
 {-| Arbors that reach their bearing in the plate itself or run on past it: jewelled or bored there, not capped.
