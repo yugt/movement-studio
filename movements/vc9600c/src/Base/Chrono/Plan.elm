@@ -62,6 +62,113 @@ type alias Beak =
     { part : String, column : Point, columns : Int, gap : Float, at : Point }
 
 
+
+-- Levers on the column wheels
+
+
+{-| A sprung lever with a beak on a column wheel. It turns about `pivot` between the angle that holds the beak
+`out` on the columns and the one that drops it `in_` a gap; `probes` are points along the beak, in the rest pose.
+-}
+type alias Follower =
+    { column : Point, columns : Int, gap : Float, pivot : Point, out : Float, in_ : Float, probes : List Point }
+
+
+{-| Distance from `p` to the nearest pillar of a column wheel turned by `wheel` radians.
+-}
+pillarDistance : { a | column : Point, columns : Int, gap : Float } -> Float -> Point -> Float
+pillarDistance c wheel ( x, y ) =
+    let
+        ( cx, cy ) =
+            c.column
+
+        r =
+            distance c.column ( x, y )
+
+        period =
+            2 * pi / toFloat c.columns
+
+        off =
+            atan2 (y - cy) (x - cx) - wheel
+
+        fromGap =
+            off - period * toFloat (round (off / period))
+
+        flank =
+            degrees c.gap / 2 - abs fromGap
+    in
+    if flank <= 0 then
+        max 0 (max (r - columnOuter) (columnInner - r))
+
+    else
+        let
+            along =
+                clamp columnInner columnOuter (r * cos flank)
+        in
+        sqrt ((r * cos flank - along) ^ 2 + (r * sin flank) ^ 2)
+
+
+{-| How far the spring can drop the lever, from 0 (held out) to 1: as far in as its beak stands clear of the
+pillars.
+-}
+drop : Follower -> Float -> Float
+drop f wheel =
+    let
+        free u =
+            List.all
+                (\p -> pillarDistance f wheel (turned f.pivot (followerAngle f u) p) > beak.radius - 0.005)
+                f.probes
+
+        steps =
+            20
+
+        rise k =
+            if k == 0 || free (toFloat k / steps) then
+                k
+
+            else
+                rise (k - 1)
+
+        between n low high =
+            if n == 0 then
+                low
+
+            else if free ((low + high) / 2) then
+                between (n - 1) ((low + high) / 2) high
+
+            else
+                between (n - 1) low ((low + high) / 2)
+
+        top =
+            rise steps
+    in
+    if top == steps then
+        1
+
+    else
+        between 7 (toFloat top / steps) (toFloat (top + 1) / steps)
+
+
+{-| The lever's angle when it has dropped by `u`.
+-}
+followerAngle : Follower -> Float -> Float
+followerAngle f u =
+    f.out + (f.in_ - f.out) * u
+
+
+{-| Points of a beak, by their distance from the column axis when dropped.
+-}
+alongBeak : (Float -> Point) -> List Point
+alongBeak at =
+    List.map at [ 1.5, 1.65, 1.8, 2 ]
+
+
+{-| A point of the clutch beak's line, given by where it stands with the clutch closed.
+-}
+clutchOpen : Float -> Point
+clutchOpen d =
+    turned coupling.first clutchOpening (polar chronoColumn d 320)
+
+
 {-| Finger-driven wheel and idler between the centre and the counter wheel.
 -}
 counterTrain : { first : Point, second : Point }

@@ -1,4 +1,4 @@
-module Base.Chrono.Controls exposing (beaks, brakePad, faces, parts, pivots, pose)
+module Base.Chrono.Controls exposing (beaks, brakePad, faces, followers, parts, pivots, pose)
 
 {-| The two column wheels and what they command: clutch lever, brake, hammers, and the levers from the two
 pushers. No patent of this watch covers them: a usual column-wheel chronograph, inferred.
@@ -23,13 +23,6 @@ beakAt column distance angle b =
 -- Clutch: rest is open (reset). Its beak at 320 degrees drops into a gap when running.
 
 
-{-| A point of the clutch beak's line, given by where it stands with the clutch closed.
--}
-clutchOpen : Float -> Point
-clutchOpen distance =
-    Plan.turned coupling.first Plan.clutchOpening (polar chronoColumn distance 320)
-
-
 clutchLever : Solid
 clutchLever =
     let
@@ -40,13 +33,13 @@ clutchLever =
             0.2
 
         beak =
-            clutchOpen Plan.beak.dropped
+            Plan.clutchOpen Plan.beak.dropped
     in
     Plan.body { z = z, height = h, pivot = coupling.first, bore = 0.2, boss = 0.55 }
         [ strip z h 0.5 [ coupling.first, Drive.openSecond ]
         , Plan.root z h 1.3 ( 0.9, coupling.first ) Drive.openSecond
-        , strip z h 0.4 [ Drive.openSecond, ( -5, -6.6 ), clutchOpen 2.8 ]
-        , strip z h 0.3 [ clutchOpen 2.8, beak ]
+        , strip z h 0.4 [ Drive.openSecond, ( -5, -6.6 ), Plan.clutchOpen 2.8 ]
+        , strip z h 0.3 [ Plan.clutchOpen 2.8, beak ]
         , Gear.disc { at = beak, z = z, height = h, radius = Plan.beak.radius, bore = 0 }
 
         -- the stud of the second coupling wheel
@@ -69,15 +62,21 @@ brakeTravel =
 
 
 brakeAngle : State -> Float
-brakeAngle =
-    Logic.byMain
-        (\m ->
-            if m == Stopped then
-                -brakeTravel
+brakeAngle s =
+    Plan.followerAngle brakeFollower
+        (Logic.sprung ((==) Stopped) s (\() -> Plan.drop brakeFollower (Logic.columnStep s)))
 
-            else
-                0
-        )
+
+brakeFollower : Plan.Follower
+brakeFollower =
+    { column = chronoColumn
+    , columns = 6
+    , gap = 20
+    , pivot = brakePivot
+    , out = 0
+    , in_ = -brakeTravel
+    , probes = Plan.alongBeak brakeOpen
+    }
 
 
 brakePad : Point
@@ -134,23 +133,30 @@ operatingPivot =
     ( -9, -2 )
 
 
-hammerAngle : State -> Float
-hammerAngle =
-    lifting (degrees -11)
-
-
-{-| The hammers are down in reset and held up otherwise.
+{-| The levers that follow the chronograph column wheel.
 -}
-lifting : Float -> State -> Float
-lifting angle =
-    Logic.byMain
-        (\m ->
-            if m == Reset then
-                0
+followers : List ( String, Plan.Follower )
+followers =
+    [ ( "chrono-clutch-lever", Drive.clutch ), ( "chrono-brake", brakeFollower ), ( "chrono-hammer-lever", operating ) ]
 
-            else
-                angle
-        )
+
+operating : Plan.Follower
+operating =
+    { column = chronoColumn
+    , columns = 6
+    , gap = 20
+    , pivot = operatingPivot
+    , out = operatingTravel
+    , in_ = 0
+    , probes = Plan.alongBeak (\d -> polar chronoColumn d 60)
+    }
+
+
+{-| How far the hammers are held up: the operating lever lets them fall when it drops in, at reset.
+-}
+hammersUp : State -> Float
+hammersUp s =
+    1 - Logic.sprung ((==) Reset) s (\() -> Plan.drop operating (Logic.columnStep s))
 
 
 hammerZ : { z : Float, height : Float }
@@ -253,7 +259,7 @@ beaks =
         on part at =
             Plan.Beak part chronoColumn 6 20 at
     in
-    [ on "chrono-clutch-lever" (clutchOpen Plan.beak.dropped)
+    [ on "chrono-clutch-lever" (Plan.clutchOpen Plan.beak.dropped)
     , on "chrono-brake" (brakeOpen Plan.beak.dropped)
     , on "chrono-hammer-lever" (polar chronoColumn Plan.beak.dropped 60)
     ]
@@ -305,7 +311,7 @@ pusherZ =
 
 {-| A lever from a case pusher (inner end at radius 18.2) to the ratchet of a column wheel.
 -}
-pusher : { angle : Float, pivot : Point, elbow : Point, column : Point, hook : Float } -> Solid
+pusher : { angle : Float, pivot : Point, elbow : Point, column : Point, hook : Float, nose : Float } -> Solid
 pusher p =
     let
         { z, height } =
@@ -314,7 +320,7 @@ pusher p =
     Plan.body { z = z, height = height, pivot = p.pivot, bore = 0.16, boss = 0.5 }
         [ strip z height 0.4 [ polar Plan.centre 17.75 p.angle, p.elbow, p.pivot ]
         , Plan.root z height 1 ( 1, p.pivot ) p.elbow
-        , strip z height 0.34 [ p.pivot, polar p.column 2.9 p.hook, polar p.column 2.22 (p.hook - 5) ]
+        , strip z height 0.34 [ p.pivot, polar p.column 2.9 p.hook, polar p.column p.nose (p.hook - 5) ]
         ]
 
 
@@ -386,13 +392,13 @@ levers =
         15
         chronoPusherPivot
         2.96
-        (pusher { angle = 194.8, pivot = chronoPusherPivot, elbow = ( -16.6, -5.2 ), column = chronoColumn, hook = 170 })
+        (pusher { angle = 194.8, pivot = chronoPusherPivot, elbow = ( -16.6, -5.2 ), column = chronoColumn, hook = 170, nose = 2.22 })
     , Held "chrono-split-pusher-lever"
         "Split-seconds lever"
         15
         splitPusherPivot
         2.96
-        (pusher { angle = 149.7, pivot = splitPusherPivot, elbow = ( -14.2, 8.2 ), column = splitColumn, hook = 150 })
+        (pusher { angle = 149.7, pivot = splitPusherPivot, elbow = ( -14.2, 8.2 ), column = splitColumn, hook = 150, nose = 2.36 })
     ]
 
 
@@ -412,13 +418,17 @@ parts =
 
 pose : State -> List ( String, Pose )
 pose s =
+    let
+        up =
+            hammersUp s
+    in
     [ ( "chrono-column-wheel", Model.turn chronoColumn (Logic.columnStep s) )
     , ( "chrono-split-column-wheel", Model.turn splitColumn (Logic.splitStep s) )
     , ( "chrono-clutch-lever", Model.turn coupling.first (Drive.clutchAngle s) )
     , ( "chrono-brake", Model.turn brakePivot (brakeAngle s) )
-    , ( "chrono-hammer", Model.turn hammerPivot (hammerAngle s) )
-    , ( "chrono-counter-hammer", Model.turn counterHammerPivot (lifting 0.22 s) )
-    , ( "chrono-hammer-lever", Model.turn operatingPivot (lifting operatingTravel s) )
+    , ( "chrono-hammer", Model.turn hammerPivot (degrees -11 * up) )
+    , ( "chrono-counter-hammer", Model.turn counterHammerPivot (0.22 * up) )
+    , ( "chrono-hammer-lever", Model.turn operatingPivot (Plan.followerAngle operating (1 - up)) )
 
     -- the case's upper push-piece works the split, the lower one start, stop and reset
     , ( "chrono-pusher-lever", Model.turn chronoPusherPivot (-pusherTravel * Logic.push "start" s) )

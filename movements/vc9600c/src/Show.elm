@@ -176,6 +176,13 @@ split s =
             chrono s - flyBack s
 
 
+{-| The time the released split hand takes to fly back.
+-}
+flyBackSeconds : Float
+flyBackSeconds =
+    0.15
+
+
 {-| How far the released split hand still trails the chronograph hand.
 -}
 flyBack : State -> Float
@@ -186,7 +193,7 @@ flyBack s =
                 behind =
                     chrono s - 6 * held
             in
-            (behind - 360 * toFloat (round (behind / 360))) * max 0 (1 - seconds / 0.15)
+            (behind - 360 * toFloat (round (behind / 360))) * max 0 (1 - seconds / flyBackSeconds)
 
         Nothing ->
             0
