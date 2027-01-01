@@ -139,6 +139,7 @@ stemZ =
 
 
 {-| The chronograph wheel's drive and the cage's: 100 teeth each, joined by two coupling wheels of 38.
+The cage's stands at the very back of the cage, behind the cross arms, as in the photograph.
 -}
 chronoModule : Float
 chronoModule =
@@ -147,7 +148,7 @@ chronoModule =
 
 cageDriveZ : { from : Float, to : Float }
 cageDriveZ =
-    { from = 2.5, to = 2.8 }
+    { from = 1.85, to = 2.1 }
 
 
 {-| The pinion of 12 on the cage, meshing with the third wheel.
