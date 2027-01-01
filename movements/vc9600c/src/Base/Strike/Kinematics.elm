@@ -17,7 +17,6 @@ module Base.Strike.Kinematics exposing
     , rackRatioMinute
     , rackRatioQuarter
     , ramp
-    , reading
     , rootRadius
     , slot
     , tipRadius
@@ -29,7 +28,7 @@ module Base.Strike.Kinematics exposing
 direction of the fall (clockwise from the front). See docs/STRIKE.md.
 -}
 
-import Model exposing (State, Strike)
+import Model exposing (Strike)
 
 
 type alias Request a =
@@ -437,17 +436,3 @@ palletFold strike =
 
         Just r ->
             min (smooth (r.seconds / 0.08)) (smooth ((released - r.seconds) / 0.25))
-
-
-{-| Hours 1 to 12, quarters and minutes that a clock reads.
--}
-reading : State -> { hours : Int, quarters : Int, minutes : Int }
-reading state =
-    let
-        total =
-            floor (state.civil * 1440 + 1.0e-6)
-
-        minute =
-            modBy 60 total
-    in
-    { hours = modBy 12 (total // 60 + 11) + 1, quarters = minute // 15, minutes = modBy 15 minute }

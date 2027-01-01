@@ -17,21 +17,22 @@ teeth =
     Kinematics.wheelTeeth
 
 
-{-| Arbors at the jewels seen in the pictures; that they carry this train is a guess.
+{-| Placed clear of the third wheel of the going train (radius 6.4) and of the arbor of hammer 1. The jewels
+seen at (-7.5, -3.4) and beyond lie inside that wheel in this model.
 -}
 first : Point
 first =
-    ( -7.5, -3.43 )
+    ( -9.95, -5.19 )
 
 
 second : Point
 second =
-    ( -7.15, -6.55 )
+    ( -10.66, -7.4 )
 
 
 governorAxis : Point
 governorAxis =
-    ( -8.17, -9.5 )
+    ( -10.11, -9.5 )
 
 
 module1 : Float
@@ -90,7 +91,7 @@ striking =
 
 barrelWheel : Solid
 barrelWheel =
-    Gear.wheel { at = shaft, z = 4.3, height = 0.18, teeth = teeth.barrel, module_ = module1, phase = 0, bore = 0.36, arms = 5 }
+    Gear.wheel { at = shaft, z = 4.22, height = 0.18, teeth = teeth.barrel, module_ = module1, phase = 0, bore = 0.36, arms = 5 }
 
 
 ratchet : Solid
@@ -138,8 +139,8 @@ arbor1 =
     arborAt first
         3.9
         4.95
-        [ Gear.pinion { at = first, z = 4.26, height = 0.24, leaves = teeth.pinion1, module_ = module1, phase = phase1, bore = 0 }
-        , Gear.wheel { at = first, z = 4.54, height = 0.16, teeth = teeth.wheel1, module_ = module2, phase = 0, bore = 0, arms = 4 }
+        [ Gear.pinion { at = first, z = 4.2, height = 0.22, leaves = teeth.pinion1, module_ = module1, phase = phase1, bore = 0 }
+        , Gear.wheel { at = first, z = 4.7, height = 0.18, teeth = teeth.wheel1, module_ = module2, phase = 0, bore = 0, arms = 4 }
         ]
 
 
@@ -148,7 +149,7 @@ arbor2 =
     arborAt second
         3.85
         4.9
-        [ Gear.pinion { at = second, z = 4.5, height = 0.24, leaves = teeth.pinion2, module_ = module2, phase = phase2, bore = 0 }
+        [ Gear.pinion { at = second, z = 4.68, height = 0.24, leaves = teeth.pinion2, module_ = module2, phase = phase2, bore = 0 }
         , Gear.wheel { at = second, z = 3.96, height = 0.18, teeth = teeth.wheel2, module_ = module3, phase = 0, bore = 0, arms = 4 }
         ]
 
@@ -169,7 +170,7 @@ rotor =
     arborAt governorAxis
         3.85
         4.9
-        [ Gear.pinion { at = governorAxis, z = 3.94, height = 0.22, leaves = teeth.pinion3, module_ = module3, phase = phase3, bore = 0 }
+        [ Gear.pinion { at = governorAxis, z = 3.94, height = 0.22, leaves = teeth.pinion3, module_ = module3, phase = phase3 + 0.06, bore = 0 }
         , weight 0
         , weight 180
         , spoke 0
@@ -240,10 +241,10 @@ wheels =
         wheel id arbor ( x, y ) n m z h =
             Wheel ("strike_" ++ id) ("strike_" ++ arbor) x y n m z h
     in
-    [ wheel "barrel_wheel" "barrel" shaft teeth.barrel module1 4.3 0.18
-    , wheel "pinion_1" "first" first teeth.pinion1 module1 4.26 0.24
-    , wheel "wheel_1" "first" first teeth.wheel1 module2 4.54 0.16
-    , wheel "pinion_2" "second" second teeth.pinion2 module2 4.5 0.24
+    [ wheel "barrel_wheel" "barrel" shaft teeth.barrel module1 4.22 0.18
+    , wheel "pinion_1" "first" first teeth.pinion1 module1 4.2 0.22
+    , wheel "wheel_1" "first" first teeth.wheel1 module2 4.7 0.18
+    , wheel "pinion_2" "second" second teeth.pinion2 module2 4.68 0.24
     , wheel "wheel_2" "second" second teeth.wheel2 module3 3.96 0.18
     , wheel "pinion_3" "governor" governorAxis teeth.pinion3 module3 3.94 0.22
     ]
