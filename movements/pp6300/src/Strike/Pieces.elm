@@ -396,7 +396,7 @@ hourRockerSolid =
 -}
 postRadius : Float
 postRadius =
-    0.29
+    0.275
 
 
 hourPost : Solid

@@ -36,6 +36,13 @@ arbor stands 0.08 mm farther from the centre than first planned, with slightly
 different modules on it, so that the centre arbor passes the third wheel and the
 centre wheel passes the strikework's barrel.
 
+### Frame and finish
+
+From S51 come the stripes, the perlage and the wording and gilt colour of the engraving; their pitch, place and
+letter form are ours, as are the dial feet, the calendar plate's pillars, the movement holder ring and every bearing
+declared in `src/Frame/Supports.elm`. The official 108 jewels are not all modelled: 34 are, the ones the built
+mechanism turns in or works with.
+
 ## Patents and maker documents
 
 Read for `docs/PATENTS.md` and `docs/mechanisms.json`. Nothing from them is
