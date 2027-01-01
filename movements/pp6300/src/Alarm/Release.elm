@@ -200,11 +200,8 @@ leverTurn state =
 
 triggerWheel : Solid
 triggerWheel =
-    Train.triggerWheel
-        |> (\wheel ->
-                Cut (Kit.union [ wheel, prism (z 9.55 9.7) camOutline [] ])
-                    (Kit.drill (z 9.43 9.7) [ ( camAxis, 0.25 ) ])
-           )
+    Cut (Kit.union [ Train.triggerWheel, prism (z 9.55 9.7) camOutline [] ])
+        (Kit.drill (z 9.43 9.7) [ ( camAxis, 0.25 ) ])
 
 
 quarterStar : Solid

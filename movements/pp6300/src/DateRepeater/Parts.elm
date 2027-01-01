@@ -91,19 +91,14 @@ idlerAxis =
     ( (ax + bx) / 2 + h * uy, (ay + by) / 2 - h * ux )
 
 
-line : Point -> Point -> Float
-line a b =
-    Follow.angleOf a b
-
-
 phases : { idler : Float, snail : Float }
 phases =
     let
         between =
-            Cycloid.meshPhase { line = line dateAxis idlerAxis, phase = 0, n = 10, m = idlerTeeth }
+            Cycloid.meshPhase { line = Follow.angleOf dateAxis idlerAxis, phase = 0, n = 10, m = idlerTeeth }
     in
     { idler = between
-    , snail = Cycloid.meshPhase { line = line idlerAxis snailAt, phase = between, n = idlerTeeth, m = 10 }
+    , snail = Cycloid.meshPhase { line = Follow.angleOf idlerAxis snailAt, phase = between, n = idlerTeeth, m = 10 }
     }
 
 
@@ -207,10 +202,7 @@ spring a =
         touch =
             polar f.pivot 0.5 (Follow.angleOf f.pivot from - 1.3)
     in
-    Cut
-        (Kit.union
-            [ Kit.Lever.lever a.level { path = [ ( from, 0.08 ), ( touch, 0.05 ) ], bosses = [ ( from, 0.25 ) ], holes = [] } ]
-        )
+    Cut (Kit.Lever.lever a.level { path = [ ( from, 0.08 ), ( touch, 0.05 ) ], bosses = [ ( from, 0.25 ) ], holes = [] })
         (Kit.drill a.level [ ( from, 0.12 ) ])
 
 
@@ -317,15 +309,7 @@ pose state =
                 Nothing ->
                     ( held, held )
 
-        arm which value =
-            let
-                a =
-                    if which == "tens" then
-                        tensArm
-
-                    else
-                        unitsArm
-            in
+        arm which a value =
             ( "date-repeater-feeler-" ++ which, Pose.turn a.feeler.pivot value )
     in
     [ ( "date-repeater-snails", Pose.turn snailAt turn )
@@ -333,6 +317,6 @@ pose state =
     , ( "date-repeater-take-off"
       , Pose.turn takeOffAxis (moment.dateLifts * pi / 60 * toFloat Layout.strikeDateOutput.teeth / 8)
       )
-    , arm "tens" tensSwing
-    , arm "units" unitsSwing
+    , arm "tens" tensArm tensSwing
+    , arm "units" unitsArm unitsSwing
     ]
