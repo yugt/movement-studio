@@ -29,3 +29,16 @@
 .part-list .class {
   opacity: 0.55;
 }
+
+/* A phone: the name makes room for the buttons, and the time leaves the hints'
+   line for the corner under the tabs. */
+@media (max-width: 650px) {
+  .masthead h1 {
+    font-size: clamp(13px, 4.4vw, 24px);
+  }
+  .watch-time {
+    top: 56px;
+    bottom: auto;
+    font-size: 11px;
+  }
+}
