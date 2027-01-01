@@ -1,6 +1,8 @@
 port module CadExport exposing (main)
 
 import Assembly
+import Exterior.Discs
+import Exterior.Front
 import Fits
 import Json.Encode as E
 import Layout
@@ -58,6 +60,8 @@ layout =
         , ( "zoneAxis", axis Layout.zoneAxis )
         , ( "sunAxis", axis Layout.sunAxis )
         , ( "moonAxis", axis Layout.moonAxis )
+        , ( "front", Exterior.Front.layout )
+        , ( "windows", Exterior.Discs.encode )
         ]
 
 
