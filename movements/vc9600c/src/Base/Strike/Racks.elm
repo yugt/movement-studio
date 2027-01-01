@@ -284,7 +284,7 @@ starFinger =
     in
     Gear.union
         [ tube centreAxis 0.95 1.25 l.z l.top
-        , prism l.z l.top (standing (box (polar centreAxis 1.1 a) 0.5 (polar centreAxis 3.3 a) 0.1))
+        , prism l.z l.top (standing (box (polar centreAxis 1.1 a) 0.5 (polar centreAxis 3.22 a) 0.1))
         ]
 
 
@@ -303,7 +303,7 @@ surprise =
             layer 8
 
         slot =
-            arc centreAxis 1.25 39 51 ++ arc centreAxis 1.07 51 39
+            arc centreAxis 1.25 39 55 ++ arc centreAxis 1.07 55 39
 
         -- The meander spring, in one piece with the surprise, between two arms.
         meander =
@@ -365,7 +365,7 @@ hourStud =
 -}
 beak : Feeler -> Float -> Float -> List Solid
 beak f z top =
-    [ prism z top (box f.elbow 0.22 f.rest 0.07)
+    [ prism z top (box f.elbow 0.1 f.rest 0.04)
     , prism z top (box f.axis 0.8 f.elbow 0.36)
     , pin f.elbow 0.18 z top
     ]
@@ -515,7 +515,13 @@ bellCrank =
             add bellAxis crank
     in
     Gear.union
-        [ Gear.lever { path = [ ( p, 0.55 ), ( bellAxis, 1 ), ( slideEnd, 0.6 ) ], bores = [ ( bellAxis, 0.22 ) ], z = l.z, height = l.top - l.z }
+        -- The slide's face bears on the round end; the neck behind it stays clear of that face.
+        [ Gear.lever
+            { path = [ ( p, 0.55 ), ( bellAxis, 1 ), ( along slideEnd bellAxis 0.45, 0.34 ), ( slideEnd, 0.6 ) ]
+            , bores = [ ( bellAxis, 0.22 ) ]
+            , z = l.z
+            , height = l.top - l.z
+            }
         , pin p 0.18 (layer 8).z l.top
         ]
 

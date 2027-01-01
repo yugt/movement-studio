@@ -19,6 +19,13 @@ spring turns the shaft back at 15 degrees a second. A tooth lifts a pallet and l
 tails for one and two quarters), minutes (hammer 1). 12:59 takes 23 s. Snail steps are computed from the beak's
 path; the test reads them back from the outlines for all 720 minutes.
 
+## Pallets and hook
+
+A pallet's angle comes from the tooth: the least lift at which the nib is outside the tooth's profile, so the blow
+list's release is where the tooth's cliff clears the raised nib. Before the spring takes over, the raised hammers
+hold the pallets clear while they fold back. The hook is lifted by whichever is higher, the flange under its tail
+pin or the ratchet base under its tip. `node cad/motion.mjs --only strike` checks the whole strike.
+
 ## Room
 
 Hammers 1 and 4 stand where their arbors and head columns miss the chronograph's levers: hammer 1 at radius 13 and
@@ -37,7 +44,7 @@ the chronograph's levers. The all-or-nothing lever pivots at (-11.6, -6.9), belo
   recording.
 - The hook takes up the minutes as a ratchet. The shaft runs past home by the minutes' angle so that the minute
   piece gets home, and the quarter spring brings it back.
-- Pallets fold aside while the pieces fall.
+- Pallets fold aside while the pieces fall, and the hammers stand raised as they fold back.
 - The gong arc ends in the struck straight length, a radial line beside the hammer's arm. The patent puts the
   straight length between heel and arc.
 

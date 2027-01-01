@@ -1,11 +1,11 @@
-module Base.Strike.Hammers exposing (Hammer, gongPoint, hammers, items, pivotList, tipAt)
+module Base.Strike.Hammers exposing (Hammer, cliff, gongPoint, hammers, items, pivotList, tipAt)
 
 {-| Four hammers, each on its own arbor with a lifting pallet at the shaft, two springs and two stops, and
 the four gongs in the case recess. A back hammer's arbor carries its head through the main plate.
 -}
 
 import Base.Strike.Geometry exposing (..)
-import Base.Strike.Kinematics as Kinematics
+import Base.Strike.Kinematics as Kinematics exposing (Tooth)
 import Cad.Solid exposing (Solid(..))
 import Finish
 import Gear
@@ -64,7 +64,7 @@ tipRadius =
 
 pivotRadius : Float
 pivotRadius =
-    3.5
+    3.6
 
 
 {-| Direction in degrees from the shaft of a hammer's pallet: where its tail is tangent to the tip circle.
@@ -131,7 +131,150 @@ angle h state =
         f =
             frame h
     in
-    f.sense * f.lift * Kinematics.hammerSwing f.overshoot h.number state.strike
+    f.sense * f.lift * Kinematics.hammerSwing (need h) f.overshoot h.number state.strike
+
+
+
+-- The pallet on the teeth
+
+
+{-| The nib's half widths at its tip and at its pivot.
+-}
+nib : { tip : Float, elbow : Float }
+nib =
+    { tip = 0.035, elbow = 0.12 }
+
+
+{-| Points round the nib and along both flanks, as far out as a tooth can reach, at rest.
+-}
+edge : Hammer -> List Point
+edge h =
+    let
+        f =
+            frame h
+
+        out =
+            unit (minus f.elbow f.tip)
+
+        length =
+            distance f.tip f.elbow
+
+        flank u side =
+            add f.tip (add (scale u out) (scale (side * (nib.tip + (nib.elbow - nib.tip) * u / length)) (perp out)))
+    in
+    f.tip
+        :: List.concatMap (\i -> [ flank (toFloat i * 0.04) -1, flank (toFloat i * 0.04) 1 ]) (List.range 0 16)
+
+
+turnedBy : Float -> Point -> Point -> Point
+turnedBy a c p =
+    let
+        ( x, y ) =
+            minus p c
+    in
+    add c ( x * cos a - y * sin a, x * sin a + y * cos a )
+
+
+{-| Degrees of a point's direction from the shaft beyond the pallet's.
+-}
+past : Hammer -> Point -> Float
+past h p =
+    let
+        a =
+            angleOf shaft p - tipAt h
+    in
+    a - 360 * toFloat (round (a / 360))
+
+
+{-| Where a tooth's cliff stands behind its release angle: just beyond the raised nib.
+-}
+cliff : Int -> Float
+cliff number =
+    hammers
+        |> List.filter (\h -> h.number == number)
+        |> List.map
+            (\h ->
+                let
+                    f =
+                        frame h
+                in
+                -- the nib swings sideways a little as the hammer moves: take the furthest
+                List.concatMap (\lift -> List.map (turnedBy (f.sense * f.lift * lift) h.axis) (edge h))
+                    [ -0.5, 0, 0.5, 1, 1.2 ]
+                    |> List.filter (\p -> distance shaft p <= Kinematics.tipRadius)
+                    |> List.map (past h)
+                    |> List.maximum
+                    |> Maybe.withDefault 0
+                    |> (+) 0.05
+            )
+        |> List.head
+        |> Maybe.withDefault 0
+
+
+{-| The hammer's position, in full lifts, at which its pallet rides on a tooth whose piece stands at `angle`:
+the least at which no point of the nib is inside the tooth and the tooth's corner is not inside the nib.
+-}
+need : Hammer -> Tooth -> Float -> Float
+need h =
+    let
+        f =
+            frame h
+
+        from =
+            cliff h.number
+
+        points =
+            edge h
+
+        out =
+            unit (minus f.elbow f.tip)
+
+        length =
+            distance f.tip f.elbow
+
+        cut t behind lift =
+            let
+                turn =
+                    f.sense * f.lift * lift
+
+                corner =
+                    minus (turnedBy -turn h.axis (polar shaft Kinematics.tipRadius (tipAt h + from - behind))) f.tip
+
+                u =
+                    dot corner out
+
+                inNib =
+                    u > 0 && u < length && abs (dot corner (perp out)) < nib.tip + (nib.elbow - nib.tip) * u / length
+
+                inTooth p =
+                    let
+                        q =
+                            turnedBy turn h.axis p
+                    in
+                    distance shaft q < Kinematics.profile from t (past h q + behind) - 0.001
+            in
+            inNib || List.any inTooth points
+
+        least t behind low high n =
+            if n == 0 then
+                high
+
+            else if cut t behind ((low + high) / 2) then
+                least t behind ((low + high) / 2) high (n - 1)
+
+            else
+                least t behind low ((low + high) / 2) (n - 1)
+    in
+    \t angle_ ->
+        let
+            behind =
+                angle_ - t.release
+        in
+        if behind <= 0 || behind > t.width + 3 || not (cut t behind 0) then
+            0
+
+        else
+            least t behind 0 1.8 14
 
 
 {-| The point `d` out along the arm and `s` towards the gong.
@@ -256,7 +399,7 @@ body h =
         , prism top.z top.top head
         , pin (spot h f.reach 0) 0.2 a.z top.top
         , Gear.lever
-            { path = [ ( h.axis, 0.5 ), ( bend h, 0.3 ), ( f.elbow, 0.4 ) ]
+            { path = [ ( h.axis, 0.5 ), ( bend h, 0.3 ), ( f.elbow, 0.3 ) ]
             , bores = [ ( f.elbow, 0.09 ) ]
             , z = h.tail.z
             , height = h.tail.top - h.tail.z
