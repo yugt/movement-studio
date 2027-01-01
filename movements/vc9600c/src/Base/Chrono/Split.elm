@@ -1,4 +1,4 @@
-module Base.Chrono.Split exposing (beaks, pads, parts, pivots, pose, rollerAt, rollerRadius, splitRadius)
+module Base.Chrono.Split exposing (beaks, followers, pads, parts, pivots, pose, rollerAt, rollerRadius, splitRadius)
 
 {-| The split-seconds work of CH720106B1: split wheel with its tube, split lever with a roller on the heart,
 clamp of two crossed arms, isolator wheel with a pin, and the lever that drives it. The patent puts the tube on
@@ -247,9 +247,21 @@ clampTravel =
     0.126
 
 
-clampAngle : State -> Float
-clampAngle =
-    whenHeld clampTravel
+{-| A lever on the split column wheel that turns by `travel` when it drops.
+-}
+follower : Point -> Float -> (Float -> Point) -> Plan.Follower
+follower pivot travel at =
+    { column = splitColumn, columns = 8, gap = 22.5, pivot = pivot, out = 0, in_ = travel, probes = Plan.alongBeak at }
+
+
+dropped : Plan.Follower -> State -> Float
+dropped f s =
+    Logic.sprungSplit s (\() -> Plan.drop f (Logic.splitStep s))
+
+
+armFollower : { pad : Float, tail : Float, sense : Float, via : Point } -> Plan.Follower
+armFollower a =
+    follower clampPivot (a.sense * clampTravel) (\d -> openClamp a.sense (polar splitColumn d a.tail))
 
 
 padRadius : Float
@@ -333,21 +345,19 @@ isolatorTravel =
     0.077
 
 
-isolatorLeverAngle : State -> Float
-isolatorLeverAngle =
-    whenHeld -isolatorTravel
+{-| The levers that follow the split column wheel.
+-}
+followers : List ( String, Plan.Follower )
+followers =
+    [ ( "chrono-clamp-upper", armFollower upperArm )
+    , ( "chrono-clamp-lower", armFollower lowerArm )
+    , ( "chrono-isolator-lever", isolatorFollower )
+    ]
 
 
-whenHeld : Float -> State -> Float
-whenHeld angle =
-    Logic.bySplit
-        (\held ->
-            if held then
-                angle
-
-            else
-                0
-        )
+isolatorFollower : Plan.Follower
+isolatorFollower =
+    follower isolatorPivot -isolatorTravel isolatorHeld
 
 
 isolatorLever : Solid
@@ -425,8 +435,24 @@ pose s =
         wheel =
             Model.turn centre (Show.back (Show.split s))
 
+        -- the isolator lever turns the isolator wheel, whose pin lifts the split lever against its spring
+        isolated =
+            dropped isolatorFollower s
+
+        -- released, the lever comes down only as its roller brings the hand home over the heart
+        lifted =
+            case Maybe.andThen .released s.press of
+                Just _ ->
+                    max isolated (1 - Maybe.withDefault 0 (Maybe.map .seconds s.press) / Show.flyBackSeconds)
+
+                Nothing ->
+                    isolated
+
         onWheel about angle =
-            Model.compose wheel (Model.turn about (whenHeld angle s))
+            Model.compose wheel (Model.turn about (angle * lifted))
+
+        arm a =
+            Model.turn clampPivot (Plan.followerAngle (armFollower a) (dropped (armFollower a) s))
     in
     [ ( "chrono-split-wheel", wheel )
     , ( "chrono-split-tube", wheel )
@@ -434,9 +460,9 @@ pose s =
     , ( "chrono-split-lever", onWheel leverPivot lift )
     , ( "chrono-split-spring", onWheel springFoot springGive )
     , ( "chrono-isolator-wheel", onWheel centre (degrees (pins.holding - pins.free)) )
-    , ( "chrono-clamp-upper", Model.turn clampPivot -(clampAngle s) )
-    , ( "chrono-clamp-lower", Model.turn clampPivot (clampAngle s) )
-    , ( "chrono-isolator-lever", Model.turn isolatorPivot (isolatorLeverAngle s) )
+    , ( "chrono-clamp-upper", arm upperArm )
+    , ( "chrono-clamp-lower", arm lowerArm )
+    , ( "chrono-isolator-lever", Model.turn isolatorPivot (Plan.followerAngle isolatorFollower isolated) )
     ]
 
 

@@ -1,4 +1,4 @@
-module Base.Chrono.Logic exposing (Main(..), byMain, bySplit, columnStep, counterDegrees, main_, push, splitHeld, splitStep)
+module Base.Chrono.Logic exposing (Main(..), columnStep, counterDegrees, main_, push, splitHeld, splitStep, sprung, sprungSplit)
 
 {-| The states of the chronograph, read from `State`.
 
@@ -67,21 +67,37 @@ previous s =
             Running
 
 
-mix : Float -> Float -> Float -> Float
-mix from to u =
-    from + (to - from) * u
-
-
-{-| A position that depends on the chronograph column wheel.
+{-| How far a sprung lever has dropped: as far as its column wheel lets it (`allowed`), where it ends or began
+in a gap. The two ramps only pin the ends of the push.
 -}
-byMain : (Main -> Float) -> State -> Float
-byMain at s =
-    mix (at (previous s)) (at (main_ s)) (progress "start" s)
+between : Bool -> Bool -> Float -> (() -> Float) -> Float
+between before after u allowed =
+    case ( before, after ) of
+        ( False, False ) ->
+            0
+
+        ( False, True ) ->
+            min (3 * u) (allowed ())
+
+        ( True, False ) ->
+            min (3 * (1 - u)) (allowed ())
+
+        ( True, True ) ->
+            allowed ()
 
 
-bySplit : (Bool -> Float) -> State -> Float
-bySplit at s =
-    mix (at (not (splitHeld s))) (at (splitHeld s)) (progress "split" s)
+{-| A lever on the chronograph column wheel that is meant to be in a gap in the states `wanted`.
+-}
+sprung : (Main -> Bool) -> State -> (() -> Float) -> Float
+sprung wanted s =
+    between (wanted (previous s)) (wanted (main_ s)) (progress "start" s)
+
+
+{-| A lever on the split column wheel: in a gap while the split hand is held.
+-}
+sprungSplit : State -> (() -> Float) -> Float
+sprungSplit s =
+    between (not (splitHeld s)) (splitHeld s) (progress "split" s)
 
 
 {-| Angle of the chronograph column wheel: a third of a column forward at each push.

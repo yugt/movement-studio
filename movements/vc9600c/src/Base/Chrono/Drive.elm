@@ -1,4 +1,4 @@
-module Base.Chrono.Drive exposing (clutchAngle, meshes, openSecond, parts, pivots, pose, wheels)
+module Base.Chrono.Drive exposing (clutch, clutchAngle, meshes, openSecond, parts, pivots, pose, wheels)
 
 {-| The train: two coupling wheels from the cage drive to the chronograph wheel, the centre arbor with what
 rides on it, and the minute counter stepped by a finger.
@@ -40,15 +40,21 @@ openSecond =
 
 
 clutchAngle : State -> Float
-clutchAngle =
-    Logic.byMain
-        (\m ->
-            if m == Running then
-                -Plan.clutchOpening
+clutchAngle s =
+    Plan.followerAngle clutch
+        (Logic.sprung ((==) Running) s (\() -> Plan.drop clutch (Logic.columnStep s)))
 
-            else
-                0
-        )
+
+clutch : Plan.Follower
+clutch =
+    { column = Plan.chronoColumn
+    , columns = 6
+    , gap = 20
+    , pivot = coupling.first
+    , out = 0
+    , in_ = -Plan.clutchOpening
+    , probes = Plan.alongBeak Plan.clutchOpen
+    }
 
 
 gearZ : { from : Float, height : Float }
@@ -262,6 +268,7 @@ pivots =
     [ Plan.jewel "chrono-coupling-1-back" coupling.first Layout.base.from -1 0.2
     , Plan.jewel "chrono-coupling-1-front" coupling.first 3.2 1 0.2
     , Plan.jewel "chrono-arbor-front" centre Plan.highest 1 0.3
+    , Plan.jewel "chrono-counter-back" Layout.counterAxis 1.43 -1 0.4
     , Plan.jewel "chrono-counter-front" Layout.counterAxis Plan.highest 1 0.4
     , Plan.jewel "chrono-counter-finger-back" Plan.counterTrain.first Layout.base.from -1 0.18
     , Plan.jewel "chrono-counter-finger-front" Plan.counterTrain.first 3.2 1 0.18
