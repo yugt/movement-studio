@@ -12,6 +12,7 @@ const spacing = 0.03; // between sampled points of an outline, mm
 const reach = 6; // farthest depth looked for, in cells
 const planeSpacing = 0.2; // at most, between two faces
 const maxPlanes = 12;
+const cached = 1.5e6; // outline points kept by one thread
 
 // The meshes of the bake's cache, by part id; null if one is not built.
 export function loadMeshes(parts, cache) {
@@ -89,6 +90,8 @@ function rolled(mesh, from, roll, stemZ) {
   return v;
 }
 
+const key = (x, y) => x * 100000 + y;
+
 // The cross section at height z: sampled outline in blocks, and a grid of edges.
 function section(v, indices, z) {
   const edges = [];
@@ -121,14 +124,22 @@ function section(v, indices, z) {
     if (list) list.push(item);
     else map.set(key, [item]);
   };
-  const key = (x, y) => x * 100000 + y;
   for (const e of edges) {
     const [x0, x1] = [Math.min(e[0], e[2]), Math.max(e[0], e[2])];
     const [y0, y1] = [Math.min(e[1], e[3]), Math.max(e[1], e[3])];
-    for (let y = Math.floor(y0 / cell); y <= Math.floor(y1 / cell); y++) {
+    for (let y = Math.floor(y0 / cell); y <= Math.floor(y1 / cell); y++)
       put(rows, y, e);
-      for (let x = Math.floor(x0 / cell); x <= Math.floor(x1 / cell); x++)
-        put(cells, key(x, y), e);
+    // Only the cells along the edge: a long slanting edge crosses few of its box.
+    const pieces = Math.ceil(Math.max(x1 - x0, y1 - y0) / cell) || 1;
+    const at = (k, n) => e[n] + ((e[n + 2] - e[n]) * k) / pieces;
+    for (let k = 0; k < pieces; k++) {
+      const xs = [at(k, 0), at(k + 1, 0)].map((v) => Math.floor(v / cell));
+      const ys = [at(k, 1), at(k + 1, 1)].map((v) => Math.floor(v / cell));
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x++)
+        for (let y = Math.min(...ys); y <= Math.max(...ys); y++) {
+          const list = cells.get(key(x, y));
+          if (list?.at(-1) !== e) put(cells, key(x, y), e);
+        }
     }
     const n = Math.ceil(Math.hypot(e[2] - e[0], e[3] - e[1]) / spacing) || 1;
     for (let k = 0; k < n; k++) {
@@ -137,6 +148,7 @@ function section(v, indices, z) {
       put(blocks, key(Math.floor(x), Math.floor(y)), [x, y]);
     }
   }
+  const size = [...blocks.values()].reduce((n, b) => n + b.length, 0);
   const list = [...blocks.values()].map((points) => {
     const xs = points.map((p) => p[0]),
       ys = points.map((p) => p[1]);
@@ -157,7 +169,7 @@ function section(v, indices, z) {
     Math.min(...edges.flatMap((e) => [e[1], e[3]])),
     Math.max(...edges.flatMap((e) => [e[1], e[3]])),
   ];
-  return { rows, cells, blocks: list, box, key, clear: new Map() };
+  return { rows, cells, blocks: list, box, size, clear: new Map() };
 }
 
 function inside({ rows }, x, y) {
@@ -170,7 +182,7 @@ function inside({ rows }, x, y) {
 
 // `inside`, remembered for the cells that no edge crosses.
 function within(b, x, y) {
-  const at = b.key(Math.floor(x / cell), Math.floor(y / cell));
+  const at = key(Math.floor(x / cell), Math.floor(y / cell));
   if (b.cells.has(at)) return inside(b, x, y);
   let value = b.clear.get(at);
   if (value === undefined) b.clear.set(at, (value = inside(b, x, y)));
@@ -178,7 +190,7 @@ function within(b, x, y) {
 }
 
 // Distance from a point to the outline, no farther than `reach` cells.
-function depth({ cells, key }, x, y) {
+function depth({ cells }, x, y) {
   const [cx, cy] = [Math.floor(x / cell), Math.floor(y / cell)];
   let best = reach * cell;
   for (let ring = 0; ring <= reach && best > (ring - 1) * cell; ring++)
@@ -253,13 +265,21 @@ export function collisions(parts, samples, options = {}) {
     return found;
   };
   const sections = new Map();
+  let held = 0;
   const cut = (shape, z) => {
     const key = shape.key + " " + z.toFixed(4);
-    if (!sections.has(key)) {
-      if (sections.size > 4000) sections.clear();
-      sections.set(key, section(shape.v, shape.i, z));
+    let found = sections.get(key);
+    if (!found) {
+      found = section(shape.v, shape.i, z);
+      // Forget the oldest when full.
+      for (held += found.size; held > cached && sections.size;) {
+        const [oldest, value] = sections.entries().next().value;
+        sections.delete(oldest);
+        held -= value.size;
+      }
+      sections.set(key, found);
     }
-    return sections.get(key);
+    return found;
   };
 
   // World box of a posed part.

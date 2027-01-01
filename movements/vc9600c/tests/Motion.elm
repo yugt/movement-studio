@@ -158,11 +158,34 @@ strikes =
                 let
                     state =
                         Drive.struck { rest | civil = civil, hoursOnly = hoursOnly }
-
-                    duration =
-                        state.strike |> Maybe.map Drive.strikeDuration |> Maybe.withDefault 0
                 in
-                watch ("strike " ++ name) 220 (duration / 220) state
+                case state.strike of
+                    Just strike ->
+                        watch ("strike " ++ name) 200 (Drive.strikeDuration strike / 200) state
+                            ++ blowsOf name strike state
+
+                    Nothing ->
+                        []
+            )
+
+
+{-| A hammer is fast: look closely before and after the first blows and every seventh.
+-}
+blowsOf : String -> Model.Strike -> State -> List Sample
+blowsOf name strike state =
+    Drive.blows strike
+        |> List.indexedMap Tuple.pair
+        |> List.filter (\( i, _ ) -> i < 3 || modBy 7 i == 0)
+        |> List.concatMap
+            (\( _, ( time, _ ) ) ->
+                each 7
+                    (\k ->
+                        let
+                            t =
+                                time + toFloat (k - 4) * 0.015
+                        in
+                        ( "strike " ++ name ++ " +" ++ fixed t ++ " s", { state | strike = Just { strike | seconds = t } } )
+                    )
             )
 
 
