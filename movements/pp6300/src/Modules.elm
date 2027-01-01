@@ -3,7 +3,7 @@ module Modules exposing (Entry, fits, hidden, parts, pose, studies)
 {-| The one list of modules. Every module has a file already: add parts, poses,
 fits and studies there, and nothing here changes.
 
-The order is the order of disassembly. The three lists are kept apart so that
+`Frame.Arrange` puts them in the order of disassembly. The three lists are kept apart so that
 the page, which asks only for poses, does not build any geometry.
 
 -}
@@ -15,6 +15,7 @@ import Exterior.CalendarDial
 import Exterior.Case
 import Exterior.TimeDial
 import Frame
+import Frame.Arrange as Arrange
 import Going
 import Keyless
 import Part exposing (Fit, Part, Study)
@@ -30,6 +31,11 @@ type alias Entry =
 
 parts : List Entry
 parts =
+    Arrange.arrange assembled
+
+
+assembled : List Entry
+assembled =
     List.concatMap
         (\( name, list ) ->
             List.map

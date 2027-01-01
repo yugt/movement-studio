@@ -180,7 +180,9 @@ cock : Solid
 cock =
     Cut
         (Kit.union
-            [ Kit.Lever.lever (z 9.27 9.39) { path = [ ( cockFoot, 0.35 ), ( axis, 0.35 ), ( idlerAxis, 0.3 ) ], bosses = [ ( axis, 0.6 ) ], holes = [] }
+            -- two bars: one bar folded back this sharply mitres into a spike
+            [ Kit.Lever.lever (z 9.27 9.39) { path = [ ( cockFoot, 0.35 ), ( axis, 0.35 ) ], bosses = [ ( axis, 0.6 ) ], holes = [] }
+            , Kit.Lever.lever (z 9.27 9.39) { path = [ ( axis, 0.35 ), ( idlerAxis, 0.3 ) ], bosses = [], holes = [] }
             , post cockFoot (z 8.1 9.39) 0.35
             , post idlerAxis (z 9.27 9.55) 0.2
             ]

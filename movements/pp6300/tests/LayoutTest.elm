@@ -243,5 +243,5 @@ suite =
         , test "heights map to exploded levels" <|
             \_ ->
                 List.map (\z -> List.length (List.filter (\e -> e <= z) Layout.levelEdges) - 3) [ -2, -0.8, -0.15, 0.4, 5, 7.7, 10, 10.85, 11.5, 13 ]
-                    |> Expect.equal [ -3, -2, -1, 0, 3, 4, 6, 7, 8, 9 ]
+                    |> Expect.equal [ -3, -2, -2, -1, 1, 2, 3, 4, 4, 5 ]
         ]

@@ -200,7 +200,7 @@ spring a =
 
         -- it bears on the boss
         touch =
-            polar f.pivot 0.51 (Follow.angleOf f.pivot from - 1.3)
+            polar f.pivot 0.54 (Follow.angleOf f.pivot from - 1.3)
     in
     Cut (Kit.Lever.lever a.level { path = [ ( from, 0.08 ), ( touch, 0.05 ) ], bosses = [ ( from, 0.25 ) ], holes = [] })
         (Kit.drill a.level [ ( from, 0.12 ) ])

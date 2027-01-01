@@ -17,6 +17,7 @@ export async function checkSupport({
   roots,
   apart,
   enclosed = [],
+  bearings = [],
 }) {
   const motion = parts.map((p) =>
     samples.map(({ poses }) => poseKey(poses[p.id] ?? still)).join(";"),
@@ -50,11 +51,40 @@ export async function checkSupport({
     touching[i].push(j);
     touching[j].push(i);
   }
+  // A declared bearing counts only where the two parts really touch.
+  const carried = new Set();
+  const stale = [];
+  for (const { part, on } of bearings) {
+    const i = at.get(part),
+      j = at.get(on);
+    if (i === undefined || j === undefined || !touching[i].includes(j))
+      stale.push(`${part} on ${on}`);
+    else carried.add(`${i} ${j}`).add(`${j} ${i}`);
+  }
+  // Fixed to each other: one stays where the other carries it.
+  const joined = (i, j) => {
+    if (motion[i] === motion[j]) return true;
+    let first;
+    return samples.every(({ poses }) => {
+      const now = compose(
+        poses[parts[j].id] ?? still,
+        inverse(poses[parts[i].id] ?? still),
+      );
+      first ??= now;
+      // Either sign of a quaternion is the same turn.
+      const turn = first.slice(0, 4).reduce((sum, v, k) => sum + v * now[k], 0);
+      return (
+        Math.abs(turn) > 1 - 1e-6 &&
+        [4, 5, 6].every((k) => Math.abs(now[k] - first[k]) < 0.01)
+      );
+    });
+  };
   const holds = (i, j) =>
     within.has(`${i} ${j}`) ||
+    carried.has(`${i} ${j}`) ||
     motion[i] === rigid ||
     motion[j] === rigid ||
-    motion[i] === motion[j];
+    joined(i, j);
   const reach = (edge) => {
     const reached = new Set(
       parts.flatMap((p, i) => (roots.includes(p.id) ? [i] : [])),
@@ -70,5 +100,7 @@ export async function checkSupport({
     floating: parts.filter((_, i) => !met.has(i)).map((p) => p.id),
     // Reaches the frame only through a mesh or a follower's contact.
     unheld: parts.filter((_, i) => met.has(i) && !held.has(i)).map((p) => p.id),
+    // Declared bearings whose parts do not touch.
+    stale,
   };
 }

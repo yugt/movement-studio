@@ -249,16 +249,16 @@ beside along off =
     ( px + along * ux - off * uy, py + along * uy + off * ux )
 
 
-{-| A leaf from its stud that presses the lever's boss side onto the cams.
+{-| A leaf from its stud that presses the lever's arm down towards the star.
 -}
 springStud : Point
 springStud =
-    beside -0.6 1.26
+    beside -0.6 -1.26
 
 
 springTip : Point
 springTip =
-    beside 2 0.36
+    beside 2 -0.36
 
 
 spring : Solid

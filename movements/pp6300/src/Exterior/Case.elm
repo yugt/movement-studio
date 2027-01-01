@@ -222,7 +222,9 @@ lugSeat s =
             alongY { x = x, z = mid, from = a, to = b, radius = radius }
     in
     [ box ( -12, 12 ) (way 22.3 30) ( -1.2, 11.9 )
-    , bore 0 1.25 19.8
+
+    -- the shaft turns in its bore and seats on its end
+    , bore 0 1.2 20.2
     , bore -7 0.62 20.9
     , bore 7 0.62 20.9
     ]
