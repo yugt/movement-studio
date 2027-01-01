@@ -1,0 +1,1234 @@
+{
+ "format": "pp6300-movement-measurements/1",
+ "units": "mm",
+ "frame": "x right and y up as seen from the time dial (12 up, crown at +x); origin at the hands' arbor; z from the time-dial face of the movement (0) to the calendar-dial face (10.7)",
+ "official": {
+  "diameter": 37,
+  "height": 10.7,
+  "parts": 1366,
+  "jewels": 108,
+  "bridges": 32,
+  "frequencyHz": 3.5,
+  "vibrationsPerHour": 25200,
+  "goingReserveHours": 72,
+  "strikeReserveHours": 30,
+  "balance": "Gyromax",
+  "balanceSpring": "Spiromax",
+  "gongs": 3,
+  "hammers": 3,
+  "caseParts": 214,
+  "base6301": {
+   "height": 7.5,
+   "parts": 703,
+   "jewels": 95,
+   "strikeReserveHours": 24,
+   "grandeSonnerieBlowsPerDay": 1056
+  }
+ },
+ "views": {
+  "bridges6301": {
+   "what": "patek.com straight view of GS 36-750 PS IRM bridges",
+   "pictureSeenFrom": "calendar side",
+   "pixelsToMm": "x=-(u-963)*0.022397, y=(948-v)*0.022397",
+   "scaleSigma": 0.02
+  },
+  "bridges5175": {
+   "what": "press view of calibre 300 bridges, fork uppermost",
+   "pictureSeenFrom": "calendar side, turned 180 degrees",
+   "toBridges6301": "u'=1828.7-1.1656u, v'=1913.4-1.1656v (19 jewels, rms 3.3 px = 0.07 mm)"
+  },
+  "calendar300": {
+   "what": "patek.com calendar face without dial",
+   "pictureSeenFrom": "calendar side",
+   "pixelsToMm": "x=-(u-963)*0.022343, y=(952-v)*0.022343",
+   "scaleSigma": 0.02
+  },
+  "time5175": {
+   "what": "press view of the time face without dial",
+   "pictureSeenFrom": "time side",
+   "pixelsToMm": "x=(u-362)*0.052275, y=(367.2-v)*0.052275",
+   "scaleSigma": 0.025
+  }
+ },
+ "scaleNote": "The outermost circle of each picture is taken as the official 37 mm. It is a ring around the plate; if 37 mm belongs to a ring a little inside it, every length shrinks by up to 3 percent.",
+ "features": [
+  {
+   "id": "centre-jewel",
+   "view": "bridges6301",
+   "x": 0.0,
+   "y": 0.0,
+   "sigma": 0.15,
+   "class": "photo",
+   "identification": "seen",
+   "note": "central jewel; origin of the bridge view"
+  },
+  {
+   "id": "barrel-upper",
+   "view": "bridges6301",
+   "x": 6.0,
+   "y": 7.26,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "strike barrels (inferred)",
+   "note": "upper large pivot of the barrel bridge"
+  },
+  {
+   "id": "barrel-lower",
+   "view": "bridges6301",
+   "x": 6.72,
+   "y": -7.73,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "going barrels (inferred)",
+   "note": "lower large pivot of the barrel bridge; toothed drum visible"
+  },
+  {
+   "id": "barrel-drum",
+   "view": "bridges6301",
+   "x": 6.72,
+   "y": -7.73,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "seen",
+   "note": "tip circle and teeth of the drum seen at the lower barrel",
+   "r": 6.47,
+   "teeth": 80,
+   "teethError": 2
+  },
+  {
+   "id": "balance",
+   "view": "bridges6301",
+   "x": -5.82,
+   "y": -9.47,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "seen",
+   "note": "balance staff and rim (Gyromax)",
+   "r": 4.77
+  },
+  {
+   "id": "pallet-jewel",
+   "view": "bridges6301",
+   "x": -7.97,
+   "y": -7.73,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "pallet arbor (inferred)",
+   "note": "small jewel under the balance"
+  },
+  {
+   "id": "escape-jewel",
+   "view": "bridges6301",
+   "x": -10.17,
+   "y": -6.16,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "escape arbor (inferred)",
+   "note": "jewel in gold setting"
+  },
+  {
+   "id": "train-jewel-a",
+   "view": "bridges6301",
+   "x": -2.33,
+   "y": -3.25,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "third arbor (inferred)",
+   "note": "large train jewel; wheel of r 3.2 under it"
+  },
+  {
+   "id": "train-wheel-a",
+   "view": "bridges6301",
+   "x": -2.15,
+   "y": -3.43,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "seen",
+   "note": "gold wheel tip arcs around train-jewel-a",
+   "r": 3.16
+  },
+  {
+   "id": "train-jewel-b",
+   "view": "bridges6301",
+   "x": -5.98,
+   "y": -3.07,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "fourth arbor (inferred)",
+   "note": "train jewel"
+  },
+  {
+   "id": "train-jewel-c",
+   "view": "bridges6301",
+   "x": -8.62,
+   "y": -4.03,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "unassigned",
+   "note": "train jewel"
+  },
+  {
+   "id": "train-jewel-d",
+   "view": "bridges6301",
+   "x": -6.76,
+   "y": 2.24,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "strike train (inferred)",
+   "note": "jewel between governor and openwork wheel"
+  },
+  {
+   "id": "train-jewel-e",
+   "view": "bridges6301",
+   "x": -4.66,
+   "y": 4.43,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "strike train (inferred)",
+   "note": "jewel on the transverse bridge"
+  },
+  {
+   "id": "openwork-wheel",
+   "view": "bridges6301",
+   "x": -6.65,
+   "y": 8.62,
+   "sigma": 0.25,
+   "class": "photo",
+   "identification": "strike train wheel (inferred)",
+   "note": "gold wheel under the open-worked Calatrava cross",
+   "r": 3.16,
+   "teeth": 38,
+   "teethError": 6
+  },
+  {
+   "id": "governor",
+   "view": "bridges6301",
+   "x": -10.68,
+   "y": 0.07,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "strikework governor",
+   "note": "centrifugal governor: drum radius",
+   "r": 3.74
+  },
+  {
+   "id": "governor-weights",
+   "view": "bridges6301",
+   "x": -10.68,
+   "y": 0.07,
+   "sigma": 0.2,
+   "class": "photo",
+   "identification": "seen",
+   "note": "two gold weights, radius of their centres",
+   "r": 2.11
+  },
+  {
+   "id": "hammer-1",
+   "view": "bridges6301",
+   "x": -4.01,
+   "y": 14.65,
+   "sigma": 0.5,
+   "class": "photo",
+   "identification": "one of three hammers; which gong is unknown",
+   "note": "polished hammer head (upper)"
+  },
+  {
+   "id": "hammer-2",
+   "view": "bridges6301",
+   "x": -12.97,
+   "y": 6.97,
+   "sigma": 0.5,
+   "class": "photo",
+   "identification": "one of three hammers; which gong is unknown",
+   "note": "polished hammer head (middle)"
+  },
+  {
+   "id": "hammer-3",
+   "view": "bridges6301",
+   "x": -14.8,
+   "y": 3.31,
+   "sigma": 0.5,
+   "class": "photo",
+   "identification": "one of three hammers; which gong is unknown",
+   "note": "polished hammer head (lower)"
+  },
+  {
+   "id": "winding-wheel",
+   "view": "bridges5175",
+   "x": 4.37,
+   "y": -0.34,
+   "sigma": 0.3,
+   "class": "photo",
+   "identification": "winding or ratchet intermediate (inferred)",
+   "note": "large steel wheel with a pinion on the bridges (press view of the 300, carried into the 6301 view)",
+   "r": 3.85,
+   "teeth": 64,
+   "teethError": 2
+  },
+  {
+   "id": "year-disc-left",
+   "view": "calendar300",
+   "x": 4.61,
+   "y": 0.07,
+   "sigma": 0.1,
+   "class": "photo",
+   "identification": "seen",
+   "note": "year disc: thousands inside, hundreds outside; outer radius",
+   "r": 4.56
+  },
+  {
+   "id": "year-disc-right",
+   "view": "calendar300",
+   "x": -4.63,
+   "y": 0.07,
+   "sigma": 0.1,
+   "class": "photo",
+   "identification": "seen",
+   "note": "year disc: tens outside, units inside; outer radius",
+   "r": 4.56
+  },
+  {
+   "id": "day-star",
+   "view": "calendar300",
+   "x": 10.59,
+   "y": 0.16,
+   "sigma": 0.15,
+   "class": "photo",
+   "identification": "day-of-week arbor",
+   "note": "seven-pointed star; tip radius",
+   "r": 1.72,
+   "teeth": 7,
+   "teethError": 0
+  },
+  {
+   "id": "month-arbor",
+   "view": "calendar300",
+   "x": -10.48,
+   "y": 0.16,
+   "sigma": 0.25,
+   "class": "photo",
+   "identification": "month hand arbor (inferred from position)",
+   "note": "square-ended arbor at 3 o'clock of the calendar dial"
+  },
+  {
+   "id": "date-arbor",
+   "view": "calendar300",
+   "x": 0.11,
+   "y": -9.47,
+   "sigma": 0.3,
+   "class": "photo",
+   "identification": "date hand arbor (inferred from position)",
+   "note": "arbor under the conical cap at 6 o'clock of the calendar dial"
+  },
+  {
+   "id": "h24-wheel",
+   "view": "calendar300",
+   "x": -0.04,
+   "y": 10.59,
+   "sigma": 0.25,
+   "class": "photo",
+   "identification": "24-hour subdial motion work (inferred)",
+   "note": "finely toothed wheel at 12 o'clock of the calendar dial",
+   "r": 3.02,
+   "teeth": 60,
+   "teethError": 4
+  },
+  {
+   "id": "hands-arbor",
+   "view": "time5175",
+   "x": 0.0,
+   "y": 0.0,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "seen",
+   "note": "central arbor with wheel; origin of the time view",
+   "r": 1.93
+  },
+  {
+   "id": "moon-disc",
+   "view": "time5175",
+   "x": 0.03,
+   "y": -8.71,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "moon phases",
+   "note": "moon-phase disc with two moons; disc radius",
+   "r": 4.18
+  },
+  {
+   "id": "day-night-disc",
+   "view": "time5175",
+   "x": 5.55,
+   "y": 1.09,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "second time zone day/night",
+   "note": "blue and white disc; disc radius",
+   "r": 3.55
+  },
+  {
+   "id": "day-night-wheel",
+   "view": "time5175",
+   "x": 5.55,
+   "y": 1.09,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "seen",
+   "note": "toothed wheel under the blue and white disc",
+   "r": 3.87,
+   "teeth": 76,
+   "teethError": 6
+  },
+  {
+   "id": "alarm-wheel",
+   "view": "time5175",
+   "x": -4.99,
+   "y": 11.95,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "alarm setting wheel (inferred)",
+   "note": "copper wheel with a slot and seven holes",
+   "r": 4.23,
+   "teeth": 84,
+   "teethError": 2
+  },
+  {
+   "id": "alarm-side-arbor",
+   "view": "time5175",
+   "x": 0.0,
+   "y": 8.29,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "alarm time arbor (inferred)",
+   "note": "stack of wheels on an arbor under the alarm dial"
+  },
+  {
+   "id": "pivot-sgp",
+   "view": "time5175",
+   "x": -6.06,
+   "y": -6.29,
+   "sigma": 0.3,
+   "class": "photo",
+   "identification": "strike mode hand",
+   "note": "jewel of the S-G-P sector plate"
+  },
+  {
+   "id": "pivot-rah",
+   "view": "time5175",
+   "x": 6.08,
+   "y": -6.34,
+   "sigma": 0.3,
+   "class": "photo",
+   "identification": "crown position hand",
+   "note": "jewel of the R-A-H sector plate"
+  },
+  {
+   "id": "isolator-window",
+   "view": "time5175",
+   "x": 7.37,
+   "y": 8.17,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "alarm/chimes enabled window (manual item 7)",
+   "note": "pivot of the red and white flag, 1 o'clock"
+  },
+  {
+   "id": "reserve-window",
+   "view": "time5175",
+   "x": 9.87,
+   "y": 9.56,
+   "sigma": 0.4,
+   "class": "photo",
+   "identification": "strikework blocked window",
+   "note": "red dot on a lever, 1:30"
+  }
+ ],
+ "gongRadiiSeen": {
+  "view": "bridges6301",
+  "mm": [
+   17.07,
+   17.43,
+   17.78,
+   17.92
+  ],
+  "class": "photo",
+  "note": "concentric ring edges around the plate, among them the gong wires"
+ },
+ "design": {
+  "class": "inferred",
+  "note": "proposal for a working model; positions anchored on measured features where named",
+  "radius": 18.5,
+  "gongInnerRadius": 16.95,
+  "layers": [
+   {
+    "id": "time-works",
+    "z": [
+     0,
+     1.3
+    ],
+    "holds": "motion work, second time zone, day/night, moon, alarm setting, sector hands and flags"
+   },
+   {
+    "id": "strike-reading",
+    "z": [
+     1.3,
+     2.6
+    ],
+    "holds": "hour, quarter and minute snails and racks, alarm and date-repeater feelers, mode and isolator levers"
+   },
+   {
+    "id": "main-plate",
+    "z": [
+     2.6,
+     3.4
+    ],
+    "holds": "plate, with a pocket level at 2.9-3.25 for the two first-stage wheels"
+   },
+   {
+    "id": "wheels",
+    "z": [
+     3.4,
+     6.6
+    ],
+    "holds": "two twin barrels, going and strike trains, escapement, balance, gongs"
+   },
+   {
+    "id": "bridges",
+    "z": [
+     6.6,
+     7.5
+    ],
+    "holds": "bridges, cocks, governor drum, hammers"
+   },
+   {
+    "id": "calendar-works",
+    "z": [
+     7.5,
+     9.9
+    ],
+    "holds": "24-hour wheel, date, day, month and 48-month programme, leap year, year drive, instantaneous jump springs, date-repeater cams"
+   },
+   {
+    "id": "calendar-face",
+    "z": [
+     9.9,
+     10.7
+    ],
+    "holds": "four year rings and the calendar-face plate"
+   }
+  ],
+  "hammers": {
+   "count": 3,
+   "z": [
+    6.6,
+    7.4
+   ],
+   "gongOrder": "low = hours, high = minutes, quarters high-low-medium (official, 6301 manual)"
+  },
+  "arbors": [
+   {
+    "id": "going-barrel",
+    "x": 6.72,
+    "y": -7.73,
+    "staff": 1.2,
+    "anchor": "barrel-lower"
+   },
+   {
+    "id": "strike-barrel",
+    "x": 6.0,
+    "y": 7.26,
+    "staff": 1.2,
+    "anchor": "barrel-upper"
+   },
+   {
+    "id": "intermediate",
+    "x": -0.2214,
+    "y": -4.6748,
+    "staff": 0.25,
+    "anchor": "inferred"
+   },
+   {
+    "id": "centre",
+    "x": 0.0,
+    "y": 0.0,
+    "staff": 0.5,
+    "anchor": "centre-jewel"
+   },
+   {
+    "id": "third",
+    "x": -2.1762,
+    "y": -3.0355,
+    "staff": 0.25,
+    "anchor": "train-jewel-a"
+   },
+   {
+    "id": "fourth",
+    "x": -6.1711,
+    "y": -3.0717,
+    "staff": 0.25,
+    "anchor": "train-jewel-b"
+   },
+   {
+    "id": "escape",
+    "x": -9.1684,
+    "y": -5.3617,
+    "staff": 0.2,
+    "anchor": "escape-jewel"
+   },
+   {
+    "id": "pallet",
+    "x": -7.589,
+    "y": -7.2996,
+    "staff": 0.2,
+    "anchor": "pallet-jewel"
+   },
+   {
+    "id": "balance",
+    "x": -5.82,
+    "y": -9.47,
+    "staff": 0.25,
+    "anchor": "balance"
+   },
+   {
+    "id": "strike-lifter",
+    "x": -0.9204,
+    "y": 6.598,
+    "staff": 0.5,
+    "anchor": "inferred"
+   },
+   {
+    "id": "strike-2",
+    "x": -6.65,
+    "y": 8.62,
+    "staff": 0.3,
+    "anchor": "openwork-wheel"
+   },
+   {
+    "id": "strike-3",
+    "x": -8.8732,
+    "y": 5.9324,
+    "staff": 0.25,
+    "anchor": "inferred"
+   },
+   {
+    "id": "strike-4",
+    "x": -8.6132,
+    "y": 2.6426,
+    "staff": 0.25,
+    "anchor": "inferred"
+   },
+   {
+    "id": "governor",
+    "x": -10.68,
+    "y": 0.07,
+    "staff": 0.3,
+    "anchor": "governor"
+   },
+   {
+    "id": "minute",
+    "x": -2.6997,
+    "y": 3.2174,
+    "staff": 0.25,
+    "anchor": "inferred"
+   },
+   {
+    "id": "day-night",
+    "x": 5.55,
+    "y": 1.09,
+    "staff": 0.25,
+    "anchor": "day-night-disc"
+   },
+   {
+    "id": "moon",
+    "x": 0.0,
+    "y": -8.9,
+    "staff": 0.3,
+    "anchor": "moon-disc"
+   },
+   {
+    "id": "alarm-wheel",
+    "x": -4.99,
+    "y": 11.95,
+    "staff": 0.25,
+    "anchor": "alarm-wheel"
+   },
+   {
+    "id": "year-left",
+    "x": 4.62,
+    "y": 0.05,
+    "staff": 0.6,
+    "anchor": "year-disc-left"
+   },
+   {
+    "id": "year-right",
+    "x": -4.62,
+    "y": 0.05,
+    "staff": 0.6,
+    "anchor": "year-disc-right"
+   },
+   {
+    "id": "day",
+    "x": 10.59,
+    "y": 0.16,
+    "staff": 0.3,
+    "anchor": "day-star"
+   },
+   {
+    "id": "month",
+    "x": -10.48,
+    "y": 0.16,
+    "staff": 0.3,
+    "anchor": "month-arbor"
+   },
+   {
+    "id": "date",
+    "x": 0.05,
+    "y": -9.3,
+    "staff": 0.3,
+    "anchor": "date-arbor"
+   },
+   {
+    "id": "hours24",
+    "x": 0.0,
+    "y": 10.55,
+    "staff": 0.3,
+    "anchor": "h24-wheel"
+   }
+  ],
+  "wheels": [
+   {
+    "id": "going-drum",
+    "arbor": "going-barrel",
+    "teeth": 80,
+    "module": 0.158,
+    "z": [
+     3.55,
+     3.85
+    ]
+   },
+   {
+    "id": "going-springs",
+    "arbor": "going-barrel",
+    "radius": 5.9,
+    "z": [
+     3.9,
+     6.55
+    ]
+   },
+   {
+    "id": "intermediate-pinion",
+    "arbor": "intermediate",
+    "teeth": 16,
+    "module": 0.158,
+    "z": [
+     2.65,
+     3.9
+    ]
+   },
+   {
+    "id": "intermediate-wheel",
+    "arbor": "intermediate",
+    "teeth": 48,
+    "module": 0.12,
+    "z": [
+     2.65,
+     2.85
+    ]
+   },
+   {
+    "id": "centre-pinion",
+    "arbor": "centre",
+    "teeth": 30,
+    "module": 0.12,
+    "z": [
+     2.65,
+     2.9
+    ]
+   },
+   {
+    "id": "centre-wheel",
+    "arbor": "centre",
+    "teeth": 80,
+    "module": 0.083,
+    "z": [
+     4.2,
+     4.4
+    ]
+   },
+   {
+    "id": "third-pinion",
+    "arbor": "third",
+    "teeth": 10,
+    "module": 0.083,
+    "z": [
+     4.15,
+     4.5
+    ]
+   },
+   {
+    "id": "third-wheel",
+    "arbor": "third",
+    "teeth": 75,
+    "module": 0.094,
+    "z": [
+     4.75,
+     4.95
+    ]
+   },
+   {
+    "id": "fourth-pinion",
+    "arbor": "fourth",
+    "teeth": 10,
+    "module": 0.094,
+    "z": [
+     4.7,
+     5.05
+    ]
+   },
+   {
+    "id": "fourth-wheel",
+    "arbor": "fourth",
+    "teeth": 84,
+    "module": 0.082,
+    "z": [
+     3.7,
+     3.9
+    ]
+   },
+   {
+    "id": "escape-pinion",
+    "arbor": "escape",
+    "teeth": 8,
+    "module": 0.082,
+    "z": [
+     3.65,
+     4.0
+    ]
+   },
+   {
+    "id": "escape-wheel",
+    "arbor": "escape",
+    "radius": 2.0,
+    "z": [
+     5.4,
+     5.55
+    ]
+   },
+   {
+    "id": "pallet-fork",
+    "arbor": "pallet",
+    "radius": 0.9,
+    "z": [
+     5.35,
+     5.6
+    ]
+   },
+   {
+    "id": "balance-rim",
+    "arbor": "balance",
+    "radius": 4.77,
+    "z": [
+     5.85,
+     6.55
+    ]
+   },
+   {
+    "id": "strike-drum",
+    "arbor": "strike-barrel",
+    "teeth": 80,
+    "module": 0.158,
+    "z": [
+     3.55,
+     3.85
+    ]
+   },
+   {
+    "id": "lifting-stars",
+    "arbor": "strike-lifter",
+    "radius": 3.0,
+    "z": [
+     1.5,
+     2.4
+    ]
+   },
+   {
+    "id": "strike-springs",
+    "arbor": "strike-barrel",
+    "radius": 5.9,
+    "z": [
+     3.9,
+     6.55
+    ]
+   },
+   {
+    "id": "lifter-pinion",
+    "arbor": "strike-lifter",
+    "teeth": 8,
+    "module": 0.158,
+    "z": [
+     3.4,
+     3.9
+    ]
+   },
+   {
+    "id": "lifter-wheel",
+    "arbor": "strike-lifter",
+    "teeth": 72,
+    "module": 0.1519,
+    "z": [
+     3.05,
+     3.3
+    ]
+   },
+   {
+    "id": "strike2-pinion",
+    "arbor": "strike-2",
+    "teeth": 8,
+    "module": 0.1519,
+    "z": [
+     3.0,
+     3.35
+    ]
+   },
+   {
+    "id": "strike2-wheel",
+    "arbor": "strike-2",
+    "teeth": 56,
+    "module": 0.109,
+    "z": [
+     5.6,
+     5.8
+    ]
+   },
+   {
+    "id": "strike3-pinion",
+    "arbor": "strike-3",
+    "teeth": 8,
+    "module": 0.109,
+    "z": [
+     5.55,
+     5.85
+    ]
+   },
+   {
+    "id": "strike3-wheel",
+    "arbor": "strike-3",
+    "teeth": 24,
+    "module": 0.20625,
+    "z": [
+     4.9,
+     5.15
+    ]
+   },
+   {
+    "id": "strike4-pinion",
+    "arbor": "strike-4",
+    "teeth": 8,
+    "module": 0.20625,
+    "z": [
+     4.85,
+     5.2
+    ]
+   },
+   {
+    "id": "strike4-wheel",
+    "arbor": "strike-4",
+    "teeth": 24,
+    "module": 0.20625,
+    "z": [
+     6.0,
+     6.25
+    ]
+   },
+   {
+    "id": "governor-pinion",
+    "arbor": "governor",
+    "teeth": 8,
+    "module": 0.20625,
+    "z": [
+     5.95,
+     6.3
+    ]
+   },
+   {
+    "id": "governor-drum",
+    "arbor": "governor",
+    "radius": 3.73,
+    "z": [
+     6.55,
+     7.4
+    ]
+   },
+   {
+    "id": "cannon-pinion",
+    "arbor": "centre",
+    "teeth": 14,
+    "module": 0.15,
+    "z": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "id": "minute-wheel",
+    "arbor": "minute",
+    "teeth": 42,
+    "module": 0.15,
+    "z": [
+     0.55,
+     0.75
+    ]
+   },
+   {
+    "id": "minute-pinion",
+    "arbor": "minute",
+    "teeth": 12,
+    "module": 0.14,
+    "z": [
+     0.8,
+     1.15
+    ]
+   },
+   {
+    "id": "hour-wheel",
+    "arbor": "centre",
+    "teeth": 48,
+    "module": 0.14,
+    "z": [
+     0.9,
+     1.05
+    ]
+   },
+   {
+    "id": "second-zone-gear",
+    "arbor": "centre",
+    "teeth": 32,
+    "module": 0.11783,
+    "z": [
+     0.25,
+     0.4
+    ]
+   },
+   {
+    "id": "day-night-gear",
+    "arbor": "day-night",
+    "teeth": 64,
+    "module": 0.11783,
+    "z": [
+     0.2,
+     0.4
+    ]
+   },
+   {
+    "id": "moon-disc",
+    "arbor": "moon",
+    "radius": 4.18,
+    "z": [
+     0.15,
+     0.35
+    ]
+   },
+   {
+    "id": "alarm-wheel",
+    "arbor": "alarm-wheel",
+    "teeth": 84,
+    "module": 0.09837,
+    "z": [
+     0.2,
+     0.4
+    ]
+   },
+   {
+    "id": "year-disc-left",
+    "arbor": "year-left",
+    "radius": 4.56,
+    "z": [
+     10.0,
+     10.2
+    ]
+   },
+   {
+    "id": "year-disc-right",
+    "arbor": "year-right",
+    "radius": 4.56,
+    "z": [
+     10.0,
+     10.2
+    ]
+   },
+   {
+    "id": "day-star",
+    "arbor": "day",
+    "radius": 1.72,
+    "z": [
+     9.5,
+     9.75
+    ]
+   },
+   {
+    "id": "month-wheel",
+    "arbor": "month",
+    "radius": 2.5,
+    "z": [
+     8.3,
+     8.6
+    ]
+   },
+   {
+    "id": "date-wheel",
+    "arbor": "date",
+    "radius": 3.0,
+    "z": [
+     8.3,
+     8.6
+    ]
+   },
+   {
+    "id": "hours24-wheel",
+    "arbor": "hours24",
+    "radius": 3.0,
+    "z": [
+     8.9,
+     9.15
+    ]
+   }
+  ],
+  "meshes": [
+   [
+    "going-drum",
+    "intermediate-pinion"
+   ],
+   [
+    "intermediate-wheel",
+    "centre-pinion"
+   ],
+   [
+    "centre-wheel",
+    "third-pinion"
+   ],
+   [
+    "third-wheel",
+    "fourth-pinion"
+   ],
+   [
+    "fourth-wheel",
+    "escape-pinion"
+   ],
+   [
+    "strike-drum",
+    "lifter-pinion"
+   ],
+   [
+    "lifter-wheel",
+    "strike2-pinion"
+   ],
+   [
+    "strike2-wheel",
+    "strike3-pinion"
+   ],
+   [
+    "strike3-wheel",
+    "strike4-pinion"
+   ],
+   [
+    "strike4-wheel",
+    "governor-pinion"
+   ],
+   [
+    "cannon-pinion",
+    "minute-wheel"
+   ],
+   [
+    "minute-pinion",
+    "hour-wheel"
+   ],
+   [
+    "second-zone-gear",
+    "day-night-gear"
+   ]
+  ],
+  "contacts": [
+   [
+    "escape-wheel",
+    "pallet-fork"
+   ]
+  ],
+  "trains": {
+   "going": {
+    "vibrationsPerHour": 25200,
+    "escapeTeeth": 20,
+    "centreTurnsPerHour": 1,
+    "stages": [
+     [
+      "going-drum",
+      "intermediate-pinion"
+     ],
+     [
+      "intermediate-wheel",
+      "centre-pinion"
+     ],
+     [
+      "centre-wheel",
+      "third-pinion"
+     ],
+     [
+      "third-wheel",
+      "fourth-pinion"
+     ],
+     [
+      "fourth-wheel",
+      "escape-pinion"
+     ]
+    ],
+    "barrelHoursPerTurn": 8,
+    "reserveHours": 72,
+    "barrelTurnsUsed": 9
+   },
+   "strike": {
+    "liftsPerLifterTurn": 12,
+    "blowsPerDay": 1056,
+    "reserveHours": 30,
+    "barrelTurnsUsed": 11,
+    "stages": [
+     [
+      "strike-drum",
+      "lifter-pinion"
+     ],
+     [
+      "lifter-wheel",
+      "strike2-pinion"
+     ],
+     [
+      "strike2-wheel",
+      "strike3-pinion"
+     ],
+     [
+      "strike3-wheel",
+      "strike4-pinion"
+     ],
+     [
+      "strike4-wheel",
+      "governor-pinion"
+     ]
+    ]
+   },
+   "motion": [
+    [
+     "cannon-pinion",
+     "minute-wheel"
+    ],
+    [
+     "minute-pinion",
+     "hour-wheel"
+    ]
+   ],
+   "dayNight": {
+    "hoursPerTurn": 24
+   },
+   "moon": {
+    "teeth": 59,
+    "stepsPerDay": 1
+   }
+  }
+ }
+}
