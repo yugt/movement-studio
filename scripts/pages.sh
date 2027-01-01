@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds what Cloudflare serves at watch.yugt.dev: the 57260 only, under /vc57260/. The other two watches
+# Builds what Cloudflare serves at watch.yugt.dev: the gallery and both VC models. The other two watches
 # carry third-party photographs and stay out. A failed test stops the deployment.
 #   build command:  bash scripts/pages.sh
 #   deploy command: npx wrangler deploy --name movement-studio --assets dist/pages --compatibility-date 2026-12-01
@@ -11,16 +11,24 @@ trap 'rm -rf "$env"' EXIT
 python3 -m venv "$env"
 "$env/bin/pip" install -q --disable-pip-version-check numpy scipy shapely
 
-npm run build -w vc57260
-PY="$env/bin/python" npm test -w vc57260
+# Explicit allowlist: new workspaces need a publication review.
+sites=(vc57260 vc9600c)
+for site in "${sites[@]}"; do
+  npm run build -w "$site"
+  PY="$env/bin/python" npm test -w "$site"
+done
 
 out=dist/pages
 rm -rf "$out"
-mkdir -p "$out"
-cp -RL movements/vc57260/dist/site "$out/vc57260"
+GALLERY_SLUGS="${sites[*]}" npm run build:gallery -- --outDir "$out"
 git rev-parse HEAD >"$out/version.txt"
-echo '/ /vc57260/ 302' >"$out/_redirects"
-printf '/vc57260/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' >"$out/_headers"
+for site in "${sites[@]}"; do
+  grep -Fq "href=\"./$site/\"" "$out/index.html"
+  for file in index.html cover.webp elm.js cad-nominal.json cad-nominal.bin; do
+    test -s "$out/$site/$file" || { echo "Missing $site/$file" >&2; exit 1; }
+  done
+  printf '/%s/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' "$site" >>"$out/_headers"
+done
 
 big="$(find "$out" -type f -size +25600k)"
 if [ -n "$big" ]; then
