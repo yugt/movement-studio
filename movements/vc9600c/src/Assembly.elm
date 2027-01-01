@@ -1,40 +1,126 @@
-module Assembly exposing (Part, parts)
+module Assembly exposing (Entry, entries, meshes, moving, parts, pivots, poses, wheels)
 
-import Cad.Solid exposing (Solid(..))
+{-| Joins the modules. `parts` is in removal order: first what comes off the front, from the top down,
+then the case, then the back, from the outside in. Within one level a module keeps its own order.
+-}
 
-
-type alias Part =
-    { id : String, name : String, solid : Solid, level : Int, color : Int }
-
-
-disc z height radius bore =
-    Cylinder { x = 0, y = 0, zMin = z, height = height, radius = radius, bore = bore }
-
-
-holes count distance radius =
-    List.range 1 count
-        |> List.map
-            (\i ->
-                let
-                    a =
-                        2 * pi * toFloat i / toFloat count
-                in
-                Cylinder { x = distance * cos a, y = distance * sin a, zMin = -1, height = 5, radius = radius, bore = 0 }
-            )
+import Astro.Calendar
+import Astro.Plates
+import Astro.Sun
+import Base.Chrono
+import Base.Going
+import Base.Plates
+import Base.Strike
+import Dict
+import Exterior.Back
+import Exterior.Case
+import Exterior.Front
+import Model exposing (Mesh, Part, Pivot, Pose, State, Wheel)
 
 
+type alias Module =
+    { name : String, parts : List Part, pose : State -> List ( String, Pose ), pivots : List Pivot, wheels : List Wheel, meshes : List Mesh }
 
--- Removal order is independent of the exploded stack levels.
+
+type alias Entry =
+    { module_ : String, part : Part }
+
+
+type Side
+    = FromFront
+    | FromBack
+
+
+sections : List ( Side, List Module )
+sections =
+    [ ( FromFront, [ Module "Exterior.Front" Exterior.Front.parts Exterior.Front.pose Exterior.Front.pivots Exterior.Front.wheels Exterior.Front.meshes ] )
+    , ( FromFront
+      , [ Module "Astro.Sun" Astro.Sun.parts Astro.Sun.pose Astro.Sun.pivots Astro.Sun.wheels Astro.Sun.meshes
+        , Module "Astro.Calendar" Astro.Calendar.parts Astro.Calendar.pose Astro.Calendar.pivots Astro.Calendar.wheels Astro.Calendar.meshes
+        , Module "Astro.Plates" Astro.Plates.parts Astro.Plates.pose Astro.Plates.pivots Astro.Plates.wheels Astro.Plates.meshes
+        ]
+      )
+    , ( FromBack, [ Module "Exterior.Case" Exterior.Case.parts Exterior.Case.pose Exterior.Case.pivots Exterior.Case.wheels Exterior.Case.meshes ] )
+    , ( FromBack, [ Module "Exterior.Back" Exterior.Back.parts Exterior.Back.pose Exterior.Back.pivots Exterior.Back.wheels Exterior.Back.meshes ] )
+    , ( FromBack
+      , [ Module "Base.Chrono" Base.Chrono.parts Base.Chrono.pose Base.Chrono.pivots Base.Chrono.wheels Base.Chrono.meshes
+        , Module "Base.Strike" Base.Strike.parts Base.Strike.pose Base.Strike.pivots Base.Strike.wheels Base.Strike.meshes
+        , Module "Base.Going" Base.Going.parts Base.Going.pose Base.Going.pivots Base.Going.wheels Base.Going.meshes
+        , Module "Base.Plates" Base.Plates.parts Base.Plates.pose Base.Plates.pivots Base.Plates.wheels Base.Plates.meshes
+        ]
+      )
+    ]
+
+
+modules : List Module
+modules =
+    List.concatMap Tuple.second sections
+
+
+entries : List Entry
+entries =
+    let
+        ordered ( side, members ) =
+            members
+                |> List.concatMap (\m -> List.map (Entry m.name) m.parts)
+                |> List.sortBy
+                    (\e ->
+                        case side of
+                            FromFront ->
+                                -e.part.level
+
+                            FromBack ->
+                                e.part.level
+                    )
+    in
+    List.concatMap ordered sections
 
 
 parts : List Part
 parts =
-    [ Part "arbor"
-        "Arbor"
-        (Revolve { x = 0, y = 0, z = 0, profile = [ ( 0, 0 ), ( 0.52, 0 ), ( 0.52, 2.4 ), ( 0.95, 2.4 ), ( 0.95, 2.73 ), ( 0.83, 2.85 ), ( 0, 2.85 ) ] })
-        3
-        0x009DAEC4
-    , Part "wheel" "Wheel blank" (Cut (disc 1.6 0.55 8.5 0.61) (holes 6 5.2 2.16)) 2 0x00E0B15A
-    , Part "bearing" "Bearing jewel" (disc 0.1 0.95 1.85 0.6) 1 0x00BD315A
-    , Part "plate" "Main plate" (Cut (disc 0 1 12 1.9) (holes 3 10.3 0.65)) 0 0x00C1C6CA
-    ]
+    List.map .part entries
+
+
+pivots : List Pivot
+pivots =
+    List.concatMap .pivots modules
+
+
+wheels : List Wheel
+wheels =
+    List.concatMap .wheels modules
+
+
+meshes : List Mesh
+meshes =
+    List.concatMap .meshes modules
+
+
+posesByModule : State -> List ( String, Pose )
+posesByModule state =
+    List.concatMap (\m -> m.pose state) modules
+
+
+{-| Ids of the parts that have a pose, in the order of `poses`.
+-}
+moving : List String
+moving =
+    List.map Tuple.first (posesByModule Model.rest)
+
+
+{-| angle, x, y, z of every moving part, flat, in the order of `moving`.
+-}
+poses : State -> List Float
+poses state =
+    let
+        found =
+            Dict.fromList (posesByModule state)
+
+        values id =
+            let
+                p =
+                    Dict.get id found |> Maybe.withDefault Model.still
+            in
+            [ p.angle, p.x, p.y, p.z ]
+    in
+    List.concatMap values moving
