@@ -7,6 +7,7 @@ module Strike.Moment exposing
     , halt
     , heard
     , repeat
+    , request
     , run
     , setMode
     , slide
@@ -90,7 +91,7 @@ sounding state =
                             { slide = slide state
                             , seconds = release
                             , press =
-                                if striking.kind == Repeater then
+                                if striking.kind == Repeater || striking.kind == AlarmStrike then
                                     1
 
                                 else
@@ -101,9 +102,6 @@ sounding state =
 
                 list =
                     case striking.kind of
-                        AlarmStrike ->
-                            Supplied.blows state
-
                         DateRepeat ->
                             Supplied.blows state
 
@@ -217,7 +215,7 @@ run before state =
                 passed =
                     before < quarter && state.seconds - quarter < 5
             in
-            if passed && state.mode /= Silent && not (blocked state) then
+            if passed && state.mode /= Silent && not state.alarm.armed && not (blocked state) then
                 { state | striking = Just { kind = Sonnerie, elapsed = state.seconds - quarter } }
 
             else
@@ -308,9 +306,17 @@ heard before after =
 {-| The pusher in the crown: a minute repeater, if nothing is striking.
 -}
 repeat : State -> State
-repeat state =
-    if state.striking /= Nothing || blocked state then
+repeat =
+    request Repeater
+
+
+{-| A strike asked for by a pusher: nothing while another runs, the train is
+held or the alarm is armed.
+-}
+request : StrikeKind -> State -> State
+request kind state =
+    if state.striking /= Nothing || state.alarm.armed || blocked state then
         state
 
     else
-        { state | striking = Just { kind = Repeater, elapsed = 0 } }
+        { state | striking = Just { kind = kind, elapsed = 0 } }

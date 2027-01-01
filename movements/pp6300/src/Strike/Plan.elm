@@ -64,6 +64,10 @@ counts kind mode hoursFree r =
         ( Sonnerie, _ ) ->
             Counts hours r.quarter 0
 
+        -- The alarm sounds what the repeater would at its release.
+        ( AlarmStrike, _ ) ->
+            Counts r.hour r.quarter r.minute
+
         ( Repeater, _ ) ->
             Counts hours r.quarter r.minute
 

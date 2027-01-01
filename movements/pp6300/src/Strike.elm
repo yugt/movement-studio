@@ -7,6 +7,7 @@ module Strike exposing
     , parts
     , pose
     , repeat
+    , request
     , run
     , seats
     , setMode
@@ -58,6 +59,11 @@ run =
 repeat : State -> State
 repeat =
     Moment.repeat
+
+
+request : StrikeKind -> State -> State
+request =
+    Moment.request
 
 
 halt : State -> State

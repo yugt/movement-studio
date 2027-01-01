@@ -141,7 +141,8 @@ camOutline =
 
 
 {-| Twelve ratchet teeth. Each rises through a quarter hour of the minute wheel
-to a radial drop that passes the nose at minutes 13, 28, 43 and 58.
+to a radial drop that passes the nose at minutes 13, 28, 43 and 58, and then
+dwells low for the pin to lie in.
 -}
 starOutline : List Point
 starOutline =
@@ -172,7 +173,7 @@ starOutline =
                             u =
                                 toFloat i / 8
                         in
-                        polar starAxis (star.high - (star.high - star.low) * u) (d + 0.0005 + (step - 0.001) * u)
+                        polar starAxis (max star.low (star.high - (star.high - star.low) * u * 1.6)) (d + 0.0005 + (step - 0.001) * u)
                     )
                     (List.range 0 8)
             )

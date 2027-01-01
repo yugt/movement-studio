@@ -15,13 +15,15 @@ module Session exposing
 moves the watch is in `model.watch`; the rest is how it is being looked at.
 -}
 
+import Alarm
 import Civil
+import DateRepeater
 import Dict exposing (Dict)
 import Exterior.Lugs
 import Modules
 import Pose exposing (Pose)
 import Runtime
-import State exposing (Crown, Side(..), State, StrikeMode(..))
+import State exposing (Crown(..), Side(..), State, StrikeMode(..))
 import Strike
 import Strike.Plan exposing (Hammer(..))
 import Studio.Exploded as Exploded
@@ -86,6 +88,9 @@ type Msg
     | Beat
     | Jump Float
     | Mode StrikeMode
+    | AlarmSet Int
+    | AlarmSwitch
+    | SoundDate
     | Repeat
     | SetCrown Crown
     | Zone Int
@@ -383,7 +388,11 @@ strike real m before =
                 m.watch
 
             else
-                Strike.run before.seconds m.watch
+                -- The alarm lets go first; once it has sounded, its window
+                -- turns white.
+                Alarm.run before.seconds m.watch
+                    |> Strike.run before.seconds
+                    |> Alarm.settle m.watch
 
         hit blow =
             { clip =
@@ -413,7 +422,7 @@ setClock seconds watch =
             halted =
                 Strike.halt watch
         in
-        { halted | seconds = seconds }
+        { halted | seconds = seconds } |> Alarm.settle watch
 
     else
         { watch | seconds = seconds }
@@ -536,8 +545,29 @@ update msg m =
             -- The strike needs the clock running.
             withWatch Strike.repeat { m | playing = True, lastFrame = Nothing }
 
+        AlarmSet quarters ->
+            withWatch (Alarm.set quarters) m
+
+        AlarmSwitch ->
+            -- A ringing alarm needs the clock running.
+            withWatch Alarm.toggle m
+
+        SoundDate ->
+            withWatch DateRepeater.press { m | playing = True, lastFrame = Nothing }
+
         SetCrown crown ->
-            withWatch (\w -> { w | crown = crown }) m
+            -- Pulling the crown out to A also puts an armed alarm off.
+            withWatch
+                (\w ->
+                    { w | crown = crown }
+                        |> (if crown == AlarmSetting && w.alarm.armed then
+                                Alarm.toggle
+
+                            else
+                                identity
+                           )
+                )
+                m
 
         Zone by ->
             withWatch (\w -> { w | zoneHours = modBy 24 (w.zoneHours + by), push = Just { ahead = by > 0, elapsed = 0 } }) m
