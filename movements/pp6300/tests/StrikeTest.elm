@@ -1,0 +1,301 @@
+module StrikeTest exposing (suite)
+
+{-| The strike against plain arithmetic: what the feelers read, what the
+hammers are lifted and let go by, and what it costs the barrels. The planted
+faults show that each comparison can fail.
+-}
+
+import Civil
+import Expect
+import State exposing (State, StrikeKind(..), StrikeMode(..))
+import Strike
+import Strike.Follow as Follow
+import Strike.Hammers as Hammers
+import Strike.Moment as Moment
+import Strike.Plan as Plan exposing (Hammer(..))
+import Strike.Snails as Snails
+import Strike.Train as Train
+import Test exposing (Test, describe, test)
+
+
+type alias Time =
+    { hour : Int, quarter : Int, minute : Int }
+
+
+{-| Plain arithmetic: what a clock of twelve hours reads `m` minutes after
+twelve.
+-}
+plain : Int -> Time
+plain m =
+    { hour = modBy 12 (m // 60 + 11) + 1, quarter = modBy 60 m // 15, minute = modBy 15 m }
+
+
+day : Float
+day =
+    Civil.seconds { year = 2026, month = 3, day = 14, hour = 0, minute = 0, second = 0 }
+
+
+after : StrikeKind -> StrikeMode -> Float -> Float -> State
+after kind mode release elapsed =
+    let
+        state =
+            State.initial (day + release + elapsed)
+    in
+    { state | mode = mode, striking = Just { kind = kind, elapsed = elapsed } }
+
+
+minutes : List Int
+minutes =
+    List.range 0 719
+
+
+modes : List StrikeMode
+modes =
+    [ Grande, Petite, Silent ]
+
+
+misread : Float -> List Int
+misread late =
+    List.concatMap
+        (\m ->
+            List.filterMap
+                (\s ->
+                    if Snails.read (toFloat (60 * m) + s + late) == plain m then
+                        Nothing
+
+                    else
+                        Just m
+                )
+                [ 0, 30, 55 ]
+        )
+        minutes
+
+
+hammers : State -> List Hammer
+hammers =
+    Strike.blows >> List.map .hammer
+
+
+repeated : Time -> List Hammer
+repeated t =
+    List.repeat t.hour Low
+        ++ List.concat (List.repeat t.quarter [ High, Low, Middle ])
+        ++ List.repeat t.minute High
+
+
+passing : StrikeMode -> Time -> List Hammer
+passing mode t =
+    case mode of
+        Silent ->
+            []
+
+        Grande ->
+            repeated { t | minute = 0 }
+
+        Petite ->
+            if t.quarter == 0 then
+                repeated { t | minute = 0 }
+
+            else
+                repeated { t | hour = 0, minute = 0 }
+
+
+quarterStates : StrikeMode -> List ( Int, State )
+quarterStates mode =
+    List.map (\q -> ( q, after Sonnerie mode (toFloat (900 * q)) 0.01 )) (List.range 0 95)
+
+
+{-| The feelers' tips against the snails, once fallen.
+-}
+touching : Float -> Float -> List Float
+touching release early =
+    let
+        m =
+            Moment.at (after Repeater Grande release 0.4)
+
+        seen =
+            Snails.outlines release
+
+        of_ rocker piece shapes =
+            Follow.gap (Snails.tip rocker (-piece * 12 / toFloat rocker.teeth - early)) shapes
+    in
+    [ of_ Snails.hourRocker m.hourPiece seen.hour
+    , of_ Snails.quarterRocker m.quarterPiece seen.quarter
+    , of_ Snails.minuteRocker m.minutePiece seen.minute
+    ]
+
+
+{-| Run a strike through and note when each hammer is let fall by the teeth
+under its pin: it has been lifted and is back at rest or past it.
+-}
+drops : State -> Float -> List ( Hammer, Float )
+drops start length =
+    let
+        step =
+            0.01
+
+        release =
+            start.seconds - (Maybe.map .elapsed start.striking |> Maybe.withDefault 0)
+
+        at t =
+            Hammers.travel (Moment.at { start | seconds = release + t, striking = Maybe.map (\s -> { s | elapsed = t }) start.striking })
+
+        walk i armed found =
+            if toFloat i * step > length then
+                List.reverse found
+
+            else
+                let
+                    t =
+                        toFloat i * step
+
+                    now =
+                        at t
+                            |> List.map
+                                (\( h, o ) ->
+                                    -- Positive while lifted, away from the gong.
+                                    ( h, -o.turn / o.strike )
+                                )
+
+                    lifted =
+                        List.filter (\( _, x ) -> x > 1) now |> List.map Tuple.first
+
+                    fell =
+                        List.filter (\h -> List.any (\( g, x ) -> g == h && x < 0.3) now) armed
+                in
+                walk (i + 1)
+                    (lifted ++ List.filter (\h -> not (List.member h fell) && not (List.member h lifted)) armed)
+                    (List.foldl (\h list -> ( h, t ) :: list) found fell)
+    in
+    -- The racks fall first; their teeth only brush the pins aside.
+    walk (round (0.45 / step)) [] []
+
+
+count : Hammer -> List ( Hammer, a ) -> Int
+count h =
+    List.filter (\( g, _ ) -> g == h) >> List.length
+
+
+suite : Test
+suite =
+    describe "Strike"
+        [ test "the feelers read every minute of twelve hours, at any moment of it" <|
+            \_ -> misread 0 |> List.take 12 |> Expect.equal []
+        , test "planted: a snail a minute out is noticed" <|
+            \_ -> misread 60 |> List.length |> Expect.greaterThan 2000
+        , test "the repeater strikes hours low, quarters high-low-middle, minutes high" <|
+            \_ ->
+                List.concatMap
+                    (\mode ->
+                        List.filter
+                            (\m -> hammers (after Repeater mode (toFloat (60 * m) + 20) 0.01) /= repeated (plain m))
+                            minutes
+                    )
+                    modes
+                    |> List.take 8
+                    |> Expect.equal []
+        , test "grande strikes the hours at every quarter, petite only on the hour, silence nothing" <|
+            \_ ->
+                List.concatMap
+                    (\mode ->
+                        List.filterMap
+                            (\( q, state ) ->
+                                if hammers state == passing mode (plain (modBy 720 (15 * q))) then
+                                    Nothing
+
+                                else
+                                    Just q
+                            )
+                            (quarterStates mode)
+                    )
+                    modes
+                    |> Expect.equal []
+        , test "1056 blows in a day of grande sonnerie" <|
+            \_ ->
+                List.map (\mode -> quarterStates mode |> List.map (Tuple.second >> hammers >> List.length) |> List.sum) modes
+                    |> Expect.equal [ 1056, 156 + 24 * 18, 0 ]
+        , test "the drum turns once for 120 blows and the governor 567 times for a strike arbor turn" <|
+            \_ ->
+                let
+                    w =
+                        Train.wheelTurns 120
+                in
+                Expect.all
+                    [ \_ -> abs w.drum |> Expect.within (Expect.Absolute 1.0e-9) (2 * pi)
+                    , \_ -> abs (w.governor / w.arbor) |> Expect.within (Expect.Absolute 1.0e-9) 567
+                    , \_ -> Plan.liftsPerBarrelTurn |> Expect.equal 120
+                    ]
+                    ()
+        , test "a finished strike has taken its blows from the barrels, and no more" <|
+            \_ ->
+                let
+                    before =
+                        after Sonnerie Grande (3 * 3600) 30
+
+                    ended =
+                        Strike.run (before.seconds - 0.1) before
+                in
+                Expect.all
+                    [ \_ -> ended.striking |> Expect.equal Nothing
+                    , \_ -> ended.reserve.strike |> Expect.within (Expect.Absolute 1.0e-9) (0.75 - 3 / 1320)
+                    ]
+                    ()
+        , test "the sonnerie starts as the clock runs over a quarter, except in silence or isolated" <|
+            \_ ->
+                let
+                    over mode isolated =
+                        let
+                            state =
+                                State.initial (day + 900.02)
+                        in
+                        Strike.run (day + 899.9) { state | mode = mode, isolated = isolated }
+                            |> .striking
+                            |> Maybe.map .kind
+                in
+                ( [ over Grande False, over Silent False, over Grande True ]
+                , (Strike.run (day + 450) (State.initial (day + 451))).striking
+                )
+                    |> Expect.equal ( [ Just Sonnerie, Nothing, Nothing ], Nothing )
+        , test "the pusher repeats in any mode, unless something is striking" <|
+            \_ ->
+                let
+                    state =
+                        State.initial (day + 100)
+
+                    on =
+                        Strike.repeat { state | mode = Silent }
+                in
+                ( Maybe.map .kind on.striking, Strike.repeat { on | mode = Grande } == { on | mode = Grande } )
+                    |> Expect.equal ( Just Repeater, True )
+        , test "each feeler's tip stands on its snail, and nowhere in it" <|
+            \_ ->
+                List.concatMap
+                    (\m ->
+                        touching (toFloat (60 * m) + 30) 0
+                            |> List.filter (\g -> abs g > 0.003)
+                            |> List.map (Tuple.pair m)
+                    )
+                    minutes
+                    |> List.take 8
+                    |> Expect.equal []
+        , test "planted: a feeler stopped short does not touch" <|
+            \_ -> touching (7 * 3600 + 40 * 60) 0.02 |> List.all (\g -> abs g > 0.003) |> Expect.equal True
+        , test "the teeth lift and drop each hammer once for each of its blows, just before it sounds" <|
+            \_ ->
+                let
+                    state =
+                        after Repeater Grande (12 * 3600 + 59 * 60 + 20) 0
+
+                    fallen =
+                        drops state 28.7
+
+                    sounded =
+                        Plan.blowTimes (Plan.sequence (Plan.Counts 12 3 14))
+
+                    late =
+                        List.filter
+                            (\b -> not (List.any (\( h, t ) -> h == b.hammer && t > b.at - 0.15 && t <= b.at + 0.011) fallen))
+                            sounded
+                in
+                Expect.equal ( ( count Low fallen, count Middle fallen, count High fallen ), late ) ( ( 15, 3, 17 ), [] )
+        ]

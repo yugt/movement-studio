@@ -60,6 +60,7 @@ type alias State =
     , side : Side -- the side asked for
     , turn : Float -- the case on its way: 0 time side up, 1 calendar side up
     , striking : Maybe Striking
+    , slide : Maybe Float -- the strike slide between its detents: -1 silence, 0 grande, 1 petite
     }
 
 
@@ -75,6 +76,7 @@ initial seconds =
     , side = TimeSide
     , turn = 0
     , striking = Nothing
+    , slide = Nothing
     }
 
 
