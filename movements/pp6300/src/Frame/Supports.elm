@@ -36,7 +36,8 @@ pawls =
 
 loose : List Bearing
 loose =
-    [ Bearing "calendar-date-arbor" "year-star" "arbor turning inside the year star's tube"
+    [ Bearing "keyless-strike-ratchet" "strike-sun-2" "winding ratchet loose on the date output's sleeve"
+    , Bearing "calendar-date-arbor" "year-star" "arbor turning inside the year star's tube"
     , Bearing "calendar-minute-arbor" "calendar-hour-tube" "arbor turning inside the 24-hour tube"
     , Bearing "calendar-date-shaft" "calendar-moon-disc" "shaft turning inside the moon's tube"
     , Bearing "year-four-year" "calendar-month-star" "pinion loose on the month arbor"

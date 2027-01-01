@@ -11,16 +11,16 @@ import Layout exposing (Span)
 import Watch.Cycloid as Cycloid
 
 
-outline : { at : Point, teeth : Int, mod : Float, phase : Float } -> List Point
+outline : { at : Point, teeth : Int, mate : Int, mod : Float, phase : Float } -> List Point
 outline o =
-    Cycloid.cadOutline (Cycloid.full o.teeth) (Cycloid.full 14) (o.mod * toFloat o.teeth / 2)
+    Cycloid.cadOutline (Cycloid.full o.teeth) (Cycloid.full o.mate) (o.mod * toFloat o.teeth / 2)
         |> List.map (Kit.rotate o.phase >> Kit.add o.at)
 
 
-spur : { at : Point, teeth : Int, mod : Float, phase : Float, z : Span, bore : Float } -> Solid
+spur : { at : Point, teeth : Int, mate : Int, mod : Float, phase : Float, z : Span, bore : Float } -> Solid
 spur o =
     Kit.prism o.z
-        { outline = outline { at = o.at, teeth = o.teeth, mod = o.mod, phase = o.phase }
+        { outline = outline { at = o.at, teeth = o.teeth, mate = o.mate, mod = o.mod, phase = o.phase }
         , windows = []
         , holes =
             if o.bore > 0 then
@@ -50,10 +50,10 @@ face o =
             in
             Kit.prism (span o.from o.to)
                 { outline =
-                    [ corner (Plan.facePitch - 0.2) -0.055
-                    , corner (Plan.facePitch + 0.1) -0.06
-                    , corner (Plan.facePitch + 0.1) 0.06
-                    , corner (Plan.facePitch - 0.2) 0.055
+                    [ corner (Plan.facePitch - 0.2) -0.05
+                    , corner (Plan.facePitch + 0.1) -0.055
+                    , corner (Plan.facePitch + 0.1) 0.055
+                    , corner (Plan.facePitch - 0.2) 0.05
                     ]
                 , windows = []
                 , holes = []

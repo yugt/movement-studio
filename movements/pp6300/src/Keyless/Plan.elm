@@ -334,14 +334,14 @@ barAngle state =
 crownWheelAngle : State -> Float
 crownWheelAngle state =
     let
-        ratchet =
+        ( ratchet, teeth ) =
             if state.winding.way < 0 then
-                strikeRatchetAngle state
+                ( strikeRatchetAngle state, strikeRatchetTeeth )
 
             else
-                goingRatchetAngle state
+                ( goingRatchetAngle state, ratchetTeeth )
     in
-    -ratchet * toFloat ratchetTeeth / toFloat crownTeeth
+    -ratchet * toFloat teeth / toFloat crownTeeth
 
 
 risingAngle : State -> Float

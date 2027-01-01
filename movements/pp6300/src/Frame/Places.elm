@@ -29,7 +29,7 @@ calendarFeet =
 -}
 pillars : List Point
 pillars =
-    List.map (on 15) [ 5, 100, 170, 272 ] ++ [ on 16 225 ]
+    on 15.5 70 :: List.map (on 15) [ 100, 170, 272 ] ++ [ on 16 225 ]
 
 
 {-| The screws that clamp the movement holder ring to the plate's edge.

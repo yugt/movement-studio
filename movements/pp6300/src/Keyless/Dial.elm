@@ -60,7 +60,7 @@ handStud =
 
 spur : Point -> Int -> Float -> Span -> Float -> Float -> Solid
 spur centre teeth phase z mod bore =
-    Gears.spur { at = centre, teeth = teeth, mod = mod, phase = phase, z = z, bore = bore }
+    Gears.spur { at = centre, teeth = teeth, mate = teeth, mod = mod, phase = phase, z = z, bore = bore }
 
 
 risingPhase : Float
@@ -90,7 +90,7 @@ settingAt =
 
 idlerB : Point
 idlerB =
-    Plan.between 1 idlerA 2.7 settingAt 2.85
+    Plan.between -1 idlerA 2.7 settingAt 2.85
 
 
 idlerA : Point
@@ -118,15 +118,30 @@ idler centre phase =
     spur centre 18 phase (span 9.6 9.8) 0.15 0.2
 
 
-{-| Carries the first idler's post out from the second's.
+{-| Carries both setting idlers above the strikework's rockers.
 -}
 settingCock : Solid
 settingCock =
     Cut
-        (Kit.Lever.lever (span 9.35 9.55)
-            { path = [ ( idlerB, 0.35 ), ( idlerA, 0.35 ) ], bosses = [], holes = [] }
+        (Kit.union
+            [ Kit.Lever.lever (span 9.36 9.55)
+                { path = [ ( cockFoot2, 0.35 ), ( idlerB, 0.35 ), ( idlerA, 0.3 ) ], bosses = [], holes = [] }
+            , Kit.disc cockFoot2 (span plate 9.55) 0.35
+            ]
         )
-        [ Kit.disc idlerB (span 9 10) 0.2 ]
+        []
+
+
+cockFoot2 : Point
+cockFoot2 =
+    ( 3.25, 2.25 )
+
+
+{-| An idler's stud standing on the cock.
+-}
+stud : Point -> Solid
+stud centre =
+    Kit.arbor centre [ { radius = 0.2, from = 9.55, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ]
 
 
 post : Point -> Float -> Float -> Solid
@@ -196,14 +211,14 @@ handTurn centre rest which values =
 
 {-| A rod bowed out to the cranks' side, so that it passes over neither arbor.
 -}
-around : Point -> Point -> List Point
-around from to =
+around : Float -> Point -> Point -> List Point
+around bow from to =
     let
         along =
             Plan.angleTo from to
 
         out r centre =
-            polar (polar centre 0.5 r) 1.7 (along + pi / 2)
+            polar (polar centre 0.5 r) bow (along + pi / 2)
     in
     [ out along from, out (along + pi) to ]
 
@@ -228,7 +243,7 @@ going =
     , name = "movement reserve"
     , from = from
     , to = to
-    , via = around from to
+    , via = around 0.4 from to
     , radius = 0.9
 
     -- a quarter turn off the line with the reserve at half
@@ -252,7 +267,7 @@ strike =
     , name = "strikework reserve"
     , from = from
     , to = to
-    , via = around from to
+    , via = around 1.7 from to
     , radius = 0.9
     , crank = square from to - degrees 41
     , z = 9.3
@@ -462,10 +477,10 @@ parts =
     , part "keyless-hand-stud" "Hand-setting wheel stud" Steel (ours "") handStud
     , part "keyless-rising-arbor" "Hand-setting arbor" Steel (ours "up through the plate") rising
     , part "keyless-setting-idler-1" "Setting idler" Steel (ours "") (idler idlerA idlerAPhase)
-    , part "keyless-setting-idler-1-post" "Setting idler post" Steel (ours "") (Kit.arbor idlerA [ { radius = 0.2, from = 9.55, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ])
-    , part "keyless-setting-cock" "Setting idler cock" Nickel (ours "over the strikework's rockers") settingCock
+    , part "keyless-setting-idler-1-post" "Setting idler post" Steel (ours "") (stud idlerA)
+    , part "keyless-setting-cock" "Setting idler cock" Nickel (ours "over the strikework's rockers, on its own foot") settingCock
     , part "keyless-setting-idler-2" "Setting idler" Steel (ours "") (idler idlerB idlerBPhase)
-    , part "keyless-setting-idler-2-post" "Setting idler post" Steel (ours "") (capped idlerB 9.8)
+    , part "keyless-setting-idler-2-post" "Setting idler post" Steel (ours "") (stud idlerB)
     , part "keyless-alarm-wheel" "Alarm setting output wheel and arbor" Steel (manual "the crown in A sets the alarm; the train is ours") alarmArbor
     ]
         ++ couplingParts going

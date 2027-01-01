@@ -88,7 +88,7 @@ stud at from =
 
 wheel : Point -> Int -> Float -> Solid
 wheel at teeth phase =
-    Gears.spur { at = at, teeth = teeth, mod = Plan.spurModule, phase = phase, z = wheelZ, bore = 0.2 }
+    Gears.spur { at = at, teeth = teeth, mate = 14, mod = Plan.spurModule, phase = phase, z = wheelZ, bore = 0.2 }
 
 
 crownWheel : Solid
@@ -133,9 +133,11 @@ bar =
 
 strikeRatchet : Solid
 strikeRatchet =
-    Cut (Gears.spur { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase, z = wheelZ, bore = 0.3 })
-        -- over the lower jewel
-        [ Kit.disc Plan.strikeRatchet (span 3.5 3.86) 1.12 ]
+    -- loose round the date output's sleeve, with a collar up to the barrels' floor
+    Kit.union
+        [ Gears.spur { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mate = 14, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase, z = wheelZ, bore = 0.8 }
+        , Kit.tube Plan.strikeRatchet (span 3.86 3.92) 1.4 0.8
+        ]
 
 
 around : Float -> Float -> Point -> Point
@@ -174,7 +176,7 @@ clickSwing turn =
             Kit.add ( cx, cy ) (Kit.rotate turn ( x - cx, y - cy ))
 
         outline =
-            List.map about (Gears.outline { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase })
+            List.map about (Gears.outline { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mate = 14, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase })
 
         towards =
             if Plan.distance (nose 0.2) Plan.strikeRatchet < Plan.distance (nose -0.2) Plan.strikeRatchet then

@@ -157,7 +157,17 @@ parts evidence c =
     in
     [ new "" " lever" Steel (Kit.union (lever :: riser ++ tail))
     , new "-pawl" " pawl" Steel (Parts.click (clickOf c))
-    , new "-spring" " spring" Steel (Parts.spring s)
+    , new "-spring"
+        " spring"
+        Steel
+        (case c.post of
+            Nothing ->
+                Parts.spring s
+
+            -- an eye round the post the wire springs from
+            Just _ ->
+                Kit.union [ Parts.spring s, Kit.tube (Plan.at (Parts.springAt s)) z 0.3 0.198 ]
+        )
     ]
         ++ held
 

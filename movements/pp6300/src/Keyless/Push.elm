@@ -64,7 +64,13 @@ rodSolid o c =
             (levelOf c.level).low + 0.075
 
         end =
-            contact o.bearing (noseAt c) + 0.09
+            contact o.bearing (noseAt c)
+                + (if c.level == 51 then
+                    0.18
+
+                   else
+                    0.11
+                  )
 
         bar z a b =
             Kit.prism z
@@ -86,7 +92,7 @@ rodSolid o c =
             polar (polar ( 0, 0 ) r o.bearing) w (o.bearing + pi / 2)
 
         knee =
-            19.65
+            19.9
     in
     if abs (level - o.height) < 1 then
         let
@@ -284,6 +290,6 @@ bores o c =
         [ block 17.5 20.6 (level - 0.25) (level + 0.25) 0.45 ]
 
     else
-        [ block 17.5 20.4 (min level o.height - 0.35) (max level o.height + 0.25) 0.45
+        [ block 17.5 20.5 (min level o.height - 0.35) (max level o.height + 0.25) 0.45
         , block 17.5 20.6 (o.height - 0.35) (o.height + 0.35) 0.45
         ]
