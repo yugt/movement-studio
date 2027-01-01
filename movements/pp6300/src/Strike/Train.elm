@@ -213,7 +213,15 @@ heldSun =
 
 detentPivot : Point
 detentPivot =
-    ( 9.2, 7.1 )
+    let
+        ( x, y ) =
+            polar barrelAxis 2.45 (degrees -7.5)
+
+        -- Along the tangent, so that the turn draws the nose straight out.
+        t =
+            degrees 82.5
+    in
+    ( x + 1.5 * cos t, y + 1.5 * sin t )
 
 
 {-| The turn that lifts the detent out of the output wheel's teeth.
@@ -221,17 +229,14 @@ detentPivot =
 detentLift : Float
 detentLift =
     let
-        nose =
-            detentNose
-
         away a =
-            Follow.dist (Follow.spin detentPivot a nose) barrelAxis
+            Follow.dist (Follow.spin detentPivot a detentNose) barrelAxis
     in
-    if away 0.2 > away -0.2 then
-        0.2
+    if away 0.22 > away -0.22 then
+        0.22
 
     else
-        -0.2
+        -0.22
 
 
 detentNose : Point
@@ -243,7 +248,8 @@ detent : Solid
 detent =
     Cut
         (Kit.union
-            [ strip (z 3.22 3.38) [ ( detentPivot, 0.25 ), ( detentNose, 0.05 ) ]
+            -- A finger comes in along the radius, clear of the other teeth.
+            [ strip (z 3.22 3.38) [ ( detentPivot, 0.25 ), ( polar barrelAxis 2.45 (degrees -7.5), 0.12 ), ( detentNose, 0.05 ) ]
             , Kit.disc detentPivot (z 3.22 3.38) 0.35
             ]
         )

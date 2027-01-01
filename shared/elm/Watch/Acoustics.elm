@@ -3,18 +3,31 @@ module Watch.Acoustics exposing (Hit, State, Swing, contacts, initial, play, tog
 import Json.Encode as E
 
 
+{-| The page reads `queue` only when it renders, which may be after several
+updates. So it holds the latest batches of hits, numbered, and the speaker plays
+those it has not played.
+-}
 type alias State =
-    { enabled : Bool, queue : E.Value }
+    { enabled : Bool, queue : E.Value, batches : List ( Int, E.Value ), count : Int }
 
 
 initial : State
 initial =
-    { enabled = False, queue = E.object [ ( "events", E.list identity [] ) ] }
+    queued [] { enabled = False, queue = E.null, batches = [], count = 0 }
 
 
 toggle : State -> State
 toggle s =
-    { initial | enabled = not s.enabled }
+    queued [] { s | enabled = not s.enabled }
+
+
+queued : List ( Int, E.Value ) -> State -> State
+queued batches s =
+    let
+        encode ( id, events ) =
+            E.object [ ( "id", E.int id ), ( "events", events ) ]
+    in
+    { s | batches = batches, queue = E.object [ ( "batches", E.list encode batches ) ] }
 
 
 type alias Hit =
@@ -84,4 +97,4 @@ play hits sound =
             encode hit =
                 E.object [ ( "clip", E.int hit.clip ), ( "delay", E.float hit.delay ), ( "gain", E.float hit.gain ) ]
         in
-        { sound | queue = E.object [ ( "events", E.list encode hits ) ] }
+        queued (List.take 16 (( sound.count + 1, E.list encode hits ) :: sound.batches)) { sound | count = sound.count + 1 }

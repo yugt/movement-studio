@@ -139,10 +139,16 @@ test("pp6300 strikes through its controls", async (t) => {
       const element = customElements.get("watch-audio").prototype;
       const queue = Object.getOwnPropertyDescriptor(element, "queue");
       window.heard = [];
+      let last = 0;
       Object.defineProperty(element, "queue", {
         configurable: true,
         set(value) {
-          window.heard.push(...value.events.map((e) => e.clip));
+          // Each batch once, however many renders still hold it.
+          for (const { id, events } of value.batches.toReversed())
+            if (id > last) {
+              last = id;
+              window.heard.push(...events.map((e) => e.clip));
+            }
           queue.set.call(this, value);
         },
       });
@@ -182,6 +188,23 @@ test("pp6300 strikes through its controls", async (t) => {
   await button("Advance an hour").click();
   await page.waitForTimeout(1500);
   assert.equal((await heard()).length, 13);
+
+  // The date pusher: the 14th is one high-low pair and four single blows.
+  await open("?at=2026-03-14T10:08:00&play=0");
+  await button("5×").click();
+  await button("Press the date pusher").click();
+  assert.deepEqual(await blows(6), [HIGH, LOW, HIGH, HIGH, HIGH, HIGH]);
+
+  // The alarm set for 7:00 strikes the time at 6:58 and puts itself off.
+  await open("?at=2026-03-14T06:57:58&play=0&mode=grande");
+  await button("Off").click();
+  await button("5×").click();
+  assert.deepEqual(await blows(28), [
+    ...Array(6).fill(LOW),
+    ...Array(3).fill([HIGH, LOW, MIDDLE]).flat(),
+    ...Array(13).fill(HIGH),
+  ]);
+  await button("Off").waitFor();
 
   // The slide travels to silence and the mode hand with it.
   const place = () => page.evaluate(() => window.study.pose("slide")[5]);

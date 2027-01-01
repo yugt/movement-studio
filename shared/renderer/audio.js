@@ -71,6 +71,13 @@ export function gongSample(rate, frequency) {
   return pcm;
 }
 
+// The hits of the batches after number `heard`, oldest first.
+export const unheard = (batches, heard) =>
+  batches
+    .filter(({ id }) => id > heard)
+    .sort((a, b) => a.id - b.id)
+    .flatMap(({ events }) => events);
+
 export function installAudio(profile, extraSamples) {
   let context, output, samples;
   function unlock() {
@@ -125,8 +132,15 @@ export function installAudio(profile, extraSamples) {
       set enabled(value) {
         if (output) output.gain.value = value ? 1 : 0;
       }
-      set queue({ events }) {
-        for (const { clip, gain, delay } of events) play(clip, gain, delay);
+      // What was queued before this element stood on the page is past.
+      set queue({ batches }) {
+        const latest = Math.max(0, ...batches.map(({ id }) => id));
+        for (const { clip, gain, delay } of unheard(
+          batches,
+          this.heard ?? latest,
+        ))
+          play(clip, gain, delay);
+        this.heard = Math.max(this.heard ?? 0, latest);
       }
     },
   );

@@ -3,6 +3,7 @@ module Keyless.Turn exposing (correct, crown, press, setHands)
 {-| What turning the crown does in each of its positions.
 -}
 
+import Alarm.Plan as Alarm
 import Calendar.Mechanism as Mechanism
 import Keyless.Plan as Plan
 import State exposing (Corrector, Crown(..), State)
@@ -16,12 +17,9 @@ crown turns state =
         Winding ->
             wind turns state
 
+        -- A quarter hour to each twelfth of a turn; an armed alarm stays.
         AlarmSetting ->
-            let
-                alarm =
-                    state.alarm
-            in
-            { state | alarm = { alarm | minutes = modBy 1440 (alarm.minutes + round (turns * Plan.minutesPerCrownTurn)) } }
+            Alarm.set (round (turns * Plan.minutesPerCrownTurn / 15)) state
 
         HandSetting ->
             let

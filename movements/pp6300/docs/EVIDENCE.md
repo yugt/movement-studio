@@ -3,7 +3,7 @@
 Generated from the parts by `npm run evidence -w pp6300`; do not edit. The class is that of the strongest claim
 the note makes; everything not named in a note is our design. Source keys are those of `CREDITS.md`.
 
-593 parts: 39 official, 132 photo, 72 patent, 1 report, 349 inferred.
+627 parts: 40 official, 132 photo, 81 patent, 1 report, 373 inferred.
 
 ## Case
 
@@ -354,6 +354,50 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `calendar-moon-corrector-spring-stud`   | Moon corrector spring post              | inferred |          | the case position is measured; the lever is ours                                      |
 | `calendar-plate`                        | Calendar module plate                   | inferred |          |                                                                                       |
 
+## Date repeater
+
+| Part                              | Name                                                | Class    | Source | Note                                                                                       |
+| --------------------------------- | --------------------------------------------------- | -------- | ------ | ------------------------------------------------------------------------------------------ |
+| `date-repeater-snails`            | Tens and units snails of 31 days, and their pinion  | official | M63    | tens sounded as high-low pairs, units as single blows; the snails' form and place are ours |
+| `date-repeater-snail-stud`        | Snail stud                                          | inferred |        |                                                                                            |
+| `date-repeater-idler`             | Idler from the date star's gear                     | inferred |        | 68 teeth                                                                                   |
+| `date-repeater-idler-stud`        | Idler stud                                          | inferred |        |                                                                                            |
+| `date-repeater-take-off`          | Take-off pinion on the differential's second output | inferred |        | 8 teeth; its train to the feelers' racks is not modelled                                   |
+| `date-repeater-take-off-stud`     | Take-off pinion stud                                | inferred |        |                                                                                            |
+| `date-repeater-feeler-tens`       | Date repeater feeler, tens                          | inferred |        |                                                                                            |
+| `date-repeater-post-tens`         | Feeler stud, tens                                   | inferred |        |                                                                                            |
+| `date-repeater-spring-tens`       | Feeler spring, tens                                 | inferred |        |                                                                                            |
+| `date-repeater-spring-stud-tens`  | Feeler spring stud, tens                            | inferred |        |                                                                                            |
+| `date-repeater-feeler-units`      | Date repeater feeler, units                         | inferred |        |                                                                                            |
+| `date-repeater-post-units`        | Feeler stud, units                                  | inferred |        |                                                                                            |
+| `date-repeater-spring-units`      | Feeler spring, units                                | inferred |        |                                                                                            |
+| `date-repeater-spring-stud-units` | Feeler spring stud, units                           | inferred |        |                                                                                            |
+
+## Alarm
+
+| Part                        | Name                               | Class    | Source   | Note                                                                                                                                              |
+| --------------------------- | ---------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alarm-cock`                | Alarm cock                         | inferred |          | bearing of the alarm arbor and stud of the idler                                                                                                  |
+| `alarm-top-cock`            | Alarm upper cock                   | inferred |          | the hour wheel's idler hangs from it                                                                                                              |
+| `alarm-arbor`               | Alarm hand arbor and input sun     | patent   | CH703635 | input 51 carrying the alarm hand 54; teeth ours                                                                                                   |
+| `alarm-output`              | Differential output sun and pinion | patent   | CH703635 | output 52; teeth ours                                                                                                                             |
+| `alarm-planet`              | Differential planet                | patent   | CH703635 | planet 53a, 53b; teeth ours                                                                                                                       |
+| `alarm-carrier`             | Differential carrier wheel         | patent   | CH703635 | wheel 49, turned by the hour wheel; 48 teeth here for the patent's 72                                                                             |
+| `alarm-hour-idler`          | Idler from the hour wheel          | patent   | CH703635 | idler 48; 14 teeth here for the patent's 25                                                                                                       |
+| `alarm-trigger-idler`       | Idler to the trigger wheel         | inferred |          | 25 teeth                                                                                                                                          |
+| `alarm-trigger-wheel`       | 24-hour trigger wheel and cam      | patent   | CH703635 | trigger wheel 24 of 84 teeth with trigger cam 27; profile ours                                                                                    |
+| `alarm-trigger-post`        | Trigger wheel stud                 | inferred |          |                                                                                                                                                   |
+| `alarm-quarter-star`        | Quarter star on the minute wheel   | patent   | CH703635 | a nut with four notches at minutes 14, 29, 44, 59; here twelve teeth on the minute wheel, dropping at 13, 28, 43, 58 for the manual's two minutes |
+| `alarm-release-lever`       | Release lever                      | patent   | CH703635 | finger 77 and tooth 36 as one lever with two noses; shape ours                                                                                    |
+| `alarm-release-post`        | Release lever post                 | inferred |          |                                                                                                                                                   |
+| `alarm-release-spring`      | Release lever spring               | inferred |          |                                                                                                                                                   |
+| `alarm-release-spring-stud` | Release spring stud                | inferred |          |                                                                                                                                                   |
+| `alarm-flag`                | Bell window flag                   | patent   | CH703635 | flag 32 in window 34                                                                                                                              |
+| `alarm-flag-post`           | Flag post                          | inferred |          |                                                                                                                                                   |
+| `alarm-slide`               | Arming slide from the pusher       | inferred |          | route from the pusher at 2 o'clock; its button's drop to this level is not modelled                                                               |
+| `alarm-slide-pin-1`         | Slide guide pin                    | inferred |          |                                                                                                                                                   |
+| `alarm-slide-pin-2`         | Slide guide pin                    | inferred |          |                                                                                                                                                   |
+
 ## Strike
 
 | Part                               | Name                                                          | Class    | Source | Note                                                                                                   |
@@ -507,7 +551,7 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `keyless-rising-arbor`           | Hand-setting arbor                   | inferred |        | up through the plate                                               |
 | `keyless-setting-idler-1`        | Setting idler                        | inferred |        |                                                                    |
 | `keyless-setting-idler-1-post`   | Setting idler post                   | inferred |        |                                                                    |
-| `keyless-setting-cock`           | Setting idler cock                   | inferred |        | over the strikework's rockers                                      |
+| `keyless-setting-cock`           | Setting idler cock                   | inferred |        | over the strikework's rockers, on its own foot                     |
 | `keyless-setting-idler-2`        | Setting idler                        | inferred |        |                                                                    |
 | `keyless-setting-idler-2-post`   | Setting idler post                   | inferred |        |                                                                    |
 | `keyless-alarm-wheel`            | Alarm setting output wheel and arbor | official | M63    | the crown in A sets the alarm; the train is ours                   |

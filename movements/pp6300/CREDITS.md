@@ -26,6 +26,25 @@ numbers and descriptions derived from them are kept.
 | CH706    | https://patents.google.com/patent/CH706080B1/fr                                                                                                                                 | strikework release, hour rocker and snail, mode slide, disc and cams                                                         |
 | CH704    | https://patents.google.com/patent/CH704950B1/fr                                                                                                                                 | isolation of the grande sonnerie in silence                                                                                  |
 
+| Key      | Source                                                                                                                                                                          | Used for                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| M63      | https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_6300G_010_en_fr.pdf (also `_001`)                                                                                 | official data, functions, both movement faces                                                                                        |
+| M01      | https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_6301P_001_en_fr.pdf                                                                                               | 6301 data, striking rules                                                                                                            |
+| PP       | https://www.patek.com/en/collection/movements/36-750                                                                                                                            | official data of both calibres                                                                                                       |
+| P300     | https://patek-res.cloudinary.com/media/291272/51882                                                                                                                             | calendar face without dial, measured                                                                                                 |
+| P363     | https://patek-res.cloudinary.com/media/202566/51882                                                                                                                             | 36-750 bridges, measured                                                                                                             |
+| B51      | 5175 booklet, https://12-24.com/upload/iblock/aaf/aaf84950a773f86098fc7aa632772e8b.pdf                                                                                          | time face without dial, measured                                                                                                     |
+| S51      | https://watchesbysjx.com/2014/10/introducing-the-patek-philippe-grandmaster-chime-ref-5175-a-reversible-grande-sonnerie-perpetual-calendar-wristwatch-with-specs-and-price.html | 300 bridges press picture, measured                                                                                                  |
+| SJX      | https://watchesbysjx.com/2021/01/patek-philippe-grande-sonnerie-6301p-review.html                                                                                               | governor and hammer close views                                                                                                      |
+| ES       | https://www.europastar.com/time-keeper/1004092350-patek-philippe-s-first-wristwatch-with-a-grande.html                                                                          | barrels, gongs, blows per day, Silinvar                                                                                              |
+| WO       | https://www.watchonista.com/articles/patek-philippe-grandmaster-chime-code-name-5175                                                                                            | wheel count                                                                                                                          |
+| MO       | https://monochrome-watches.com/patek-philippe-grandmaster-chime-ref-5175/                                                                                                       | silence-mode isolation                                                                                                               |
+| SPX      | https://static.patek.com/pdf/pressreleases/en/2011_PatekPhilippe_Ref_Oscillomax.pdf                                                                                             | Spiromax: flat spring with the Patek terminal curve                                                                                  |
+| CH708001 | https://patents.google.com/patent/CH708001A2/fr                                                                                                                                 | calendar module: year train tooth counts, roles of the trigger rocker, grand lever, month lever, jumpers and year correctors         |
+| CH703635 | https://patents.google.com/patent/CH703635B1/fr                                                                                                                                 | alarm: 24-hour setting train through a differential, trigger cam and wheel of 84, flag in a window; layout and other counts are ours |
+| CH706    | https://patents.google.com/patent/CH706080B1/fr                                                                                                                                 | strikework release, hour rocker and snail, mode slide, disc and cams                                                                 |
+| CH704    | https://patents.google.com/patent/CH704950B1/fr                                                                                                                                 | isolation of the grande sonnerie in silence                                                                                          |
+
 ### Going side
 
 The escapement (20 club teeth, lever of 48 degrees lift, stones spanning 4.5
@@ -46,6 +65,15 @@ centre wheel passes the strikework's barrel.
   wheels, strikework ratchet and click; every tooth count and module; the setting train, the alarm output, the reserve
   and crown-position couplings, the isolator drive, the push rods and their travel. The differential that would feed
   the reserve couplings from each barrel's arbor and drum is not modelled.
+
+### Alarm and date repeater
+
+The manual (M63) gives the alarm's behaviour (quarter steps, two minutes early,
+no other strike while armed, window white to red) and the date repeater's blows
+(high-low for each ten, one high for each remaining day). The release lever with
+two noses, the star of twelve on the minute wheel, the flag, the slide, the
+snails, feelers, idler and take-off pinion are our design; the setting train
+follows CH703635 with the counts noted on its parts.
 
 ### Frame and finish
 

@@ -170,8 +170,9 @@ controls m =
                         , btn "" (Wind 3) "Turn the crown clockwise: winds the movement" [ text "↻ movement" ]
                         ]
 
+                -- The alarm's own row below sets it a quarter at a time.
                 AlarmSetting ->
-                    row "SET THE ALARM" (Crown.adjust Adjust [ -60, -15, 15, 60 ])
+                    text ""
 
                 HandSetting ->
                     row "SET THE TIME" (Crown.adjust Adjust [ -60, -1, 1, 60 ])
@@ -182,6 +183,19 @@ controls m =
     div [ class "watch-controls" ]
         [ row "STRIKE" [ mode Silent "Silence", mode Grande "Grande", mode Petite "Petite" ]
         , row "REPEATER" [ btn "" Repeat "Press the repeater pusher in the crown" [ text "Strike the time" ] ]
+        , row ("ALARM " ++ two (m.watch.alarm.minutes // 60) ++ ":" ++ two (modBy 60 m.watch.alarm.minutes))
+            [ btn "" (AlarmSet -1) "Alarm a quarter hour earlier" [ text "−" ]
+            , btn "" (AlarmSet 1) "Alarm a quarter hour later" [ text "+" ]
+            , choice m.watch.alarm.armed
+                (if m.watch.alarm.armed then
+                    "On"
+
+                 else
+                    "Off"
+                )
+                AlarmSwitch
+            ]
+        , row "DATE REPEATER" [ btn "" SoundDate "Press the date pusher" [ text "Strike the date" ] ]
         , row "CROWN" [ crown Winding "R", crown AlarmSetting "A", crown HandSetting "H" ]
         , turning
         , row ("SECOND ZONE +" ++ String.fromInt m.watch.zoneHours ++ " h") [ btn "" (Zone -1) "Second zone back an hour" [ text "−" ], btn "" (Zone 1) "Second zone on an hour" [ text "+" ] ]
