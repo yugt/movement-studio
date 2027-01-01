@@ -26,15 +26,16 @@ type alias Figure =
     , carry : Float
     , arm : Float
     , noseArm : Float
+    , lead : Float
     }
 
 
 figures : List Figure
 figures =
-    [ Figure "units" 1 1.92 0.17 0.27 8.76 9.94 -48 0 1.4
-    , Figure "tens" 10 2.44 0.29 0.39 9.0 9.865 40 40 1.4
-    , Figure "hundreds" 100 2.96 0.41 0.51 9.24 9.79 90 90 1.4
-    , Figure "thousands" 1000 3.48 0.53 0.63 9.48 9.715 170 110 1.4
+    [ Figure "units" 1 1.92 0.17 0.27 8.76 9.94 -48 0 1.4 0
+    , Figure "tens" 10 2.44 0.29 0.39 9.0 9.865 40 40 1.4 8
+    , Figure "hundreds" 100 2.96 0.41 0.51 9.24 9.79 90 90 1.4 -6
+    , Figure "thousands" 1000 3.48 0.53 0.63 9.48 9.715 170 110 1.4 -2
     ]
 
 
@@ -155,7 +156,7 @@ ring f next =
         carryFinger =
             case next of
                 Just n ->
-                    [ finger yearAxis (f.wheelZ + 0.12) 1.1 (degrees n.carry + (9.5 - toFloat restDigit) * degrees 36) f.inner ]
+                    [ finger yearAxis (f.wheelZ + 0.12) 1.1 (degrees (n.carry + n.lead) + (9.5 - toFloat restDigit) * degrees 36) f.inner ]
 
                 Nothing ->
                     []

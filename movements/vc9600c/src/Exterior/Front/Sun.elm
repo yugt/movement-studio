@@ -1,4 +1,4 @@
-module Exterior.Front.Sun exposing (pieces)
+module Exterior.Front.Sun exposing (dayRingEars, pieces)
 
 {-| What stands on the solar counter, and the rings round the dial that show the sun.
 
@@ -61,10 +61,17 @@ band from to =
     sector ( 0, 0 ) 17.27 18.74 from to
 
 
+{-| The ears that hold the day-length ring in grooves of the flange wall (inferred), outside its marker's travel.
+-}
+dayRingEars : List Solid
+dayRingEars =
+    List.map (\b -> prism 11.12 0.07 (sector ( 0, 0 ) 18.72 18.95 (b - 1) (b + 1))) [ 309, 79 ]
+
+
 dayRing : Piece
 dayRing =
     still "day-length-ring" "Day-length ring" "Sun rings" 21 white Photo "radii measured; extent from the picture" <|
-        prism 11.12 0.07 (band 304 442)
+        union (prism 11.12 0.07 (band 304 442) :: dayRingEars)
 
 
 {-| A post through the flange lip, down to the ear of the ring's carrier under the dial.

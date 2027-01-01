@@ -246,11 +246,11 @@ unit =
             Gear.lever { path = path, bores = [ ( leverPivot, 0.12 ) ], z = 9.4, height = 0.12 }
 
         post at =
-            tube (atRest at) 9.0 9.42 0.14 0
+            tube (atRest at) 9.0 9.42 0.11 0
 
         lever =
             union
-                [ arm [ ( leverPivot, 0.6 ), ( Gear.pointAt elbow 1.2 (bearing elbow leverPivot), 0.3 ), ( elbow, 0.2 ), ( noseAt restAngle, 2 * noseRadius ) ]
+                [ arm [ ( leverPivot, 0.6 ), ( Gear.pointAt elbow 1.2 (bearing elbow leverPivot), 0.3 ), ( elbow, 2 * noseRadius ), ( noseAt restAngle, 2 * noseRadius ) ]
                 , arm [ ( leverPivot, 0.55 ), ( atRest tailEnd, 2 * tailHalf ) ]
                 , arm [ ( leverPivot, 0.55 ), ( atRest dateClick, 0.4 ) ]
                 , arm [ ( atRest dateClick, 0.35 ), ( atRest dayClick, 0.3 ) ]
