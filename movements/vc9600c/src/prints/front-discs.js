@@ -142,9 +142,9 @@ function city(ctx, c, d, place, { cities }) {
   for (const { name, hours } of cities) {
     const inner = Math.abs(hours) % 2 === 1;
     const bearing = place(hours);
-    const radius = inner ? 5.0 : 5.8;
+    const radius = inner ? 3.91 : 4.74;
     // Long names are squeezed into their 30 degrees.
-    const narrow = Math.min(0.72, 3.9 / name.length ** 0.9 / 1.1);
+    const narrow = Math.min(0.72, 3.2 / name.length ** 0.9 / 1.1);
     arcWord(ctx, name, c, radius, bearing, {
       cap: 0.62,
       narrow,
@@ -155,9 +155,9 @@ function city(ctx, c, d, place, { cities }) {
       path(
         ctx,
         [
-          at(c, 5.98, bearing),
-          at(c, 5.6, bearing - 2),
-          at(c, 5.6, bearing + 2),
+          at(c, 4.72, bearing),
+          at(c, 4.43, bearing - 2.5),
+          at(c, 4.43, bearing + 2.5),
         ],
         { fill: green },
       );
@@ -255,6 +255,6 @@ export default [
   ),
   disc("moon", [-8.86, 0], 4.4, moon),
   disc("tide", [-8.86, 0], 6.3, tide),
-  disc("city", [8.78, 0], 6.4, city),
+  disc("city", [9.12, -1.07], 5.5, city),
   disc("zodiac", [0, -10.12], 5.9, zodiac),
 ];
