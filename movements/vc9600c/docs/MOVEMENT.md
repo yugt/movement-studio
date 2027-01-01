@@ -146,7 +146,7 @@ arbors where there are any. `measurements/architecture.py` places the arbors and
 
 - **Going.** Barrel 96 to pinion 12, wheel 48 to centre pinion 32, centre wheel 90 to third pinion 12, third wheel 96
   to cage pinion 12. The barrel turns once in 12 h, so six turns give 72 h; the cage turns once a minute, clockwise
-  seen from the back. An intermediate arbor is needed because a barrel that fits cannot reach the centre.
+  seen from the front. An intermediate arbor is needed because a barrel that fits cannot reach the centre.
 - **Escapement.** Escape pinion 6 rolls on the fixed 72-tooth wheel: 12 turns a minute relative to the cage, and with
   a 15-tooth wheel 21,600 beats an hour. The escape axis is 3.1 mm from the cage axis.
 - **Chronograph.** The 100-tooth gold wheel on the cage drives a 100-tooth centre wheel through two coupling wheels
