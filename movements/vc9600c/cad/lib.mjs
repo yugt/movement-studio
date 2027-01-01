@@ -17,7 +17,8 @@ import { workerCount } from "../../../shared/cad/workers.mjs";
 
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const source = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
-const solidSource = kernelSource + source("./worker.mjs");
+const solidSource =
+  kernelSource + source("./worker.mjs") + source("./near.mjs");
 
 export const solidKey = (solid) => digest(solidSource + canonicalJson(solid));
 

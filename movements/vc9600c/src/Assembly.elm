@@ -1,4 +1,4 @@
-module Assembly exposing (Entry, entries, meshes, moving, parts, pivots, poses, wheels)
+module Assembly exposing (Entry, entries, meshes, moving, parts, pivots, poses, rolling, rolls, wheels)
 
 {-| Joins the modules. `parts` is in removal order: first what comes off the front, from the top down,
 then the case, then the back, from the outside in. Within one level a module keeps its own order.
@@ -15,6 +15,7 @@ import Base.Stars
 import Base.Strike
 import Base.Tourbillon
 import Dict
+import Drive
 import Exterior.Back
 import Exterior.Case
 import Exterior.Front
@@ -112,6 +113,28 @@ posesByModule state =
 moving : List String
 moving =
     List.map Tuple.first (posesByModule Model.rest)
+
+
+{-| Parts that turn about the stem (parallel to x at y 0, z `Layout.stemZ`), with their angle. The roll
+comes before the part's pose.
+-}
+turnedByStem : List ( String, State -> Float )
+turnedByStem =
+    [ ( "case_crown", Drive.stemAngle )
+    , ( "case_stem", Drive.stemAngle )
+    ]
+
+
+rolling : List String
+rolling =
+    List.map Tuple.first turnedByStem
+
+
+{-| The angle of every rolling part, in the order of `rolling`.
+-}
+rolls : State -> List Float
+rolls state =
+    List.map (\( _, angle ) -> angle state) turnedByStem
 
 
 {-| angle, x, y, z of every moving part, flat, in the order of `moving`.
