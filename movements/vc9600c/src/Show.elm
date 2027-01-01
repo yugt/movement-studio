@@ -139,7 +139,7 @@ dayLength s =
 -}
 moon : State -> Float
 moon s =
-    270 + 6.1 * Sky.Moon.mechanicalAge s.civil
+    270 + 360 / 59.0625 * Sky.Moon.mechanicalAge s.civil
 
 
 {-| Zodiac and season disc, one turn a year, from the March equinox.
