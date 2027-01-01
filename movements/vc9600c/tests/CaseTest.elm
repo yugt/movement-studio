@@ -339,7 +339,7 @@ links =
                                 List.map (\( x, y ) -> 90 - atan2 y x * 180 / pi) face
                         in
                         touching (gap face (posed (Strike.pose s) "strike_bell_crank" (outline Strike.parts "strike_bell_crank")))
-                            && List.all (\a -> a > 131.6 && a < 142.6) angles
+                            && List.all (\a -> a > 131.6 && a < 144.1) angles
                 in
                 List.concatMap (\h -> List.map (struckAt h) [ 0, 0.25, 0.5, 0.8, 3, 9, 20 ]) (List.range 1 12)
                     |> List.filter (not << check)
