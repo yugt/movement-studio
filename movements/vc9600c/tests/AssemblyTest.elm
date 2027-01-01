@@ -35,6 +35,17 @@ suite =
                     , \_ -> Expect.equal [] (List.filter (\v -> abs v > 1.0e-9) (Assembly.poses Model.rest))
                     ]
                     ()
+        , test "each part turned by the stem exists" <|
+            \_ ->
+                let
+                    ids =
+                        Set.fromList (List.map .id Assembly.parts)
+                in
+                Expect.all
+                    [ \_ -> Expect.equal [] (List.filter (\id -> not (Set.member id ids)) Assembly.rolling)
+                    , \_ -> Expect.equal (List.map (always 0) Assembly.rolling) (Assembly.rolls Model.rest)
+                    ]
+                    ()
         , test "meshing wheels share a module and sit at their centre distance" <|
             \_ ->
                 let

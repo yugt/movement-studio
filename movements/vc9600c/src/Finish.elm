@@ -1,4 +1,4 @@
-module Finish exposing (black, blued, brushed, brushedGold, crystal, glass, gold, perlage, plain, ruby, silicon, silvered, steel, white)
+module Finish exposing (black, blued, brushed, brushedGold, crystal, glass, gold, greenLacquer, perlage, plain, ruby, silicon, silvered, smoked, steel, white, whiteGold)
 
 {-| The colour of a part also selects its material on the page (src/materials.js). Use these values.
 -}
@@ -90,3 +90,22 @@ silicon =
 plain : Int
 plain =
     0x008D9096
+
+
+{-| Polished 18 carat white gold: the case.
+-}
+whiteGold : Int
+whiteGold =
+    0x00E4E2DA
+
+
+greenLacquer : Int
+greenLacquer =
+    0x002DB486
+
+
+{-| Neutral grey sapphire, see-through.
+-}
+smoked : Int
+smoked =
+    0x002A2D31

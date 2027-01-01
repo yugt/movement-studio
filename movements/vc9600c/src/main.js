@@ -1,7 +1,15 @@
 import { viewer } from "../../../shared/renderer/viewer.js";
+import { gongs } from "./chime.js";
+import { finish } from "./materials.js";
+import { prints } from "./prints/paint.js";
 import "./style.css";
 
-viewer({ surfaces: { bearing: "bearing" } }).catch((error) => {
+viewer({
+  flip: "y",
+  finishes: finish,
+  ready: prints,
+  connect: gongs,
+}).catch((error) => {
   document.getElementById("app").textContent = error.message;
   console.error(error);
 });

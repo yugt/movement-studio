@@ -94,6 +94,23 @@ test("bakes, reports every fault, honours fits and rebuilds only changes", async
   assert.deepEqual(partial.problems, []);
 });
 
+test("finds a part buried in another, and passes one inside a ring", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "vc9600c-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const parts = [
+    part("block", { ...disc(0, 3), height: 3 }),
+    part("buried", disc(0, 1, 1)),
+    part("ring", { ...disc(0, 12), bore: 11 }),
+    part("within", disc(6, 1)),
+  ];
+  const { problems } = await bake(
+    { parts, fits: [] },
+    { out: dir, cache: dir, log: () => {} },
+  );
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /Overlap block .* x buried .*3\.14/);
+});
+
 test("an empty assembly builds", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "vc9600c-"));
   t.after(() => rmSync(dir, { recursive: true }));

@@ -12,10 +12,12 @@ import {
   threaded,
 } from "../../../shared/cad/kernel.mjs";
 import { intersection } from "../../../shared/cad/verification.mjs";
+import { mayOverlap, prepare } from "./near.mjs";
 
 const { cache } = workerData;
 const oc = await initOC();
 const shapes = new Map();
+const meshes = new Map();
 
 function write(name, data) {
   const file = join(cache, name);
@@ -70,23 +72,53 @@ function build({ key, solid }) {
   return result;
 }
 
-function load(key) {
-  let shape = shapes.get(key);
-  if (shape) shapes.delete(key);
-  else shape = readBrep(oc, readFileSync(join(cache, key + ".brep")));
-  shapes.set(key, shape);
-  if (shapes.size > 200) {
-    const [oldest, old] = shapes.entries().next().value;
-    shapes.delete(oldest);
-    old.delete();
+// Most recently used entries, so that a part met by many is read once.
+function recent(map, key, read, drop) {
+  let value = map.get(key);
+  if (value) map.delete(key);
+  else value = read();
+  map.set(key, value);
+  if (map.size > 200) {
+    const [oldest, old] = map.entries().next().value;
+    map.delete(oldest);
+    drop?.(old);
   }
-  return shape;
+  return value;
 }
 
-const run = {
-  build,
-  pair: ({ a, b }) => intersection(oc, load(a), load(b)),
-};
+const load = (key) =>
+  recent(
+    shapes,
+    key,
+    () => readBrep(oc, readFileSync(join(cache, key + ".brep"))),
+    (shape) => shape.delete(),
+  );
+
+const mesh = (key) =>
+  recent(meshes, key, () => {
+    const { box, positions, indices } = JSON.parse(
+      readFileSync(join(cache, key + ".json"), "utf8"),
+    );
+    const data = readFileSync(join(cache, key + ".mesh"));
+    const copy = data.buffer.slice(
+      data.byteOffset,
+      data.byteOffset + data.length,
+    );
+    return prepare({
+      box,
+      positions: new Float32Array(copy, 0, positions),
+      indices: new Uint32Array(copy, 4 * positions, indices),
+    });
+  });
+
+function pair({ a, b }) {
+  const [first, second] = [mesh(a), mesh(b)];
+  return mayOverlap(first, second, first.box, second.box)
+    ? intersection(oc, load(a), load(b))
+    : 0;
+}
+
+const run = { build, pair };
 
 parentPort.on("message", (job) => {
   try {
