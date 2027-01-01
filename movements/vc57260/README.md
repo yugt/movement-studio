@@ -30,6 +30,10 @@ npm test -w vc57260             # needs python3 with numpy, scipy and shapely
 
 Positions measured on the published renders, with their uncertainties: [`calibration/`](calibration/README.md).
 
+## Solar hand and sky disc
+
+The running page approximates the annual motion as one turn per local civil year. Its rate is uniform within a year: the nominal 365-day rate in `params.json` is scaled by 365/366 in a leap year. This keeps the original January 1 midnight offsets (solar hand −78 × 360/365°, sky disc −30°) without repeating a day at year end. The sky disc subtracts the same annual angle and one turn per local day. This is a display rule, not a reconstruction of a gear train or an astronomical ephemeris.
+
 ## Winding
 
 The crown winds one barrel each way. Seen from the crown end:
