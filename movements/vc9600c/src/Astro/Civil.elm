@@ -96,6 +96,7 @@ pivots =
     [ at "civil-coupling" Plan.centre 8.29 -1 1 True
     , bridge "civil-hour-pipe" Plan.centre hourPipe.radius
     , plate "zone-minute" Plan.zone 0.15
+    , bridge "zone-minute-front" Plan.zone 0.2
     , bridge "city-arbor" Plan.cityArborAxis 0.15
     , plate "zone-mobile-back" Plan.mobileAxis 0.15
     , bridge "zone-mobile-front" Plan.mobileAxis 0.15

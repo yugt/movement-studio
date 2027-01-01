@@ -64,12 +64,17 @@ p4 =
 
 arborBack : Float
 arborBack =
-    8.63
+    8.45
 
 
 arborFront : Float
 arborFront =
-    9.95
+    10.17
+
+
+bridgeFront : Float
+bridgeFront =
+    10.36
 
 
 zodiacRim : Level

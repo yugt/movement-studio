@@ -238,6 +238,18 @@ tube at from to radius bore =
     Gear.disc { at = at, z = from, height = to - from, radius = radius, bore = bore }
 
 
+studBore : Float
+studBore =
+    0.08
+
+
+{-| A fixed stud in the module plate, for a wheel that a disc or ring covers.
+-}
+stud : Point -> Float -> Solid
+stud at top =
+    tube at foot top studBore 0
+
+
 {-| The disc `astro.disc-<name>` as Exterior.Discs lays it out.
 -}
 discSpec : String -> Disc
