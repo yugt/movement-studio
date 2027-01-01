@@ -57,3 +57,56 @@ sunAxis =
 moonAxis : Axis
 moonAxis =
     ( -8.86, 0 )
+
+
+
+-- Depth bands, see docs/DESIGN.md
+
+
+backCrystal : { from : Float, to : Float }
+backCrystal =
+    { from = -1.29, to = -0.69 }
+
+
+backHands : { from : Float, to : Float }
+backHands =
+    { from = -0.65, to = -0.05 }
+
+
+backDiscs : { from : Float, to : Float }
+backDiscs =
+    { from = 0, to = 1.05 }
+
+
+base : { from : Float, to : Float }
+base =
+    { from = 1.1, to = 8.16 }
+
+
+moduleDiscs : { from : Float, to : Float }
+moduleDiscs =
+    { from = 10.4, to = 10.93 }
+
+
+dial : { from : Float, to : Float }
+dial =
+    { from = 10.96, to = 11.36 }
+
+
+frontHands : { from : Float, to : Float }
+frontHands =
+    { from = 11.42, to = 12.5 }
+
+
+frontCrystal : { from : Float, to : Float }
+frontCrystal =
+    { from = 12.55, to = 13.7 }
+
+
+
+-- Minute counter of the chronograph, in front view
+
+
+counterAxis : Axis
+counterAxis =
+    ( 0, 12.09 )

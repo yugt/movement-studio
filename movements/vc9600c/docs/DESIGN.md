@@ -19,6 +19,31 @@ of the front: 0 at the back face of the movement, 10.96 at its front face. The a
 Angles are counter-clockwise from +x in code; clockwise from 12 in text about hands. The back is the same model seen from
 -z: a point reads at (-x, y) there. One function mirrors it (`Frame9600.back`); nothing is mirrored by hand.
 
+## Depth
+
+Total 14.99. Only the movement's 10.96 and the module's 2.8 are published; the rest is inferred. Each band belongs to one
+module; stay 0.03 or more inside it. Constants are in `Layout`.
+
+| z | Holds | Module |
+|---|---|---|
+| 12.55 to 13.70 | front crystal, domed | `Exterior.Case` |
+| 11.42 to 12.50 | hands, Earth dome, Sun ball, applied markers | `Exterior.Front` |
+| 10.96 to 11.36 | dial, radius 17.0; sapphire sun ring and day-length ring at radius 17.1 to 18.75; flange outside | `Exterior.Front` |
+| 10.40 to 10.93 | discs read through the dial's windows | `Astro.*` |
+| 8.16 to 10.40 | module works and plates | `Astro.*` |
+| 1.10 to 8.16 | base works and plates | `Base.*` |
+| 0 to 1.05 | sky disc, counter disc, seconds, month and reserve rings | `Exterior.Back` |
+| -0.65 to -0.05 | chronograph hands, star figures, star triangle | `Exterior.Back` |
+| -1.29 to -0.69 | back crystal, 0.6 thick (reported) | `Exterior.Case` |
+
+The movement's works stay within radius 18. The case middle is bored to 18.1 between z 0 and 10.9, with the recesses
+that the gongs (radius 18.2 to 19.6, z 4 to 6.5) and the outer rings need.
+
+## Displays
+
+`Show.elm` gives the angle of every display. Hands and discs are posed from it. A mechanism computes its own angle from
+its train and cams, and a test holds it to `Show`.
+
 ## Contract
 
 `Model.elm` holds the types and `Layout.elm` every number used by more than one module: axes, z bands, regions, rates.
