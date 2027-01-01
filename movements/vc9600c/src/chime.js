@@ -23,6 +23,10 @@ export function gongs(app) {
     if (output) output.gain.value = on ? 1 : 0;
   });
   app.ports.chime.subscribe((blows) => {
-    if (context) play(blows, context.currentTime + 0.05, context, output);
+    const leadMs = context ? 50 : 0;
+    const epoch = Date.now() + leadMs;
+    if (context)
+      play(blows, context.currentTime + leadMs / 1000, context, output);
+    app.ports.strikeStarted.send(epoch);
   });
 }

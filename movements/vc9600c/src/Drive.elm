@@ -1,5 +1,6 @@
 module Drive exposing
     ( advance
+    , advanceFrame
     , chronoPush
     , chronoSplit
     , dateText
@@ -24,7 +25,29 @@ import Time
 The spring lasts `runSeconds` of running; when it is down the watch stops.
 -}
 advance : Float -> Float -> State -> State
-advance dt speed s =
+advance dt =
+    advanceWithStrike ((+) dt) dt
+
+
+{-| The train uses bounded frame steps. The repeater follows the scheduled
+audio start even after a slow frame or a pause in animation callbacks.
+-}
+advanceFrame : Maybe Time.Posix -> Time.Posix -> Float -> Float -> State -> State
+advanceFrame start now =
+    let
+        elapsed previous =
+            case start of
+                Just epoch ->
+                    max previous (toFloat (Time.posixToMillis now - Time.posixToMillis epoch) / 1000)
+
+                Nothing ->
+                    previous
+    in
+    advanceWithStrike elapsed
+
+
+advanceWithStrike : (Float -> Float) -> Float -> Float -> State -> State
+advanceWithStrike strikeTime dt speed s =
     let
         t =
             min (dt * speed) (s.reserve * runSeconds)
@@ -47,7 +70,7 @@ advance dt speed s =
                 max 0 (s.reserve - t / runSeconds)
 
         strike =
-            Maybe.map (\k -> { k | seconds = k.seconds + dt }) s.strike
+            Maybe.map (\k -> { k | seconds = strikeTime k.seconds }) s.strike
     in
     { s
         | press =

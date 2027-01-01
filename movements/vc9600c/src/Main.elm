@@ -31,6 +31,9 @@ port animate : { poses : List Float, rolls : List Float, flexed : Assembly.Flexe
 port chime : List { time : Float, hammer : Int } -> Cmd msg
 
 
+port strikeStarted : (Int -> msg) -> Sub msg
+
+
 port sound : Bool -> Cmd msg
 
 
@@ -72,6 +75,7 @@ type alias Model =
     , watch : State
     , playing : Bool
     , speed : Float
+    , strikeStart : Maybe Time.Posix
     , lastFrame : Maybe Time.Posix
     , soundOn : Bool
     , sidebar : Bool
@@ -100,6 +104,7 @@ type Msg
     | Focus
     | Notes
     | Escape
+    | StrikeStarted Int
     | Tick Time.Posix
     | Play
     | Speed Float
@@ -331,6 +336,9 @@ update msg m =
         Escape ->
             ( { m | sidebar = False, focus = False, notes = False }, Cmd.none )
 
+        StrikeStarted ms ->
+            ( { m | strikeStart = Just (Time.millisToPosix ms) }, Cmd.none )
+
         Tick now ->
             let
                 dt =
@@ -343,7 +351,7 @@ update msg m =
                     else
                         0
             in
-            move { m | watch = Drive.advance dt speed m.watch, lastFrame = Just now }
+            move { m | watch = Drive.advanceFrame m.strikeStart now dt speed m.watch, lastFrame = Just now }
 
         Play ->
             ( { m | playing = not m.playing }, Cmd.none )
@@ -381,8 +389,12 @@ update msg m =
                         _ ->
                             []
             in
-            move { m | watch = watch }
-                |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, chime blows ])
+            if List.isEmpty blows then
+                ( m, Cmd.none )
+
+            else
+                move { m | watch = watch, strikeStart = Nothing }
+                    |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, chime blows ])
 
         HoursOnly on ->
             let
@@ -612,6 +624,7 @@ init destination flags =
                 , watch = Model.rest
                 , playing = True
                 , speed = 1
+                , strikeStart = Nothing
                 , lastFrame = Nothing
                 , soundOn = False
                 , sidebar = False
@@ -642,7 +655,8 @@ main =
         , subscriptions =
             \m ->
                 Sub.batch
-                    [ picked Inspect
+                    [ strikeStarted StrikeStarted
+                    , picked Inspect
                     , orbit Orbit
                     , if running m then
                         Browser.Events.onAnimationFrame Tick
