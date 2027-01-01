@@ -1,7 +1,10 @@
 {
   "name": "pp6300",
   "version": "1.0.0",
-  "studio": { "title": "Patek Philippe 6300 Grandmaster Chime", "summary": "Calibre 300 · grande sonnerie, alarm, date repeater" },
+  "studio": {
+    "title": "Patek Philippe 6300 Grandmaster Chime",
+    "summary": "Calibre 300 · grande sonnerie, alarm, date repeater"
+  },
   "private": true,
   "license": "MIT",
   "type": "module",
