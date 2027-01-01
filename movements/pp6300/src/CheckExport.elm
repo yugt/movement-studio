@@ -4,6 +4,7 @@ port module CheckExport exposing (main)
 checks.
 -}
 
+import Frame.Supports
 import Json.Encode as E
 import Modules
 import Part exposing (Study)
@@ -33,6 +34,9 @@ main =
                         [ ( "studies", E.list study Modules.studies )
                         , ( "fits"
                           , E.list (\f -> E.object [ ( "a", E.string f.a ), ( "b", E.string f.b ), ( "volume", E.float f.volume ), ( "reason", E.string f.reason ) ]) Modules.fits
+                          )
+                        , ( "bearings"
+                          , E.list (\b -> E.object [ ( "part", E.string b.part ), ( "on", E.string b.on ), ( "reason", E.string b.reason ) ]) Frame.Supports.bearings
                           )
                         ]
                     )

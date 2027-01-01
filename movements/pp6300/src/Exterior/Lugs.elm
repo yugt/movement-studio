@@ -143,10 +143,10 @@ yoke end =
         )
         (bores
             ++ [ -- the spreader's way
-                 box ( -8.65, 8.65 ) (flip end ( 22.5, 24.45 )) ( 3.75, 6.95 )
+                 box ( -8.625, 8.625 ) (flip end ( 22.5, 24.45 )) ( 3.775, 6.925 )
                , box ( -3.55, -2.45 ) (flip end ( 23, 28 )) ( 4.75, 5.95 )
                , box ( 2.45, 3.55 ) (flip end ( 23, 28 )) ( 4.75, 5.95 )
-               , alongY { x = 0, z = axisZ, from = Tuple.first (flip end ( 22, 23.85 )), to = Tuple.second (flip end ( 22, 23.85 )), radius = 1.2 }
+               , alongY { x = 0, z = axisZ, from = Tuple.first (flip end ( 22, 25.2 )), to = Tuple.second (flip end ( 22, 25.2 )), radius = 1.2 }
                ]
         )
 
@@ -155,7 +155,7 @@ shaft : Float -> Solid
 shaft end =
     let
         ( from, to ) =
-            flip end ( 20.2, 23.8 )
+            flip end ( 20.2, 25.2 )
     in
     alongY { x = 0, z = axisZ, from = from, to = to, radius = 1.2 }
 
@@ -194,16 +194,21 @@ spreader end =
         (hole 0 1.22 :: List.map (\x -> hole x 0.62) pins)
 
 
-{-| One turn of a pin's spring, as a ring; three make the spring, and each moves
+{-| One turn of a pin's spring, as a ring that fills the yoke's bore; three make the spring, and each moves
 by its share as the spring closes.
 -}
+coilWire : Float
+coilWire =
+    0.13
+
+
 coil : Solid
 coil =
     Revolve
         { x = 0
         , y = 0
         , z = 0
-        , profile = List.map (\( r, z ) -> ( r, z )) (Outline.around ( 0.5, 0 ) 0.1 12)
+        , profile = Outline.around ( 0.815, 0 ) coilWire 12
         }
 
 
@@ -218,7 +223,8 @@ coilPlace retract i =
         from =
             23.8 + retract * pull
     in
-    from + (toFloat i + 0.5) * (25.7 - from) / toFloat coilCount
+    -- the first turn bears on the pin's collar and the last on the bore's end
+    from + coilWire + toFloat i * (25.7 - from - 2 * coilWire) / toFloat (coilCount - 1)
 
 
 strapEnd : Float -> Solid
