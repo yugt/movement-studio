@@ -62,11 +62,12 @@ zoneMinute s =
     360 * (hours s + s.zone)
 
 
-{-| City disc: a city stands at the index when the second zone shows its time.
+{-| City disc: the city whose time the second zone shows stands at the index, the reference city at zone 0. Read at the
+bottom of the disc, the cities run eastwards to the right, so the disc turns clockwise for a zone further east.
 -}
 city : State -> Float
 city s =
-    -15 * s.zone
+    15 * s.zone
 
 
 {-| 31 at 12 o'clock.

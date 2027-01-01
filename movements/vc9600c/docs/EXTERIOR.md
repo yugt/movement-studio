@@ -22,14 +22,14 @@ clockwise from 12. **Back** values are as seen from the back. Classes: **officia
 | Diameter, height                    | 45, 14.99 (official)                                                                   |
 | Polished bezel                      | radius 20.5 to 22.5                                                                    |
 | Crystal edge (front), dial under it | about 19.7 (inferred from the step)                                                    |
-| Back glass edge                     | radius 20.6                                                                            |
+| Circle on the back bezel            | radius 20.6; lettering stands on metal there, so the glass is smaller (modelled at 18.9) |
 | Back screws                         | 8 on radius 21.47, every 45 degrees from 0, heads about 1.6 across                     |
 | Lugs                                | 20.4 between (20.2 front, 20.7 back), 55.7 tip to tip, outline in `lugs`               |
 | Crown                               | at 3, diameter 6.7, stands 3.1 beyond the case, fluted, Maltese cross on the end       |
 | Pushers                             | at 300 and 255 degrees (10 and 8:30), diameter 3.5 and 3.4, stand 1.9 beyond the case  |
-| Long flush piece                    | left flank at 228 degrees, 5.8 long: repeater slide (inferred)                         |
+| Flank slide, marked H and M            | left flank at 228 degrees, 5.8 long: selects hours only or the full strike (inferred from the letters) |
 | Two-lobed slide, marked L and O     | 204 degrees in front terms (on the back, lower right), 7.4 long: a selector (inferred) |
-| Pointed lever                       | 139 degrees, 3.8 long: a selector (inferred)                                           |
+| Pointed lever                       | 139 degrees, 3.8 long: starts the repeater (inferred)                                   |
 | Correctors                          | eight (official); positions not measured, see `notes`                                  |
 
 Side heights, from one three-quarter view (`profile`, each +/- 0.8): front bezel side 1.5, case middle 6.7, step to the
