@@ -8,6 +8,7 @@ import Json.Encode as E
 import Modules
 import Part exposing (Study)
 import Pose
+import State
 
 
 port output : E.Value -> Cmd msg
@@ -34,6 +35,7 @@ main =
                         , ( "fits"
                           , E.list (\f -> E.object [ ( "a", E.string f.a ), ( "b", E.string f.b ), ( "volume", E.float f.volume ), ( "reason", E.string f.reason ) ]) Modules.fits
                           )
+                        , ( "hidden", E.list E.string (Modules.hidden (State.initial 0)) )
                         ]
                     )
                 )

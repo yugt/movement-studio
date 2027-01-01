@@ -39,7 +39,7 @@ const clock = () => performance.now();
 const seconds = (from) => ((clock() - from) / 1000).toFixed(1) + " s";
 const started = clock();
 const { parts, solids } = await describeParts();
-const { studies, fits } = await loadElm("CheckExport");
+const { studies, fits, hidden } = await loadElm("CheckExport");
 const described = seconds(started);
 
 const pool = openPool();
@@ -128,8 +128,19 @@ try {
     process.exitCode = 1;
   } else console.log("no interference");
   from = clock();
+  // Only the mainspring state that is shown, held by its drum and arbor.
+  const enclosed = parts.flatMap(({ id }) => {
+    const level = id.match(/^mainspring-(upper|lower)-/)?.[1];
+    if (!level) return [];
+    const drum = level === "upper" ? "barrel-upper" : "going-barrel";
+    return [
+      [id, drum],
+      [id, "going-barrel-arbor"],
+    ];
+  });
   const support = await checkSupport({
-    parts,
+    parts: parts.filter((p) => !hidden.includes(p.id)),
+    enclosed,
     boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
     samples,
     roots: ["main-plate"],

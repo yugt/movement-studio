@@ -8,8 +8,16 @@ import { compose, inverse, movedBox, poseKey, still } from "./pose.mjs";
 export const TOUCH = 0.03; // mm: how far apart near.mjs proves parts apart
 
 // parts: { id, shape, at }; boxes: shape -> box; samples: { poses };
-// roots: ids of the parts that hold the rest.
-export async function checkSupport({ parts, boxes, samples, roots, apart }) {
+// roots: ids of the parts that hold the rest; enclosed: [id, holder] pairs that
+// hold without touching, such as a spring in its drum.
+export async function checkSupport({
+  parts,
+  boxes,
+  samples,
+  roots,
+  apart,
+  enclosed = [],
+}) {
   const motion = parts.map((p) =>
     samples.map(({ poses }) => poseKey(poses[p.id] ?? still)).join(";"),
   );
@@ -32,8 +40,21 @@ export async function checkSupport({ parts, boxes, samples, roots, apart }) {
     }),
   );
 
+  const at = new Map(parts.map((p, i) => [p.id, i]));
+  const within = new Set();
+  for (const [id, holder] of enclosed) {
+    const i = at.get(id),
+      j = at.get(holder);
+    if (i === undefined || j === undefined) continue;
+    within.add(`${i} ${j}`).add(`${j} ${i}`);
+    touching[i].push(j);
+    touching[j].push(i);
+  }
   const holds = (i, j) =>
-    motion[i] === rigid || motion[j] === rigid || motion[i] === motion[j];
+    within.has(`${i} ${j}`) ||
+    motion[i] === rigid ||
+    motion[j] === rigid ||
+    motion[i] === motion[j];
   const reach = (edge) => {
     const reached = new Set(
       parts.flatMap((p, i) => (roots.includes(p.id) ? [i] : [])),
