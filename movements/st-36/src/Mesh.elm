@@ -1,9 +1,9 @@
 module Mesh exposing (Frame, Msg, State, frame, initial, overlay, panel, picker, update)
 
-import Cycloid
 import Gearing as G
 import Html.Lazy exposing (lazy, lazy2)
 import Studio.Meshing as Study
+import Watch.Cycloid as Cycloid
 
 
 type alias State =

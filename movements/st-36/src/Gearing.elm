@@ -1,7 +1,7 @@
 module Gearing exposing (..)
 
 import Cad.Solid as Solid
-import Cycloid exposing (Cut, full)
+import Watch.Cycloid as Cycloid exposing (Cut, full)
 import Workshop as W exposing (Point)
 
 
@@ -34,7 +34,7 @@ cutPair id (( x, y ) as p) driver phase other (( u, v ) as q) driven =
             sqrt ((u - x) ^ 2 + (v - y) ^ 2) / toFloat (n + m)
 
         outputPhase =
-            line + pi + ((line - phase) * toFloat n - pi) / toFloat m
+            Cycloid.meshPhase { line = line, phase = phase, n = n, m = m }
     in
     Pair (Gear id p n driver driven (unit * toFloat n) phase) (Gear other q m driven driver (unit * toFloat m) outputPhase)
 

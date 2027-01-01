@@ -4,8 +4,8 @@ import Cad.Machining as Machining
 import Cad.Solid exposing (Solid(..))
 import Click
 import Clutch
-import Cycloid
 import Gearing as G
+import Watch.Cycloid as Cycloid
 import Workshop exposing (..)
 
 
