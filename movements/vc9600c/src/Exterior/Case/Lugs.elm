@@ -119,16 +119,16 @@ strap ( name, end ) =
                 0x00299262
                 (Wire
                     { segments = [ List.map (\( y, z ) -> ( x, end * y, z + lift )) curve ]
-                    , radius = 0.14
+                    , radius = 0.27
                     }
                 )
 
         faces =
-            [ ( "outer", 0.19, [ ( 25, 4.8 ), ( 28, 5.0 ), ( 32, 4.2 ), ( 35, 2.2 ) ] )
-            , ( "inner", -0.19, [ ( 25, 1.6 ), ( 28, 1.7 ), ( 32, 1.6 ), ( 35, 0.2 ) ] )
+            [ ( "outer", 0.33, [ ( 25, 4.8 ), ( 28, 5.0 ), ( 32, 4.2 ), ( 35, 2.2 ) ] )
+            , ( "inner", -0.32, [ ( 25, 1.6 ), ( 28, 1.7 ), ( 32, 1.6 ), ( 35, 0.2 ) ] )
             ]
     in
-    strapPart ("case_strap_" ++ name) ("Strap end " ++ name) Finish.black (Cut (AlongX 0 body) [ bar end ])
+    strapPart ("case_strap_" ++ name) ("Strap end " ++ name) 0x00202124 (Cut (AlongX 0 body) [ bar end ])
         :: List.concatMap (\edge -> List.map (stitch edge) faces) [ ( "left", -8.3 ), ( "right", 8.3 ) ]
 
 
@@ -136,7 +136,7 @@ strapPart : String -> String -> Int -> Solid -> Part
 strapPart id name color solid =
     let
         made =
-            part id name color 5 Photo "press pictures: black textile, green stitching; length cut short" solid
+            part id name color 5 Photo "press pictures: black woven textile, green stitching; length cut short" solid
     in
     { made | group = "Strap" }
 
