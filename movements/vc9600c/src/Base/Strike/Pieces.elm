@@ -363,7 +363,7 @@ latchPose state =
 -}
 nothingPivot : Point
 nothingPivot =
-    ( -11.6, -5.9 )
+    ( -11.6, -6.9 )
 
 
 allOrNothing : Solid
@@ -523,14 +523,21 @@ carriage =
 
         pinSlot =
             box (along full hours -0.18) 0.36 (along hours full -0.18) 0.36
+
+        -- The case's H/M peg stands in this notch of the rim and turns the carriage.
+        notch =
+            box (polar ( 0, 0 ) 17.8 selectorAt) 0.41 (polar ( 0, 0 ) 18.1 selectorAt) 0.41
     in
-    Gear.plate
-        { outline = sector ( 0, 0 ) 16.4 18 (selectorAt - 14.5) (selectorAt + 14.5)
-        , holes = pinSlot :: List.map slot fixedPins
-        , bores = []
-        , z = l.z
-        , height = (layer 1).z - l.z
-        }
+    Cut
+        (Gear.plate
+            { outline = sector ( 0, 0 ) 16.4 18 (selectorAt - 14.5) (selectorAt + 14.5)
+            , holes = pinSlot :: List.map slot fixedPins
+            , bores = []
+            , z = l.z
+            , height = (layer 1).z - l.z
+            }
+        )
+        [ prism (l.z - 0.1) (layer 1).z notch ]
 
 
 {-| The flexible layer with its two snap clips: one of the fixed pins is always held.

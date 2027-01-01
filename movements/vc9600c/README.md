@@ -15,7 +15,7 @@ The 854 modelled parts and their removal order describe this assembly, not the m
 - One year wheel with closed grooves drives the solar displays (`Astro.Sun`), after a patent of the maker; its axes and
   train are inferred.
 - Plates, bridges and jewels are made for the pivots that the mechanisms declare. Back bridges and the module's wavy
-  bridges follow photographs; the others are inferred. Some hammer arbors of the repeater are not carried yet. Two of the eight correctors work
+  bridges follow photographs; the others are inferred. Every hammer arbor of the repeater is carried at both ends. Two of the eight correctors work
   a lever; the others serve nothing in the model.
 - The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
   between head and tube at full press. This is synchronized motion, not a contact or force simulation.

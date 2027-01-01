@@ -238,12 +238,12 @@ repeaterLink =
 -- H / M selector
 
 
-{-| A peg from the selector through the wall, its end against the rim of Base.Strike's selector carriage. It
+{-| A peg from the selector through the wall, its end in the notch of Base.Strike's selector carriage. It
 passes under the gongs of hammers 3 and 1 and over that of hammer 2.
 -}
 selectorPeg : List Solid
 selectorPeg =
-    [ radialBar 228 18.0 21.6 5.45 5.75, radialBar 228 18.0 18.35 5.45 5.95 ]
+    [ radialBar 228 18.0 21.6 5.45 5.75, radialBar 228 18.0 18.35 5.45 5.95, radialBar 228 17.82 18.05 5.75 5.95 ]
 
 
 radialBar : Float -> Float -> Float -> Float -> Float -> Solid
