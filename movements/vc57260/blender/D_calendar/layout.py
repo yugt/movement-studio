@@ -9,8 +9,8 @@ def meet(a, ra, b, rb, side=1):
     return (round(a[0]+x*u[0]-side*h*u[1], 3), round(a[1]+x*u[1]+side*h*u[0], 3))
 # ---------------- front train (module .30 everywhere)
 MF = .30
-HOUR = (0.0, 20.4); LEFT = (-19.0, -.3); RIGHT = (19.0, -.3); SIX = (0.0, -20.6)
-H24 = meet(HOUR, MF*(36+72)/2, LEFT, MF*(10+70)/2, -1)                 # 24-hour wheel
+HOUR, LEFT, RIGHT, SIX = (AX[k] for k in ('hour', 'left', 'right', 'six'))
+H24 = meet(HOUR, MF*(36+72)/2, LEFT, MF*(11+77)/2, -1)                 # 24-hour wheel; 10/70 did not reach from HOUR to LEFT
 IDL = pol(HOUR, MF*36, -10)                                           # date idler
 W62 = meet(IDL, MF*(10+62)/2, RIGHT, MF*(8+80)/2, 1)                   # date reduction
 BIG = pol(RIGHT, MF*(14+90)/2, -105)                                  # large spoked wheel, top plane
@@ -25,9 +25,9 @@ JUMPERS = dict(star_month=(200, -1, 7.2), star_week=(250, 1, 7.0), star_leap=(26
 # front bridges: pillars of each, main nodes (arbors)
 BR = dict(
  bridge_24h=dict(nodes=[H24], feet=[(-15.5, 21.6), (-4.0, 5.6), (-21.3, 7.6)]),
- bridge_date=dict(nodes=[IDL, W62], feet=[(6.5, 27.5), (27.0, 19.0), (10.0, 8.0)]),
+ bridge_date=dict(nodes=[IDL, W62], feet=[(6.5, 27.5), (24.75, 22.9), (10.0, 8.0)]),
  bridge_big=dict(nodes=[BIG, RIGHT], feet=[(30.0, -12.5), (8.5, -25.5), (9.0, -3.6)]),
- bridge_left=dict(nodes=[LEFT, SL], feet=[(-31.0, 4.5), (-13.0, -5.0), (-18.0, -13.5)]))
+ bridge_left=dict(nodes=[LEFT, SL], feet=[(-32.2, 2.5), (-13.0, -5.0), (-18.0, -13.5)]))
 # ---------------- back train
 BI = AX['centre']; BSTAR, BL, BR_ = AX['back_star'], AX['back_left'], AX['back_right']          # params.json, back_dial
 # The arbors come from params.json through contract.AX; the idlers only carry motion, so their size is chosen to reach (every ratio stays 1:1 through an idler).

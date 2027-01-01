@@ -109,6 +109,7 @@ def run(names, quiet=False):
         for s in (t for t in G[d_][2].teeth if t['teeth'] == C.DRIVE_TEETH):
             for t in G[c_][2].teeth: meshed.setdefault((d_, c_), []).append((s, t)); meshed.setdefault((c_, d_), []).append((t, s))
     fit = {frozenset(tuple(x.split(':')) if ':' in x else (M.key, x) for x in f) for M in mods for f in M.touch}
+    fit |= {frozenset((M.key, x) for x in f) for M in mods for f in getattr(M, 'crown', ())}      # right-angle teeth: this outline x height test cannot judge them, checks/linkage.py does on the real flanks
     items = [(k, g, a, b, p.group) for k, (S, W, p) in G.items() for g, a, b in W if not g.is_empty]; T = STRtree([x[1] for x in items]); near = {k: set() for k in G}; clash = {}
     for i, (k, g, a, b, gr) in enumerate(items):
         for j in T.query(g.buffer(.08)):

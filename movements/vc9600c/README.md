@@ -7,12 +7,15 @@ An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria
 
 The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
 second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
-The 373 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+The 489 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
 
-- The repeater slide and selector move and the page synthesizes the strike. `Base.Strike` has no internal parts
-  yet. The winding lock during a strike is an inferred control rule.
-- Solar indications are calculated. The solar train (`Astro.Sun`) and the two plate modules (`Base.Plates`,
-  `Astro.Plates`) are not built. Some exterior controls, including the flush correctors, are static.
+- The repeater follows the maker's patents (`docs/STRIKE.md`): racks on snails, four hammers, four gongs. The page
+  plays the blows that the racks give, with synthesized gongs. Its train, angles and speed are inferred, and so is
+  the winding lock during a strike.
+- One year wheel with closed grooves drives the solar displays (`Astro.Sun`), after a patent of the maker; its axes and
+  train are inferred. The visible rings are not yet joined to their carriers.
+- The two plate modules (`Base.Plates`, `Astro.Plates`) are not built. Some exterior controls, including the flush
+  correctors, are static.
 - The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
   between head and tube at full press. This is synchronized motion, not a contact or force simulation.
 - The bake checks the rest pose. Motion tests separately sample the two cage meshes over a tooth pitch,
@@ -56,7 +59,7 @@ A module exposes `parts`, `pose`, `pivots`, `wheels` and `meshes`; `src/Assembly
   case, then the back from the lowest level up. This is the part numbering.
 - Pose: a planar motion relative to `Model.rest`, which must be still. Parts turned by the stem are listed in
   `Assembly.turnedByStem`.
-- Controls: `src/Drive.elm` holds what the buttons and the clock do to the State, including the strike's blows.
+- Controls: `src/Drive.elm` holds what the buttons and the clock do to the State.
 - New numbers of `Layout.elm` that a print needs go into `CadExport.layout`.
 
 ## Prints

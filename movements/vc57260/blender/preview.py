@@ -142,7 +142,21 @@ def lathe_mesh(p):
     me = new_mesh(verts, faces, uvs, ())
     bm = bmesh.new(); bm.from_mesh(me); bpy.data.meshes.remove(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     return finish_mesh(bm, True)
+def drill(me, bores):
+    """radial holes (kit's bore), cut with the exact solver"""
+    o = bpy.data.objects.new('t', me); bpy.context.scene.collection.objects.link(o); tools = []
+    for deg, z, r, r0, r1 in bores:
+        bm = bmesh.new(); bm.loops.layers.uv.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=72, radius1=r, radius2=r, depth=r1-r0, calc_uvs=True)
+        d = bpy.data.meshes.new('b'); bm.to_mesh(d); bm.free()
+        d.transform(Matrix.Rotation(math.radians(deg), 4, 'Z') @ Matrix.Translation(((r0+r1)/2, 0, z)) @ Matrix.Rotation(math.pi/2, 4, 'Y'))
+        t = bpy.data.objects.new('b', d); bpy.context.scene.collection.objects.link(t); tools.append(t)
+        m = o.modifiers.new('b', 'BOOLEAN'); m.operation, m.solver, m.object = 'DIFFERENCE', 'EXACT', t
+    out = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    for x in [o, *tools]: d = x.data; bpy.data.objects.remove(x); bpy.data.meshes.remove(d)
+    bm = bmesh.new(); bm.from_mesh(out); bpy.data.meshes.remove(out); return finish_mesh(bm, True)
 def mesh_of(p):
+    return drill(solid_mesh(p), p['bore']) if p.get('bore') else solid_mesh(p)
+def solid_mesh(p):
     k = p['k']
     if k == 'prism': return prism_mesh(p)
     if k == 'lathe':

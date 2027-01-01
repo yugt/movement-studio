@@ -7,16 +7,16 @@ picture lean by the same 7 degrees.
 
 -}
 
+import Astro.Sun.Motion as Motion
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
 import Layout
 import Model exposing (Evidence(..), State)
-import Show
 
 
 tilt : State -> Float
 tilt s =
-    Show.declination s - 90
+    Motion.declination s - 90
 
 
 {-| A low dome on the innermost arbor. Height 0.26 is all that the central hands leave.
@@ -69,13 +69,13 @@ dayRing =
 -}
 riseRing : Piece
 riseRing =
-    moving ( 0, 0 ) Show.sunrise "sunrise-ring" "Sunrise ring" "Sun rings" 20 white Inferred "white below the sunrise triangle in the picture" <|
+    moving ( 0, 0 ) Motion.sunrise "sunrise-ring" "Sunrise ring" "Sun rings" 20 white Inferred "white below the sunrise triangle in the picture" <|
         prism 11.02 0.06 (band -7 66)
 
 
 setRing : Piece
 setRing =
-    moving ( 0, 0 ) Show.sunset "sunset-ring" "Sunset ring" "Sun rings" 20 0x0045464A Inferred "grey above the sunset triangle in the picture" <|
+    moving ( 0, 0 ) Motion.sunset "sunset-ring" "Sunset ring" "Sun rings" 20 0x0045464A Inferred "grey above the sunset triangle in the picture" <|
         prism 11.02 0.06 (band -46 6)
 
 
@@ -94,7 +94,7 @@ indicator angle id name color z tip =
 
 sapphire : Piece
 sapphire =
-    moving ( 0, 0 ) Show.sunPosition "sun-ring" "Sapphire sun ring" "Sun rings" 22 0x00DDEBFF Official "rotating sapphire ring carrying the sun (maker); radii inferred" <|
+    moving ( 0, 0 ) Motion.sunPosition "sun-ring" "Sapphire sun ring" "Sun rings" 22 0x00DDEBFF Official "rotating sapphire ring carrying the sun (maker); radii inferred" <|
         rod ( 0, 0 ) 11.24 0.07 18.75 17.23
 
 
@@ -105,8 +105,8 @@ pieces =
     , dayRing
     , riseRing
     , setRing
-    , indicator Show.sunrise "sunrise-marker" "Sunrise marker" yellow 11.08 17.4
-    , indicator Show.sunset "sunset-marker" "Sunset marker" yellow 11.08 17.4
-    , indicator Show.dayLength "day-length-marker" "Day-length marker" red 11.19 17.98
+    , indicator Motion.sunrise "sunrise-marker" "Sunrise marker" yellow 11.08 17.4
+    , indicator Motion.sunset "sunset-marker" "Sunset marker" yellow 11.08 17.4
+    , indicator Motion.dayLength "day-length-marker" "Day-length marker" red 11.19 17.98
     , sapphire
     ]

@@ -76,9 +76,9 @@ br = M.parts['bridge']; pts_ = []
 for q in br.revs:
     a = pts(q)
     for ax, d in q.get('rot', ()): a = a @ Rm(ax, d).T
-    pts_.append(a+np.array(q['at'])-np.array((0., -18.6, -7.95)))
+    pts_.append(a+np.array(q['at'])-np.array((*K.C.TB, -7.95)))
 for q in br.prims:
-    if not q.get('proxy'): pts_.append(pts(q)-np.array((0., -18.6, -7.95)))
+    if not q.get('proxy'): pts_.append(pts(q)-np.array((*K.C.TB, -7.95)))
 pts_ = np.concatenate(pts_); R = np.linalg.norm(pts_, axis=1)
 jewel = (np.hypot(pts_[:,0], pts_[:,1]) < 1.7) & (pts_[:,2] < -9.0)          # the jewel setting around the outer cage pivot
 def turning(n):

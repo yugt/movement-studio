@@ -19,6 +19,13 @@ spring turns the shaft back at 15 degrees a second. A tooth lifts a pallet and l
 tails for one and two quarters), minutes (hammer 1). 12:59 takes 23 s. Snail steps are computed from the beak's
 path; the test reads them back from the outlines for all 720 minutes.
 
+## Room
+
+Hammers 1 and 4 stand where their arbors and head columns miss the chronograph's levers: hammer 1 at radius 13 and
+204.5 degrees, hammer 4 at 12.6 and 142.5 degrees with its head at 15.2. Their back arms lie at z 2.35 to 2.67. The
+train runs from the shaft down past hammer 1, not through the jewels seen in the pictures, which here lie under the
+third wheel.
+
 ## Chosen here, not known
 
 - Hours sit on the lowest gong and minutes on the highest. The Westminster rack order is unchecked against a
