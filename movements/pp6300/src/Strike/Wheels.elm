@@ -212,11 +212,16 @@ pose m =
 
         star =
             Snails.hourStarAngle m.seconds
+
+        -- The minute feeler rests in the surprise piece while a strike is on,
+        -- so it cannot fly on or back under it.
+        held =
+            m.seconds - Maybe.withDefault 0 (Maybe.map .elapsed m.sounding)
     in
     [ ( "strike-minute-snail", turn snail )
     , ( "strike-quarter-snail", turn snail )
     , ( "strike-quarter-nut", turn snail )
-    , ( "strike-surprise", turn (Snails.surpriseAt m.seconds) )
+    , ( "strike-surprise", turn (snail + Snails.retard held) )
     , ( "strike-hour-snail", Pose.turn hourAxis star )
     , ( "strike-hour-jumper", Pose.turn jumperPivot (jumperTurn star) )
     ]

@@ -84,7 +84,7 @@ middle =
     , pinLevel = z 8.38 8.51
     , bearing = Pieces.pinBearing.middle
     , end = 312
-    , spring = { stud = ( -14.57, 4.74 ), along = 2 }
+    , spring = { stud = ( -14.33, 4.36 ), along = 2 }
     , counter = { stud = ( -11.91, 8.76 ), along = 2 }
     }
 

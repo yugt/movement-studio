@@ -7,6 +7,7 @@ faults show that each comparison can fail.
 
 import Civil
 import Expect
+import Pose
 import State exposing (State, StrikeKind(..), StrikeMode(..))
 import Strike
 import Strike.Follow as Follow
@@ -278,6 +279,23 @@ suite =
                     minutes
                     |> List.take 8
                     |> Expect.equal []
+        , test "the surprise piece cannot flick while a strike holds the feeler on it" <|
+            \_ ->
+                let
+                    surprise state =
+                        Strike.pose state |> List.filter (Tuple.first >> (==) "strike-surprise") |> List.map Tuple.second
+
+                    -- Released a tenth of a second before midnight.
+                    held =
+                        after Repeater Grande -0.1 0.1
+
+                    turned a =
+                        [ Pose.turn ( 0, 0 ) a ]
+                in
+                ( surprise held == turned (Snails.snailAngle day + Snails.retard (day - 0.1))
+                , surprise held == turned (Snails.surpriseAt day)
+                )
+                    |> Expect.equal ( True, False )
         , test "planted: a feeler stopped short does not touch" <|
             \_ -> touching (7 * 3600 + 40 * 60) 0.02 |> List.all (\g -> abs g > 0.003) |> Expect.equal True
         , test "the teeth lift and drop each hammer once for each of its blows, just before it sounds" <|

@@ -349,7 +349,7 @@ jumper : Solid
 jumper =
     Cut
         (Kit.union
-            [ strip (z 8.12 8.3) [ ( jumperAxis, 0.3 ), ( polar jumperTip 0.35 detent, 0.12 ), ( jumperTip, 0.1 ) ]
+            [ strip (z 8.12 8.3) [ ( jumperAxis, 0.3 ), ( polar jumperTip 0.45 detent, 0.095 ), ( jumperTip, 0.095 ) ]
             , Kit.disc jumperAxis (z 8.12 8.3) 0.4
             ]
         )
@@ -378,7 +378,7 @@ onDisc slide =
 
 jumperAngle : Float -> Float
 jumperAngle slide =
-    follow { pivot = jumperAxis, pin = jumperTip, radius = 0.1, inward = jumperInward, press = 0.1 }
+    follow { pivot = jumperAxis, pin = jumperTip, radius = 0.11, inward = jumperInward, press = 0.1 }
         (onDisc slide (gear discAxis 16 30 discPhase))
 
 
