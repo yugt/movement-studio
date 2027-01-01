@@ -145,7 +145,7 @@ layerName group =
             "Repeater"
 
         "Base.Stars" ->
-            "Sidereal train"
+            "Sidereal train and power reserve"
 
         "Base.Tourbillon" ->
             "Tourbillon"
@@ -157,7 +157,7 @@ layerName group =
             "Civil time works"
 
         "Astro.Calendar" ->
-            "Calendar"
+            "Perpetual calendar"
 
         "Astro.Sun" ->
             "Sun works"
