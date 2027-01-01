@@ -8,6 +8,7 @@ import Astro.Sun.Motion as Motion
 import Astro.Sun.Plan as Plan
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
+import Exterior.Front.Sun as Sun
 import Gear exposing (Point)
 import Json.Encode as E
 import Layout
@@ -41,7 +42,8 @@ opening centre r =
 counter : String -> String -> Point -> Float -> List Solid -> Piece
 counter id name centre r holes =
     still id name "Dial" 23 0x001B1C20 Photo "outline measured on the press front picture" <|
-        Cut (rod centre Layout.dial.from (floor_ - Layout.dial.from) r 0) holes
+        -- nothing past the dial's edge, where the sun ring's lugs travel round
+        Cut (rod centre Layout.dial.from (floor_ - Layout.dial.from) r 0) (rod ( 0, 0 ) 10.9 0.6 19 (Plan.sunLugs.inner - 0.02) :: holes)
 
 
 calendarRadius : Float
@@ -217,7 +219,7 @@ flange : Piece
 flange =
     still "flange" "Flange with minute track" "Dial" 20 0x0026272B Photo "radii measured; section inferred" <|
         -- The calendar and solar counters reach over its thin inner lip, which the lugs of the sun rings pass through.
-        (\lip -> Cut lip ([ opening Layout.calendarAxis calendarRadius, opening Layout.sunAxis sunRadius ] ++ lugSlots))
+        (\lip -> Cut lip ([ opening Layout.calendarAxis calendarRadius, opening Layout.sunAxis sunRadius ] ++ lugSlots ++ Sun.dayRingEars))
         <|
             Revolve
                 { profile =

@@ -432,9 +432,6 @@ jumper j =
         anchor =
             move contact 0.36 (0.9 * j.arm)
 
-        springSign =
-            outward anchor contact j.star.axis
-
         swing s =
             Follower.lift { pivot = q, sign = sign, noses = [ ( nose, j.rho ) ] } (turned j.star s)
 
@@ -476,8 +473,13 @@ jumper j =
                 a =
                     swing s
 
+                -- the spring's end follows the elbow outwards
+                ( ex, ey ) =
+                    Follower.rotate q a elbow
+
                 flexed =
-                    springSign * abs (a * j.arm) / distance anchor contact
+                    ((ex - Tuple.first elbow) * ox + (ey - Tuple.second elbow) * oy)
+                        / ((Tuple.second anchor - Tuple.second contact) * ox + (Tuple.first contact - Tuple.first anchor) * oy)
             in
             turning (j.name ++ "-jumper") q a
                 :: (if j.spring then
