@@ -129,7 +129,7 @@ suite =
                 , ( "leap", word "leap" 1.21 )
                 , ( "moon", word "moon" 2.45 )
                 , ( "tide", word "tide" 5.4 )
-                , ( "city", word "city" 5.4 )
+                , ( "city", word "city" 4.74 )
                 , ( "zodiac", word "zodiac" 4.9 )
                 ]
                     |> List.filter (\( name, point ) -> not (inside point (window name)))
