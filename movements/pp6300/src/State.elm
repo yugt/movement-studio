@@ -1,6 +1,9 @@
 module State exposing
-    ( Crown(..)
+    ( Corrector(..)
+    , Crown(..)
+    , Press
     , Push
+    , Setting
     , Side(..)
     , State
     , StrikeKind(..)
@@ -45,6 +48,33 @@ type StrikeKind
     | DateRepeat
 
 
+{-| The calendar's correctors on the flanks of the case.
+-}
+type Corrector
+    = DayCorrector
+    | DateCorrector
+    | MonthCorrector
+    | MoonCorrector
+    | YearForward
+    | YearBack
+
+
+{-| What the calendar read on a day number (days since 1970) when it was last
+set. It runs on from there by its own rules, which are not the civil ones in
+
+1.  `moon` is the tooth of the 59-tooth moon disc.
+
+-}
+type alias Setting =
+    { day : Int, weekday : Int, date : Int, month : Int, year : Int, moon : Int }
+
+
+{-| A corrector being pressed, and the setting before it.
+-}
+type alias Press =
+    { corrector : Corrector, elapsed : Float, before : Setting }
+
+
 {-| A strike in progress: what it strikes and how long it has run.
 -}
 type alias Striking =
@@ -78,6 +108,8 @@ type alias State =
     , side : Side -- the side asked for
     , turn : Float -- the case on its way: 0 time side up, 1 calendar side up
     , striking : Maybe Striking
+    , calendar : Setting
+    , press : Maybe Press
     , slide : Maybe Float -- the strike slide between its detents: -1 silence, 0 grande, 1 petite
     }
 
@@ -96,7 +128,33 @@ initial seconds =
     , side = TimeSide
     , turn = 0
     , striking = Nothing
+    , calendar = setTrue seconds
+    , press = Nothing
     , slide = Nothing
+    }
+
+
+{-| A calendar set right at a moment of civil time. A new moon fell on
+2000-01-06 at 18:14; the disc has 59 teeth for two lunations.
+-}
+setTrue : Float -> Setting
+setTrue seconds =
+    let
+        day =
+            floor (seconds / 86400)
+
+        d =
+            Civil.date day
+
+        age =
+            (seconds / 86400 - 10962.76) / 29.530589
+    in
+    { day = day
+    , weekday = Civil.weekday day
+    , date = d.day
+    , month = d.month
+    , year = d.year
+    , moon = modBy 59 (round (age * 29.5))
     }
 
 
@@ -141,4 +199,5 @@ advance d state =
                             Nothing
                     )
         , striking = Maybe.map (\s -> { s | elapsed = s.elapsed + d.watch }) state.striking
+        , press = Maybe.map (\p -> { p | elapsed = p.elapsed + d.real }) state.press
     }
