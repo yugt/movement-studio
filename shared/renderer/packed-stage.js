@@ -53,7 +53,13 @@ function latest(port) {
   };
 }
 
-export async function loadStage({ describe, metal, flags, connect }) {
+export async function loadStage({
+  describe,
+  metal,
+  flags,
+  connect,
+  minPixelRatio,
+}) {
   const response = await fetch("./cad-nominal.json");
   if (!response.ok) throw Error("Missing CAD metadata");
   const meta = await response.json();
@@ -69,7 +75,7 @@ export async function loadStage({ describe, metal, flags, connect }) {
   try {
     [buffer, studio] = await Promise.all([
       loadMeshes(meta, (part) => loader.update(part)),
-      createStudio(),
+      createStudio(minPixelRatio),
     ]);
     const parts = entries.map((entry, i) =>
       buildPart(entry, meta.parts[i].pieces, buffer, metal),
@@ -101,13 +107,15 @@ export async function loadStage({ describe, metal, flags, connect }) {
   }
 }
 
-async function createStudio() {
+async function createStudio(minPixelRatio = 1.25) {
   // Paint the controls before generating the environment map during the download.
   await new Promise((resolve) =>
     requestAnimationFrame(() => setTimeout(resolve, 0)),
   );
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, Math.max(1.25, devicePixelRatio)));
+  renderer.setPixelRatio(
+    Math.min(2, Math.max(minPixelRatio, devicePixelRatio)),
+  );
   const scene = new T.Scene();
   return { renderer, scene, light: lightStudio(scene, renderer).orient };
 }

@@ -38,6 +38,8 @@ function patch(drawing, part, layout, limits, anisotropy) {
     color: new T.Color().setScalar(1.25),
     transparent: true,
     depthWrite: false,
+    // Where nothing is painted, skip the lighting.
+    alphaTest: 0.5 / 255,
     roughness: 0.8,
     specularIntensity: 0.15,
     metalness: 0,
