@@ -47,7 +47,7 @@ at a =
 handWheel : Solid
 handWheel =
     Kit.union
-        [ spur Plan.handAxis Plan.handTeeth 0 (span 3.6 3.9) 0.16 0.2
+        [ spur Plan.handAxis ( Plan.handTeeth, Plan.risingTeeth ) 0 (span 3.6 3.9) 0.16 0.2
         , Gears.face { at = Plan.handAxis, contact = 0, from = 3.9, to = 4.12 }
         ]
 
@@ -58,9 +58,9 @@ handStud =
         [ { radius = 0.2, from = 3.4, to = 4.14 }, { radius = 0.34, from = 4.14, to = 4.2 } ]
 
 
-spur : Point -> Int -> Float -> Span -> Float -> Float -> Solid
-spur centre teeth phase z mod bore =
-    Gears.spur { at = centre, teeth = teeth, mate = teeth, mod = mod, phase = phase, z = z, bore = bore }
+spur : Point -> ( Int, Int ) -> Float -> Span -> Float -> Float -> Solid
+spur centre ( teeth, mate ) phase z mod bore =
+    Gears.spur { at = centre, teeth = teeth, mate = mate, mod = mod, phase = phase, z = z, bore = bore }
 
 
 risingPhase : Float
@@ -73,9 +73,9 @@ risingPhase =
 rising : Solid
 rising =
     Kit.union
-        [ spur Plan.risingAxis Plan.risingTeeth risingPhase (span 3.6 3.9) 0.16 0
+        [ spur Plan.risingAxis ( Plan.risingTeeth, Plan.handTeeth ) risingPhase (span 3.6 3.9) 0.16 0
         , Kit.disc Plan.risingAxis (span 3.25 9.8) 0.25
-        , spur Plan.risingAxis 13 topPhase (span 9.6 9.8) 0.15 0
+        , spur Plan.risingAxis ( 13, 18 ) topPhase (span 9.6 9.8) 0.15 0
         ]
 
 
@@ -115,7 +115,7 @@ topPhase =
 
 idler : Point -> Float -> Solid
 idler centre phase =
-    spur centre 18 phase (span 9.6 9.8) 0.15 0.2
+    spur centre ( 18, 18 ) phase (span 9.6 9.8) 0.15 0.2
 
 
 {-| Carries both setting idlers above the strikework's rockers.
@@ -124,9 +124,9 @@ settingCock : Solid
 settingCock =
     Cut
         (Kit.union
-            [ Kit.Lever.lever (span 9.36 9.55)
+            [ Kit.Lever.lever (span 9.42 9.56)
                 { path = [ ( cockFoot2, 0.35 ), ( idlerB, 0.35 ), ( idlerA, 0.3 ) ], bosses = [], holes = [] }
-            , Kit.disc cockFoot2 (span plate 9.55) 0.35
+            , Kit.disc cockFoot2 (span plate 9.56) 0.35
             ]
         )
         []
@@ -134,14 +134,14 @@ settingCock =
 
 cockFoot2 : Point
 cockFoot2 =
-    ( 3.25, 2.25 )
+    ( 1.75, 3.75 )
 
 
 {-| An idler's stud standing on the cock.
 -}
 stud : Point -> Solid
 stud centre =
-    Kit.arbor centre [ { radius = 0.2, from = 9.55, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ]
+    Kit.arbor centre [ { radius = 0.2, from = 9.56, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ]
 
 
 post : Point -> Float -> Float -> Solid
@@ -164,7 +164,7 @@ alarmArbor =
         [ Kit.disc Plan.alarmAxis (span 5.9 6.15) 1.9
         , Gears.face { at = Plan.alarmAxis, contact = pi, from = 5.68, to = 5.9 }
         , Kit.disc Plan.alarmAxis (span 6.1 8.4) 0.25
-        , spur Plan.alarmAxis 24 0 (span 8.15 8.35) 0.15 0
+        , spur Plan.alarmAxis ( 24, 24 ) 0 (span 8.15 8.35) 0.15 0
         ]
 
 
@@ -211,16 +211,16 @@ handTurn centre rest which values =
 
 {-| A rod bowed out to the cranks' side, so that it passes over neither arbor.
 -}
-around : Float -> Point -> Point -> List Point
-around bow from to =
+around : Point -> Point -> List Point
+around from to =
     let
         along =
             Plan.angleTo from to
 
-        out r centre =
-            polar (polar centre 0.5 r) bow (along + pi / 2)
+        out r bow centre direction =
+            polar (polar centre r direction) bow (along + pi / 2)
     in
-    [ out along from, out (along + pi) to ]
+    [ out 0.5 1.5 from along, out 2.3 0.2 from along, out 2.3 0.2 to (along + pi), out 0.5 1.5 to (along + pi) ]
 
 
 {-| A crank direction that keeps a swing either way clear of the dead points.
@@ -243,7 +243,7 @@ going =
     , name = "movement reserve"
     , from = from
     , to = to
-    , via = around 0.4 from to
+    , via = around from to
     , radius = 0.9
 
     -- a quarter turn off the line with the reserve at half
@@ -267,7 +267,7 @@ strike =
     , name = "strikework reserve"
     , from = from
     , to = to
-    , via = around 1.7 from to
+    , via = around from to
     , radius = 0.9
     , crank = square from to - degrees 41
     , z = 9.3
@@ -446,20 +446,20 @@ isoCamPhase =
 
 isoIdler : Point -> Float -> Solid
 isoIdler centre phase =
-    spur centre 16 phase isoZ 0.15 0.2
+    spur centre ( 16, 16 ) phase isoZ 0.15 0.2
 
 
 isoPinion : Solid
 isoPinion =
     Kit.union
-        [ spur camAxis 14 isoCamPhase isoZ 0.15 0
+        [ spur camAxis ( 14, 16 ) isoCamPhase isoZ 0.15 0
         , Kit.disc camAxis (span 8.42 8.95) 0.25
         ]
 
 
 strikeWheel : Solid
 strikeWheel =
-    spur (at Layout.strikeReserve) 23 0 isoZ 0.15 0.2
+    spur (at Layout.strikeReserve) ( 23, 16 ) 0 isoZ 0.15 0.2
 
 
 

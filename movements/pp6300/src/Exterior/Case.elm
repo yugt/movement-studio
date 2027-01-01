@@ -192,7 +192,7 @@ flankCuts =
             ]
 
         well c =
-            cut c.side c.y 3 (radial { y = 0, z = c.z, from = 19.75, to = 26, radius = 0.88 })
+            cut c.side c.y 3 (radial { y = 0, z = c.z, from = 19.4, to = 26, radius = 0.88 })
 
         -- The crown's tube, the slide's bed and the way for its tongue.
         fixed angle reach tool =

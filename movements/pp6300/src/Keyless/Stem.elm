@@ -243,7 +243,7 @@ yoke =
         )
         (Kit.disc yokePivot (span 4.7 5.1) 0.22
             -- clear of the upper going barrel
-            :: Kit.disc ( 6.72, -7.73 ) (span 4.7 5.1) 5.96
+            :: Kit.disc ( 6.72, -7.73 ) (span 4.7 5.1) 6.01
             :: List.map2
                 (\a b -> Kit.prism (span 4.7 5.1) { outline = Kit.Lever.bar [ a, b ], windows = [], holes = [] })
                 slot

@@ -113,7 +113,7 @@ goingIdlerTeeth =
 
 strikeIdlerTeeth : Int
 strikeIdlerTeeth =
-    29
+    28
 
 
 ratchetTeeth : Int
@@ -294,8 +294,8 @@ minutesPerCrownTurn =
 -}
 settingTurnsPerHour : Float
 settingTurnsPerHour =
-    -- the setting wheel turns 42 to 20 with the minute wheel, the top wheel 20 to 13 with it
-    42 / 20 * 20 / 13
+    -- an hour turns the setting wheel 12 teeth in 20, the top wheel 20 to 13 with it
+    12 / 20 * 20 / 13
 
 
 {-| Hours the hands gain for one clockwise turn of the crown.
