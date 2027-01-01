@@ -5,7 +5,10 @@ import { createServer, defineConfig } from "vite";
 import { lazySites } from "./scripts/sites.mjs";
 import { movements } from "./scripts/movements.mjs";
 
-const apps = movements();
+const selected = process.env.GALLERY_SLUGS?.split(" ");
+const apps = movements().filter(
+  ({ slug }) => !selected || selected.includes(slug),
+);
 const html = (value) =>
   value
     .replaceAll("&", "&amp;")
@@ -51,6 +54,13 @@ export default defineConfig({
     {
       name: "movement-collection",
       transformIndexHtml(source) {
+        if (selected && !selected.includes("st-36")) {
+          source = source
+            .replace("./st-36/share.jpg", `./${apps[0].slug}/cover.webp`)
+            .replace("image/jpeg", "image/webp")
+            .replace('content="1200"', 'content="920"')
+            .replace('content="630"', 'content="920"');
+        }
         return source.replace("<!-- movements -->", () =>
           apps.map(card).join("\n"),
         );
