@@ -275,7 +275,7 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `zone-tube` | Second zone tube, stars and gear | official | M63 | second time zone stepped by the + and - pushers; 12-point star and gear are ours |
 | `hour-wheel` | Hour wheel | inferred |  | 48 teeth |
 | `setting-wheel` | Setting wheel | inferred |  | meshes the minute wheel; the crown turns it |
-| `setting-post` | Setting wheel post | inferred |  |  |
+| `setting-cock` | Setting wheel cock and stud | inferred |  |  |
 | `minute-wheel` | Minute wheel and pinion | inferred |  | 42 and 12 teeth |
 | `minute-post` | Minute wheel post | inferred |  |  |
 | `cannon-pinion` | Cannon pinion | inferred |  | 14 teeth, tight on the centre arbor |

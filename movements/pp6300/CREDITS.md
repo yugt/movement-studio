@@ -31,8 +31,9 @@ teeth), the barrel states, ratchet and click, the second-zone star, jumper,
 sliding pusher fingers, cocks and every depth are our design. From pictures
 (P363, SJX, B51) come the balance radius, the drum of 80 teeth, the run of the
 bridges, the shape of the Gyromax weights and the day and night disc. The third
-arbor stands 0.22 mm farther from the centre than first planned, so that the
-centre arbor passes the third wheel.
+arbor stands 0.08 mm farther from the centre than first planned, with slightly
+different modules on it, so that the centre arbor passes the third wheel and the
+centre wheel passes the strikework's barrel.
 
 ## Patents and maker documents
 

@@ -20,11 +20,11 @@ module Going.Gear exposing
 
 {-| The going wheels as this module cuts them.
 
-`Layout` puts the third arbor 3.74 mm from the centre, which leaves 0.12 mm
-between the third wheel's teeth and the centre axis, less than the staff of the
-centre arbor that has to reach the calendar. Here the third arbor stands 3.95 mm
-out, as far from the fourth as its mesh asks, and the centre wheel and third pinion take
-the module that fits. Every other wheel is `Layout`'s own.
+As `Layout` has them, the third wheel's teeth leave less than the centre arbor's
+staff between them and the centre axis, and the centre wheel's reach into the
+strikework's barrel. Here the third arbor stands 3.82 mm from the centre and
+3.86 mm from the fourth, and the two meshes on it take the modules that fit.
+Every other wheel is `Layout`'s own.
 
 -}
 
@@ -45,7 +45,9 @@ third =
             Layout.fourth
 
         ( near, far ) =
-            ( 3.95, 3.995 )
+            ( centreModule * toFloat (Layout.centreWheel.teeth + Layout.thirdPinion.teeth) / 2
+            , thirdModule * toFloat (Layout.thirdWheel.teeth + Layout.fourthPinion.teeth) / 2
+            )
 
         span =
             sqrt (fourth.x ^ 2 + fourth.y ^ 2)
@@ -62,9 +64,16 @@ third =
     { old | x = along * ux - aside * uy, y = along * uy + aside * ux }
 
 
+{-| Small enough for the centre wheel's tips to pass the strikework's barrel.
+-}
 centreModule : Float
 centreModule =
-    2 * sqrt (third.x ^ 2 + third.y ^ 2) / toFloat (Layout.centreWheel.teeth + Layout.thirdPinion.teeth)
+    0.0848
+
+
+thirdModule : Float
+thirdModule =
+    0.0908
 
 
 centrePinion : Wheel
@@ -96,12 +105,16 @@ thirdWheel =
         w =
             Layout.thirdWheel
     in
-    { w | arbor = third }
+    { w | arbor = third, mod = thirdModule }
 
 
 fourthPinion : Wheel
 fourthPinion =
-    Layout.fourthPinion
+    let
+        w =
+            Layout.fourthPinion
+    in
+    { w | mod = thirdModule }
 
 
 fourthWheel : Wheel

@@ -96,6 +96,24 @@ setting =
     Cut (Gear.pinion Gear.settingWheel) (Kit.drill Gear.settingWheel.z [ ( settingAt, 0.25 ) ])
 
 
+cockFoot : Point
+cockFoot =
+    ( 2.17, 7.06 )
+
+
+{-| Holds the setting wheel from above: the strikework's rockers sweep the
+plate under it, so its stud hangs from a cock on a post clear of them.
+-}
+settingCock : Solid
+settingCock =
+    Kit.union
+        [ Kit.Lever.lever (span 9.9 10.05)
+            { path = [ ( cockFoot, 0.3 ), ( settingAt, 0.35 ) ], bosses = [], holes = [] }
+        , post cockFoot 0.3 10.05
+        , Kit.arbor settingAt [ { radius = 0.25, from = 9.55, to = 9.95 } ]
+        ]
+
+
 {-| The hour wheel with its tube for the hour hand and the two pins on which
 the jumper and its spring sit.
 -}
@@ -288,12 +306,12 @@ plus =
     { id = "zone-plus"
     , name = "+"
     , ahead = True
-    , pivot = ( -4.7, 6.5 )
+    , pivot = ( -4.2, 8.0 )
     , finger = degrees 150
     , sweep = degrees -45
     , tail = [ ( -9.8, 8.7 ), ( -11.4, 13.4 ) ]
-    , foot = ( -6.6, 5.0 )
-    , touch = ( -8.4, 8.1 )
+    , foot = ( -7.35, 5.25 )
+    , touch = ( -8.4, 8.53 )
     }
 
 
@@ -306,7 +324,7 @@ minus =
     , finger = degrees 210
     , sweep = degrees 45
     , tail = [ ( -9.8, -8.7 ), ( -11.4, -13.4 ) ]
-    , foot = ( -6.6, -5.0 )
+    , foot = ( -9.25, -2.5 )
     , touch = ( -8.4, -8.1 )
     }
 
@@ -708,7 +726,7 @@ parts =
            , part "zone-tube" "Second zone tube, stars and gear" Steel (Part.evidence Part.Official "M63" "second time zone stepped by the + and - pushers; 12-point star and gear are ours") zoneTube
            , part "hour-wheel" "Hour wheel" Brass (ours "48 teeth") hourWheel |> Part.on Layout.centre.id
            , part "setting-wheel" "Setting wheel" Steel (ours "meshes the minute wheel; the crown turns it") setting
-           , part "setting-post" "Setting wheel post" Steel (ours "") (post settingAt 0.25 9.85)
+           , part "setting-cock" "Setting wheel cock and stud" Steel (ours "") settingCock
            , part "minute-wheel" "Minute wheel and pinion" Brass (ours "42 and 12 teeth") minute |> Part.on Layout.minute.id
            , part "minute-post" "Minute wheel post" Steel (ours "") (post minuteAt Layout.minute.staff 10.3) |> Part.on Layout.minute.id
            , part "cannon-pinion" "Cannon pinion" Brass (ours "14 teeth, tight on the centre arbor") cannon |> Part.on Layout.centre.id
