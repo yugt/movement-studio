@@ -22,7 +22,7 @@ import Base.Chrono.Logic as Chrono
 import Base.Strike.Kinematics as Strike
 import Cad.Solid exposing (Solid(..))
 import Exterior.Case.Shape as Shape exposing (polar, radial)
-import Model exposing (Pose, State)
+import Model exposing (Pose, State, Strike)
 
 
 type alias Point =
@@ -198,11 +198,55 @@ faceAngle shaft =
     90 - atan2 y x * 180 / pi + asin (0.302 / r) * 180 / pi
 
 
-{-| Degrees the slide has moved towards 12: it stays on the bell crank, which follows the strike shaft.
+{-| The shaft runs this far past home after 14 minutes, and the bell crank with it (degrees of the slide's nib).
+-}
+slack : Float
+slack =
+    let
+        r =
+            { hours = 12, quarters = 3, minutes = 14, full = True }
+
+        over =
+            Strike.motion (Just { seconds = Strike.duration r - 0.3 + 1.0e-6, hours = 12, quarters = 3, minutes = 14, full = True })
+    in
+    faceAngle over.shaft - faceAngle 0
+
+
+{-| Where the nib rests against its stop: clear of the bell crank even when that runs past home, so that the
+slide never moves towards the lug beside it.
+-}
+restAngle : Float
+restAngle =
+    faceAngle 0 + slack
+
+
+{-| 1 with the nib at its full distance from the bell crank, 0 on it: the push closes the gap, the last
+moments of a strike open it again.
+-}
+apart : Strike -> Float
+apart k =
+    let
+        smooth t =
+            let
+                c =
+                    clamp 0 1 t
+            in
+            c * c * (3 - 2 * c)
+    in
+    max (1 - smooth (k.seconds / 0.5)) (smooth ((k.seconds - (Strike.duration k - 0.3)) / 0.3))
+
+
+{-| Degrees the slide has moved from its stop towards 12. Through a strike it stays on the bell crank, which
+follows the strike shaft.
 -}
 repeaterTurn : State -> Float
 repeaterTurn state =
-    faceAngle 0 - faceAngle (Strike.motion state.strike).shaft
+    case state.strike of
+        Nothing ->
+            0
+
+        Just k ->
+            restAngle - faceAngle (Strike.motion state.strike).shaft - slack * apart k
 
 
 {-| The longest travel, at 12 o'clock.
@@ -213,25 +257,21 @@ repeaterTravel =
         twelve =
             Strike.motion (Just { seconds = 0.8, hours = 12, quarters = 0, minutes = 0, full = True })
     in
-    faceAngle 0 - faceAngle twelve.shaft
+    restAngle - faceAngle twelve.shaft
 
 
-{-| The slide's nib: a post up from the slide behind the gongs and a finger over them to the bell crank.
+{-| The slide's nib: a strip along the slide's top behind the gongs and a finger over them to the bell crank.
 -}
 repeaterLink : List Solid
 repeaterLink =
     let
-        a =
-            faceAngle 0
-
-        -- a point `side` mm clockwise of the face's radius
+        -- a point `side` mm clockwise of the radius of the finger's face
         at r side =
-            add (polar r a) (polar side (a + 90))
-
-        finger r0 r1 z0 z1 =
-            prism z0 z1 [ at r0 0, at r1 0, at r1 0.4, at r0 0.4 ]
+            add (polar r restAngle) (polar side (restAngle + 90))
     in
-    [ finger 21.5 22.0 6.7 7.46, finger 17.2 22.0 7.28 7.46 ]
+    [ Shape.sector { r0 = 21.5, r1 = 22, a = 139, b = restAngle + 1, z0 = 6.76, z1 = 7.46 }
+    , prism 7.28 7.46 [ at 17.2 0, at 22 0, at 22 0.4, at 17.2 0.4 ]
+    ]
 
 
 
