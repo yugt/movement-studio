@@ -51,7 +51,9 @@ def solid(q):
         P = q['pts']; w = b.Wire.make_polygon([tuple(v) for v in P], close=bool(q.get('closed'))); return Solid(w, q['mat'], q['r'], math.pi*q['r']**2*w.length)
     for ax, d in q.get('rot', ()): g = g.moved(b.Location((0, 0, 0), dict(x=(1, 0, 0), y=(0, 1, 0), z=(0, 0, 1))[ax], d))
     if q.get('at'): g = g.moved(b.Location(tuple(q['at'])))
-    return Solid(g, q['mat'], flat=Polygon(q['ext'], q['holes']) if q['k'] == 'prism' and not q.get('rot') and not q.get('at') else None)
+    for deg, z, r, r0, r1 in q.get('bore', ()):
+        u = (math.cos(math.radians(deg)), math.sin(math.radians(deg)), 0); g = g-b.Solid.make_cylinder(r, r1-r0, b.Plane(origin=(r0*u[0], r0*u[1], z), z_dir=u))
+    return Solid(g, q['mat'], flat=Polygon(q['ext'], q['holes']) if q['k'] == 'prism' and not q.get('rot') and not q.get('at') and not q.get('bore') else None)
 def load():
     import phase                                 # turns the gears into mesh, as the export does
     M = [phase.apply(runpy.run_path(str(f))['M']) for f in sorted(SRC.glob('*/module.py'))]; return M, {f'{m.key}:{p.id}': p for m in M for p in m.parts.values()}

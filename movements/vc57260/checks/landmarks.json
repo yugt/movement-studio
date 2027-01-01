@@ -4,12 +4,19 @@
   "source": "https://www.thejewelleryeditor.com/images/vacheron-constantin-pocket-watch-second-dial",
   "method": "2000 px photograph rectified to the dial plane; printed rings fitted (coplanar, so no parallax); scale from the outer calendar ring, 39.45 mm, which is therefore not a test of it; viewer coordinates of the back (x right, y up), mm from the dial centre. About +-0.2 mm, and up to 3 % more if the scale were taken from the 98 mm case instead.",
   "tolerance_mm": 0.25,
-  "pivots": { "stub_back_left": [22.55, 1.6], "stub_back_right": [-22.55, 1.6], "stub_back_star": [0, 16.1] },
+  "pivots": { "stub_back_left": [22.55, 1.6], "stub_back_right": [-22.55, 1.6], "stub_back_star": [0, 16.1], "hand_back_gauge": [-0.03, -0.06], "hand_back_fan_l1": [-11.15, -10.0], "hand_back_fan_r1": [11.15, -10.0] },
+  "about_scales": "fan and equation pivots: the point the printed radial marks aim at (the raised hubs look about 0.2 mm off it). marks: [name, centre, inner radius, outer radius, first and last clockwise angle, number of marks, and where given the outer end of the longer marks among them]",
+  "marks": [
+    ["day length scale", [-11.15, -10.0], 13.48, 14.57, 200.6, 265.8, 41], ["sunrise scale", [-11.15, -10.0], 7.42, 8.38, 200.8, 265.55, 23],
+    ["night length scale", [11.15, -10.0], 13.48, 14.57, 94.25, 159.7, 41], ["sunset scale", [11.15, -10.0], 7.42, 8.38, 94.21, 159.67, 23],
+    ["equation scale", [0, 0], 5.41, 6.57, 134.24, 228.36, 32, 7.15]
+  ],
   "lines": [
    ["calendar, day ticks", [0, 0], 38.72], ["calendar, months", [0, 0], 36.59], ["calendar, zodiac", [0, 0], 34.5], ["calendar, seasons", [0, 0], 32.51],
    ["left subdial, outer", [-22.55, 1.6], 10.45], ["left subdial, track", [-22.55, 1.6], 9.66], ["left subdial, names", [-22.55, 1.6], 7.18], ["left subdial, inner", [-22.55, 1.6], 4.31],
    ["right subdial, outer", [22.55, 1.6], 10.45], ["right subdial, track", [22.55, 1.6], 9.66], ["right subdial, names", [22.55, 1.6], 7.18], ["right subdial, inner", [22.55, 1.6], 4.31]
   ],
+  "opening": { "about": "the polished edge of the tourbillon opening; means of two shots, calibration/results.json (between-shot sd about .12 mm)", "centre": [0.08, -19.84], "radius": 12.43 },
   "bands": [["date band, inner edge", [0, 16.1], 15.68], ["date band, outer edge", [0, 16.1], 18.4]],
   "windows": { "day and night": [-21.1, 21.5], "leap year": [20.5, 21.45], "city": [-22.5, 14.5], "day number": [22.55, 14.65] },
   "second_estimate": { "source": "GitHub issue yugt/movement-studio#1, a 1200 px photograph, registered on the same ring", "pivots": { "stub_back_left": [22.5, 1.4], "stub_back_right": [-22.7, 1.4], "stub_back_star": [0, 16.0] } }
@@ -18,6 +25,27 @@
   "source": "https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html",
   "method": "pivot centres read in pixels (x right, y down) from the straight front view, 1200 px wide, in that listing. Rotation and scale are fitted to the pivots themselves, so only their arrangement is tested, not their size.",
   "tolerance_mm": 0.35,
-  "pixels": { "centre_cap": [601.0, 768.6], "stub_hour": [598.4, 581.0], "stub_left": [430.6, 772.6], "stub_right": [772.3, 768.5], "stub_six": [603.0, 949.4] }
+  "pixels": { "centre_cap": [601.0, 768.6], "stub_hour": [598.4, 581.0], "stub_left": [430.6, 772.6], "stub_right": [772.3, 768.5], "stub_six": [603.0, 949.4] },
+  "print_method": "printed marks of the same photograph (no parallax), mm from the dial centre, x right, y up. Scale: about 8.72 px/mm for the windows and the upper right sector (taken from that sector's axis as first estimated; the sector pivots here are those of the later fit, mirrored), 8.87 px/mm round the 6 o'clock axis (taken from its outer ring at 16.6 mm, which is therefore not a test). The two scales and the pivot spacing differ by up to 3 %: about +-0.5 mm far from the centre.",
+  "windows": { "weekday": [[-24.7, -15.3], [6.4, 3.2]], "month": [[24.7, -15.3], [6.4, 3.2]], "year": [[0.1, -27.75], [9.2, 3.1]] },
+  "lines": [["hour chapter, outer line (axis measured from the printed rings at the axes' scale, calibration/)", [0, 21.4], 11.55], ["six, inner edge of the date numbers", [0, -20.1], 12.92], ["six, seconds outer", [0, -20.1], 11.12], ["six, seconds inner", [0, -20.1], 10.43], ["left dial, inner ring", [-19.0, 0], 6.86], ["right dial, circle of names", [19.0, 0], 6.86]],
+  "axes": { "about": "centres of the printed rings of the four dials at the scale of the model's own front axes, measured x 1.016 (calibration/results.json; straight and oblique views of the front): the centres agree with the stubs of the hands to the tolerance, so no axis can slide back to where it was (#21, #24). The radii of \"lines\" at 6, 9 and 3 o'clock are at this scale too.", "tolerance_mm": 0.2, "pivots": { "stub_hour": [0.14, 21.35], "stub_left": [-18.99, 0.04], "stub_right": [19.05, -0.01], "stub_six": [0.06, -20.1] } },
+  "outer_scales": { "about": "the retrograde scales and the minute track round them: radii from the dial centre at the scale of the model's own front axes, so that the print keeps its measured ratio to them (calibration/results.json: the picture scale carried over from the back gives radii 1.6 % smaller). figures: their mid height; short, long: inner ends of the fifth and the seconds marks; end: their common outer end; track: the two lines", "figures": 35.25, "short": 36.9, "long": 36.3, "end": 37.9, "track": [38.8, 39.8], "tolerance_mm": 0.25 },
+  "sector_left": { "axis": [-27.65, 13.95], "strokes": [[35, 11.15], [62, 11.15], [88, 11.15], [62, 8.95], [88, 8.95], [62, 6.45], [88, 6.45]] },
+  "sector": { "axis": [27.65, 13.95], "strokes": [[-25.5, 11.18], [-45.6, 10.99], [-67.6, 10.36], [-90.3, 9.43], [-31.9, 8.75], [-63.3, 8.8], [-87.6, 8.84], [-64.1, 6.5], [-88.0, 6.45]] }
+ },
+ "band": {
+  "source": "https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html (straight-on press views, its annotated function diagrams and eight-view case sheet)",
+  "method": "degrees counter-clockwise from 3 o'clock seen from the front. Pushers and slides: where the outline of the straight-on front and back views stands out of the case circle (the two agree within 2.1 deg). Window: camera pose fitted to the macro of the two alarm slides. Flush crown: no step in either outline; angle from the diagrams, where it is popped out (317), and a camera pose fitted to the three-quarter view (322). All are estimates.",
+  "angles": { "slide_alarm": [24.5, 2], "slide_night": [48.8, 2], "crown_window": [77.9, 3], "pusher_chrono": [90, 1], "pusher_split": [115, 2], "slide_strike": [138.2, 2], "slide_side": [184, 2], "slide_repeater": [295.3, 2], "knob_setting": [320, 4] },
+  "crown_radius_max": 49.6,
+  "crown_gap_min": 0.2
+ },
+ "movement": {
+  "source": "press photographs of the movement, back and front, 1024 px (the copies in the listing below; the back one is S2 of docs/EVIDENCE.md): https://www.timeandwatches.com/2015/09/vacheron-constantin-reference-57260.html",
+  "method": "polar unwrap about the outline of the case middle (r 46.8 mm, 0.1046 mm per pixel; turn of the back view -0.34 deg from four arbors, residual 1 px). Angles in degrees CCW from 3 o'clock seen from the FRONT, so a back view angle is mirrored. A post counts for the face from which it is seen in front of the gongs. About +-0.6 deg for the back, +-1.5 deg for the front (its turn is not fitted separately). Photo radii of the gong feet are not tested: the model stands them about 0.9 mm further out to clear the hammer pins.",
+  "posts_back": { "tolerance_mm": 0.6, "degrees": [125.7, 157.5, 234.7, 309.7, 332.8, 356.5] },
+  "posts_front": { "tolerance_mm": 1.1, "degrees": [14.7, 210.4, 257.5, 277.6, 324.8, 340.8] },
+  "gong_feet": { "tolerance_mm": 0.5, "degrees": [188.2, 200.8, 215.3, 244.4, 309.4, 337.6] }
  }
 }
