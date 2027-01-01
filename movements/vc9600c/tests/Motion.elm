@@ -11,7 +11,7 @@ import Json.Encode as E
 import Model exposing (State)
 
 
-port output : E.Value -> Cmd msg
+port motion : E.Value -> Cmd msg
 
 
 type alias Sample =
@@ -281,7 +281,7 @@ data =
 main : Program () () Never
 main =
     Platform.worker
-        { init = \_ -> ( (), output data )
+        { init = \_ -> ( (), motion data )
         , update = \msg _ -> never msg
         , subscriptions = \_ -> Sub.none
         }

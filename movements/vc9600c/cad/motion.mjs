@@ -82,7 +82,7 @@ async function states() {
   const sandbox = { console, setTimeout, clearTimeout };
   vm.runInNewContext(readFileSync(out, "utf8"), sandbox);
   return new Promise((done) =>
-    sandbox.Elm.Motion.init().ports.output.subscribe(done),
+    sandbox.Elm.Motion.init().ports.motion.subscribe(done),
   );
 }
 
