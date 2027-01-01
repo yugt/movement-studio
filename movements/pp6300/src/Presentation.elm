@@ -180,6 +180,7 @@ controls m =
     in
     div [ class "watch-controls" ]
         [ row "STRIKE" [ mode Silent "Silence", mode Grande "Grande", mode Petite "Petite" ]
+        , row "REPEATER" [ btn "" Repeat "Press the repeater pusher in the crown" [ text "Strike the time" ] ]
         , row "CROWN" [ crown Winding "R", crown AlarmSetting "A", crown HandSetting "H" ]
         , turning
         , row ("SECOND ZONE +" ++ String.fromInt m.watch.zoneHours ++ " h") [ btn "" (Zone -1) "Second zone back an hour" [ text "−" ], btn "" (Zone 1) "Second zone on an hour" [ text "+" ] ]

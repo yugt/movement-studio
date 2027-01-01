@@ -7,7 +7,6 @@ module Strike.Pieces exposing
     , pose
     , ratchetTurn
     , rockerPose
-    , stopPin
     )
 
 {-| The strike arbor with the three pieces it gathers, and the three rockers
@@ -30,6 +29,7 @@ import Strike.Follow as Follow
 import Strike.Moment exposing (Moment)
 import Strike.Shape exposing (arcPoints, centre, part, post, prism, strip, z)
 import Strike.Snails as Snails exposing (Rocker)
+import Strike.Stop as Stop
 import Watch.Cycloid as Cycloid
 
 
@@ -196,29 +196,17 @@ ratchetTurn m =
     m.arbor * pi / 6
 
 
-lifterWheel : Layout.Wheel
-lifterWheel =
-    let
-        w =
-            Layout.lifterWheel
-    in
-    -- Thinner than Layout's, to pass under the going train's minute post.
-    { w | z = z 7.3 7.48 }
-
-
 arbor : Solid
 arbor =
     Kit.union
         [ Kit.arbor centre
             [ { radius = 0.25, from = 3.45, to = 3.9 }
-            , { radius = staff, from = 3.9, to = 6.75 }
-
-            -- Waisted where the barrel drum's teeth pass.
-            , { radius = 0.4, from = 6.75, to = 7.3 }
-            , { radius = staff, from = 7.3, to = 9.39 }
+            , { radius = staff, from = 3.9, to = Layout.strikeLifterWaist.z.low }
+            , { radius = Layout.strikeLifterWaist.radius, from = Layout.strikeLifterWaist.z.low, to = Layout.strikeLifterWaist.z.high }
+            , { radius = staff, from = Layout.strikeLifterWaist.z.high, to = 9.39 }
             ]
         , Kit.Wheel.wheel { bore = 0 } Layout.lifterPinion
-        , Kit.Wheel.spoked { bore = 0, spokes = 5, hub = 0.9, arm = 0.4, rim = 0.45 } lifterWheel
+        , Kit.Wheel.spoked { bore = 0, spokes = 5, hub = 0.9, arm = 0.4, rim = 0.45 } Layout.lifterWheel
         , prism (z 9.28 9.39) ratchet []
         ]
 
@@ -395,23 +383,12 @@ quarterRockerSolid =
     rocker quarterRack { beak = z 8.48 8.74, margin = degrees 10, inner = 0.3, outer = 0.5 }
 
 
-{-| The pin of the hour rocker that the petite sonnerie's stop stands against.
--}
-stopPin : Point
-stopPin =
-    let
-        f =
-            Snails.hourRocker.pivot
-    in
-    polar f 1.2 (Follow.angleOf f centre)
-
-
 hourRockerSolid : Solid
 hourRockerSolid =
     Kit.union
         [ rocker hourRack { beak = z 9.16 9.27, margin = degrees 9, inner = 0.3, outer = 0.5 }
-        , strip hourRack.level [ ( polar Snails.hourRocker.pivot 0.55 (Follow.angleOf Snails.hourRocker.pivot stopPin), 0.18 ), ( stopPin, 0.2 ) ]
-        , Kit.disc stopPin (z 8.3 9.03) 0.16
+        , strip hourRack.level [ ( polar Snails.hourRocker.pivot 0.55 (Follow.angleOf Snails.hourRocker.pivot Stop.pin35), 0.18 ), ( Stop.pin35, 0.2 ) ]
+        , Kit.disc Stop.pin35 (z 8.3 9.03) 0.16
         ]
 
 
@@ -422,7 +399,16 @@ hourPost =
 
 minutePost : Solid
 minutePost =
-    post Snails.minuteRocker.pivot (z 8.1 9.04) 0.26
+    let
+        ( x, y ) =
+            Snails.minuteRocker.pivot
+    in
+    -- The post stands over the recess of the going train's intermediate wheel,
+    -- on a foot that reaches the plate beyond it.
+    Kit.union
+        [ post ( x, y ) (z 8.1 9.04) 0.26
+        , strip (z 8.1 8.13) [ ( ( x, y ), 0.26 ), ( ( x + 0.75, y + 0.28 ), 0.3 ) ]
+        ]
 
 
 quarterPost : Solid

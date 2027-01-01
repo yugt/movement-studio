@@ -46,6 +46,31 @@ export function detentSample(rate, out, pitch = 1) {
   return pcm;
 }
 
+// A hammer on a wire gong: a hard contact, then partials out of tune with one
+// another that die away, the high ones first.
+export function gongSample(rate, frequency) {
+  const pcm = new Float32Array(Math.ceil(rate * 1.6));
+  let seed = 29;
+  for (let i = 0; i < pcm.length; i++) {
+    const t = i / rate;
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    const strike = (seed / 2147483648 - 1) * Math.exp(-1800 * t);
+    const ring = (partial, level, decay) =>
+      level *
+      Math.sin(2 * Math.PI * frequency * partial * t) *
+      Math.exp(-t * decay);
+    pcm[i] =
+      0.12 * strike +
+      (1 - Math.exp(-9000 * t)) *
+        (1 - t / 1.6) *
+        (ring(1, 0.42, 3.2) +
+          ring(2.756, 0.2, 6) +
+          ring(5.404, 0.1, 11) +
+          ring(1.004, 0.14, 3.6));
+  }
+  return pcm;
+}
+
 export function installAudio(profile, extraSamples) {
   let context, output, samples;
   function unlock() {

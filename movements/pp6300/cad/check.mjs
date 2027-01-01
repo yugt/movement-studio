@@ -20,6 +20,7 @@ import {
 } from "./model.mjs";
 import { provedApart, readSurface } from "./near.mjs";
 import { openPool } from "./pool.mjs";
+import { checkSupport } from "./support.mjs";
 
 const exact = process.argv.includes("--exact");
 const force = process.argv.includes("--force");
@@ -38,7 +39,7 @@ const clock = () => performance.now();
 const seconds = (from) => ((clock() - from) / 1000).toFixed(1) + " s";
 const started = clock();
 const { parts, solids } = await describeParts();
-const { studies, fits } = await loadElm("CheckExport");
+const { studies, fits, hidden } = await loadElm("CheckExport");
 const described = seconds(started);
 
 const pool = openPool();
@@ -126,6 +127,31 @@ try {
     console.error(problems.join("\n"));
     process.exitCode = 1;
   } else console.log("no interference");
+  from = clock();
+  // Only the mainspring state that is shown, held by its drum and arbor.
+  const enclosed = parts.flatMap(({ id }) => {
+    const level = id.match(/^mainspring-(upper|lower)-/)?.[1];
+    if (!level) return [];
+    const drum = level === "upper" ? "barrel-upper" : "going-barrel";
+    return [
+      [id, drum],
+      [id, "going-barrel-arbor"],
+    ];
+  });
+  const support = await checkSupport({
+    parts: parts.filter((p) => !hidden.includes(p.id)),
+    enclosed,
+    boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
+    samples,
+    roots: ["main-plate"],
+    apart,
+  });
+  console.log(`support (${seconds(from)}):`);
+  for (const [what, ids] of [
+    ["floating", support.floating],
+    ["held only through a mesh or a follower", support.unheld],
+  ])
+    console.log(`  ${what}: ${ids.length ? ids.join(", ") : "none"}`);
   // A full run keeps only what it used.
   known.clear();
   for (const [key, shared] of used) known.set(key, shared);

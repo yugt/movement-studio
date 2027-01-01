@@ -310,7 +310,7 @@ plus =
     , finger = degrees 150
     , sweep = degrees -45
     , tail = [ ( -9.8, 8.7 ), ( -11.4, 13.4 ) ]
-    , foot = ( -7.35, 5.25 )
+    , foot = ( -8.4, 5.6 )
     , touch = ( -8.4, 8.53 )
     }
 
@@ -558,11 +558,29 @@ finger p =
 -}
 pusherPost : Pusher -> Solid
 pusherPost p =
-    Kit.arbor p.pivot
-        [ { radius = 0.45, from = 8.1, to = 10.47 }
-        , { radius = 0.28, from = 10.47, to = 10.62 }
-        , { radius = 0.45, from = 10.62, to = 10.7 }
-        ]
+    let
+        screw from =
+            Kit.arbor p.pivot
+                [ { radius = 0.45, from = from, to = 10.47 }
+                , { radius = 0.28, from = 10.47, to = 10.62 }
+                , { radius = 0.45, from = 10.62, to = 10.7 }
+                ]
+
+        -- The repeater's pin 82 arm sweeps under the "+" pivot, so that one
+        -- stands on a cock from a pillar to the side of the sweep.
+        pillar =
+            ( -4.3, 6.6 )
+    in
+    if p.ahead then
+        Kit.union
+            [ screw 8.92
+            , Kit.Lever.lever (span 8.92 9)
+                { path = [ ( pillar, 0.3 ), ( p.pivot, 0.45 ) ], bosses = [], holes = [] }
+            , post pillar 0.3 9
+            ]
+
+    else
+        screw 8.1
 
 
 returnSpring : Pusher -> Solid

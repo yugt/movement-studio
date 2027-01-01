@@ -202,7 +202,7 @@ flankCuts =
         ++ List.map well correctors
         ++ [ fixed (bearing 1 crownY) 7 (radial { y = crownY, z = crownZ, from = 18, to = 25.5, radius = 2.3 })
            , fixed pi 26 (box ( -30, -23.25 ) ( -9.4, 9.1 ) ( 3.75, 6.45 ))
-           , fixed pi 10 (box ( -30, -18 ) ( -3.7, 3.1 ) ( 4.2, 6 ))
+           , fixed pi 10 (box ( -30, -18 ) ( -4.1, 3.5 ) ( 4.2, 6 ))
            ]
 
 

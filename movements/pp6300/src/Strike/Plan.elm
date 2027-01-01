@@ -46,24 +46,26 @@ type alias Counts =
     { hours : Int, quarters : Int, minutes : Int }
 
 
-counts : StrikeKind -> StrikeMode -> Reading -> Counts
-counts kind mode r =
+counts : StrikeKind -> StrikeMode -> Bool -> Reading -> Counts
+counts kind mode hoursFree r =
+    let
+        -- The hour rocker falls only with its stop out of the way.
+        hours =
+            if hoursFree then
+                r.hour
+
+            else
+                0
+    in
     case ( kind, mode ) of
         ( Sonnerie, Silent ) ->
             Counts 0 0 0
 
-        ( Sonnerie, Grande ) ->
-            Counts r.hour r.quarter 0
-
-        ( Sonnerie, Petite ) ->
-            if r.quarter == 0 then
-                Counts r.hour 0 0
-
-            else
-                Counts 0 r.quarter 0
+        ( Sonnerie, _ ) ->
+            Counts hours r.quarter 0
 
         ( Repeater, _ ) ->
-            Counts r.hour r.quarter r.minute
+            Counts hours r.quarter r.minute
 
         -- Their blows come from Strike.Supplied.
         _ ->
