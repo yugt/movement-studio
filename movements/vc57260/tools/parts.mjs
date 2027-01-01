@@ -46,19 +46,10 @@ const removal = [
   "movement",
 ];
 
-// Parts that never move are merged by the packer. These names cover each lot.
-const lots = {
-  static_A: "主夹板、桥板与固定件",
-  static_B: "音簧、报时桥板与固定件",
-  static_C: "计时夹板、拨杆与固定件",
-  static_D_front: "正面历法夹板、星轮与固定件",
-  static_D_back: "背面历法夹板、星轮与固定件",
-  static_E: "表壳、表圈与按钮",
-  static_E_front: "正面表盘",
-  static_E_back: "背面表盘",
-  static_R: "边缘夹板",
-  static_W: "闹铃装置",
-};
+// Names shown to visitors, by part. The merged lots of parts that never move have
+// one name each. A part that is not listed yet is called by its id.
+const names = JSON.parse(readFileSync(file("tools/names.json"), "utf8"));
+const plain = (id) => (id[0].toUpperCase() + id.slice(1)).replaceAll("_", " ");
 const printed = new Set(["dial", "ink", "navy", "silver", "gold", "red"]);
 
 function group(id, layer, front) {
@@ -83,17 +74,6 @@ const srgb = (c) =>
       Math.min(1, c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055),
   );
 const hex = ([r, g, b]) => (srgb(r) << 16) | (srgb(g) << 8) | srgb(b);
-
-function names(csv) {
-  const found = new Map();
-  for (const line of csv.trim().split("\n").slice(1)) {
-    const [, id, name] = line.match(
-      /^\w:([^,]+),(?:"[^"]*"|[^,]*),("[^"]*"|[^,]*),/,
-    );
-    found.set(id, name.replaceAll('"', ""));
-  }
-  return found;
-}
 
 function decode(bin, mesh) {
   const vertices = new Int16Array(mesh.n * 8);
@@ -202,7 +182,6 @@ export async function build() {
   await MeshoptDecoder.ready;
   const source = JSON.parse(readFileSync(file("public/data/watch.json")));
   const bin = readFileSync(file("public/data/watch.bin"));
-  const csv = names(readFileSync(file("docs/evidence.csv"), "utf8"));
   const parts = new Map();
   const add = (id, layer, material, mesh) => {
     if (!parts.has(id)) parts.set(id, { id, layer, meshes: [] });
@@ -236,8 +215,7 @@ export async function build() {
         low = Math.min(low, positions[i]);
         high = Math.max(high, positions[i]);
       }
-    const name = lots[part.id] ?? csv.get(part.id);
-    if (!name) throw Error("No name for " + part.id);
+    const name = names[part.id] ?? plain(part.id);
     const middle = (low + high) / 2;
     return {
       ...part,
@@ -307,7 +285,7 @@ if (process.argv[1] === import.meta.filename) {
     ...[
       "public/data/watch.json",
       "public/data/watch.bin",
-      "docs/evidence.csv",
+      "tools/names.json",
       "web/motion.js",
       "web/params.js",
       "tools/parts.mjs",
