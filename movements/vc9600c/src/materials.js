@@ -94,7 +94,8 @@ const finishes = {
   0xdcdbd6: (c) => standard(c, 0.3, 0.55),
   0x5a5368: (c) => standard(c, 0.5, 0.2),
   0x8d9096: (c) => standard(c, 0.6, 0.45),
-  0xe4e2da: (c) => polished(c),
+  // the case: neutral with a little warmth, as the press pictures measure
+  0xe4e2da: () => polished(0xd1d0cd),
   0xd9dce1: (c) => polished(c, 0.2),
   0xdadde2: (c) => polished(c, 0.2),
   0x2db486: (c) => standard(c, 0.1, 0.14),
@@ -115,7 +116,7 @@ export function finish(entry, color) {
   // The star face's sapphires are smoke dark; the crystals are only glass.
   if (color === sapphire)
     return entry.module === "Exterior.Back"
-      ? clear(0x03050a, 0.42, 0.2)
+      ? clear(0x030406, 0.56, 0.2)
       : glass();
   return finishes[color]?.(color) ?? null;
 }

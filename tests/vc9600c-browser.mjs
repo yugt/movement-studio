@@ -100,6 +100,12 @@ for (const [device, viewport] of [
     await page.waitForURL("**?tab=disassembly");
     const step = page.getByLabel("Disassembly step", { exact: true });
     assert.equal(await step.inputValue(), "2");
+    if (device === "phone") await button("Toggle side panel").click();
+    const facts = page.locator(".part-facts");
+    await facts.getByText(parts[1].name, { exact: true }).waitFor();
+    await facts.getByText(parts[1].evidence, { exact: true }).waitFor();
+    await facts.getByText(parts[1].source, { exact: true }).waitFor();
+    if (device === "phone") await button("Toggle side panel").click();
     await button("Next part").click();
     await page.waitForFunction(
       () =>

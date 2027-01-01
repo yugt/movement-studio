@@ -31,3 +31,15 @@
   background: currentcolor;
   opacity: 0.2;
 }
+
+.part-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.part-facts p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}

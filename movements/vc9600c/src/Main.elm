@@ -44,7 +44,7 @@ port picked : (Int -> msg) -> Sub msg
 
 
 type alias Entry =
-    { number : Int, id : String, name : String, group : String, level : Int }
+    { number : Int, id : String, name : String, group : String, level : Int, evidence : String, source : String }
 
 
 type alias Flags =
@@ -146,7 +146,7 @@ layerName group =
             "Repeater"
 
         "Base.Stars" ->
-            "Sidereal train and power reserve"
+            "Sidereal and reserve"
 
         "Base.Tourbillon" ->
             "Tourbillon"
@@ -410,6 +410,17 @@ shortcut m key =
             Nothing
 
 
+{-| What is known of a part: its evidence class and where it comes from.
+-}
+facts : Entry -> List (Html msg)
+facts part =
+    [ Html.strong [] [ text part.name ]
+    , Ui.spec "Layer" (layerName part.group)
+    , Ui.spec "Evidence" part.evidence
+    , Html.p [] [ text part.source ]
+    ]
+
+
 controls : Model -> List (Html Msg)
 controls m =
     let
@@ -517,7 +528,7 @@ view m =
                     Exploded.panel
                         { modes = modes, steps = m.steps, current = Maybe.map (.first >> .number) current, reference = reference, inspect = Inspect, metal = m.metal, finish = Finish }
                         (Exploded.study "Disassembly" "Compare the isolated component with its place in the assembly.")
-                        (div [ class "details" ] [ text (Maybe.map .name current |> Maybe.withDefault "") ])
+                        (div [ class "details part-facts" ] (Maybe.map (.first >> facts) current |> Maybe.withDefault []))
 
         paired items =
             div [ class "paired" ] (items ++ [ Exploded.switch modes ])
