@@ -64,6 +64,8 @@ Where a link is missing below, the program sets the state of the parts it would 
 
 Also open:
 
+- No part floats, but some are held only by what they mesh with or follow: the strike differential's planets, cage and
+  balls, the sliding pinion, the rocking idlers, the repeater's pusher and rod, and the rods of the small hands.
 - 34 jewels are modelled of the 108 published.
 - The gongs' pitches are ours; none is published.
 - The engraving on the case and the pushers is left out.
