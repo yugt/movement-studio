@@ -21,10 +21,10 @@ import { bake } from "./lib.mjs";
 import { collisions, loadMeshes, tolerance } from "./section.mjs";
 
 const root = resolve(import.meta.dirname, "..");
-const cache = join(root, "elm-stuff/cad-cache");
+export const cache = join(root, "elm-stuff/cad-cache");
 const pairKey = (a, b) => [a, b].sort().join("|");
-const limits = new Map(contacts.map(([a, b, limit]) => [pairKey(a, b), limit]));
-const limit = (a, b) => limits.get(pairKey(a, b)) ?? tolerance;
+const limits = new Map(contacts.map(([a, b, depth]) => [pairKey(a, b), depth]));
+export const limit = (a, b) => limits.get(pairKey(a, b)) ?? tolerance;
 
 // A spring bent as the page bends it (src/springs.js).
 function reshape(id, mesh, shape) {

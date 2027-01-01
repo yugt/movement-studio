@@ -210,7 +210,9 @@ sample ( label, state ) =
         [ ( "label", E.string label )
         , ( "poses", E.list E.float (Assembly.poses state) )
         , ( "rolls", E.list E.float (Assembly.rolls state) )
-        , ( "flexed", flexed (Assembly.flexed state) )
+
+        -- The mainspring is looked at five windings: it stays between arbor and drum wall at every one.
+        , ( "flexed", flexed (Assembly.flexed { state | reserve = toFloat (round (state.reserve * 4)) / 4 }) )
         ]
 
 

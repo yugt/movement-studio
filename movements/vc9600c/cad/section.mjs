@@ -10,9 +10,10 @@ export const tolerance = 0.02;
 const cell = 0.1; // grid of an outline's edges, mm
 const spacing = 0.03; // between sampled points of an outline, mm
 const reach = 6; // farthest depth looked for, in cells
+const coarse = 1; // grid used to pass over whole blocks of an outline, mm
 const planeSpacing = 0.2; // at most, between two faces
 const maxPlanes = 12;
-const cached = 3e5; // outline points kept by one thread
+const cached = 8e5; // outline points kept by one thread
 const shapes = 200; // rolled or bent meshes kept by one thread
 const turnStep = 0.01; // rolls are rounded to this, under 0.02 mm at the crown's rim
 
@@ -59,6 +60,40 @@ function faces(v, indices) {
   return [...found];
 }
 
+// The levels of a part made of level and upright faces only, whose cross section
+// cannot change between two of them; null for any other shape.
+function steps(v, indices) {
+  for (let k = 0; k < indices.length; k += 3) {
+    const [a, b, c] = [0, 1, 2].map((n) => 3 * indices[k + n]);
+    const p = [v[b] - v[a], v[b + 1] - v[a + 1], v[b + 2] - v[a + 2]];
+    const q = [v[c] - v[a], v[c + 1] - v[a + 1], v[c + 2] - v[a + 2]];
+    if (Math.abs(p[2]) < 1e-4 && Math.abs(q[2]) < 1e-4) continue;
+    const n = [
+      p[1] * q[2] - p[2] * q[1],
+      p[2] * q[0] - p[0] * q[2],
+      p[0] * q[1] - p[1] * q[0],
+    ];
+    if (Math.abs(n[2]) > 1e-3 * Math.hypot(...n)) return null;
+  }
+  const all = new Set();
+  for (let k = 2; k < v.length; k += 3) all.add(Math.round(v[k] * 1e4) / 1e4);
+  return [...all].sort((a, b) => a - b);
+}
+
+// The height to cut a part at for its outline at z: one for each step.
+function level(shape, z) {
+  const { steps } = shape;
+  if (!steps) return z;
+  let low = 0;
+  let high = steps.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (steps[middle] < z) low = middle;
+    else high = middle;
+  }
+  return (steps[low] + steps[high]) / 2;
+}
+
 // Heights to compare two parts at, between `from` and `to`.
 function heights(from, to, levels) {
   const sorted = [from, ...levels.filter((z) => z > from && z < to), to].sort(
@@ -68,10 +103,12 @@ function heights(from, to, levels) {
     const low = sorted[i];
     if (high - low <= 0.008) return [];
     const n = Math.ceil((high - low) / planeSpacing);
-    return Array.from(
-      { length: n },
-      (_, k) => low + ((k + 0.5) * (high - low)) / n,
-    );
+    // On a fine grid where the gap allows, so that cut outlines are reused.
+    return Array.from({ length: n }, (_, k) => {
+      const z = low + ((k + 0.5) * (high - low)) / n;
+      const snapped = Math.round(z / 0.02) * 0.02;
+      return snapped > low + 0.004 && snapped < high - 0.004 ? snapped : z;
+    });
   });
   return planes.length <= maxPlanes
     ? planes
@@ -93,6 +130,8 @@ function rolled(from, roll, stemZ) {
 }
 
 const key = (x, y) => x * 100000 + y;
+// The two triangles of a mesh edge must cut it at the very same point.
+const snap = (value) => Math.round(value * 1e5) / 1e5;
 
 // The cross section at height z: sampled outline in blocks, and a grid of edges.
 function section(v, indices, z) {
@@ -112,14 +151,15 @@ function section(v, indices, z) {
       if (above[n] !== above[(n + 1) % 3]) {
         const t = (z - v[p + 2]) / (v[q + 2] - v[p + 2]);
         cut.push(
-          v[p] + t * (v[q] - v[p]),
-          v[p + 1] + t * (v[q + 1] - v[p + 1]),
+          snap(v[p] + t * (v[q] - v[p])),
+          snap(v[p + 1] + t * (v[q + 1] - v[p + 1])),
         );
       }
     edges.push(cut);
   }
   const rows = new Map();
   const cells = new Map();
+  const near = new Set();
   const blocks = new Map();
   const put = (map, key, item) => {
     const list = map.get(key);
@@ -139,6 +179,12 @@ function section(v, indices, z) {
       const ys = [at(k, 1), at(k + 1, 1)].map((v) => Math.floor(v / cell));
       for (let x = Math.min(...xs); x <= Math.max(...xs); x++)
         for (let y = Math.min(...ys); y <= Math.max(...ys); y++) {
+          near.add(
+            key(
+              Math.floor((x * cell) / coarse),
+              Math.floor((y * cell) / coarse),
+            ),
+          );
           const list = cells.get(key(x, y));
           if (list?.at(-1) !== e) put(cells, key(x, y), e);
         }
@@ -171,7 +217,7 @@ function section(v, indices, z) {
     Math.min(...edges.flatMap((e) => [e[1], e[3]])),
     Math.max(...edges.flatMap((e) => [e[1], e[3]])),
   ];
-  return { rows, cells, blocks: list, box, size, clear: new Map() };
+  return { rows, cells, blocks: list, box, size, near, clear: new Map() };
 }
 
 function inside({ rows }, x, y) {
@@ -210,6 +256,22 @@ function depth({ cells }, x, y) {
   return best;
 }
 
+// Is a whole disc outside the outline, away from every edge?
+function outside(b, x, y, r) {
+  for (
+    let i = Math.floor((x - r - cell) / coarse);
+    i <= Math.floor((x + r + cell) / coarse);
+    i++
+  )
+    for (
+      let j = Math.floor((y - r - cell) / coarse);
+      j <= Math.floor((y + r + cell) / coarse);
+      j++
+    )
+      if (b.near.has(key(i, j))) return false;
+  return !within(b, x, y);
+}
+
 // The deepest point of `a`'s outline (moved by `m`) inside `b`, in b's frame.
 function enters(a, m, b, limit) {
   const [c, s, u, w] = m;
@@ -222,7 +284,8 @@ function enters(a, m, b, limit) {
       bx + block.r < x0 ||
       bx - block.r > x1 ||
       by + block.r < y0 ||
-      by - block.r > y1
+      by - block.r > y1 ||
+      outside(b, bx, by, block.r)
     )
       continue;
     for (const [px, py] of block.points) {
@@ -261,7 +324,14 @@ export function collisions(parts, samples, options = {}) {
       const mesh = parts.get(id);
       let v = pose[5] ? reshape(id, mesh, pose[5]) : mesh.v;
       if (roll) v = rolled(v, roll, stemZ);
-      found = { key, v, i: mesh.i, ...boundsOf(v), faces: faces(v, mesh.i) };
+      found = {
+        key,
+        v,
+        i: mesh.i,
+        ...boundsOf(v),
+        faces: faces(v, mesh.i),
+        steps: steps(v, mesh.i),
+      };
       if (variants.size >= shapes)
         variants.delete(variants.keys().next().value);
       variants.set(key, found);
@@ -402,9 +472,14 @@ export function collisions(parts, samples, options = {}) {
         const to = Math.min(first.high[2] + lift, second.high[2]);
         if (to - from <= tolerance) return;
         const levels = [...first.faces.map((z) => z + lift), ...second.faces];
+        const compared = new Set();
         for (const z of heights(from, to, levels)) {
-          const sa = cut(first, z - lift),
-            sb2 = cut(second, z);
+          const za = level(first, z - lift),
+            zb = level(second, z);
+          if (compared.has(za + " " + zb)) continue;
+          compared.add(za + " " + zb);
+          const sa = cut(first, za),
+            sb2 = cut(second, zb);
           if (!sa.blocks.length || !sb2.blocks.length) continue;
           const ab = enters(sa, [c, s, u, w], sb2, tolerance);
           // The same point seen from a, for b's outline.
