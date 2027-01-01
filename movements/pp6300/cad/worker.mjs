@@ -154,12 +154,29 @@ function overlap(oc, { a, b, rel }) {
   }
 }
 
+// The least distance between the pieces of a and of b, placed by `rel`.
+function nearest(oc, { a, b, rel }) {
+  const where = location(oc, rel);
+  const shapes = load(oc, b).map(({ shape }) => shape.Moved(where, false));
+  try {
+    let gap = Infinity;
+    for (const one of load(oc, a))
+      for (const other of shapes)
+        gap = Math.min(gap, distance(oc, one.shape, other));
+    return gap;
+  } finally {
+    for (const shape of shapes) shape.delete();
+    where.delete();
+  }
+}
+
 if (parentPort) {
   const ready = initOC();
   parentPort.on("message", async (job) => {
     try {
       const oc = await ready;
-      const result = job.kind === "build" ? build(oc, job) : overlap(oc, job);
+      const task = { build, overlap, gap: nearest }[job.kind];
+      const result = task(oc, job);
       parentPort.postMessage({ result });
     } catch (error) {
       parentPort.postMessage({ error: `${job.path ?? job.a}: ${error}` });

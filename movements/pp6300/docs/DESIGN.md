@@ -45,6 +45,7 @@ so; two modules that must meet do so at a part named here.
 | z 9.4-10.7, within 7 mm of the centre and the right half to x 9 | `Going`: motion work, second zone, day/night |
 | z 9.4-10.7, within 4.6 mm of (0, -8.6) | `Calendar`: moon disc and its corrector, date hand shaft |
 | z 9.4-10.7, y above 5 outside the centre circle | `Alarm` |
+| z 9.38-9.5, within 3.9 mm of the centre between bearings 180 and 230 degrees, and button 86's circle of 2.5 mm | `Strike`: button 86 on the quarter nut and ramp 87 of the hour stop, below `Going`'s cannon pinion |
 | z 10.3-10.45, from (9.3, 9.4) to (12, 8.2); the lever's shaft below it at (11.5, 8.7), within 0.25 mm | `Strike`: isolator lever and flag of the window at (9.8, 9.9), an exception to `Alarm`'s space above |
 | z 9.4-10.7, sectors at x beyond 9 mm either side and the two small hands at (-6.1, -6.15), (6.1, -6.15) | `Keyless`: reserves, crown position; `Strike`: mode hand |
 | z 8.1-9.4 (snails and racks) | `Strike`, except: y above 9.5 and x below 3 for `Alarm`; within 2 mm of (0, -8.6) for the date shaft; x beyond 9.5 and y within 4.5 for `Keyless` |

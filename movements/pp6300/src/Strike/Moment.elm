@@ -21,6 +21,7 @@ of the state.
 import State exposing (State, StrikeKind(..), StrikeMode(..))
 import Strike.Plan as Plan exposing (Blow, Counts)
 import Strike.Snails as Snails
+import Strike.Stop as Stop
 import Strike.Supplied as Supplied
 
 
@@ -83,7 +84,20 @@ sounding state =
                     state.seconds - striking.elapsed
 
                 counted =
-                    Plan.counts striking.kind state.mode (Snails.read release)
+                    Plan.counts striking.kind
+                        state.mode
+                        (Stop.free
+                            { slide = slide state
+                            , seconds = release
+                            , press =
+                                if striking.kind == Repeater then
+                                    1
+
+                                else
+                                    0
+                            }
+                        )
+                        (Snails.read release)
 
                 list =
                     case striking.kind of
@@ -143,7 +157,7 @@ at state =
             case now of
                 Just s ->
                     ( Plan.progress (Plan.Counts s.lifts 0 0) s.elapsed
-                    , clamp 0 1 (s.elapsed / Plan.fallTime)
+                    , clamp 0 1 ((s.elapsed - 0.1) / Plan.fallTime)
                     , s.counts
                     )
 

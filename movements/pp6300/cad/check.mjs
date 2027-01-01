@@ -16,6 +16,8 @@ import {
   shapePath,
 } from "./model.mjs";
 import { openPool } from "./pool.mjs";
+import { poseKey } from "./pose.mjs";
+import { checkSupport } from "./support.mjs";
 
 const force = process.argv.includes("--force");
 const memory = resolve(root, "elm-stuff/cad-check.json");
@@ -87,6 +89,34 @@ try {
     console.error(problems.join("\n"));
     process.exitCode = 1;
   } else console.log("no interference");
+  from = clock();
+  const support = await checkSupport({
+    parts,
+    boxes: new Map([...entries].map(([key, e]) => [key, e.box])),
+    samples,
+    roots: ["main-plate"],
+    async gap(a, b, rel) {
+      const key = `gap ${a} ${b} ${poseKey(rel)}`;
+      let found = known.get(key);
+      if (found === undefined) {
+        found = await pool.run({
+          kind: "gap",
+          a: shapePath(a),
+          b: shapePath(b),
+          rel,
+        });
+        known.set(key, found);
+      }
+      used.set(key, found);
+      return found;
+    },
+  });
+  console.log(`support (${seconds(from)}):`);
+  for (const [what, ids] of [
+    ["floating", support.floating],
+    ["held only through a mesh or a follower", support.unheld],
+  ])
+    console.log(`  ${what}: ${ids.length ? ids.join(", ") : "none"}`);
   // A full run keeps only what it used.
   known.clear();
   for (const [key, shared] of used) known.set(key, shared);

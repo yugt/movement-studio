@@ -236,7 +236,7 @@ detentLift =
 
 detentNose : Point
 detentNose =
-    polar barrelAxis (1.92 - 0.05) (Follow.angleOf barrelAxis detentPivot)
+    polar barrelAxis (1.92 - 0.05) (degrees -7.5)
 
 
 detent : Solid

@@ -16,6 +16,7 @@ import Strike.Hammers as Hammers
 import Strike.Moment as Moment
 import Strike.Plan as Plan exposing (Hammer(..))
 import Strike.Snails as Snails
+import Strike.Stop as Stop
 import Strike.Train as Train
 import Test exposing (Test, describe, test)
 
@@ -399,6 +400,37 @@ suite =
                     , turn "strike-date-detent" dated /= turn "strike-date-detent" moment
                     ]
                     [ True, True, True, True, True ]
+        , test "button 86 withdraws the hour stop around the full hour only, and pin 82 for the repeater" <|
+            \_ ->
+                let
+                    stop slide seconds press =
+                        Stop.angle { slide = slide, seconds = seconds, press = press, fallen = 0 }
+
+                    petite =
+                        1
+                in
+                Expect.equal
+                    [ Stop.free { slide = petite, seconds = 3600, press = 0 }
+                    , Stop.free { slide = petite, seconds = 4500, press = 0 }
+                    , Stop.free { slide = petite, seconds = 5400, press = 0 }
+                    , Stop.free { slide = petite, seconds = 6300, press = 0 }
+                    , Stop.free { slide = petite, seconds = 4500, press = 1 }
+                    , Stop.free { slide = 0, seconds = 4500, press = 0 }
+                    , abs (stop petite 4500 0) > 0.15
+                    ]
+                    [ True, False, False, False, True, True, True ]
+        , test "the hours are sounded only with the stop withdrawn" <|
+            \_ ->
+                let
+                    reading =
+                        { hour = 10, quarter = 1, minute = 0 }
+                in
+                Expect.equal
+                    [ Plan.counts Sonnerie Petite False reading
+                    , Plan.counts Sonnerie Grande True reading
+                    , Plan.counts Repeater Petite True reading
+                    ]
+                    [ Plan.Counts 0 1 0, Plan.Counts 10 1 0, Plan.Counts 10 1 0 ]
         , test "planted: a feeler stopped short does not touch" <|
             \_ -> touching (7 * 3600 + 40 * 60) 0.02 |> List.all (\g -> abs g > 0.003) |> Expect.equal True
         , test "the teeth lift and drop each hammer once for each of its blows, just before it sounds" <|

@@ -7,7 +7,6 @@ module Strike.Pieces exposing
     , pose
     , ratchetTurn
     , rockerPose
-    , stopPin
     )
 
 {-| The strike arbor with the three pieces it gathers, and the three rockers
@@ -30,6 +29,7 @@ import Strike.Follow as Follow
 import Strike.Moment exposing (Moment)
 import Strike.Shape exposing (arcPoints, centre, part, post, prism, strip, z)
 import Strike.Snails as Snails exposing (Rocker)
+import Strike.Stop as Stop
 import Watch.Cycloid as Cycloid
 
 
@@ -383,23 +383,12 @@ quarterRockerSolid =
     rocker quarterRack { beak = z 8.48 8.74, margin = degrees 10, inner = 0.3, outer = 0.5 }
 
 
-{-| The pin of the hour rocker that the petite sonnerie's stop stands against.
--}
-stopPin : Point
-stopPin =
-    let
-        f =
-            Snails.hourRocker.pivot
-    in
-    polar f 1.2 (Follow.angleOf f centre)
-
-
 hourRockerSolid : Solid
 hourRockerSolid =
     Kit.union
         [ rocker hourRack { beak = z 9.16 9.27, margin = degrees 9, inner = 0.3, outer = 0.5 }
-        , strip hourRack.level [ ( polar Snails.hourRocker.pivot 0.55 (Follow.angleOf Snails.hourRocker.pivot stopPin), 0.18 ), ( stopPin, 0.2 ) ]
-        , Kit.disc stopPin (z 8.3 9.03) 0.16
+        , strip hourRack.level [ ( polar Snails.hourRocker.pivot 0.55 (Follow.angleOf Snails.hourRocker.pivot Stop.pin35), 0.18 ), ( Stop.pin35, 0.2 ) ]
+        , Kit.disc Stop.pin35 (z 8.3 9.03) 0.16
         ]
 
 
