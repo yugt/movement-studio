@@ -7,7 +7,9 @@ reserve disc: half a turn for six turns of the spring (72 h). A slot in the ring
 at both ends. All inferred.
 -}
 
+import Base.Going.Barrel as Barrel
 import Base.Going.Kit exposing (between, tau)
+import Base.Going.Train as Train
 import Base.Stars.Kit as Kit exposing (Gearing)
 import Cad.Solid exposing (Solid(..))
 import Finish
@@ -20,14 +22,14 @@ import Model exposing (Evidence(..), Mesh, Part, Pivot, Pose, State, Wheel)
 -}
 barrelAngle : State -> Float
 barrelAngle s =
-    -tau * s.running / 43200
+    Train.drumAngle s.running
 
 
 {-| The arbor is wound the way the barrel runs: six turns ahead of it when full.
 -}
 arborAngle : State -> Float
-arborAngle s =
-    barrelAngle s - 6 * tau * (s.reserve - Model.rest.reserve)
+arborAngle =
+    Barrel.arborAngle
 
 
 {-| Of the sun and the differential's ring: the arbor drives the sun directly, the barrel the ring through
@@ -56,7 +58,7 @@ carrierAngle s =
 -}
 ringAngle : State -> Float
 ringAngle s =
-    (carrierAngle s - carrierAngle { s | reserve = Model.rest.reserve }) * toFloat output.teeth / toFloat outerTeeth
+    (carrierAngle s - carrierAngle Model.rest) * toFloat output.teeth / toFloat outerTeeth
 
 
 

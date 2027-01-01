@@ -15,6 +15,8 @@ module Drive exposing
 chronograph press is here, one function each.
 -}
 
+import Base.Going.Barrel exposing (runSeconds)
+import Base.Tourbillon as Tourbillon
 import Model exposing (State, Strike)
 import Time
 
@@ -28,9 +30,16 @@ advance dt speed s =
         t =
             min (dt * speed) (s.reserve * runSeconds)
 
+        -- The balance runs continuously. Only the angle released by the
+        -- escapement advances the train, the coupled counter and the drum.
+        travel =
+            ((Tourbillon.angles s.running).cage - (Tourbillon.angles (s.running + t)).cage) / degrees 6
+
         winding =
             Maybe.map .button s.press == Just "wind"
 
+        -- Reserve measures remaining running time, not the small recoil
+        -- during unlocking (which can briefly reverse the drum at full wind).
         reserve =
             if winding then
                 min 1 (s.reserve + dt / windingSeconds)
@@ -54,10 +63,10 @@ advance dt speed s =
                             Nothing
                     )
         , running = s.running + t
-        , civil = s.civil + t / 86400
+        , civil = s.civil + travel / 86400
         , chrono =
             if s.chronoOn then
-                s.chrono + t
+                s.chrono + travel
 
             else
                 s.chrono
@@ -74,11 +83,6 @@ advance dt speed s =
                 Nothing ->
                     Nothing
     }
-
-
-runSeconds : Float
-runSeconds =
-    72 * 3600
 
 
 {-| Seconds of winding from run down to full, slow enough to see the crown turn.
@@ -107,8 +111,12 @@ push button s =
 {-| Turns the crown until the spring is full; modules read the winding from `reserve`.
 -}
 wind : State -> State
-wind =
-    push "wind"
+wind s =
+    if s.strike /= Nothing || s.crown /= 0 then
+        s
+
+    else
+        push "wind" s
 
 
 {-| The lower pusher: start, stop, reset and round again, one step of the column wheel each. A held split hand
@@ -154,7 +162,13 @@ struck s =
                     floor ((s.civil - toFloat (floor s.civil)) * 1440 + 1.0e-6)
             in
             { s
-                | strike =
+                | press =
+                    if Maybe.map .button s.press == Just "wind" then
+                        Nothing
+
+                    else
+                        s.press
+                , strike =
                     Just
                         { seconds = 0
                         , hours = modBy 12 (minutes // 60 + 11) + 1

@@ -469,7 +469,7 @@ controls m =
                     "VolumeX"
                 )
             ]
-        , key "Wind fully" (Work Drive.wind) "Wind"
+        , button [ class "key", onClick (Work Drive.wind), attribute "aria-label" "Wind fully", Html.Attributes.disabled (s.strike /= Nothing || s.crown /= 0) ] [ text "Wind" ]
         ]
     ]
 
@@ -564,8 +564,8 @@ view m =
         if m.notes then
             [ Ui.notes Profile.name
                 Notes
-                [ text "An independent study of the Les Cabinotiers Solaria (reference 9600C), not the maker's drawings. Times are Geneva winter time."
-                , Ui.spec "Components" (String.fromInt (List.length m.parts))
+                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized and solar displays calculated; their trains and the main plates are not modelled. Times are Geneva winter time."
+                , Ui.spec "Modelled parts" (String.fromInt (List.length m.parts))
                 ]
             ]
 
@@ -590,7 +590,7 @@ init destination flags =
                 , playing = True
                 , speed = 1
                 , lastFrame = Nothing
-                , soundOn = True
+                , soundOn = False
                 , sidebar = False
                 , focus = False
                 , notes = False

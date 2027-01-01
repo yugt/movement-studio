@@ -6,6 +6,7 @@ The central and second-zone hands are bored to sit on the pipes of Astro.Civil (
 the back of the dial (z 10.96) for the arbors of their modules and nest with 0.01 to 0.03 mm between them.
 -}
 
+import Astro.Calendar as Calendar
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
 import Gear exposing (Point)
@@ -103,20 +104,20 @@ serpent z t =
 
 dateRing : Piece
 dateRing =
-    moving Layout.calendarAxis Show.date "date-ring" "Date hand's red ring" "Hands" 26 red Photo "size measured from the picture" <|
+    moving Layout.calendarAxis Calendar.dateAngle "date-ring" "Date hand's red ring" "Hands" 26 red Photo "size measured from the picture" <|
         prism 11.3 0.07 (sector ( 0, 5.03 ) 0.56 0.74 55 305)
 
 
 calendar : List Piece
 calendar =
-    [ piece Layout.calendarAxis Show.date "date-hand" "Date hand, serpentine" whiteGold <|
+    [ piece Layout.calendarAxis Calendar.dateAngle "date-hand" "Date hand, serpentine" whiteGold <|
         hand { z = 11.3, t = 0.07, hub = 0.55, pipe = 0.24, bore = 0 } (serpent 11.3 0.07) []
     , dateRing
-    , piece Layout.calendarAxis Show.week "week-hand" "Week needle" 0x00D6DADF <|
+    , piece Layout.calendarAxis Calendar.weekAngle "week-hand" "Week needle" 0x00D6DADF <|
         hand { z = 11.18, t = 0.06, hub = 0.4, pipe = 0.4, bore = 0.26 }
             (prism 11.18 0.06 (blade [ ( 0.3, 0.09 ), ( 4.5, 0.07 ) ]))
             []
-    , moving Layout.calendarAxis Show.week "week-hand-tip" "Week needle's green tip" "Hands" 26 0x002E9E74 Photo "colour and length from the picture" <|
+    , moving Layout.calendarAxis Calendar.weekAngle "week-hand-tip" "Week needle's green tip" "Hands" 26 0x002E9E74 Photo "colour and length from the picture" <|
         prism 11.18 0.06 (blade [ ( 4.5, 0.11 ), ( 5.95, 0.08 ), ( 6.27, 0.01 ) ])
     ]
 

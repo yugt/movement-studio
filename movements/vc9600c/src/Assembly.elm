@@ -1,4 +1,4 @@
-module Assembly exposing (Entry, Flexed, entries, flexed, meshes, moving, parts, pivots, poses, rolling, rolls, wheels)
+module Assembly exposing (Entry, Flexed, entries, flexed, meshes, moving, parts, pivots, poses, posesByModule, rolling, rolls, wheels)
 
 {-| Joins the modules. `parts` is in removal order: first what comes off the front, from the top down,
 then the case, then the back, from the outside in. Within one level a module keeps its own order.

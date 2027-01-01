@@ -8,6 +8,7 @@ the pointed lever at 139 degrees as the repeater slide.
 
 -}
 
+import Base.Chrono.Logic as Chrono
 import Cad.Solid exposing (Solid(..))
 import Exterior.Case.Shape as Shape exposing (part, polar, radial, radialPrism, sector)
 import Finish
@@ -84,27 +85,33 @@ correctorPocket ( a, z, _ ) =
     radial a z [ ( 0, 21.3 ), ( 0.5, 21.3 ), ( 0.5, 21.9 ), ( 0.75, 21.9 ), ( 1.05, 22.3 ), ( 1.05, 22.6 ), ( 0, 22.6 ) ]
 
 
-pushers : List ( String, String, Float )
+type alias Pusher =
+    { id : String, name : String, angle : Float, button : String }
+
+
+pushers : List Pusher
 pushers =
-    [ ( "upper", "Upper push-piece", 300.3 ), ( "lower", "Lower push-piece", 255.2 ) ]
+    [ Pusher "upper" "Upper push-piece" 300.3 "split"
+    , Pusher "lower" "Lower push-piece" 255.2 "start"
+    ]
 
 
-pusherParts : ( String, String, Float ) -> List Part
-pusherParts ( id, name, a ) =
+pusherParts : Pusher -> List Part
+pusherParts { id, name, angle } =
     [ part ("case_pusher_tube_" ++ id)
         (name ++ " tube")
         Finish.steel
         3
         Photo
         "diameter from aBlogtoWatch WW25-4, inside inferred"
-        (radial a pusherZ [ ( 0.65, 20 ), ( 0.95, 20 ), ( 0.95, 22.3 ), ( 1.75, 22.3 ), ( 1.75, 23.0 ), ( 1.55, 23.2 ), ( 0.65, 23.2 ) ])
+        (radial angle pusherZ [ ( 0.65, 20 ), ( 0.95, 20 ), ( 0.95, 22.3 ), ( 1.75, 22.3 ), ( 1.75, 23.0 ), ( 1.55, 23.2 ), ( 0.65, 23.2 ) ])
     , part ("case_pusher_" ++ id)
         name
         Finish.steel
         2
         Photo
         "aBlogtoWatch WW25-4, -5"
-        (radial a
+        (radial angle
             pusherZ
             [ ( 0, 18.2 ), ( 0.6, 18.2 ), ( 0.6, 23.35 ), ( 1.3, 23.35 ), ( 1.55, 23.55 ), ( 1.55, 24.2 ), ( 1.3, 24.45 ), ( 0, 24.45 ) ]
         )
@@ -276,7 +283,7 @@ pockets =
             sector { r0 = 21.4, r1 = 24.4, a = slide.pocketFrom, b = slide.pocketTo, z0 = z0, z1 = z1 }
     in
     bore 90 Layout.stemZ
-        :: List.map (\( _, _, a ) -> bore a pusherZ) pushers
+        :: List.map (\p -> bore p.angle pusherZ) pushers
         ++ slot hoursSelector 5.17 7.23
         :: slot repeaterSlide 4.57 6.83
         :: List.map correctorPocket correctors
@@ -309,6 +316,14 @@ pose state =
     let
         out =
             Model.shift (0.8 * toFloat state.crown) 0
+
+        -- Inferred: 0.10 mm of the 0.15 mm between head and tube.
+        depress p =
+            let
+                ( x, y ) =
+                    polar (-0.1 * Chrono.push p.button state) p.angle
+            in
+            ( "case_pusher_" ++ p.id, Model.shift x y )
     in
     [ ( "case_crown", out )
     , ( "case_stem", out )
@@ -321,3 +336,4 @@ pose state =
             0
         )
     ]
+        ++ List.map depress pushers

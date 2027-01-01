@@ -1,6 +1,7 @@
 module Base.Going.Train exposing (barrelAt, barrelPhase, barrelTeeth, cageAngle, cageModule, drumAngle, intermediateAt, meshes, parts, pivots, pose, thirdAt, wheels)
 
-import Base.Going.Kit as Kit exposing (part, tau)
+import Base.Going.Kit as Kit exposing (part)
+import Base.Tourbillon as Tourbillon
 import Cad.Solid exposing (Solid(..))
 import Finish
 import Gear exposing (Point)
@@ -8,12 +9,11 @@ import Layout
 import Model exposing (Mesh, Part, Pivot, Pose, State, Wheel)
 
 
-{-| Mean motion of the tourbillon cage, radians after `running` seconds: one turn a minute, clockwise seen from the
-back (so negative here). The escapement adds the steps.
+{-| The third wheel drives the cage pinion. Both stand still during lock.
 -}
 cageAngle : Float -> Float
 cageAngle running =
-    -tau * running / 60
+    (Tourbillon.angles running).cage
 
 
 centreAngle : Float -> Float
@@ -209,6 +209,7 @@ meshes =
     [ ( "barrel_teeth", "intermediate_pinion" )
     , ( "intermediate_wheel", "centre_pinion" )
     , ( "centre_teeth", "third_pinion" )
+    , ( "third_teeth", "tourbillon-cage-pinion" )
     ]
 
 

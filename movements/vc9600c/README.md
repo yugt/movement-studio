@@ -1,8 +1,23 @@
 # vc9600c
 
-A working study of the Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, La Première (reference
-9600C, calibre 3655): the whole watch in solids, running in real time. It is an independent study, not the maker's
-drawings. `docs/DESIGN.md` says how the model is built and what is published, measured or inferred.
+An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, La Première
+(reference 9600C, calibre 3655). `docs/DESIGN.md` distinguishes published facts, measurements and inferences.
+
+## Scope of the first model
+
+The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
+second zone, sky and reserve mechanisms. Their internal layouts are reconstructions, not factory drawings.
+The 373 modelled parts and their removal order describe this assembly, not the manufacturer's service sequence.
+
+- The repeater slide and selector move and the page synthesizes the strike. `Base.Strike` has no internal parts
+  yet. The winding lock during a strike is an inferred control rule.
+- Solar indications are calculated. The solar train (`Astro.Sun`) and the two plate modules (`Base.Plates`,
+  `Astro.Plates`) are not built. Some exterior controls, including the flush correctors, are static.
+- The two chronograph pushers follow their respective levers. The inferred 0.10 mm radial travel leaves 0.05 mm
+  between head and tube at full press. This is synchronized motion, not a contact or force simulation.
+- The bake checks the rest pose. Motion tests separately sample the two cage meshes over a tooth pitch,
+  their phase during both beats, the external pusher strokes and calendar changes. These checks do not
+  establish interference-free motion for every possible combination of controls.
 
 ## Run
 
@@ -16,7 +31,7 @@ npm run build -w vc9600c
 ```
 
 The page has Dial, Back, the exploded stack, the numbered tray and disassembly. Controls set the speed and the date
-(Geneva winter time), work the chronograph, strike the time (full or hours only, with sound), wind, and hide groups.
+(Geneva winter time), work the chronograph, strike the time (full or hours only, sound off by default), wind, and hide groups.
 
 ## Bake
 
@@ -52,5 +67,5 @@ millimetres with y up, as seen from the side printed. Helpers are in `src/prints
 
 ## Browser test
 
-`tests/vc9600c-browser.mjs` (part of `npm run test:browser`) runs the built page over a small fixture, on a desktop and a
-phone viewport. `CHROMIUM_PATH` names another Chromium than Playwright's own.
+`node --test tests/vc9600c-browser.mjs` after a build (also part of `npm run test:browser`) loads the shipped CAD
+bundle on desktop and phone viewports. `CHROMIUM_PATH` names another Chromium than Playwright's own.
