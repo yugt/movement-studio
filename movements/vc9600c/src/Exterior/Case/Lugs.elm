@@ -44,6 +44,7 @@ lug ( name, side, end ) =
                 { loop =
                     List.map (List.map p)
                         [ [ ( 12, 9.75 ), ( 18.5, 9.85 ), ( 23, 7.9 ) ]
+
                         -- the slanted end is one flat face, so that the bevel runs cleanly to the tip
                         , [ ( 25.25, 3.8 ) ]
                         , [ ( 25.25, 2.3 ) ]
