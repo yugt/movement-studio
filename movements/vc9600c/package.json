@@ -16,6 +16,7 @@
     "format:check": "prettier --check \"src/**/*.{js,css}\" \"cad/*.mjs\" \"tools/*.mjs\" \"tests/*.mjs\" index.html",
     "bake:cad": "node cad/bake.mjs",
     "verify:cad": "node cad/bake.mjs",
+    "check:motion": "node cad/motion.mjs",
     "evidence": "node tools/evidence.mjs",
     "cover": "node tools/cover.mjs",
     "export:step": "node cad/bake.mjs --step"

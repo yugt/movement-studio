@@ -685,7 +685,7 @@ plate-chain-screw-2,"Chronograph lever cock, screw 2",Base.Plates,photo,outline 
 plate-chain-pillar-2,"Chronograph lever cock, pillar 2",Base.Plates,inferred,pillar to the plate below
 plate-chain-pin-2,"Chronograph lever cock, steady pin 2",Base.Plates,inferred,locates the bridge on its pillar
 plate-counter,Minute counter cock,Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
-jewel-counter_arbor_back,"Jewel, counter_arbor_back",Base.Plates,inferred,bearing for a declared pivot
+jewel-chrono-counter-back,"Jewel, chrono-counter-back",Base.Plates,inferred,bearing for a declared pivot
 jewel-chrono-counter-idler-back,"Jewel, chrono-counter-idler-back",Base.Plates,inferred,bearing for a declared pivot
 plate-counter-screw-1,"Minute counter cock, screw 1",Base.Plates,photo,outline after the press pictures of the back (MOVEMENT.md); widened for pivots and pillars
 plate-counter-pillar-1,"Minute counter cock, pillar 1",Base.Plates,inferred,pillar to the plate below
