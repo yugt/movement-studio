@@ -35,17 +35,37 @@ suite =
                         { seconds = 0, hours = 3, quarters = 2, minutes = 4, full = full }
                 in
                 Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Drive.blows (strike True)), List.length (Drive.blows (strike False)) )
-        , test "a push is held briefly and winding ends on a whole turn" <|
+        , test "a push is held briefly" <|
             \_ ->
-                let
-                    wound =
-                        Drive.wind Model.rest |> Drive.advance 1.5 0
-                in
-                Expect.equal ( Just "split", Nothing, 6 * pi )
+                Expect.equal ( Just "split", Nothing )
                     ( Maybe.map .button (Drive.chronoSplit Model.rest).press
                     , (Drive.advance 0.5 0 (Drive.chronoSplit Model.rest)).press
-                    , Drive.stemAngle wound
                     )
+        , test "the watch runs 72 hours, stops, and runs again when wound" <|
+            \_ ->
+                let
+                    rest =
+                        Model.rest
+
+                    down =
+                        Drive.advance 1 (80 * 3600) rest
+
+                    still =
+                        Drive.advance 1 1 down
+
+                    wound =
+                        Drive.wind still |> Drive.advance 6 1
+
+                    full =
+                        Drive.advance 7 1 wound
+                in
+                Expect.all
+                    [ \_ -> Expect.within (Expect.Absolute 1) (72 * 3600) down.running
+                    , \_ -> Expect.equal ( 0, down.running, down.civil ) ( down.reserve, still.running, still.civil )
+                    , \_ -> Expect.within (Expect.Absolute 1.0e-6) 0.5 wound.reserve
+                    , \_ -> Expect.equal ( 1, Nothing ) ( full.reserve, full.press )
+                    ]
+                    ()
         , test "a strike ends and a running chronograph cannot be reset" <|
             \_ ->
                 let
