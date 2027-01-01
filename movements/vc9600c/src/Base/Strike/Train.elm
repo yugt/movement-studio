@@ -22,17 +22,17 @@ seen at (-7.5, -3.4) and beyond lie inside that wheel in this model.
 -}
 first : Point
 first =
-    ( -9.95, -5.19 )
+    ( -9.65, -4.42 )
 
 
 second : Point
 second =
-    ( -10.66, -7.4 )
+    ( -9.8, -6.67 )
 
 
 governorAxis : Point
 governorAxis =
-    ( -10.11, -9.5 )
+    ( -11.9, -7.4 )
 
 
 module1 : Float
@@ -170,7 +170,7 @@ rotor =
     arborAt governorAxis
         3.85
         4.9
-        [ Gear.pinion { at = governorAxis, z = 3.94, height = 0.22, leaves = teeth.pinion3, module_ = module3, phase = phase3 + 0.06, bore = 0 }
+        [ Gear.pinion { at = governorAxis, z = 3.94, height = 0.22, leaves = teeth.pinion3, module_ = module3, phase = phase3, bore = 0 }
         , weight 0
         , weight 180
         , spoke 0

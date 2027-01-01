@@ -39,10 +39,10 @@ centre =
 
 hammers : List Hammer
 hammers =
-    [ Hammer 1 "G sharp" (polar centre 13.6 205) 15.9 1 { z = 6.46, top = 6.95 } (bandOf 3) { z = 5.08, top = 5.38 } True
+    [ Hammer 1 "G sharp" (polar centre 13 204.5) 15.3 1 { z = 6.46, top = 6.95 } (bandOf 3) { z = 5.08, top = 5.38 } True
     , Hammer 2 "F sharp" (polar centre 13.5 200) 16.2 -1 (bandOf 3) (bandOf 4) { z = 6.17, top = 6.47 } False
     , Hammer 3 "E" (polar centre 13.5 165) 16.2 1 (bandOf 2) (bandOf 1) { z = 5.8, top = 6.1 } False
-    , Hammer 4 "B" (polar centre 12.6 143.4) 15.4 -1 { z = 5.78, top = 6.1 } (bandOf 2) { z = 4.7, top = 5 } True
+    , Hammer 4 "B" (polar centre 12.6 142.5) 15.2 -1 { z = 5.78, top = 6.1 } (bandOf 2) { z = 4.7, top = 5 } True
     ]
 
 
@@ -167,7 +167,7 @@ springs h =
 arm : Hammer -> Band
 arm h =
     if h.back then
-        { z = 2.4, top = 2.9 }
+        { z = 2.35, top = 2.67 }
 
     else
         h.gong
