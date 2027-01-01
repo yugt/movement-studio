@@ -49,3 +49,17 @@ test("a mesh between two moving parts holds neither", async () => {
   });
   assert.deepEqual(meshed, { floating: [], unheld: ["pinion"] });
 });
+
+test("a spring enclosed by its drum is held without touching it", async () => {
+  const model = row([
+    ["plate", 0],
+    ["drum", 1],
+    ["spring", 2.5],
+  ]);
+  const result = await checkSupport({
+    ...model,
+    samples: [],
+    enclosed: [["spring", "drum"]],
+  });
+  assert.deepEqual(result, { floating: [], unheld: [] });
+});
