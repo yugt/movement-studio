@@ -42,6 +42,7 @@ type alias Moment =
     , sounding : Maybe Sounding
     , slide : Float
     , arbor : Float -- lifts the strike arbor has turned since the barrels were full
+    , dateLifts : Float -- lifts drawn through the differential's other output
     , hourPiece : Float
     , quarterPiece : Float
     , minutePiece : Float
@@ -149,6 +150,15 @@ at state =
                 Nothing ->
                     ( 0, 0, Plan.Counts 0 0 0 )
 
+        -- The date repeater draws through its own output; the strike arbor
+        -- stands.
+        date =
+            if Maybe.map .kind now == Just DateRepeat then
+                progress
+
+            else
+                0
+
         piece count before =
             let
                 n =
@@ -159,7 +169,8 @@ at state =
     { seconds = state.seconds
     , sounding = now
     , slide = slide state
-    , arbor = rest + progress
+    , arbor = rest + progress - date
+    , dateLifts = date
     , hourPiece = piece counted.hours 0
     , quarterPiece = piece (3 * counted.quarters) counted.hours
     , minutePiece = piece counted.minutes (counted.hours + 3 * counted.quarters)

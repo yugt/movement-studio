@@ -7,6 +7,7 @@ faults show that each comparison can fail.
 
 import Civil
 import Expect
+import Layout
 import Pose
 import State exposing (State, StrikeKind(..), StrikeMode(..))
 import Strike
@@ -373,6 +374,31 @@ suite =
                 , (State.advance { real = 1, watch = 0 } half).slide
                 )
                     |> Expect.equal ( ( Nothing, Just 0, Just -0.5 ), Nothing )
+        , test "the differential's second output turns only for the date repeater, and shares the barrels" <|
+            \_ ->
+                let
+                    moment =
+                        Moment.at (State.initial day)
+
+                    turn id m =
+                        Train.pose m
+                            |> List.filter (Tuple.first >> (==) id)
+                            |> List.map Tuple.second
+
+                    dated =
+                        { moment | dateLifts = 20 }
+
+                    about a =
+                        [ Pose.turn ( Layout.strikeBarrel.x, Layout.strikeBarrel.y ) a ]
+                in
+                Expect.equal
+                    [ turn "strike-sun-2" moment == about 0
+                    , turn "strike-sun-2" dated == about (-pi / 3)
+                    , turn "strike-drum" dated == turn "strike-drum" moment
+                    , turn "strike-barrel" dated /= turn "strike-barrel" moment
+                    , turn "strike-date-detent" dated /= turn "strike-date-detent" moment
+                    ]
+                    [ True, True, True, True, True ]
         , test "planted: a feeler stopped short does not touch" <|
             \_ -> touching (7 * 3600 + 40 * 60) 0.02 |> List.all (\g -> abs g > 0.003) |> Expect.equal True
         , test "the teeth lift and drop each hammer once for each of its blows, just before it sounds" <|

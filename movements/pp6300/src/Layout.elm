@@ -81,6 +81,7 @@ module Layout exposing
     , strike4Pinion
     , strike4Wheel
     , strikeBarrel
+    , strikeDateOutput
     , strikeDrum
     , strikeLifter
     , strikeLifterWaist
@@ -488,6 +489,14 @@ strikeLifterWaist =
     { radius = 0.4, z = deep 3.4 3.95 }
 
 
+{-| The differential's second output: the date repeater's arbor takes its drive
+from this wheel, which a detent holds while the sonnerie draws.
+-}
+strikeDateOutput : Wheel
+strikeDateOutput =
+    Wheel "strike-date-output" strikeBarrel 24 0.16 (deep 7.32 7.48) (designed "count and module")
+
+
 strikeDrum : Wheel
 strikeDrum =
     Wheel "strike-drum" strikeBarrel 80 0.158 (deep 3.55 3.85) (designed "count and module")
@@ -585,6 +594,7 @@ wheels =
     , fourthPinion
     , fourthWheel
     , escapePinion
+    , strikeDateOutput
     , strikeDrum
     , lifterPinion
     , lifterWheel
