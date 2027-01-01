@@ -78,21 +78,24 @@ driver f =
             starTurn 1 10 position
 
         pinion =
-            Gear.pinion { at = at, z = f.wheelZ, height = thick, leaves = 10, module_ = 0.2, phase = phase, bore = 0 }
+            Gear.pinion { at = at, z = f.wheelZ, height = thick, leaves = 10, module_ = 0.2, phase = phase, bore = studBore }
+
+        hub =
+            tube at 8.63 (f.wheelZ + thick) 0.16 studBore
 
         -- The units' idler is one wheel; a carry arbor has a star below its pinion, on the finger's level.
         ( starZ, solid, outline ) =
             if f.place == 1 then
                 ( f.wheelZ
-                , union [ shaft at [ ( foot, 0.15 ), ( f.wheelZ + thick, 0 ) ], pinion ]
+                , union [ hub, pinion ]
                 , Gear.toothOutline { teeth = 10, module_ = 0.2, phase = phase } at
                 )
 
             else
                 ( f.wheelZ - 0.12
                 , union
-                    [ shaft at [ ( foot, 0.15 ), ( f.wheelZ + thick, 0 ) ]
-                    , Gear.star { at = at, z = f.wheelZ - 0.12, height = 0.13, points = 10, tip = 1.0, root = 0.7, phase = phase, bore = 0 }
+                    [ hub
+                    , Gear.star { at = at, z = f.wheelZ - 0.12, height = 0.13, points = 10, tip = 1.0, root = 0.7, phase = phase, bore = studBore }
                     , pinion
                     ]
                 , starOutline at 10 1.0 0.7 phase
@@ -126,9 +129,10 @@ driver f =
                     Finish.steel
                     starZ
                     solid
+                , part (name ++ "-stud") ("year " ++ f.name ++ " wheel stud") Finish.steel starZ (stud at (f.wheelZ + thick))
                 ]
             , poses = \s -> [ turning name at (turn s) ]
-            , pivots = [ pivot name at foot -1 0.15 True ]
+            , pivots = [ pivot (name ++ "-stud") at foot -1 studBore False ]
             , wheels = [ gear (name ++ "-pinion") name at 10 0.2 f.wheelZ ]
             , meshes = [ mesh (name ++ "-pinion") ("year-" ++ f.name ++ "-wheel") ]
           }

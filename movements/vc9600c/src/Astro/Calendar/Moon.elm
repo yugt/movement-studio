@@ -62,13 +62,14 @@ unit =
         parts =
             [ part "moon-first" "moon train first wheel" Finish.brushedGold 8.88 <|
                 union
-                    [ shaft first [ ( foot, 0.14 ), ( 9.0, 0 ) ]
+                    [ tube first 8.63 9.0 0.14 studBore
                     , wheelSolid first 8.64 35 0.1 firstPhase 0.12
-                    , pin first 8.88 12 0.11 0
+                    , Gear.pinion { at = first, z = 8.88, height = thick, leaves = 12, module_ = 0.11, phase = 0, bore = studBore }
                     ]
+            , part "moon-first-stud" "moon train first wheel stud" Finish.steel 8.88 (stud first 9.0)
             , part "moon-second" "moon train second wheel" Finish.brushedGold 9.56 <|
                 union
-                    [ shaft second [ ( foot, 0.12 ), ( 9.66, 0 ) ]
+                    [ shaft second [ ( foot, 0.12 ), ( head, 0 ) ]
                     , wheelSolid second 8.88 24 0.11 secondPhase 0.1
                     , pin second 9.56 16 0.075 0
                     ]
@@ -108,9 +109,8 @@ unit =
             , ( "astro.disc-tide", Model.turn moon moonTurn )
             ]
     , pivots =
-        [ pivot "moon-first-back" first foot -1 0.14 True
-        , pivot "moon-second-back" second foot -1 0.12 True
-        ]
+        pivot "moon-first-stud" first foot -1 studBore False
+            :: pivotPair "moon-second" second 0.12
             ++ pivotPair "moon" moon 0.25
     , wheels =
         [ gear "moon-drive" "midnight" midnight 10 0.1 8.64
