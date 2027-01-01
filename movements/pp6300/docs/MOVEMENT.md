@@ -133,7 +133,8 @@ not used for measurements.
   `sigma` on the position, `teeth` with `teethError`, `class`, and
   `identification` (what we take it to be; "(inferred)" where the picture
   alone does not say).
-- `design`: the proposal of section 5 (all inferred).
+
+The proposal of section 5 (all inferred) is `src/Layout.elm`.
 
 To show a feature as seen from the calendar side, negate x.
 
@@ -246,12 +247,15 @@ face under the 12 o'clock dial; the crown in A turns the alarm wheel.
 
 ### Checks
 
-`node measurements/check.mjs` verifies whole teeth, matching modules, centre
+`tests/LayoutTest.elm` verifies whole teeth, matching modules, centre
 distances, wheel-to-wheel and wheel-to-staff clearances by height, the plate
 and gong radii, exact rates, the reserve arithmetic, the motion work and the
-10.7 mm layer stack, and that six planted faults are reported. It treats parts
-as discs: it says nothing about levers, racks, hammers, gongs, tooth form or
-moving clearances.
+10.7 mm layer stack, with planted faults. It treats wheels as discs: tooth form
+and everything else is for the solid checks.
+
+Since this study, `Layout` differs where the model required it: the two motion
+work stages are swapped in depth, so that the hour tube clears the cannon
+pinion, and the display axes are those measured in `EXTERIOR.md`.
 
 ## 6. Open points
 

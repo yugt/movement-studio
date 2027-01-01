@@ -1,104 +1,128 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+// public/cad-nominal.{json,bin}: one mesh per distinct solid, and for every
+// part which mesh it is and where it rests.
+//   --ensure  do nothing if the bundle matches the model
+//   --force   rebuild every solid
+//   --step    also write dist/pp6300.step
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { deflateSync } from "node:zlib";
-import initOC from "replicad-opencascadejs";
 import { canonicalJson } from "../../../shared/cad/canonical.mjs";
-import {
-  kernelSource,
-  verificationSource,
-} from "../../../shared/cad/opencascade.mjs";
-import { elmLoader } from "../../../shared/cad/elm.mjs";
-import {
-  boundingBox,
-  buildSolid,
-  exportStep,
-  measureVolume,
-  tessellateShape,
-} from "../../../shared/cad/kernel.mjs";
-import { interference } from "../../../shared/cad/verification.mjs";
 import { packMeshes } from "../../../shared/cad/mesh-pack.mjs";
+import {
+  assertSound,
+  buildShapes,
+  describeParts,
+  digest,
+  kernelKey,
+  root,
+  shapePath,
+  source,
+} from "./model.mjs";
+import { openPool } from "./pool.mjs";
+import { movedBox } from "./pose.mjs";
 
-const load = elmLoader(process.cwd());
-const parts = await load("CadExport");
-const digest = (data) => createHash("sha256").update(data).digest("hex");
+const flags = new Set(process.argv.slice(2));
+const base = resolve(root, "public/cad-nominal");
+const started = performance.now();
+const { parts, solids, levels } = await describeParts();
 const hash = digest(
-  kernelSource +
-    verificationSource +
-    readFileSync(import.meta.filename, "utf8") +
-    readFileSync("../../shared/cad/mesh-pack.mjs", "utf8") +
-    canonicalJson(parts),
+  kernelKey +
+    source("cad/bake.mjs") +
+    source("cad/model.mjs") +
+    source("../../shared/cad/mesh-pack.mjs") +
+    canonicalJson([parts, levels]),
 );
 
 function current() {
+  if (!existsSync(base + ".json") || !existsSync(base + ".bin")) return false;
+  const meta = JSON.parse(readFileSync(base + ".json", "utf8"));
+  return (
+    meta.hash === hash && meta.dataHash === digest(readFileSync(base + ".bin"))
+  );
+}
+
+if (flags.has("--ensure") && current()) console.log("CAD up to date");
+else await bake();
+if (flags.has("--step")) await step();
+
+async function bake() {
+  const pool = openPool();
+  let shapes;
   try {
-    const saved = JSON.parse(readFileSync("public/cad-nominal.json", "utf8"));
-    return (
-      saved.hash === hash &&
-      saved.dataHash === digest(readFileSync("public/cad-nominal.bin"))
-    );
-  } catch (error) {
-    if (error.code === "ENOENT" || error instanceof SyntaxError) return false;
-    throw error;
+    shapes = await buildShapes(pool, solids, { force: flags.has("--force") });
+  } finally {
+    await pool.close();
   }
+  const { entries, built } = shapes;
+  assertSound(parts, entries);
+
+  const buffers = [];
+  let offset = 0;
+  const keys = [...new Set(parts.map((p) => p.shape))];
+  const meshes = keys.map((key) => {
+    buffers.push(readFileSync(shapePath(key) + ".bin"));
+    const pieces = entries
+      .get(key)
+      .pieces.map(({ color, volume, positions, indices }) => {
+        const piece = { offset, positions, indices, volume };
+        if (color !== null) piece.color = color;
+        offset += 4 * (positions + indices);
+        return piece;
+      });
+    return { pieces };
+  });
+  const listed = parts.map(({ shape, level, ...part }, i) => {
+    const box = movedBox(part.at, entries.get(shape).box);
+    const middle = (box[2] + box[5]) / 2;
+    return {
+      ...part,
+      number: i + 1,
+      shape: keys.indexOf(shape),
+      level: level ?? levels.filter((edge) => edge <= middle).length - 3,
+      bounds: [box.slice(0, 3), box.slice(3)].map((v) =>
+        v.map((x) => +x.toFixed(4)),
+      ),
+    };
+  });
+  // Pieces carry their part's colour unless painted.
+  for (const part of listed)
+    for (const piece of meshes[part.shape].pieces) piece.color ??= part.color;
+
+  const raw = new Uint8Array(Buffer.concat(buffers)).buffer;
+  const data = deflateSync(
+    packMeshes(
+      raw,
+      meshes.flatMap((m) => m.pieces),
+    ),
+    { level: 6 },
+  );
+  mkdirSync(resolve(root, "public"), { recursive: true });
+  writeFileSync(base + ".bin", data);
+  const json = JSON.stringify({
+    hash,
+    size: data.length,
+    dataHash: digest(data),
+    shapes: meshes,
+    parts: listed,
+  });
+  writeFileSync(base + ".json", json);
+  console.log(
+    `${parts.length} parts, ${keys.length} solids (${built} built) · ` +
+      `${(data.length / 1024).toFixed(0)} KiB meshes, ${(json.length / 1024).toFixed(0)} KiB list · ` +
+      `${((performance.now() - started) / 1000).toFixed(1)} s`,
+  );
 }
 
-if (process.argv.includes("--ensure") && current()) {
-  console.log("CAD up to date");
-  process.exit(0);
-}
-
-const oc = await initOC();
-const built = [];
-const buffers = [];
-let offset = 0;
-
-const entries = parts.map(({ solid, ...part }, i) => {
-  const shape = buildSolid(oc, solid);
-  const box = boundingBox(oc, shape);
-  const volume = measureVolume(oc, shape);
-  if (!new oc.BRepCheck_Analyzer(shape).IsValid() || !(volume > 0))
-    throw Error("Invalid solid: " + part.id);
-  for (const other of built) {
-    if (interference(oc, [{ shape, box }], [other]).volume > 1e-8)
-      throw Error("Overlap: " + part.id + " and " + other.id);
-  }
-  built.push({ id: part.id, shape, box });
-  const { positions, indices } = tessellateShape(oc, shape);
-  const piece = {
-    offset,
-    positions: positions.length,
-    indices: indices.length,
-    volume,
-    color: part.color,
-  };
-  buffers.push(Buffer.from(positions.buffer), Buffer.from(indices.buffer));
-  offset += positions.byteLength + indices.byteLength;
-  return { ...part, number: i + 1, pieces: [piece] };
-});
-
-const raw = Uint8Array.from(Buffer.concat(buffers)).buffer;
-const bin = deflateSync(
-  packMeshes(
-    raw,
-    entries.flatMap((p) => p.pieces),
-  ),
-);
-const dataHash = digest(bin);
-mkdirSync("public", { recursive: true });
-writeFileSync("public/cad-nominal.bin", bin);
-writeFileSync(
-  "public/cad-nominal.json",
-  JSON.stringify({ hash, size: bin.length, dataHash, parts: entries }),
-);
-console.log(entries.length + " valid components · static clearance checked");
-
-if (process.argv.includes("--step")) {
-  mkdirSync("dist", { recursive: true });
-  writeFileSync(
-    "dist/pp6300.step",
-    exportStep(
-      oc,
-      built.map((p) => p.shape),
+async function step() {
+  const { default: initOC } = await import("replicad-opencascadejs");
+  const { exportStep } = await import("../../../shared/cad/kernel.mjs");
+  const { load, location } = await import("./worker.mjs");
+  const oc = await initOC();
+  const placed = parts.flatMap((part) =>
+    load(oc, shapePath(part.shape)).map(({ shape }) =>
+      shape.Moved(location(oc, part.at), false),
     ),
   );
+  mkdirSync(resolve(root, "dist"), { recursive: true });
+  writeFileSync(resolve(root, "dist/pp6300.step"), exportStep(oc, placed));
 }
