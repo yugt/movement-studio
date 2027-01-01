@@ -1,4 +1,4 @@
-module Modules exposing (Entry, fits, parts, pose, studies)
+module Modules exposing (Entry, fits, hidden, parts, pose, studies)
 
 {-| The one list of modules. Every module has a file already: add parts, poses,
 fits and studies there, and nothing here changes.
@@ -56,6 +56,13 @@ parts =
         , ( "Going", Going.parts )
         , ( "Frame", Frame.parts )
         ]
+
+
+{-| Parts that a state does not show, such as the other states of a spring.
+-}
+hidden : State -> List String
+hidden state =
+    Going.hidden state
 
 
 {-| The motion of every part that has left its resting place.

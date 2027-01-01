@@ -1,5 +1,6 @@
 module State exposing
     ( Crown(..)
+    , Push
     , Side(..)
     , State
     , StrikeKind(..)
@@ -8,6 +9,7 @@ module State exposing
     , advance
     , date
     , initial
+    , pushSeconds
     , secondsOfDay
     )
 
@@ -49,9 +51,25 @@ type alias Striking =
     { kind : StrikeKind, elapsed : Float }
 
 
+{-| A press of the + or - pusher, and the real seconds since it began. The
+hours are counted in `zoneHours` from the start.
+-}
+type alias Push =
+    { ahead : Bool, elapsed : Float }
+
+
+{-| How long a press takes.
+-}
+pushSeconds : Float
+pushSeconds =
+    0.6
+
+
 type alias State =
     { seconds : Float -- local civil time, see Civil
     , zoneHours : Int -- second time zone, hours ahead
+    , push : Maybe Push -- a second-zone pusher on its way
+    , setting : Float -- seconds the hands have been set ahead of the train
     , mode : StrikeMode
     , isolated : Bool
     , alarm : { armed : Bool, minutes : Int } -- set time, minutes after midnight
@@ -67,6 +85,8 @@ initial : Float -> State
 initial seconds =
     { seconds = seconds
     , zoneHours = 0
+    , push = Nothing
+    , setting = 0
     , mode = Petite
     , isolated = False
     , alarm = { armed = False, minutes = 7 * 60 }
@@ -107,5 +127,16 @@ advance d state =
     { state
         | seconds = state.seconds + d.watch
         , turn = state.turn + clamp -swing swing (target - state.turn)
+        , push =
+            state.push
+                |> Maybe.map (\p -> { p | elapsed = p.elapsed + d.real })
+                |> Maybe.andThen
+                    (\p ->
+                        if p.elapsed < pushSeconds then
+                            Just p
+
+                        else
+                            Nothing
+                    )
         , striking = Maybe.map (\s -> { s | elapsed = s.elapsed + d.watch }) state.striking
     }

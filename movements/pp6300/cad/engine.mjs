@@ -36,7 +36,8 @@ export async function checkClearances({ parts, boxes, samples, fits, volume }) {
         (found = { job: { a: a.shape, b: b.shape, rel }, where: new Map() }),
       );
     const pair = i < j ? [a.id, b.id] : [b.id, a.id];
-    const name = pair.join("|");
+    // Fits are looked up by their ids in order, whichever part comes first.
+    const name = pair.sort().join("|");
     if (!found.where.has(name)) found.where.set(name, label);
   }
 
