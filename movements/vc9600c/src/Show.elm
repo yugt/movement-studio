@@ -5,6 +5,7 @@ reference: hands and discs are posed from it, and a mechanism that drives one mu
 The scales are those measured in measurements/exterior.json.
 -}
 
+import Base.Chrono.Logic
 import Model exposing (State)
 import Sky.Calendar as Calendar
 import Sky.Map
@@ -169,9 +170,11 @@ split s =
     6 * Maybe.withDefault s.chrono s.split
 
 
+{-| The minute counter steps during the last second of each minute.
+-}
 counter : State -> Float
 counter s =
-    s.chrono / 10
+    Base.Chrono.Logic.counterDegrees s.chrono
 
 
 {-| The figures 0 to 24 of the star counter ride on the split hand and the triangle on the chronograph hand, both

@@ -172,8 +172,12 @@ export async function bake(
   const jobs = [];
   for (const { key, solid, id } of parts) {
     if (results.has(key)) continue;
-    const file = join(cache, key + ".json");
-    const saved = existsSync(file) && JSON.parse(readFileSync(file, "utf8"));
+    // Another bake may have pruned part of an entry: use it only when whole.
+    const whole = [".json", ".brep", ".mesh"].every((kind) =>
+      existsSync(join(cache, key + kind)),
+    );
+    const saved =
+      whole && JSON.parse(readFileSync(join(cache, key + ".json"), "utf8"));
     results.set(key, saved || null);
     if (!saved) jobs.push({ type: "build", key, solid, id });
   }

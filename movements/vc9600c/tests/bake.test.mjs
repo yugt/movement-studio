@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { inflateSync } from "node:zlib";
@@ -119,4 +119,20 @@ test("an empty assembly builds", async (t) => {
     { out: dir, cache: dir, log: () => {} },
   );
   assert.deepEqual(result.problems, []);
+});
+
+test("rebuilds a cached solid whose files are incomplete", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "vc9600c-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const data = {
+    parts: [part("a", disc(0, 3)), part("b", disc(5, 2.5))],
+    fits: [],
+  };
+  const options = { out: dir, cache: dir, log: () => {} };
+  const first = await bake(data, options);
+  assert.equal(first.problems.length, 1);
+  for (const file of readdirSync(dir))
+    if (file.endsWith(".brep") || file === "pairs.json")
+      rmSync(join(dir, file));
+  assert.deepEqual((await bake(data, options)).problems, first.problems);
 });
