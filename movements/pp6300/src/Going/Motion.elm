@@ -240,13 +240,14 @@ zoneTube =
         prism z outline =
             Kit.prism z { outline = outline, windows = [], holes = [] }
 
+        -- Up into the bore of the second zone's hand.
         tube =
-            span starLevel.low 11.2
+            span starLevel.low 11.31
     in
     Cut
         (Kit.union
             [ prism starLevel star
-            , Kit.disc origin tube 1.08
+            , Kit.disc origin tube 1.1
             , Gear.pinion Layout.secondZoneGear
             , prism (span 10.47 10.62) pushStar
             ]

@@ -2,7 +2,7 @@
 
 A working study of the Patek Philippe Grandmaster Chime, ref. 6300, calibre 300. Open `/pp6300/` via `npm run dev` in
 the repository root. So far it holds the main plate blank, the going train from the barrel to the escape wheel, the
-motion work, a minute track and placeholder hands.
+motion work, the case that turns in its lugs, both dials and their hands.
 
 - `docs/DESIGN.md` says how the model is built; `CONTRIBUTING.md` how to add to it.
 - `docs/MOVEMENT.md`, `docs/PATENTS.md` and `docs/EXTERIOR.md` hold what is known; `docs/EVIDENCE.md` what each part

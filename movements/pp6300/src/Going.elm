@@ -1,4 +1,4 @@
-module Going exposing (fits, hidden, parts, pose, seats, studies)
+module Going exposing (fits, hands, hidden, parts, pose, seats, studies)
 
 {-| Going barrels, train, escapement, balance, motion work, second zone and
 day/night, with the bridges that carry them. The moon is `Calendar`'s.
@@ -37,6 +37,25 @@ seats =
 hidden : State -> List String
 hidden =
     Barrels.hidden
+
+
+{-| What the hands on the centre arbor and the second zone's tube show: the
+seconds of the day that the hour and minute hands stand at, and the second
+zone's bearing in degrees clockwise from twelve.
+-}
+hands : State -> { seconds : Float, zone : Float }
+hands state =
+    let
+        seconds =
+            Escapement.released state * 3600 / toFloat Layout.going.vibrationsPerHour + state.setting
+
+        hour =
+            Gear.turn Layout.rate.hour (seconds * toFloat Layout.going.vibrationsPerHour / 3600)
+    in
+    -- The tube's lead over the hour wheel, added to the hour hand's bearing.
+    { seconds = seconds
+    , zone = seconds / 120 + (hour - Motion.zoneTurn state hour) * 180 / pi
+    }
 
 
 pose : State -> List ( String, Pose )

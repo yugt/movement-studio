@@ -17,6 +17,7 @@ moves the watch is in `model.watch`; the rest is how it is being looked at.
 
 import Civil
 import Dict exposing (Dict)
+import Exterior.Lugs
 import Modules
 import Pose exposing (Pose)
 import Runtime
@@ -285,7 +286,7 @@ frame m =
                 Cmd.none
 
             else
-                Runtime.move m.watch.turn moved
+                Runtime.move (Exterior.Lugs.swing m.watch.turn) moved
     in
     if hidden == m.sentHidden then
         ( next, move )

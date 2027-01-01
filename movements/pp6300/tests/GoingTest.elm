@@ -6,6 +6,7 @@ zone, the pushers, and the reserve. Each check that could pass by looking at
 nothing has a planted fault.
 -}
 
+import Display exposing (Hand(..))
 import Expect
 import Going
 import Going.Balance as Balance
@@ -376,6 +377,39 @@ secondZone =
 
 
 
+-- Dial hands
+
+
+dialHands : Test
+dialHands =
+    test "the hour, minute and second zone hands read what their arbors stand at, set and mid-push" <|
+        \_ ->
+            let
+                s =
+                    State.initial 36000
+
+                state =
+                    { s | setting = 4500, zoneHours = 5, push = Just { ahead = True, elapsed = State.pushSeconds * 0.4 } }
+
+                off hand id =
+                    apart (turnOf state id) (-(Display.angle hand (Display.fromState state)) * pi / 180)
+                        |> abs
+            in
+            Expect.all
+                [ \_ -> off Hour "hour-wheel" |> Expect.lessThan 1.0e-6
+                , \_ -> off Minute "cannon-pinion" |> Expect.lessThan 1.0e-6
+                , \_ -> off SecondZone "zone-tube" |> Expect.lessThan 1.0e-6
+
+                -- Planted: a zone one hour out must not pass.
+                , \_ ->
+                    apart (turnOf state "zone-tube") (-(Display.angle SecondZone (Display.fromState { state | zoneHours = 6, push = Nothing })) * pi / 180)
+                        |> abs
+                        |> Expect.greaterThan 0.1
+                ]
+                ()
+
+
+
 -- Reserve
 
 
@@ -422,4 +456,4 @@ reserve =
 
 suite : Test
 suite =
-    describe "Going" [ rates, escapement, secondZone, reserve ]
+    describe "Going" [ rates, escapement, secondZone, dialHands, reserve ]

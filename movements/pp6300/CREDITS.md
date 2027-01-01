@@ -63,3 +63,7 @@ Consulted for the case, dials, hands and controls (`docs/EXTERIOR.md`, `measurem
 - SJX, photographs of the 6300A-010: https://watchesbysjx.com/2019/10/patek-philippe-grandmaster-chime-only-watch-6300a-steel.html — independent views of both dials and the case.
 
 Key EXT: the exterior references above, as combined in `docs/EXTERIOR.md` and `measurements/exterior.json`.
+
+The applied hour figures (`src/Exterior/Numerals.elm`) are outlines traced over the 6300GR-001 render; the Roman
+capitals and figures of the print (`src/Exterior/Lettering.elm`) are our own drawing after it. The hobnail fields, the
+flank and everything inside the case, lugs and latches included, are our design.
