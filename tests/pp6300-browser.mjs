@@ -139,10 +139,16 @@ test("pp6300 strikes through its controls", async (t) => {
       const element = customElements.get("watch-audio").prototype;
       const queue = Object.getOwnPropertyDescriptor(element, "queue");
       window.heard = [];
+      let last = 0;
       Object.defineProperty(element, "queue", {
         configurable: true,
         set(value) {
-          window.heard.push(...value.events.map((e) => e.clip));
+          // Each batch once, however many renders still hold it.
+          for (const { id, events } of value.batches.toReversed())
+            if (id > last) {
+              last = id;
+              window.heard.push(...events.map((e) => e.clip));
+            }
           queue.set.call(this, value);
         },
       });

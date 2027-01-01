@@ -32,8 +32,9 @@ suite =
             Sound.toggle Sound.initial
 
         events state =
-            D.decodeValue (D.field "events" (D.list (D.map2 Tuple.pair (D.field "clip" D.int) (D.field "delay" D.float)))) state.queue
+            D.decodeValue (D.field "batches" (D.list (D.field "events" (D.list (D.map2 Tuple.pair (D.field "clip" D.int) (D.field "delay" D.float)))))) state.queue
                 |> Result.withDefault []
+                |> List.concat
     in
     describe "ST36 sound"
         [ test "one cycle emits two compact triplets a beat apart" <|
@@ -53,6 +54,19 @@ suite =
 
                     _ ->
                         Expect.fail "Missing escapement contacts"
+        , test "hits of two updates before one render are both queued" <|
+            \_ ->
+                let
+                    hit clip =
+                        [ { clip = clip, delay = 0, gain = 1 } ]
+                in
+                sound
+                    |> Sound.play (hit 1)
+                    |> Sound.play (hit 2)
+                    |> events
+                    |> List.map Tuple.first
+                    |> List.sort
+                    |> Expect.equal [ 1, 2 ]
         , test "the escapement keeps ticking during rundown" <|
             \_ ->
                 let
