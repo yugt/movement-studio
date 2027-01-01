@@ -565,7 +565,7 @@ view m =
         if m.notes then
             [ Ui.notes Profile.name
                 Notes
-                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized and solar displays calculated; their trains and the main plates are not modelled. Times are Geneva winter time."
+                [ text "Independent, partial study of the Solaria (reference 9600C). Internal layouts are inferred. The chimes are synthesized. Times are Geneva winter time."
                 , Ui.spec "Modelled parts" (String.fromInt (List.length m.parts))
                 ]
             ]
