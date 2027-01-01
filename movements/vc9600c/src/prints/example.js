@@ -2,6 +2,7 @@
 // `side` 1 prints on the front face of the part, -1 on the back face (x to the right
 // as seen from the back). The patch is a square of `radius` or a `box` [width,
 // height] in mm, centred at `center` (model x, y). `z` lifts it off the face.
+// `resolution` (pixels per mm, normally 56) sharpens or lightens one drawing.
 // This one shows on a part with the id "test-dial"; no module has that id.
 import { arcText, circle, clock, text, ticks } from "./kit.js";
 
