@@ -465,9 +465,9 @@ arbors =
           , pivots =
                 [ pivot "date-back" calendar foot -1 dateArbor.radius True
                 , pivot "week-front" calendar head 1 weekArbor.radius True
-                , pivot "weekday-drive-back" weekdayDrive foot -1 0.15 True
-                , pivot "leap-drive-back" leapDrive foot -1 0.15 True
                 ]
+                    ++ pivotPair "weekday-drive" weekdayDrive 0.15
+                    ++ pivotPair "leap-drive" leapDrive 0.15
                     ++ pivotPair "day" day 0.25
                     ++ pivotPair "month" month 0.25
           , wheels =

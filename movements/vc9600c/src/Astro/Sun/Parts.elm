@@ -23,10 +23,24 @@ type alias Arbor =
     , angle : State -> Float
     , cogs : List Cog
     , rod : { from : Float, to : Float, radius : Float, bore : Float }
+    , mount : Mount
     , color : Int
     , source : String
     , evidence : Evidence
     }
+
+
+{-| An arbor runs in two bearings. Where a wheel covers one end, it is a pipe on a fixed stud instead.
+-}
+type Mount
+    = Bearings
+    | StudInPlate
+    | StudInBridge
+
+
+studRadius : Float
+studRadius =
+    0.1
 
 
 phaseOf : Point -> Int -> Float -> Point -> Int -> Float
@@ -47,6 +61,11 @@ thickness ( from, to ) =
 rod : Float -> Float -> Float -> { from : Float, to : Float, radius : Float, bore : Float }
 rod from to radius =
     { from = from, to = to, radius = radius, bore = 0 }
+
+
+pipeOnStud : Float -> Float -> Float -> { from : Float, to : Float, radius : Float, bore : Float }
+pipeOnStud from to radius =
+    { from = from, to = to, radius = radius, bore = studRadius }
 
 
 fromPlate : Float -> Float -> { from : Float, to : Float, radius : Float, bore : Float }
@@ -166,6 +185,7 @@ yearArbors =
         first
         [ Cog "sun-a1-20" 20 0.1 Plan.p1 a1Phase, Cog "sun-a1-10" 10 0.1 Plan.p4 0, Cog "sun-a1-32" 32 Plan.sunModule Plan.l1 0 ]
         (fromPlate Plan.arborFront 0.2)
+        Bearings
         Finish.brushedGold
         ourTrain
         Inferred
@@ -174,7 +194,8 @@ yearArbors =
         Plan.day
         daily
         [ Cog "sun-day-60" 60 0.1 Plan.p4 day60Phase, Cog "sun-day-8" 8 0.1 Plan.p2 0 ]
-        (rod 9.37 Plan.arborFront 0.15)
+        (pipeOnStud 9.37 9.9 0.2)
+        StudInBridge
         Finish.brushedGold
         trainSource
         Inferred
@@ -183,7 +204,8 @@ yearArbors =
         Plan.t1
         (\s -> -(daily s) * 8 / 44)
         [ Cog "sun-t1-44" 44 0.1 Plan.p2 t1Phase, Cog "sun-t1-10" 10 0.1 Plan.p3 0 ]
-        (fromPlate 9.74 0.15)
+        (pipeOnStud 9.1 9.72 0.2)
+        StudInPlate
         Finish.brushedGold
         trainSource
         Inferred
@@ -192,7 +214,8 @@ yearArbors =
         Plan.t2
         (\s -> daily s * 8 / 44 * 10 / 89)
         [ Cog "sun-t2-89" 89 0.1 Plan.p3 t2Phase, Cog "sun-t2-13" 13 0.12 Plan.p1 0 ]
-        (fromPlate 9.74 0.2)
+        (fromPlate Plan.arborFront 0.2)
+        Bearings
         Finish.brushedGold
         trainSource
         Inferred
@@ -201,7 +224,8 @@ yearArbors =
         Plan.zodiacA
         (\s -> -(yearTurn s) * 97 / 12)
         [ Cog "sun-za-1" 12 0.12 Plan.p1 zodiacAPhase, Cog "sun-za-2" 12 0.12 Plan.p2 0 ]
-        (rod 9.1 Plan.arborFront 0.2)
+        (pipeOnStud (Tuple.first Plan.p1) (Tuple.second Plan.p2) 0.2)
+        StudInBridge
         Finish.steel
         ourTrain
         Inferred
@@ -210,7 +234,8 @@ yearArbors =
         Plan.zodiacB
         (\s -> yearTurn s * 97 / 12)
         [ Cog "sun-zb-1" 12 0.12 Plan.p2 zodiacBPhase, Cog "sun-zb-2" 12 0.12 Plan.zodiacRim 0 ]
-        (rod 9.38 (Tuple.second Plan.zodiacRim) 0.2)
+        (fromPlate (Tuple.second Plan.zodiacRim) 0.2)
+        Bearings
         Finish.steel
         ourTrain
         Inferred
@@ -219,7 +244,8 @@ yearArbors =
         Plan.sunIdler1
         (\s -> -(first s) * 32 / 44)
         [ Cog "sun-si1" 44 Plan.sunModule Plan.l1 sunIdler1Phase ]
-        (fromPlate (Tuple.second Plan.l1) 0.2)
+        (pipeOnStud 8.63 (Tuple.second Plan.l1) 0.2)
+        StudInPlate
         Finish.brushedGold
         ourTrain
         Inferred
@@ -228,7 +254,8 @@ yearArbors =
         Plan.sunIdler2
         (\s -> first s * 32 / 44)
         [ Cog "sun-si2" 44 Plan.sunModule Plan.l1 sunIdler2Phase ]
-        (fromPlate (Tuple.second Plan.l1) 0.2)
+        (pipeOnStud 8.63 (Tuple.second Plan.l1) 0.2)
+        StudInPlate
         Finish.brushedGold
         ourTrain
         Inferred
@@ -240,6 +267,7 @@ yearArbors =
         , Cog "sun-ss-ring" Plan.ringPinion Plan.ringModule Plan.sunLevel (ringPinionPhase Plan.sunShaft)
         ]
         (fromPlate (Tuple.second Plan.sunLevel) 0.22)
+        Bearings
         Finish.steel
         ourTrain
         Inferred
@@ -491,6 +519,7 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
         (aTurn t track)
         [ Cog (id "a-pinion") t.pinionA t.moduleSector Plan.l0 aPhase, Cog (id "a-wheel") t.wheel t.moduleWheel Plan.l1 0 ]
         (fromPlate Plan.arborFront 0.12)
+        Bearings
         Finish.brushedGold
         ourTrain
         Inferred
@@ -500,6 +529,7 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
         (bTurn t track)
         [ Cog (id "b-pinion") t.pinionB t.moduleWheel Plan.l1 bPhase, Cog (id "b-wheel") Plan.chainPinion Plan.chainModule Plan.p2 0 ]
         (fromPlate Plan.arborFront 0.12)
+        Bearings
         Finish.steel
         ourTrain
         Inferred
@@ -508,7 +538,8 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
         t.idler
         (\s -> -(bTurn t track s) * toFloat Plan.chainPinion / toFloat Plan.chainIdler)
         [ Cog (id "i") Plan.chainIdler Plan.chainModule Plan.p2 idlerPhase ]
-        (rod (Tuple.first Plan.p2) Plan.arborFront 0.2)
+        (pipeOnStud (Tuple.first Plan.p2) (Tuple.second Plan.p2) 0.2)
+        StudInBridge
         Finish.brushedGold
         ourTrain
         Inferred
@@ -520,6 +551,7 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
         , Cog (id "s-ring") Plan.ringPinion Plan.ringModule ringLevel (ringPinionPhase t.shaft)
         ]
         (fromPlate (Tuple.second ringLevel) 0.22)
+        Bearings
         Finish.steel
         ourTrain
         Inferred
@@ -531,7 +563,7 @@ backArbors ( t, track, ( ringLevel, _ ) ) =
 
 
 type alias Ring =
-    { name : String, level : Level, turn : State -> Float, shaft : Point, rollers : ( Float, Float ), color : Int }
+    { name : String, level : Level, turn : State -> Float, shaft : Point, rollers : ( Float, Float ), lug : Maybe ( Plan.Lug, State -> Float ) }
 
 
 rings : List Ring
@@ -543,10 +575,42 @@ rings =
                 (\s -> bTurn t track s * toFloat Plan.ringPinion / toFloat Plan.ringTeeth)
                 t.shaft
                 rollers
-                Finish.brushed
+                (ringLug t.name)
         )
         backs
-        ++ [ Ring "sun" Plan.sunLevel (\s -> daily s) Plan.sunShaft ( -142, 8 ) Finish.brushed ]
+        ++ [ Ring "sun" Plan.sunLevel (\s -> daily s) Plan.sunShaft ( -142, 8 ) Nothing ]
+
+
+ringLug : String -> Maybe ( Plan.Lug, State -> Float )
+ringLug name =
+    case name of
+        "sunrise" ->
+            Just ( Plan.lugs.sunrise, Motion.sunrise )
+
+        "sunset" ->
+            Just ( Plan.lugs.sunset, Motion.sunset )
+
+        "day-length" ->
+            Just ( Plan.lugs.dayLength, Motion.dayLength )
+
+        _ ->
+            Nothing
+
+
+{-| The carrier's ear for the lug of its visible ring.
+-}
+ear : Ring -> Plan.Lug -> (State -> Float) -> Solid
+ear r lug shown =
+    let
+        at radius =
+            Gear.pointAt ( 0, 0 ) radius (degrees (90 - shown Model.rest - lug.bearing))
+    in
+    Gear.lever
+        { path = [ ( at (Plan.ringOuter - 0.25), 0.5 ), ( at lug.radius, 0.24 ) ]
+        , bores = []
+        , z = Tuple.first r.level
+        , height = thickness r.level
+        }
 
 
 roller : Float -> Point
@@ -567,7 +631,8 @@ rollerArbors r =
                 (roller bearing)
                 (\s -> r.turn s * toFloat Plan.ringTeeth / toFloat Plan.ringPinion)
                 [ Cog (id ++ "-cog") Plan.ringPinion Plan.ringModule r.level (ringPinionPhase (roller bearing)) ]
-                (rod 10.36 (Tuple.second r.level) 0.22)
+                (rod Plan.bridgeFront (Tuple.second r.level) 0.22)
+                Bearings
                 Finish.steel
                 "ring guide, ours"
                 Inferred
@@ -579,19 +644,28 @@ ringPart : Ring -> Part
 ringPart r =
     part ("sun-" ++ r.name ++ "-ring")
         (capital r.name ++ " ring, internally toothed")
-        r.color
+        Finish.black
         r.level
         Inferred
         "ring shown by Exterior.Front; toothed carrier ours"
-        (Gear.ring
-            { at = ( 0, 0 )
-            , z = Tuple.first r.level
-            , height = thickness r.level
-            , teeth = Plan.ringTeeth
-            , module_ = Plan.ringModule
-            , phase = 0
-            , outer = Plan.ringOuter
-            }
+        (Gear.union
+            (Gear.ring
+                { at = ( 0, 0 )
+                , z = Tuple.first r.level
+                , height = thickness r.level
+                , teeth = Plan.ringTeeth
+                , module_ = Plan.ringModule
+                , phase = 0
+                , outer = Plan.ringOuter
+                }
+                :: (case r.lug of
+                        Just ( lug, shown ) ->
+                            [ ear r lug shown ]
+
+                        Nothing ->
+                            []
+                   )
+            )
         )
 
 
@@ -609,6 +683,30 @@ part id name color level evidence source solid =
     Part ("astro." ++ id) name "Sun works" solid color (round (10 * Tuple.first level)) evidence source
 
 
+wheelStud : Arbor -> List Part
+wheelStud a =
+    let
+        pin ( from, to ) =
+            [ part (a.id ++ "-stud")
+                (a.name ++ ": stud")
+                Finish.steel
+                ( from, to )
+                Inferred
+                ourTrain
+                (Gear.disc { at = a.at, z = from, height = to - from, radius = studRadius, bore = 0 })
+            ]
+    in
+    case a.mount of
+        Bearings ->
+            []
+
+        StudInPlate ->
+            pin ( Plan.arborBack, a.rod.to )
+
+        StudInBridge ->
+            pin ( a.rod.from, Plan.arborFront )
+
+
 arborPart : Arbor -> Part
 arborPart a =
     let
@@ -621,7 +719,7 @@ arborPart a =
                     , teeth = c.teeth
                     , module_ = c.module_
                     , phase = c.phase
-                    , bore = 0
+                    , bore = a.rod.bore
                     , arms = 5
                     }
 
@@ -633,7 +731,7 @@ arborPart a =
                     , leaves = c.teeth
                     , module_ = c.module_
                     , phase = c.phase
-                    , bore = 0
+                    , bore = a.rod.bore
                     }
 
         shaft =
@@ -794,13 +892,13 @@ yearWheel =
 yearStud : Part
 yearStud =
     part "sun-year-stud" "Year wheel stud, bored for the Earth's pin" Finish.steel Plan.l0 Inferred "ours" <|
-        Cut (Gear.disc { at = Plan.sun, z = 8.62, height = 9.39 - 8.62, radius = Plan.studRadius, bore = 0 })
+        Cut (Gear.disc { at = Plan.sun, z = Plan.arborBack, height = 9.39 - Plan.arborBack, radius = Plan.studRadius, bore = 0 })
             [ Gear.disc { at = Plan.sun, z = 9.2, height = 0.3, radius = 0.11, bore = 0 } ]
 
 
 leverStuds : List ( String, Point, Float )
 leverStuds =
-    ( "front", Plan.frontPivot, Plan.arborFront )
+    ( "front", Plan.frontPivot, 9.95 )
         :: List.map (\( t, _, _ ) -> ( t.name, t.pivot, 8.98 )) backs
 
 
@@ -841,6 +939,7 @@ parts =
         ++ List.map studPart leverStuds
         ++ List.map (\l -> part l.id l.name Finish.steel l.level Patent "sector levers of CH719613B1; shape ours" (leverSolid l)) levers
         ++ List.map arborPart arbors
+        ++ List.concatMap wheelStud arbors
         ++ List.map pipePart pipeList
         ++ List.map ringPart rings
         ++ [ zodiacDisc ]
@@ -943,20 +1042,23 @@ pivots =
             { id = "astro." ++ id, x = x, y = y, z = z, side = side, radius = radius, jewel = jewel }
 
         ends a =
-            (if a.rod.from <= Plan.arborBack then
-                [ at (a.id ++ "-back") a.at a.rod.from -1 a.rod.radius True ]
+            case a.mount of
+                Bearings ->
+                    (if a.rod.from <= Plan.arborBack then
+                        [ at (a.id ++ "-back") a.at a.rod.from -1 a.rod.radius True ]
 
-             else
-                []
-            )
-                ++ (if a.rod.to >= Plan.arborFront then
-                        [ at (a.id ++ "-front") a.at a.rod.to 1 a.rod.radius True ]
-
-                    else
+                     else
                         []
-                   )
+                    )
+                        ++ [ at (a.id ++ "-front") a.at (min a.rod.to Plan.bridgeFront) 1 a.rod.radius True ]
+
+                StudInPlate ->
+                    [ at (a.id ++ "-stud") a.at Plan.arborBack -1 studRadius False ]
+
+                StudInBridge ->
+                    [ at (a.id ++ "-stud") a.at Plan.arborFront 1 studRadius False ]
     in
-    List.concatMap ends arbors
+    List.concatMap ends (yearArbors ++ List.concatMap backArbors backs)
         ++ List.concatMap
             (\r ->
                 List.map (\( n, b ) -> at ("sun-" ++ r.name ++ "-roller-" ++ n) (roller b) 10.36 1 0.22 False)
@@ -964,7 +1066,7 @@ pivots =
             )
             rings
         ++ List.map (\( name, p, _ ) -> at ("sun-" ++ name ++ "-stud") p Plan.arborBack -1 0.25 False) leverStuds
-        ++ [ at "sun-year-stud" Plan.sun 8.62 -1 Plan.studRadius False
+        ++ [ at "sun-year-stud" Plan.sun Plan.arborBack -1 Plan.studRadius False
            , at "sun-height-pipe-front" Plan.sun 10.36 1 0.47 True
            , at "sun-zodiac-boss" Plan.sun (Tuple.first Plan.zodiacRim) 1 Plan.zodiacRadii.inner False
            ]
@@ -1053,4 +1155,4 @@ bodies s =
         ++ List.concatMap leverBodies levers
         ++ List.concatMap pipeBodies pipeList
         ++ List.map (\( name, at, top ) -> round_ ("sun-" ++ name ++ "-stud") ( Plan.arborBack, top ) at 0.25) leverStuds
-        ++ [ round_ "sun-year-stud" ( 8.62, 9.39 ) Plan.sun Plan.studRadius ]
+        ++ [ round_ "sun-year-stud" ( Plan.arborBack, 9.39 ) Plan.sun Plan.studRadius ]

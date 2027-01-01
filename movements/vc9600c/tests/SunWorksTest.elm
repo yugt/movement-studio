@@ -187,7 +187,47 @@ collisions s =
 suite : Test
 suite =
     describe "Sun works"
-        [ test "the tropical train's whole teeth give a year 10 s longer than the tropical one" <|
+        [ test "the lugs of the front rings stay in their slots and out of each other's way all year" <|
+            \_ ->
+                let
+                    rest =
+                        Model.rest
+
+                    days =
+                        List.map (\i -> { rest | civil = rest.civil + toFloat i }) (List.range 0 730)
+
+                    swings ( lug, shown ) s =
+                        shown s - shown rest
+
+                    outside ( lug, shown ) =
+                        List.filter
+                            (\s -> swings ( lug, shown ) s < lug.least - 0.2 || swings ( lug, shown ) s > lug.most + 0.2)
+                            days
+
+                    azimuth ( lug, shown ) s =
+                        shown s + lug.bearing
+
+                    apart a b =
+                        abs (a - b - 360 * toFloat (round ((a - b) / 360)))
+
+                    rise =
+                        ( Plan.lugs.sunrise, Motion.sunrise )
+
+                    set =
+                        ( Plan.lugs.sunset, Motion.sunset )
+
+                    day =
+                        ( Plan.lugs.dayLength, Motion.dayLength )
+
+                    -- the sunset post stands where the day-length ear passes under it, the sunrise post where
+                    -- both others' ears do
+                    met =
+                        List.filter
+                            (\s -> List.any (\( a, b ) -> apart (azimuth a s) (azimuth b s) < 1.5) [ ( rise, set ), ( rise, day ), ( set, day ) ])
+                            days
+                in
+                Expect.equal ( [], 0 ) ( List.concatMap (outside >> List.map .civil) [ rise, set, day ] |> List.take 3, List.length met )
+        , test "the tropical train's whole teeth give a year 10 s longer than the tropical one" <|
             \_ ->
                 let
                     period =
