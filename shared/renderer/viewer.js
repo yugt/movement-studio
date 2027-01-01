@@ -38,11 +38,13 @@ function material(color, surface) {
 
 // `flip` is the axis of the half turn between back and dial. A wristwatch movement
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
+// A case that turns in its lugs names a point on that axis as `pivot`.
 // A working model adds an Elm port `pose` (see `gather`), which then also says
 // how far round the movement is. `decorate` sees each part once it is built.
 export async function viewer({
   surfaces = {},
   flip = "x",
+  pivot,
   flags = {},
   decorate,
 } = {}) {
@@ -77,6 +79,10 @@ export async function viewer({
   const bounds = new T.Box3();
   for (const part of parts) bounds.union(part.bounds);
   const center = bounds.getCenter(new T.Vector3());
+  if (pivot) {
+    const off = new T.Vector3(...pivot).sub(center);
+    center.add(off.addScaledVector(axis, -off.dot(axis)));
+  }
   const size = Math.max(...bounds.getSize(new T.Vector3()).toArray());
   const levels = parts.map((p) => p.entry.level);
   const low = Math.min(...levels),
