@@ -38,7 +38,7 @@ hoursSelector =
 
 repeaterSlide : Slide
 repeaterSlide =
-    { id = "case_repeater_slide", from = 133.3, to = 141, pocketFrom = 125.6, pocketTo = 143.9, travel = Links.repeaterTravel }
+    { id = "case_repeater_slide", from = 129.3, to = 140.7, pocketFrom = 118.8, pocketTo = 141.3, travel = Links.repeaterTravel }
 
 
 {-| The L / O selector on the case back. State has nothing to drive it.
@@ -324,22 +324,27 @@ repeaterSlidePart =
         Finish.whiteGold
         2
         Photo
-        "pointed lever in aBlogtoWatch WW25-9; its role is inferred"
+        "lever with its point beside the lower right lug, aBlogtoWatch WW25-4, -9; its role is inferred"
         (Gear.union
             (Prism
                 { outline =
-                    [ polar 21.5 133.6
-                    , polar 23.2 133.6
-                    , polar 24.2 133.3
-                    , polar 24.0 134
-                    , polar 23.2 135.2
-                    , polar 22.7 136.8
-                    , polar 22.25 139
-                    , polar 22.25 141
-                    , polar 21.5 141
-                    , polar 21.5 139
-                    , polar 21.5 137
+                    [ polar 22.4 140.7
+                    , polar 23.0 140.7
+                    , polar 25.0 140.4
+                    , polar 25.1 139.2
+                    , polar 24.4 138.5
+                    , polar 23.6 137.4
+                    , polar 22.9 136.0
+                    , polar 22.5 134.3
+                    , polar 22.4 133.0
+                    , polar 22.5 131.5
+                    , polar 22.5 130.2
+                    , polar 22.2 129.3
+                    , polar 21.5 129.3
+                    , polar 21.5 132
                     , polar 21.5 135
+                    , polar 21.5 138
+                    , polar 21.5 140.7
                     ]
                 , holes = []
                 , zMin = 4.6
@@ -401,7 +406,7 @@ case middle: fused with the pockets they overlap, Open CASCADE loses the pockets
 -}
 passages : List Solid
 passages =
-    [ sector { r0 = 18, r1 = 22.05, a = repeaterSlide.pocketFrom + 6, b = 144.1, z0 = 6.75, z1 = 7.6 }
+    [ sector { r0 = 18, r1 = 22.05, a = repeaterSlide.pocketFrom + 6, b = 144.1, z0 = 6.7, z1 = 7.6 }
     , sector { r0 = 17.9, r1 = 21.5, a = 225.2, b = 228.8, z0 = 5.4, z1 = 5.8 }
     ]
 
