@@ -1,5 +1,6 @@
 module DriveTest exposing (suite)
 
+import Base.Strike
 import Drive
 import Expect
 import Model
@@ -35,7 +36,7 @@ suite =
                     strike full =
                         { seconds = 0, hours = 3, quarters = 2, minutes = 4, full = full }
                 in
-                Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Drive.blows (strike True)), List.length (Drive.blows (strike False)) )
+                Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Base.Strike.blows (strike True)), List.length (Base.Strike.blows (strike False)) )
         , test "a push is held briefly" <|
             \_ ->
                 Expect.equal ( Just "split", Nothing )
