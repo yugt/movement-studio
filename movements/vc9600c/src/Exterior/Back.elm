@@ -5,6 +5,7 @@ chronograph hands and the star counter on their arbors. Radii are those of docs/
 inferred. Lettering and scales are drawn by src/prints/back.js. See docs/BACK.md.
 -}
 
+import Base.Stars.Sidereal as Sidereal
 import Cad.Solid exposing (Solid(..))
 import Exterior.Back.Shape as Shape
 import Finish
@@ -43,9 +44,11 @@ tube =
     { bore = 0.38, outer = 0.55 }
 
 
-hubHole : Float
-hubHole =
-    0.75
+{-| The lower disc stands still and clears the chart's pipe.
+-}
+shadeBore : Float
+shadeBore =
+    Sidereal.chartBore + 0.05
 
 
 blade : { z : Float, from : Float, root : Float } -> Solid
@@ -155,7 +158,7 @@ parts =
         5
         Official
         "published: two superimposed tinted sapphire discs; radius measured"
-        (ring { z = 0.1, height = 0.12, inner = hubHole, outer = 11.35 })
+        (ring { z = 0.1, height = 0.12, inner = Sidereal.chartBore, outer = 11.35 })
     , part "back-sky-bezel"
         "White segmented ring with red edge"
         Finish.white
@@ -184,7 +187,7 @@ parts =
         6
         Inferred
         "second disc of the pair; taken as fixed to Geneva's horizon"
-        (ring { z = 0.3, height = 0.12, inner = hubHole, outer = 11.35 })
+        (ring { z = 0.3, height = 0.12, inner = shadeBore, outer = 11.35 })
     , part "back-reserve-disc"
         "Power-reserve disc, green and red"
         Finish.plain
