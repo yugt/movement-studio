@@ -6,6 +6,7 @@ import { gestures, pickPart } from "./gestures.js";
 import { orientStack, stackTilt } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
+import { place as placePose } from "./pose.js";
 
 function material(color, surface) {
   const ruby = rubies[surface];
@@ -38,22 +39,33 @@ function material(color, surface) {
 
 // `flip` is the axis of the half turn between back and dial. A wristwatch movement
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
-// A case that turns in its lugs names a point on that axis as `pivot`.
-// A working model adds an Elm port `pose` (see `gather`), which then also says
-// how far round the movement is. `decorate` sees each part once it is built.
+// A case that turns in its lugs names a point on that axis as `pivot`. `flags`
+// joins the Elm flags.
+// `finishes(entry, color)` may return a part's own material, and `ready` may
+// decorate the built parts. A movement whose Elm has an `animate` port sends
+// {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
+// and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
+// the app before the meshes, for a movement's own ports. `deform(parts, message)`
+// may reshape parts, such as springs, on each animate message.
+// Parts that turn about any axis use a `pose` port instead (see `gather`), which
+// also says how far round the movement is.
 export async function viewer({
   surfaces = {},
   flip = "x",
   pivot,
   flags = {},
-  decorate,
+  finishes = () => null,
+  ready,
+  connect,
+  deform,
 } = {}) {
-  const finishes = new Map();
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
     app,
     parts,
+    meta,
     render,
+    animate,
     host,
     labels,
     renderer,
@@ -64,17 +76,17 @@ export async function viewer({
     finish,
     motion,
   } = await loadStage({
-    describe: ({ pieces, ...entry }) => {
-      finishes.set(entry.id, surfaces[entry.id] ?? entry.surface);
-      return entry;
-    },
+    describe: ({ pieces, ...entry }) => entry,
     flags: (parts) => ({ ...flags, parts }),
-    metal: (id, color) => material(color, finishes.get(id)),
+    connect,
+    metal: (id, color, box, piece, turnings, entry) =>
+      finishes(entry, color) ?? material(color, surfaces[id] ?? entry.surface),
   });
-  if (decorate) parts.forEach(decorate);
+  await ready?.(parts, { renderer, meta });
   const byId = new Map(parts.map((p) => [p.entry.id, p]));
   let turn;
   const pivots = parts.map((p) => p.pivot);
+  let poses, rolls;
   const flash = layerFlash();
   const bounds = new T.Box3();
   for (const part of parts) bounds.union(part.bounds);
@@ -83,7 +95,7 @@ export async function viewer({
     const off = new T.Vector3(...pivot).sub(center);
     center.add(off.addScaledVector(axis, -off.dot(axis)));
   }
-  const size = Math.max(...bounds.getSize(new T.Vector3()).toArray());
+  const size = Math.max(1, ...bounds.getSize(new T.Vector3()).toArray());
   const levels = parts.map((p) => p.entry.level);
   const low = Math.min(...levels),
     high = Math.max(...levels);
@@ -99,12 +111,14 @@ export async function viewer({
   function draw() {
     queued = false;
     if (!frame || !width || !height) return;
-    const { mode, selected, visible, dial, layer } = frame;
+    const { mode, selected, visible, dial, layer, stemZ } = frame;
+    const posed = new Map(frame.moving?.map((id, i) => [id, 4 * i]));
+    const rolled = new Map(frame.rolling?.map((id, i) => [id, i]));
     const tray = mode === "tray",
       stack = mode === "stack";
     const pulse = flash(layer);
     if (pulse) schedule();
-    const place = tray ? trayLayout(labels, parts.length, width, height) : null;
+    const slot = tray ? trayLayout(labels, parts.length, width, height) : null;
     if (!tray) {
       labels.style.gridTemplateColumns = "";
       labels.style.gridTemplateRows = "";
@@ -140,10 +154,17 @@ export async function viewer({
         const { pivot, entry } = p;
         pivot.visible = solo ? picked.has(p) : shown.has(entry.id);
         if (!pivot.visible) continue;
-        pivot.rotation.set(0, 0, 0);
         pivot.scale.setScalar(1);
-        pivot.position.copy(p.center);
-        if (tray) place(pivot, entry.number - 1, p.size, false);
+        const at = posed.get(entry.id);
+        placePose(
+          pivot,
+          p.center,
+          tray || at === undefined ? null : poses,
+          at,
+          tray ? 0 : rolls?.[rolled.get(entry.id)],
+          { z: stemZ },
+        );
+        if (tray) slot(pivot, entry.number - 1, p.size, false);
         else pivot.position.z += lift * (entry.level - (low + high) / 2);
         for (const mesh of pivot.children[0].children) {
           const mat =
@@ -152,7 +173,7 @@ export async function viewer({
               : mesh.userData.metal;
           mesh.material = mat;
           const highlight = !solo && picked.has(p);
-          const active = pulse && layer === entry.id;
+          const active = pulse && (layer === entry.id || layer === entry.group);
           mat.emissive.setHex(
             highlight
               ? selectionEmission
@@ -206,6 +227,11 @@ export async function viewer({
   render.subscribe((next) => {
     if (frame?.mode !== next.mode || frame?.dial !== next.dial) reset();
     frame = next;
+    schedule();
+  });
+  animate?.subscribe((next) => {
+    ({ poses, rolls } = next);
+    deform?.(parts, next);
     schedule();
   });
   app.ports.camera.subscribe(magnify);
