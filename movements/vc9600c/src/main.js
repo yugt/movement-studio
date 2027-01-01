@@ -1,6 +1,7 @@
 import { viewer } from "../../../shared/renderer/viewer.js";
 import { gongs } from "./chime.js";
-import { finish, polish } from "./materials.js";
+import { polish } from "../../../shared/renderer/polish.js";
+import { finish } from "./materials.js";
 import { prints } from "./prints/paint.js";
 import { springs } from "./springs.js";
 import "./style.css";

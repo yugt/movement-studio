@@ -1,6 +1,7 @@
 import "./style.css";
 import { finish } from "./finish.js";
 import { gongSample, installAudio } from "../../../shared/renderer/audio.js";
+import { polish } from "../../../shared/renderer/polish.js";
 import { viewer } from "../../../shared/renderer/viewer.js";
 import { print } from "./print.js";
 
@@ -30,7 +31,7 @@ viewer({
   fit: true,
   scrollTray: true,
   flags: { query: [...new URLSearchParams(location.search)] },
-  ready: (parts) =>
+  ready: (parts, stage) => {
     parts.forEach((part) => {
       print(part);
       finish(part);
@@ -41,7 +42,9 @@ viewer({
         model: part.pivot.children[0],
         center: part.center,
       });
-    }),
+    });
+    polish(parts, stage);
+  },
 }).catch((error) => {
   document.getElementById("app").textContent = error.message;
   console.error(error);

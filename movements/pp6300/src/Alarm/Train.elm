@@ -59,8 +59,8 @@ planetModule =
     0.06
 
 
-{-| Layout gives the trigger wheel 0.09837, which neither reaches the dial's
-axis by one idler nor clears the second zone's post; 0.08 does both.
+{-| As in `Layout`: it reaches the dial's axis by one idler and clears the second
+zone's post.
 -}
 triggerModule : Float
 triggerModule =

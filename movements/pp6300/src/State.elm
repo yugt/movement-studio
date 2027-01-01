@@ -171,8 +171,15 @@ secondsOfDay state =
     state.seconds - 86400 * toFloat (floor (state.seconds / 86400))
 
 
+{-| Seconds the watch runs from fully wound: 72 hours, as published.
+-}
+fullyWound : Float
+fullyWound =
+    72 * 3600
+
+
 {-| Run the watch for `watch` of its own seconds while `real` seconds pass.
-The case turns over in real time.
+The case turns over in real time. The hands stop when the barrels have run down.
 -}
 advance : { real : Float, watch : Float } -> State -> State
 advance d state =
@@ -186,9 +193,16 @@ advance d state =
 
         swing =
             d.real / 0.9
+
+        reserve =
+            state.reserve
+
+        run =
+            min d.watch (reserve.going * fullyWound)
     in
     { state
-        | seconds = state.seconds + d.watch
+        | seconds = state.seconds + run
+        , reserve = { reserve | going = reserve.going - run / fullyWound }
         , turn = state.turn + clamp -swing swing (target - state.turn)
         , push =
             state.push

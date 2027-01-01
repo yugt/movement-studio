@@ -503,7 +503,7 @@ update msg m =
                 { m
                     | lastFrame = Just now
                     , watch =
-                        if m.live && m.playing then
+                        if m.live && m.playing && watch.reserve.going > 0 then
                             { watch | seconds = localSeconds m.zone now }
 
                         else
@@ -512,7 +512,7 @@ update msg m =
                 m.watch
 
         Clock zone now ->
-            if m.live then
+            if m.live && m.watch.reserve.going > 0 then
                 frame
                     { m
                         | zone = zone

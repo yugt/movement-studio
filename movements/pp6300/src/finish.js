@@ -80,7 +80,21 @@ function decorate(material, kind, centre) {
   material.customProgramCacheKey = () => "finish-" + kind;
 }
 
+// The case is white gold, polished; `polish` gives it a room to reflect.
+function gild(part) {
+  for (const mesh of part.pivot.children[0].children) {
+    const metal = mesh.userData.metal;
+    if (metal.transparent || metal.metalness < 0.5) continue;
+    const gold = metal.clone();
+    gold.metalness = 1;
+    gold.roughness = 0.14;
+    gold.userData.polished = true;
+    mesh.material = mesh.userData.metal = gold;
+  }
+}
+
 export function finish(part) {
+  if (part.entry.group === "Case") return gild(part);
   const kind = finishOf(part.entry.id);
   if (!kind) return;
   for (const mesh of part.pivot.children[0].children) {

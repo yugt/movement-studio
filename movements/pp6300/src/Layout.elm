@@ -579,7 +579,7 @@ dayNightGear =
 
 alarmWheel : Wheel
 alarmWheel =
-    Wheel "alarm-wheel" alarmSetting 84 0.09837 (deep 0.2 0.4) (designed "count and module")
+    Wheel "alarm-wheel" alarmSetting 84 0.08 (deep 0.2 0.4) (designed "count and module")
 
 
 wheels : List Wheel

@@ -65,7 +65,28 @@ rotated pose id a b =
 suite : Test
 suite =
     describe "keyless work"
-        [ test "setting by hand past midnight moves the calendar with the hands, both ways" <|
+        [ test "the movement runs down in 72 hours, stops and starts again once wound" <|
+            \_ ->
+                let
+                    start =
+                        at 1 0 0
+
+                    wound =
+                        { start | reserve = { going = 1, strike = 1 } }
+
+                    run long =
+                        State.advance { real = 0, watch = long * 3600 }
+
+                    hours s =
+                        (s.seconds - start.seconds) / 3600
+                in
+                Expect.all
+                    [ run 36 >> (.reserve >> .going) >> Expect.within (Expect.Absolute 1.0e-9) 0.5
+                    , run 70 >> run 10 >> hours >> Expect.within (Expect.Absolute 1.0e-6) 72
+                    , run 80 >> Turn.crown 3 >> run 1 >> hours >> Expect.within (Expect.Absolute 1.0e-6) 73
+                    ]
+                    wound
+        , test "setting by hand past midnight moves the calendar with the hands, both ways" <|
             \_ ->
                 let
                     evening =
