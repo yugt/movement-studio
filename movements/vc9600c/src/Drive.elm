@@ -1,13 +1,11 @@
 module Drive exposing
     ( advance
     , blows
-    , chronoReset
+    , chronoPush
     , chronoSplit
-    , chronoStartStop
     , dateText
     , fromPosix
     , parseDate
-    , stemAngle
     , strikeDuration
     , struck
     , wind
@@ -22,12 +20,23 @@ import Time
 
 
 {-| `dt` seconds pass on screen, `speed` times as many on the watch. A strike sounds in real time.
+The spring lasts `runSeconds` of running; when it is down the watch stops.
 -}
 advance : Float -> Float -> State -> State
 advance dt speed s =
     let
         t =
-            dt * speed
+            min (dt * speed) (s.reserve * runSeconds)
+
+        winding =
+            Maybe.map .button s.press == Just "wind"
+
+        reserve =
+            if winding then
+                min 1 (s.reserve + dt / windingSeconds)
+
+            else
+                max 0 (s.reserve - t / runSeconds)
 
         strike =
             Maybe.map (\k -> { k | seconds = k.seconds + dt }) s.strike
@@ -38,7 +47,7 @@ advance dt speed s =
                 |> Maybe.map (\p -> { p | seconds = p.seconds + dt })
                 |> Maybe.andThen
                     (\p ->
-                        if p.seconds < held p.button then
+                        if p.seconds < held p.button && not (p.button == "wind" && reserve >= 1) then
                             Just p
 
                         else
@@ -52,7 +61,7 @@ advance dt speed s =
 
             else
                 s.chrono
-        , reserve = max 0 (s.reserve - t / (72 * 3600))
+        , reserve = reserve
         , strike =
             case strike of
                 Just k ->
@@ -67,12 +76,24 @@ advance dt speed s =
     }
 
 
+runSeconds : Float
+runSeconds =
+    72 * 3600
+
+
+{-| Seconds of winding from run down to full, slow enough to see the crown turn.
+-}
+windingSeconds : Float
+windingSeconds =
+    12
+
+
 {-| How long a control stays worked, in seconds.
 -}
 held : String -> Float
 held button =
     if button == "wind" then
-        3
+        windingSeconds
 
     else
         0.4
@@ -80,62 +101,43 @@ held button =
 
 push : String -> State -> State
 push button s =
-    { s | press = Just { button = button, seconds = 0 } }
+    { s | press = Just { button = button, seconds = 0, released = Nothing } }
 
 
-{-| Winds fully, turning the crown for a few seconds.
+{-| Turns the crown until the spring is full; modules read the winding from `reserve`.
 -}
 wind : State -> State
-wind s =
-    push "wind" { s | reserve = 1 }
+wind =
+    push "wind"
 
 
-{-| Turn of the stem about its axis: two turns a second while winding, ending on a whole turn.
+{-| The lower pusher: start, stop, reset and round again, one step of the column wheel each. A held split hand
+stays held through a reset.
 -}
-stemAngle : State -> Float
-stemAngle s =
-    case s.press of
-        Just p ->
-            if p.button == "wind" then
-                4 * pi * p.seconds
+chronoPush : State -> State
+chronoPush s =
+    push "start" <|
+        if s.chronoOn then
+            -- stopped at once, it still has to count as stopped and not as reset
+            { s | chronoOn = False, chrono = max 1.0e-3 s.chrono }
 
-            else
-                0
+        else if s.chrono > 0 then
+            { s | chrono = 0 }
 
-        Nothing ->
-            0
-
-
-chronoStartStop : State -> State
-chronoStartStop s =
-    push "start" { s | chronoOn = not s.chronoOn }
+        else
+            { s | chronoOn = True }
 
 
-{-| Only a stopped chronograph returns to zero.
+{-| The upper pusher: holds the split hand, then releases it.
 -}
-chronoReset : State -> State
-chronoReset s =
-    push "start"
-        (if s.chronoOn then
-            s
-
-         else
-            { s | chrono = 0, split = Nothing }
-        )
-
-
 chronoSplit : State -> State
 chronoSplit s =
-    push "split"
-        { s
-            | split =
-                case s.split of
-                    Just _ ->
-                        Nothing
+    case s.split of
+        Just held_ ->
+            { s | split = Nothing, press = Just { button = "split", seconds = 0, released = Just held_ } }
 
-                    Nothing ->
-                        Just s.chrono
-        }
+        Nothing ->
+            push "split" { s | split = Just s.chrono }
 
 
 {-| Starts a strike of the time shown, unless one is sounding.

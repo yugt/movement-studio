@@ -5,6 +5,7 @@ reference: hands and discs are posed from it, and a mechanism that drives one mu
 The scales are those measured in measurements/exterior.json.
 -}
 
+import Base.Chrono.Logic
 import Model exposing (State)
 import Sky.Calendar as Calendar
 import Sky.Map
@@ -138,7 +139,7 @@ dayLength s =
 -}
 moon : State -> Float
 moon s =
-    270 + 6.1 * Sky.Moon.mechanicalAge s.civil
+    270 + 360 / 59.0625 * Sky.Moon.mechanicalAge s.civil
 
 
 {-| Zodiac and season disc, one turn a year, from the March equinox.
@@ -162,16 +163,40 @@ chrono s =
     6 * s.chrono
 
 
-{-| The split hand lies over the chronograph hand until it is held. It is the green one.
+{-| The split hand lies over the chronograph hand until it is held. It is the green one. Released, it flies back
+the shorter way, as its heart cam takes it.
 -}
 split : State -> Float
 split s =
-    6 * Maybe.withDefault s.chrono s.split
+    case s.split of
+        Just held ->
+            6 * held
+
+        Nothing ->
+            chrono s - flyBack s
 
 
+{-| How far the released split hand still trails the chronograph hand.
+-}
+flyBack : State -> Float
+flyBack s =
+    case s.press |> Maybe.andThen (\p -> Maybe.map (Tuple.pair p.seconds) p.released) of
+        Just ( seconds, held ) ->
+            let
+                behind =
+                    chrono s - 6 * held
+            in
+            (behind - 360 * toFloat (round (behind / 360))) * max 0 (1 - seconds / 0.15)
+
+        Nothing ->
+            0
+
+
+{-| The minute counter steps during the last second of each minute.
+-}
 counter : State -> Float
 counter s =
-    s.chrono / 10
+    Base.Chrono.Logic.counterDegrees s.chrono
 
 
 {-| The figures 0 to 24 of the star counter ride on the split hand and the triangle on the chronograph hand, both

@@ -237,7 +237,7 @@ ribbon =
         , transition = Spiral.Smooth
         , tangent = Spiral.Centered
         , halfWidth = 0.015
-        , steps = round (G.springTurns * 48)
+        , steps = round (G.springTurns * 24)
         }
 
 

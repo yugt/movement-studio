@@ -57,9 +57,10 @@ type alias Strike =
 
 
 {-| A control being worked: `button` is "start", "split" or "wind" (the crown), `seconds` since it was pushed.
+`released` is the time the split hand was held at when this push let it go, from which it flies back.
 -}
 type alias Press =
-    { button : String, seconds : Float }
+    { button : String, seconds : Float, released : Maybe Float }
 
 
 {-| `running` is seconds the balance has run. `civil` is civil time of the reference city in days since

@@ -97,7 +97,7 @@ ribbon =
             springPack 1
 
         count =
-            ceiling (p.turns * 48)
+            ceiling (p.turns * 24)
 
         flank side i =
             let
