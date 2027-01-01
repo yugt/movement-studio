@@ -13,10 +13,17 @@ export function trayLayout(labels, count, width, height, scroll = false) {
         );
   const long = scroll && height / Math.ceil(count / columns) < CELL;
   if (long) columns = Math.max(3, Math.floor(width / CELL));
+  // With hundreds of parts those columns leave no height for them: use square
+  // cells and let the label lie over the part's foot.
+  const dense = !long && height / Math.ceil(count / columns) < 44;
+  if (dense) columns = Math.ceil(Math.sqrt((count * width) / height));
   const rows = Math.ceil(count / columns);
   const cw = width / columns,
     ch = long ? CELL : height / rows;
-  const diameter = Math.max(1, Math.min(cw * 0.79, (ch - 22) * 0.91));
+  const diameter = dense
+    ? Math.min(cw, ch) * 0.85
+    : Math.max(1, Math.min(cw * 0.79, (ch - 22) * 0.91));
+  const raise = dense ? 5 : 10;
   labels.style.gridTemplateColumns = `repeat(${columns},1fr)`;
   labels.style.gridTemplateRows = long
     ? `repeat(${rows},${ch}px)`
@@ -28,7 +35,7 @@ export function trayLayout(labels, count, width, height, scroll = false) {
       ((index % columns) + 0.5) * cw - width / 2,
       height / 2 -
         (Math.floor(index / columns) + 0.5) * ch +
-        10 +
+        raise +
         (long ? labels.scrollTop : 0),
       0,
     );

@@ -14,6 +14,9 @@ viewer({
   },
   connect: gongs,
   deform: springs,
+  fit: true,
+  cull: true,
+  minPixelRatio: 1,
 }).catch((error) => {
   document.getElementById("app").textContent = error.message;
   console.error(error);

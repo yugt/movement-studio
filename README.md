@@ -94,3 +94,11 @@ Navigation.capabilities Navigation.Dial
 - **Rendering:** `shared/renderer/packed-stage.js` mounts Elm, loads packed meshes and builds the lit scene; `shared/renderer/shell.js` handles startup and history; `shared/renderer/loader.js` manages the download progress bar. Keep presentation dependencies out of CAD fingerprints.
 
 Code is [MIT licensed](LICENSE). Third-party materials retain their own terms; see each movement's `CREDITS.md`.
+
+### Cloudflare publication
+
+Cloudflare builds `dist/pages/` with `bash scripts/pages.sh`. The root gallery links to
+`/vc57260/` and `/vc9600c/`. Keep the publication list in that script explicit.
+The other workspaces include third-party photographs and stay out of the public build.
+The unfiltered local gallery still includes every workspace. After deployment, compare
+`/version.txt` with the deployed Git commit.

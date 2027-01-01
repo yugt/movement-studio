@@ -1,3 +1,5 @@
+import { Box3, Vector3 } from "three";
+
 export const stackAngle = 2.12;
 
 export const stackTilt = (width, height) => (width > height ? -0.74 : -1.18);
@@ -7,21 +9,29 @@ export function orientStack(root, tilt, pitch, yaw) {
   root.rotateZ(tilt).rotateY(stackAngle).rotateZ(Math.PI);
 }
 
-// A stack of many layers is a long thin diagonal, which a scale from its length
-// and the canvas's shorter side would shrink to a thread. Instead fit what will
-// be seen, `points` being its corners as the camera sees them, into the canvas
-// (which already stops short of the controls).
-export function frameStack(points, width, height) {
-  const across = (k) => points.map((p) => p[k]);
-  const [left, right] = [Math.min(...across(0)), Math.max(...across(0))];
-  const [bottom, top] = [Math.min(...across(1)), Math.max(...across(1))];
-  const scale = Math.min(
-    (0.92 * width) / Math.max(right - left, 1e-6),
-    (0.92 * height) / Math.max(top - bottom, 1e-6),
-  );
+// How far the camera must magnify, and where it must look, for boxes turned by
+// `quaternion` to fill `fill` of the view. Boxes carry the lift of the stack.
+// Watch parts are mostly round, so each box stands for the elliptic cylinder in
+// it: its corners would leave a turned stack small in the view.
+export function fitStack(boxes, quaternion, width, height, fill = 0.86) {
+  const seen = new Box3();
+  const point = new Vector3();
+  for (const { min, max } of boxes)
+    for (let i = 0; i < 16; i++) {
+      const a = (Math.PI / 4) * (i >> 1);
+      seen.expandByPoint(
+        point
+          .set(
+            (min.x + max.x + (max.x - min.x) * Math.cos(a)) / 2,
+            (min.y + max.y + (max.y - min.y) * Math.sin(a)) / 2,
+            i & 1 ? max.z : min.z,
+          )
+          .applyQuaternion(quaternion),
+      );
+    }
+  const size = seen.getSize(new Vector3());
   return {
-    scale,
-    dx: (-scale * (left + right)) / 2,
-    dy: (scale * (bottom + top)) / 2,
+    scale: fill * Math.min(width / size.x, height / size.y),
+    center: seen.getCenter(new Vector3()),
   };
 }

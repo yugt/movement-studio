@@ -7,6 +7,7 @@ the back of the dial (z 10.96) for the arbors of their modules and nest with 0.0
 -}
 
 import Astro.Calendar as Calendar
+import Astro.Sun.Motion as Sun
 import Cad.Solid exposing (Solid(..))
 import Exterior.Front.Shape exposing (..)
 import Gear exposing (Point)
@@ -134,10 +135,10 @@ needle angle id name length z ( pipe, bore ) =
 
 sun : List Piece
 sun =
-    [ needle Show.declination "declination-needle" "Declination needle" 4.12 11.175 ( 0.47, 0.39 )
-    , needle Show.height "height-needle" "Height needle" 6.17 11.215 ( 0.37, 0.3 )
-    , needle Show.culmination "culmination-needle" "Culmination needle" 6.11 11.255 ( 0.28, 0.21 )
-    , needle Show.equation "equation-needle" "Equation of time needle" 4.08 11.295 ( 0.19, 0.12 )
+    [ needle Sun.declination "declination-needle" "Declination needle" 4.12 11.175 ( 0.47, 0.39 )
+    , needle Sun.height "height-needle" "Height needle" 6.17 11.215 ( 0.37, 0.3 )
+    , needle Sun.culmination "culmination-needle" "Culmination needle" 6.11 11.255 ( 0.28, 0.21 )
+    , needle Sun.equation "equation-needle" "Equation of time needle" 4.08 11.295 ( 0.19, 0.12 )
     ]
 
 

@@ -2,7 +2,7 @@ module Exterior.Case.Lugs exposing (parts)
 
 {-| The four lugs, the strap bars and a short stub of strap at each end.
 
-A lug is its side profile extruded square to its outer face, so that the chamfer follows the curved top,
+A lug is its side profile extruded square to its outer face, so that the sharp bevel follows the curved top,
 then trimmed to the measured plan outline and to the case.
 
 -}
@@ -44,7 +44,9 @@ lug ( name, side, end ) =
                 { loop =
                     List.map (List.map p)
                         [ [ ( 12, 9.75 ), ( 18.5, 9.85 ), ( 23, 7.9 ) ]
-                        , [ ( 24.9, 4.4 ), ( 25.25, 3.5 ) ]
+
+                        -- the slanted end is one flat face, so that the bevel runs cleanly to the tip
+                        , [ ( 25.25, 3.8 ) ]
                         , [ ( 25.25, 2.3 ) ]
                         , [ ( 24.55, 1.0 ), ( 22.5, 1.6 ), ( 19, 2.1 ) ]
                         , [ ( 12, 2.1 ) ]
@@ -52,7 +54,7 @@ lug ( name, side, end ) =
                 , bores = []
                 , from = min (-17.65 * side) (-8.5 * side)
                 , to = max (-17.65 * side) (-8.5 * side)
-                , bevel = 0.75
+                , bevel = 0.5
                 }
 
         plan =
@@ -61,7 +63,7 @@ lug ( name, side, end ) =
     in
     part ("case_lug_" ++ String.replace " " "_" name)
         ("Lug " ++ name)
-        Finish.steel
+        Finish.whiteGold
         4
         Photo
         "outline from aBlogtoWatch WW25-4; side curve from the three-quarter views"
@@ -86,7 +88,7 @@ bar end =
 
 strapBar : ( String, Float ) -> Part
 strapBar ( name, end ) =
-    part ("case_strap_bar_" ++ name) ("Strap bar " ++ name) Finish.steel 5 Inferred "holds the strap" (bar end)
+    part ("case_strap_bar_" ++ name) ("Strap bar " ++ name) Finish.whiteGold 5 Inferred "holds the strap" (bar end)
 
 
 {-| Black textile with green stitching, wrapped round the bar.
@@ -118,16 +120,16 @@ strap ( name, end ) =
                 0x00299262
                 (Wire
                     { segments = [ List.map (\( y, z ) -> ( x, end * y, z + lift )) curve ]
-                    , radius = 0.14
+                    , radius = 0.27
                     }
                 )
 
         faces =
-            [ ( "outer", 0.19, [ ( 25, 4.8 ), ( 28, 5.0 ), ( 32, 4.2 ), ( 35, 2.2 ) ] )
-            , ( "inner", -0.19, [ ( 25, 1.6 ), ( 28, 1.7 ), ( 32, 1.6 ), ( 35, 0.2 ) ] )
+            [ ( "outer", 0.33, [ ( 25, 4.8 ), ( 28, 5.0 ), ( 32, 4.2 ), ( 35, 2.2 ) ] )
+            , ( "inner", -0.32, [ ( 25, 1.6 ), ( 28, 1.7 ), ( 32, 1.6 ), ( 35, 0.2 ) ] )
             ]
     in
-    strapPart ("case_strap_" ++ name) ("Strap end " ++ name) Finish.black (Cut (AlongX 0 body) [ bar end ])
+    strapPart ("case_strap_" ++ name) ("Strap end " ++ name) 0x00202124 (Cut (AlongX 0 body) [ bar end ])
         :: List.concatMap (\edge -> List.map (stitch edge) faces) [ ( "left", -8.3 ), ( "right", 8.3 ) ]
 
 
@@ -135,7 +137,7 @@ strapPart : String -> String -> Int -> Solid -> Part
 strapPart id name color solid =
     let
         made =
-            part id name color 5 Photo "press pictures: black textile, green stitching; length cut short" solid
+            part id name color 5 Photo "press pictures: black woven textile, green stitching; length cut short" solid
     in
     { made | group = "Strap" }
 

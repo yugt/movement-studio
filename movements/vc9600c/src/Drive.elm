@@ -1,12 +1,11 @@
 module Drive exposing
     ( advance
-    , blows
+    , advanceFrame
     , chronoPush
     , chronoSplit
     , dateText
     , fromPosix
     , parseDate
-    , strikeDuration
     , struck
     , wind
     )
@@ -16,6 +15,7 @@ chronograph press is here, one function each.
 -}
 
 import Base.Going.Barrel exposing (runSeconds)
+import Base.Strike
 import Base.Tourbillon as Tourbillon
 import Model exposing (State, Strike)
 import Time
@@ -25,7 +25,29 @@ import Time
 The spring lasts `runSeconds` of running; when it is down the watch stops.
 -}
 advance : Float -> Float -> State -> State
-advance dt speed s =
+advance dt =
+    advanceWithStrike ((+) dt) dt
+
+
+{-| The train uses bounded frame steps. The repeater follows the scheduled
+audio start even after a slow frame or a pause in animation callbacks.
+-}
+advanceFrame : Maybe Time.Posix -> Time.Posix -> Float -> Float -> State -> State
+advanceFrame start now =
+    let
+        elapsed previous =
+            case start of
+                Just epoch ->
+                    max previous (toFloat (Time.posixToMillis now - Time.posixToMillis epoch) / 1000)
+
+                Nothing ->
+                    previous
+    in
+    advanceWithStrike elapsed
+
+
+advanceWithStrike : (Float -> Float) -> Float -> Float -> State -> State
+advanceWithStrike strikeTime dt speed s =
     let
         t =
             min (dt * speed) (s.reserve * runSeconds)
@@ -48,7 +70,7 @@ advance dt speed s =
                 max 0 (s.reserve - t / runSeconds)
 
         strike =
-            Maybe.map (\k -> { k | seconds = k.seconds + dt }) s.strike
+            Maybe.map (\k -> { k | seconds = strikeTime k.seconds }) s.strike
     in
     { s
         | press =
@@ -74,7 +96,7 @@ advance dt speed s =
         , strike =
             case strike of
                 Just k ->
-                    if k.seconds < strikeDuration k then
+                    if k.seconds < Base.Strike.duration k then
                         strike
 
                     else
@@ -177,61 +199,6 @@ struck s =
                         , full = not s.hoursOnly
                         }
             }
-
-
-
--- The Westminster phrases as gongs 0 (B, lowest), 1 (E), 2 (F sharp), 3 (G sharp).
-
-
-phrases : Int -> List (List Int)
-phrases quarters =
-    case quarters of
-        1 ->
-            [ [ 3, 2, 1, 0 ] ]
-
-        2 ->
-            [ [ 1, 3, 2, 0 ], [ 1, 2, 3, 1 ] ]
-
-        3 ->
-            [ [ 3, 1, 2, 0 ], [ 0, 2, 3, 1 ], [ 3, 2, 1, 0 ] ]
-
-        _ ->
-            []
-
-
-{-| (seconds from the start, gong) of every hammer blow.
--}
-blows : Strike -> List ( Float, Int )
-blows k =
-    let
-        row start step gongs =
-            List.indexedMap (\i g -> ( start + step * toFloat i, g )) gongs
-
-        after list start =
-            List.reverse list |> List.head |> Maybe.map (Tuple.first >> (+) 1.4) |> Maybe.withDefault start
-
-        hours =
-            row 0.3 1.1 (List.repeat k.hours 0)
-
-        quarters =
-            List.foldl
-                (\phrase done -> done ++ row (after done (after hours 0)) 0.55 phrase)
-                []
-                (phrases k.quarters)
-
-        minutes =
-            row (after quarters (after hours 0)) 0.7 (List.repeat k.minutes 3)
-    in
-    if k.full then
-        hours ++ quarters ++ minutes
-
-    else
-        hours
-
-
-strikeDuration : Strike -> Float
-strikeDuration k =
-    (List.reverse (blows k) |> List.head |> Maybe.map Tuple.first |> Maybe.withDefault 0) + 2
 
 
 

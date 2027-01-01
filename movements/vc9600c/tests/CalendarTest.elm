@@ -339,7 +339,8 @@ fouls parts =
                     False
 
         check id axis turned ( other, standing ) =
-            if other == id || coaxial axis other then
+            -- a fixed stud carries the wheel that turns on it
+            if other == id || other == id ++ "-stud" || coaxial axis other then
                 Nothing
 
             else

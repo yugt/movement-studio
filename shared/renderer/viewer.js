@@ -3,10 +3,11 @@ import { loadStage, project } from "./packed-stage.js";
 import { comparisonViews } from "./comparison.js";
 import { layerFlash, selectionEmission } from "./selection-glow.js";
 import { gestures, pickPart } from "./gestures.js";
-import { frameStack, orientStack, stackTilt } from "./stack.js";
+import { orientStack, stackTilt, fitStack } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
 import { place as placePose } from "./pose.js";
+import { occlusion } from "./occlusion.js";
 
 function material(color, surface) {
   const ruby = rubies[surface];
@@ -42,26 +43,30 @@ function material(color, surface) {
 // A case that turns in its lugs names a point on that axis as `pivot`. `flags`
 // joins the Elm flags.
 // `scrollTray` lets a tray of very many parts scroll.
-// `fitStack` scales the exploded stack to what it shows, for a long one.
 // `finishes(entry, color)` may return a part's own material, and `ready` may
 // decorate the built parts. A movement whose Elm has an `animate` port sends
 // {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
 // and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
 // the app before the meshes, for a movement's own ports. `deform(parts, message)`
-// may reshape parts, such as springs, on each animate message.
+// may reshape parts, such as springs, on each animate message. `fit` frames the
+// exploded stack by what it shows instead of by the assembled size. `cull` skips
+// the parts no pixel can show while the assembled watch is still, and
+// `minPixelRatio` lowers the 1.25 that a plain screen is otherwise drawn at.
 // Parts that turn about any axis use a `pose` port instead (see `gather`), which
 // also says how far round the movement is.
 export async function viewer({
   surfaces = {},
   flip = "x",
   pivot,
-  fitStack = false,
   scrollTray = false,
   flags = {},
   finishes = () => null,
   ready,
   connect,
   deform,
+  fit,
+  cull,
+  minPixelRatio,
 } = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
@@ -83,6 +88,7 @@ export async function viewer({
     describe: ({ pieces, ...entry }) => entry,
     flags: (parts) => ({ ...flags, parts }),
     connect,
+    minPixelRatio,
     metal: (id, color, box, piece, turnings, entry) =>
       finishes(entry, color) ?? material(color, surfaces[id] ?? entry.surface),
   });
@@ -108,6 +114,40 @@ export async function viewer({
     height,
     queued = false;
   let rx, ry, dx, dy, zoom;
+  // What the last picture was of, and the parts it turned out not to need.
+  const unseen = cull && occlusion(renderer, scene);
+  let drawn, hidden;
+  function hideUnseen() {
+    const size = renderer.getDrawingBufferSize(new T.Vector2());
+    // The size the contact pass draws the surfaces at.
+    if (2 * Math.max(size.x, size.y) <= renderer.capabilities.maxTextureSize)
+      size.multiplyScalar(2);
+    const deformed = (p) =>
+      p.pivot.children[0].children.some(
+        (m) => m.geometry.attributes.position.version > 0,
+      );
+    const moves = new Set([...(frame.moving ?? []), ...(frame.rolling ?? [])]);
+    const moving = (p) => moves.has(p.entry.id) || deformed(p);
+    const view = String([
+      size.x,
+      size.y,
+      camera.projectionMatrix.elements,
+      root.quaternion.toArray(),
+      root.position.toArray(),
+      frame.visible,
+      [...moves],
+      parts.filter(deformed).length,
+    ]);
+    // Only a view that holds still is worth looking through.
+    if (view !== drawn) {
+      drawn = view;
+      hidden = null;
+      return;
+    }
+    hidden ??= unseen(camera, parts, moving, size.x, size.y);
+    for (const p of hidden) p.pivot.children[0].visible = false;
+    host.dataset.culled = hidden.length;
+  }
   function reset() {
     rx = ry = dx = dy = 0;
     zoom = 1;
@@ -141,7 +181,7 @@ export async function viewer({
       const span = solo
         ? Math.max(...focus.getSize(new T.Vector3()).toArray())
         : size + (high - low) * lift;
-      let scale = tray
+      const scale = tray
         ? 1
         : (zoom * Math.min(w, h)) / ((solo ? 1.45 : 1.22) * span);
       project(camera, w, h, scale, tray ? 0 : dx, tray ? 0 : dy);
@@ -158,31 +198,10 @@ export async function viewer({
           .applyQuaternion(root.quaternion);
       const shown = new Set(visible),
         picked = new Set(chosen);
-      if (fitStack && stack && !solo) {
-        root.updateMatrixWorld(true);
-        const points = [];
-        for (const part of parts) {
-          if (!shown.has(part.entry.id)) continue;
-          const up = lift * (part.entry.level - (low + high) / 2);
-          for (let corner = 0; corner < 8; corner++) {
-            const { min, max } = part.bounds;
-            const point = new T.Vector3(
-              corner & 1 ? max.x : min.x,
-              corner & 2 ? max.y : min.y,
-              (corner & 4 ? max.z : min.z) + up,
-            ).applyMatrix4(root.matrixWorld);
-            points.push([point.x, point.y]);
-          }
-        }
-        if (points.length) {
-          const fit = frameStack(points, w, h);
-          scale = zoom * fit.scale;
-          project(camera, w, h, scale, zoom * fit.dx + dx, zoom * fit.dy + dy);
-        }
-      }
       for (const p of parts) {
         const { pivot, entry } = p;
         pivot.visible = solo ? picked.has(p) : shown.has(entry.id);
+        pivot.children[0].visible = true;
         if (!pivot.visible) continue;
         pivot.scale.setScalar(1);
         const at = posed.get(entry.id);
@@ -220,7 +239,29 @@ export async function viewer({
               : 1;
         }
       }
+      if (stack && fit && !solo) {
+        // The parts' boxes, lifted as their pivots are.
+        const boxes = parts
+          .filter((p) => p.pivot.visible)
+          .map(({ bounds, entry }) =>
+            bounds
+              .clone()
+              .translate(
+                new T.Vector3(0, 0, lift * (entry.level - (low + high) / 2)),
+              ),
+          );
+        const framed = fitStack(boxes, root.quaternion, w, h);
+        project(camera, w, h, zoom * framed.scale, dx, dy);
+        const depth = root.position.z;
+        root.position.copy(framed.center).negate().setZ(depth);
+      }
       light(stack, root.quaternion);
+      if (unseen) {
+        delete host.dataset.culled;
+        // `data-whole` on the host asks for everything, to compare pictures.
+        if (!tray && !stack && !chosen.length && !("whole" in host.dataset))
+          hideUnseen();
+      }
       finish(
         scene,
         camera,

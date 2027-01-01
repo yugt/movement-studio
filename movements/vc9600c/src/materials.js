@@ -20,9 +20,21 @@ const pattern = {
         shade=0.94+0.12*sin(a*2.+1.)*smoothstep(0.1,0.5,r)+0.05*sin(r*55.);
       }
     }`,
+  // Basket weave on a 0.55 mm pitch: rounded threads, turning over and under.
+  fabric: `vec2 p=vModel.xy/0.55;
+    vec2 c=floor(p);
+    vec2 f=fract(p);
+    bool across=mod(c.x+c.y,2.)>0.5;
+    float t=across?f.y:f.x, u=across?f.x:f.y;
+    shade=(0.35+1.3*sin(3.14159*t))*(0.75+0.25*sin(3.14159*u))*(across?1.25:0.8);`,
+  // Separate stitches 1.5 mm long, each a twisted cord.
+  stitch: `float t=fract(abs(vModel.y)/1.6);
+    if(t>0.86) discard;
+    shade=(0.5+0.5*sin(3.14159*t/0.86))*(1.+0.3*sin(vModel.y*11.+vModel.x*14.));`,
 };
 
-function grained(material, name) {
+// \`faces\` limits a pattern to the faces it is drawn for.
+function grained(material, name, faces = "vFace>0.9") {
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -41,7 +53,7 @@ function grained(material, name) {
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        if(vFace>0.9){ float shade; ${pattern[name]} diffuseColor.rgb*=shade; }`,
+        if(${faces}){ float shade; ${pattern[name]} diffuseColor.rgb*=shade; }`,
       );
   };
   material.customProgramCacheKey = () => name;
@@ -86,6 +98,9 @@ const finishes = {
   0xc9a45c: (c) => grained(standard(c, 0.9, 0.32), "brushed"),
   0x3a5ba8: (c) => clear(c, 0.4, 0.08),
   0x14151a: (c) => standard(c, 0, 0.6),
+  // the strap and its stitching
+  0x202124: (c) => grained(standard(c, 0, 0.8), "fabric", "true"),
+  0x299262: (c) => grained(standard(c, 0, 0.55), "stitch", "true"),
   0x1b1c20: dark,
   0x2e2f33: () => dark(0x0c0d0f),
   0x26272b: () => dark(0x101113),
@@ -94,7 +109,8 @@ const finishes = {
   0xdcdbd6: (c) => standard(c, 0.3, 0.55),
   0x5a5368: (c) => standard(c, 0.5, 0.2),
   0x8d9096: (c) => standard(c, 0.6, 0.45),
-  0xe4e2da: (c) => polished(c),
+  // the case: neutral with a little warmth, as the press pictures measure
+  0xe4e2da: () => polished(0xd1d0cd),
   0xd9dce1: (c) => polished(c, 0.2),
   0xdadde2: (c) => polished(c, 0.2),
   0x2db486: (c) => standard(c, 0.1, 0.14),
@@ -115,7 +131,7 @@ export function finish(entry, color) {
   // The star face's sapphires are smoke dark; the crystals are only glass.
   if (color === sapphire)
     return entry.module === "Exterior.Back"
-      ? clear(0x03050a, 0.42, 0.2)
+      ? clear(0x030406, 0.56, 0.2)
       : glass();
   return finishes[color]?.(color) ?? null;
 }

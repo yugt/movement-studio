@@ -1,16 +1,32 @@
 module DriveTest exposing (suite)
 
+import Base.Strike
 import Drive
 import Expect
 import Model
 import Show
 import Test exposing (Test, describe, test)
+import Time
 
 
 suite : Test
 suite =
     describe "Drive"
-        [ test "civil time reads and writes as a date" <|
+        [ test "slow frames catch up to the audio epoch while the train stays bounded" <|
+            \_ ->
+                let
+                    initial =
+                        Drive.struck Model.rest
+
+                    frame ms =
+                        Drive.advanceFrame (Just (Time.millisToPosix 1050)) (Time.millisToPosix ms) 0.25 1
+
+                    after =
+                        initial |> frame 1000 |> frame 1642 |> frame 2234
+                in
+                Expect.equal ( Just 0, Just 1.184, ( initial.running + 0.75, Nothing ) )
+                    ( Maybe.map .seconds (frame 1000 initial).strike, Maybe.map .seconds after.strike, ( after.running, (frame 90000 after).strike ) )
+        , test "civil time reads and writes as a date" <|
             \_ ->
                 List.map (Drive.parseDate >> Maybe.map Drive.dateText)
                     [ "2000-01-01T00:00", "2024-02-29T23:59", "2100-03-01T12:30", "1999-12-31T06:05" ]
@@ -35,7 +51,7 @@ suite =
                     strike full =
                         { seconds = 0, hours = 3, quarters = 2, minutes = 4, full = full }
                 in
-                Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Drive.blows (strike True)), List.length (Drive.blows (strike False)) )
+                Expect.equal ( 3 + 8 + 4, 3 ) ( List.length (Base.Strike.blows (strike True)), List.length (Base.Strike.blows (strike False)) )
         , test "a push is held briefly" <|
             \_ ->
                 Expect.equal ( Just "split", Nothing )
