@@ -263,7 +263,7 @@ suite =
                     turn s =
                         let
                             early =
-                                { s | press = Just { button = "start", seconds = 0 } }
+                                { s | press = Just { button = "start", seconds = 0, released = Nothing } }
                         in
                         (posed s "chrono-column-wheel").angle - (posed early "chrono-column-wheel").angle
                 in
