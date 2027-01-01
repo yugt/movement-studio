@@ -5,6 +5,13 @@ export const contacts = [
   ["chrono-coupling-2", "chrono-wheel", 0.06, "gear teeth"],
   ["ratchet_wheel", "click", 0.06, "pawl on the ratchet"],
   ["strike_ratchet", "strike_pawl", 0.08, "pawl on the ratchet"],
+  ["strike_quarter_rack", "strike_quarter_piece", 0.03, "gear teeth"],
+  [
+    "strike_minute_rack",
+    "strike_minute_snail",
+    0.035,
+    "the beak rests on its step; the walls are radial and the beak swings in an arc",
+  ],
   ["astro.zone-jumper", "astro.zone-mobile", 0.08, "jumper on its star"],
   [
     "astro.cal-day-arbor",

@@ -13,10 +13,10 @@ module Base.Strike.Kinematics exposing
     , minuteTeeth
     , motion
     , palletFold
+    , profile
     , quarterTeeth
     , rackRatioMinute
     , rackRatioQuarter
-    , ramp
     , rootRadius
     , slot
     , tipRadius
@@ -151,14 +151,7 @@ tipRadius =
 
 rootRadius : Float
 rootRadius =
-    2.6
-
-
-{-| Radius of a lifting pallet's tip from the shaft.
--}
-restRadius : Float
-restRadius =
-    2.7
+    2.36
 
 
 {-| A tooth lifts its hammer on the way back and lets go when its piece stands at `release`.
@@ -196,19 +189,20 @@ minuteTeeth =
     List.map (tooth flange minutePitch) (List.range 1 14)
 
 
-{-| How far (0 to 1) a tooth holds a pallet up, its piece standing at `angle`.
+{-| Radius of a toothed piece `offset` degrees behind a tooth's release angle. The tooth's cliff stands
+`cliff` degrees on, so that it has just cleared the pallet's nib at the release; from there the flank runs
+straight down to the root.
 -}
-ramp : Tooth -> Float -> Float
-ramp t angle =
-    let
-        x =
-            (angle - t.release) / t.width
-    in
-    if x < 0 || x > 1 then
-        0
+profile : Float -> Tooth -> Float -> Float
+profile cliff t offset =
+    if offset < cliff || offset > t.width then
+        rootRadius
 
     else
-        clamp 0 1 ((tipRadius - (tipRadius - rootRadius) * x - restRadius) / (tipRadius - restRadius))
+        tipRadius
+            * rootRadius
+            * sin (degrees (t.width - cliff))
+            / (tipRadius * sin (degrees (offset - cliff)) + rootRadius * sin (degrees (t.width - offset)))
 
 
 
@@ -341,14 +335,14 @@ motion strike =
 
 {-| Seconds at which each tooth that passes its pallet lets go.
 -}
-releases : Request a -> Int -> List ( Float, Kind )
+releases : Request a -> Int -> List ( Float, Kind, Tooth )
 releases r hammer =
     let
         -- `behind` is how far this piece trails the shaft angle it moves with.
         passing kind fall behind teeth =
             teeth
                 |> List.filter (\t -> t.release < fall)
-                |> List.map (\t -> ( released + (hourFall r - (t.release - behind)) / speed, kind ))
+                |> List.map (\t -> ( released + (hourFall r - (t.release - behind)) / speed, kind, t ))
     in
     (if hammer == 4 then
         passing Hour (hourFall r) 0 hourTeeth
@@ -370,14 +364,15 @@ releases r hammer =
 blows : Request a -> List Blow
 blows r =
     List.range 1 4
-        |> List.concatMap (\h -> List.map (\( t, kind ) -> Blow (t + flight) h kind) (releases r h))
+        |> List.concatMap (\h -> List.map (\( t, kind, _ ) -> Blow (t + flight) h kind) (releases r h))
         |> List.sortBy .time
 
 
-{-| Position of a hammer: 1 fully lifted, 0 at rest on its stop, `-overshoot` on the gong.
+{-| Position of a hammer: 1 as the pallet leaves a tooth, 0 at rest on its stop, `-overshoot` on the gong.
+`need` is the position at which the pallet rides on a tooth whose piece stands at an angle.
 -}
-hammerSwing : Float -> Int -> Maybe Strike -> Float
-hammerSwing overshoot hammer strike =
+hammerSwing : (Tooth -> Float -> Float) -> Float -> Int -> Maybe Strike -> Float
+hammerSwing need overshoot hammer strike =
     case strike of
         Nothing ->
             0
@@ -389,41 +384,57 @@ hammerSwing overshoot hammer strike =
 
                 flying =
                     releases r hammer
-                        |> List.map (\( t, _ ) -> r.seconds - t)
-                        |> List.filter (\dt -> dt >= 0 && dt < 3 * flight)
+                        |> List.map (\( t, _, tooth_ ) -> ( r.seconds - t, tooth_ ))
+                        |> List.filter (\( dt, _ ) -> dt >= 0 && dt < 3 * flight)
                         |> List.head
 
-                lift teeth angle =
-                    List.map (\t -> ramp t angle) teeth |> List.maximum |> Maybe.withDefault 0
-            in
-            case flying of
-                Just dt ->
-                    if dt < flight then
-                        1 - (1 + overshoot) * (dt / flight)
+                ridden teeth angle =
+                    List.map (\t -> need t angle) teeth |> List.maximum |> Maybe.withDefault 0
 
-                    else
-                        -overshoot * (1 - smooth ((dt - flight) / (2 * flight)))
-
-                Nothing ->
-                    -- Until the spring takes over, the pallets fold out of the way.
+                -- Before the spring takes over, the raised hammers hold the pallets clear of the teeth while
+                -- they fold back, then lower them between two teeth.
+                riding =
                     if r.seconds < released then
-                        0
+                        min (smooth ((r.seconds - fallen) / 0.1)) (smooth ((released - r.seconds) / 0.1))
 
                     else
                         List.maximum
                             [ if hammer == 4 then
-                                lift hourTeeth m.shaft
+                                ridden hourTeeth m.shaft
 
                               else
                                 0
-                            , lift (quarterTeeth hammer) m.quarter
+                            , ridden (quarterTeeth hammer) m.quarter
                             , if hammer == 1 then
-                                lift minuteTeeth m.minute
+                                ridden minuteTeeth m.minute
 
                               else
                                 0
                             ]
                             |> Maybe.withDefault 0
+            in
+            case flying of
+                Just ( dt, tooth_ ) ->
+                    let
+                        thrown =
+                            if dt < flight then
+                                let
+                                    from =
+                                        need tooth_ (tooth_.release + 0.02)
+                                in
+                                from - (from + overshoot) * (dt / flight)
+
+                            else
+                                -overshoot * (1 - smooth ((dt - flight) / (2 * flight)))
+                    in
+                    if riding > 0 then
+                        max thrown riding
+
+                    else
+                        thrown
+
+                Nothing ->
+                    riding
 
 
 {-| 1 while the pallets are folded aside to let the falling teeth by.
@@ -435,4 +446,4 @@ palletFold strike =
             0
 
         Just r ->
-            min (smooth (r.seconds / 0.08)) (smooth ((released - r.seconds) / 0.25))
+            min (smooth (r.seconds / 0.08)) (smooth ((released - 0.1 - r.seconds) / 0.15))

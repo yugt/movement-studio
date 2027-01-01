@@ -486,7 +486,7 @@ gap state n =
         |> List.foldl min 1000
 
 
-{-| Pallets against the toothed pieces, allowing the nib's half width into a ramp.
+{-| Pallets against the toothed pieces.
 -}
 deep : Float -> State -> List ( Int, String )
 deep depth state =
@@ -632,7 +632,7 @@ suite =
                 Strike.blows (request 12 3 14 True)
                     |> List.concatMap (\b -> List.map (\d -> b.time - d) [ 0.25, 0.15, 0.08, 0.045, 0.01 ])
                     |> (++) (moments True)
-                    |> List.concatMap (\t -> List.map (Tuple.pair t) (deep 0.08 (striking True t)))
+                    |> List.concatMap (\t -> List.map (Tuple.pair t) (deep 0.04 (striking True t)))
                     |> List.take 6
                     |> Expect.equal []
         , test "planted fault: a rack pushed into the snail is caught" <|

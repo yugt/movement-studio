@@ -16,9 +16,15 @@ import Model exposing (Evidence(..), Pivot, Pose, State)
 
 {-| A disc of the root radius with the given teeth, their pallet standing at `tip` degrees.
 -}
-toothed : Float -> List Tooth -> List Point
-toothed tip teeth =
+toothed : Int -> List Tooth -> List Point
+toothed hammer teeth =
     let
+        tip =
+            hammerTip hammer
+
+        cliff =
+            Hammers.cliff hammer
+
         root =
             Kinematics.rootRadius
 
@@ -38,8 +44,8 @@ toothed tip teeth =
                 |> List.map (\a -> ( a, polar shaft root a ))
 
         tooth ( from, w ) =
-            [ ( from - 0.05, polar shaft root (from - 0.05) )
-            , ( from, polar shaft Kinematics.tipRadius from )
+            [ ( from + cliff - 0.05, polar shaft root (from + cliff - 0.05) )
+            , ( from + cliff, polar shaft Kinematics.tipRadius (from + cliff) )
             , ( from + w, polar shaft root (from + w) )
             ]
     in
@@ -89,7 +95,7 @@ hourPiece =
             layer 0
     in
     Gear.union
-        [ plate l.z l.top [ ( shaft, 0.36 ) ] (toothed (hammerTip 4) Kinematics.hourTeeth)
+        [ plate l.z l.top [ ( shaft, 0.36 ) ] (toothed 4 Kinematics.hourTeeth)
         , pin (polar shaft 1.5 drivePin) 0.12 l.z (layer 1).top
         ]
 
@@ -125,7 +131,7 @@ quarterPiece phase =
                     layer number
 
                 outline =
-                    toothed (hammerTip (5 - number)) (Kinematics.quarterTeeth (5 - number))
+                    toothed (5 - number) (Kinematics.quarterTeeth (5 - number))
 
                 slot =
                     -- Pin 402 has the length of this slot to run in before it meets the end.
@@ -200,7 +206,7 @@ minutePiece phase =
     in
     Gear.union
         [ Gear.plate
-            { outline = toothed (hammerTip 1) Kinematics.minuteTeeth
+            { outline = toothed 1 Kinematics.minuteTeeth
             , holes = [ sector shaft 1.6 2 (170 - 93) (170 + 93) ]
             , bores = [ ( shaft, 0.36 ) ]
             , z = teeth.z
@@ -228,13 +234,6 @@ hook =
         ]
 
 
-{-| 0 engaged (small radius of the flange), 1 lifted (large radius).
--}
-hookLift : Float -> Float
-hookLift quarter =
-    clamp 0 1 ((quarter - Kinematics.flange) / 3)
-
-
 {-| Turn of the hook that takes its tip 0.28 out of the bases.
 -}
 hookThrow : Float
@@ -242,13 +241,157 @@ hookThrow =
     swing hookPivot shaft hookTip * 0.28 / distance hookPivot hookTip
 
 
+{-| A point of the hook at a lift of 0 to 1, as seen on the quarter piece at rest.
+-}
+lifted : Float -> Point -> Point
+lifted lift =
+    turnedBy (hookThrow * lift) hookPivot
+
+
+{-| Radius of the ratchet bases `d` degrees round from the first.
+-}
+baseRadius : Float -> Float
+baseRadius d =
+    let
+        n =
+            round (d / 6)
+
+        x =
+            d - toFloat n * 6
+    in
+    if n < 0 || n > 14 || x < -2.7 || x > 2.5 then
+        1.08
+
+    else if x < -2.3 then
+        1.08 - 0.08 * (x + 2.7) / 0.4
+
+    else if x > 2.3 then
+        1 + 0.08 * (x - 2.3) / 0.2
+
+    else
+        1
+
+
+{-| The tip of the hook and the flanks behind it.
+-}
+hookNose : List Point
+hookNose =
+    List.map (\i -> add hookTip (Gear.pointAt ( 0, 0 ) 0.03 (degrees (toFloat i * 45)))) (List.range 0 7)
+        ++ List.concatMap
+            (\i ->
+                let
+                    d =
+                        toFloat i * 0.012
+
+                    at =
+                        along hookTip hookTail d
+
+                    side =
+                        scale (0.03 + 0.09 * d / distance hookTip hookTail) (unit (perp (minus hookTail hookTip)))
+                in
+                [ add at side, minus at side ]
+            )
+            (List.range 1 25)
+
+
+{-| Least lift (0 to 1.3) at which `clear` holds.
+-}
+leastLift : (Float -> Bool) -> Float
+leastLift clear =
+    let
+        search low high n =
+            if n == 0 then
+                high
+
+            else if clear ((low + high) / 2) then
+                search low ((low + high) / 2) (n - 1)
+
+            else
+                search ((low + high) / 2) high (n - 1)
+    in
+    if clear 0 then
+        0
+
+    else
+        search 0 1.3 12
+
+
+{-| 0 engaged, 1 lifted: whichever lifts it more, the flange under its tail pin or a base passing under its
+tip while the quarter piece turns against the minute piece.
+-}
+hookLift : Kinematics.Motion -> Float
+hookLift m =
+    let
+        onFlange lift =
+            List.all
+                (\i ->
+                    let
+                        p =
+                            add (lifted lift hookTail) (Gear.pointAt ( 0, 0 ) 0.08 (degrees (toFloat i * 45)))
+
+                        a =
+                            angleOf shaft p - m.quarter - angleOf shaft hookTail
+
+                        turn =
+                            a - 360 * toFloat (round (a / 360))
+                    in
+                    distance shaft p >= flangeRadius turn
+                )
+                (List.range 0 7)
+
+        onBases lift =
+            List.all
+                (\p ->
+                    let
+                        q =
+                            lifted lift p
+
+                        a =
+                            angleOf shaft q - angleOf shaft hookTip + m.minute - m.quarter
+                    in
+                    distance shaft q >= baseRadius (a - 360 * toFloat (floor ((a + 180) / 360))) - 0.001
+                )
+                hookNose
+    in
+    max (leastLift onFlange) (leastLift onBases)
+
+
 hookPose : State -> Pose
 hookPose state =
     let
-        m =
-            Kinematics.motion state.strike
+        -- At rest the tip lies in the first base as modelled.
+        lift =
+            if state.strike == Nothing then
+                0
+
+            else
+                hookLift (Kinematics.motion state.strike)
     in
-    Model.compose (turned .quarter state) (Model.turn hookPivot (hookThrow * hookLift m.quarter))
+    Model.compose (turned .quarter state) (Model.turn hookPivot (hookThrow * lift))
+
+
+{-| Radius of the flange under a tail pin that stands `turn` degrees from where it does at rest.
+-}
+flangeRadius : Float -> Float
+flangeRadius turn =
+    let
+        small =
+            distance shaft hookTail - 0.085
+
+        large =
+            distance shaft (lifted 1 hookTail) - 0.085
+
+        x =
+            turn + Kinematics.flange
+    in
+    if x >= 0 then
+        small
+
+    else if x <= -3 then
+        large
+
+    else
+        small * large * sin (degrees 3) / (small * sin (degrees -x) + large * sin (degrees (3 + x)))
 
 
 {-| The fixed cam under the hook's tail pin: small radius where the piece is near home, large where it
@@ -260,40 +403,26 @@ flange =
         l =
             layer 9
 
-        -- Shaft radius of the tail pin, engaged and lifted.
-        engaged =
-            distance shaft hookTail
-
-        lifted =
-            let
-                p =
-                    Model.turn hookPivot hookThrow
-
-                ( x, y ) =
-                    hookTail
-            in
-            distance shaft ( p.x + x * cos p.angle - y * sin p.angle, p.y + x * sin p.angle + y * cos p.angle )
-
         az =
             angleOf shaft hookTail
 
         small =
-            engaged - 0.085
+            flangeRadius 0
 
         large =
-            lifted - 0.085
+            flangeRadius -90
 
         low =
             az - Kinematics.flange
 
         outer =
-            arc shaft large (az - 100) (low - 3) ++ arc shaft small low (az + 95)
+            arc shaft large (az - 122) (low - 3) ++ arc shaft small low (az + 95)
     in
     -- Relieved for the winding rack, which runs in the same plane.
     Cut
         (Fuse
-            [ prism l.z l.top (outer ++ arc shaft 1.34 (az + 95) (az - 100))
-            , prism l.z l.top (box (polar shaft 1.4 (az - 60)) 0.3 flangeStud 0.5)
+            [ prism l.z l.top (outer ++ arc shaft 1.34 (az + 95) (az - 122))
+            , prism l.z l.top (box (polar shaft 1.4 (az - 120)) 0.3 flangeStud 0.5)
             , pin flangeStud 0.25 l.z l.top
             ]
         )
@@ -302,7 +431,7 @@ flange =
 
 flangeStud : Point
 flangeStud =
-    polar shaft 2.6 (angleOf shaft hookTail - 60)
+    polar shaft 2.6 (angleOf shaft hookTail - 120)
 
 
 
@@ -316,7 +445,7 @@ latchPivot =
 
 latchNose : Point
 latchNose =
-    polar shaft 1.82 160.5
+    polar shaft 1.82 159
 
 
 latchTail : Point
@@ -328,7 +457,7 @@ latch : Solid
 latch =
     let
         l =
-            layer 8
+            layer 7
     in
     Gear.lever
         { path = [ ( latchNose, 0.1 ), ( latchPivot, 0.55 ), ( latchTail, 0.25 ) ]
@@ -608,7 +737,7 @@ pivotList : List Pivot
 pivotList =
     pivots "shaft" shaft 0.35 True 3.25 7.46
         ++ pivots "flange" flangeStud 0.25 False (layer 9).z (layer 9).top
-        ++ pivots "latch" latchPivot 0.2 False (layer 8).z (layer 8).top
+        ++ pivots "latch" latchPivot 0.2 False (layer 7).z (layer 7).top
         ++ pivots "all_or_nothing" nothingPivot 0.2 False (layer 8).z (layer 8).top
         ++ pivots "cam" camPivot 0.2 False (layer 8).z (layer 8).top
         ++ pivots "isolation" isolationPivot 0.2 False (layer 1).z (layer 2).top
