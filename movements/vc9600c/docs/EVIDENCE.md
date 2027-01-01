@@ -9,26 +9,27 @@ size or shape is known: heights and most tooth numbers are estimates throughout.
 
 | Module | official | photo | patent | inferred | all |
 |---|---|---|---|---|---|
-| Astro.Calendar | 0 | 0 | 0 | 76 | 76 |
+| Astro.Calendar | 0 | 0 | 0 | 84 | 84 |
 | Astro.Civil | 0 | 0 | 11 | 22 | 33 |
-| Astro.Sun | 0 | 0 | 9 | 39 | 48 |
+| Astro.Plates | 0 | 0 | 0 | 136 | 136 |
+| Astro.Sun | 0 | 0 | 9 | 47 | 56 |
 | Base.Chrono | 0 | 4 | 9 | 40 | 53 |
 | Base.Going | 0 | 2 | 0 | 31 | 33 |
+| Base.Plates | 0 | 30 | 0 | 171 | 201 |
 | Base.Stars | 0 | 1 | 0 | 23 | 24 |
 | Base.Strike | 0 | 4 | 52 | 12 | 68 |
 | Base.Tourbillon | 0 | 23 | 0 | 29 | 52 |
 | Exterior.Back | 1 | 10 | 0 | 2 | 13 |
 | Exterior.Case | 0 | 39 | 0 | 24 | 63 |
 | Exterior.Front | 2 | 34 | 0 | 2 | 38 |
-| **all** | 3 | 117 | 81 | 300 | 501 |
+| **all** | 3 | 147 | 81 | 623 | 854 |
 
 ## What is missing
 
-- **Parts.** 501 are modelled of the 1521 published, so about 1020 are not. The counts do not
+- **Parts.** 854 are modelled of the 1521 published, so about 667 are not. The counts do not
   correspond one to one: a solid here may be several components of the watch, and the reverse.
-- **Complications.** Of 41 ([COMPLICATIONS.md](COMPLICATIONS.md)): 27 worked, 8 shown, 5 partial, 1 missing. Partial or missing:
+- **Complications.** Of 41 ([COMPLICATIONS.md](COMPLICATIONS.md)): 32 worked, 4 shown, 4 partial, 1 missing. Partial or missing:
   - 1. Day and night of the reference city (partial)
-  - 6. Civil time module coupled to the base movement (partial)
   - 16. Tide level (partial)
   - 27. Sidereal hours (partial)
   - 28. Sidereal minutes (missing)

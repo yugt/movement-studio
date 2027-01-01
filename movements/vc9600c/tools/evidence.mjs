@@ -1,5 +1,5 @@
-// Writes docs/evidence.csv (every part) and docs/EVIDENCE.md (the counts) from the Elm parts and
-// docs/COMPLICATIONS.md. tests/evidence.test.mjs fails while the two files are out of date.
+// Writes docs/evidence.csv (every part), docs/EVIDENCE.md (the counts) and the part count in README.md from
+// the Elm parts and docs/COMPLICATIONS.md. tests/evidence.test.mjs fails while any of them is out of date.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { elmLoader } from "../../../shared/cad/elm.mjs";
@@ -68,7 +68,15 @@ ${row("**all**", parts)}
     .join(", ")}. Partial or missing:
 ${gaps.map((c) => `  - ${c.number}. ${c.name} (${c.status})`).join("\n")}
 `;
-  return { "docs/evidence.csv": csv + "\n", "docs/EVIDENCE.md": md };
+  const readme = readFileSync(resolve(root, "README.md"), "utf8").replace(
+    /\d+ modelled parts/,
+    `${parts.length} modelled parts`,
+  );
+  return {
+    "docs/evidence.csv": csv + "\n",
+    "docs/EVIDENCE.md": md,
+    "README.md": readme,
+  };
 }
 
 if (process.argv[1] === import.meta.filename) {

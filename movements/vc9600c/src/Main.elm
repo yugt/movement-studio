@@ -112,15 +112,26 @@ type Msg
     | Sound
 
 
+{-| The layer that shows and hides a part: the strap goes with the case that holds it.
+-}
+layer : Entry -> String
+layer part =
+    if part.group == "Strap" then
+        "Exterior.Case"
+
+    else
+        part.group
+
+
 groups : List Entry -> List String
 groups =
     List.foldl
         (\p found ->
-            if List.member p.group found then
+            if List.member (layer p) found then
                 found
 
             else
-                found ++ [ p.group ]
+                found ++ [ layer p ]
         )
         []
 
@@ -220,7 +231,7 @@ send m =
                     ( "tray", m.parts, [] )
 
                 Face _ ->
-                    ( "face", List.filter (\p -> not (Layers.isHidden p.group m.layers)) m.parts, [] )
+                    ( "face", List.filter (\p -> not (Layers.isHidden (layer p) m.layers)) m.parts, [] )
     in
     ( m
     , render

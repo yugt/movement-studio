@@ -11,7 +11,7 @@ full mechanism, **partial** and **missing** are gaps. Every mechanism is a recon
 | 3 | World time for 24 cities | Astro.Civil | worked | city ring |
 | 4 | Second time zone day and night | Exterior.Front | shown | two-tone 24-hour ring under the zone hour hand |
 | 5 | Tourbillon with silicon balance | Base.Tourbillon | worked | kinematic; no forces or amplitude are simulated |
-| 6 | Civil time module coupled to the base movement | Astro.Civil | partial | coupling and works are there; the module plate is not |
+| 6 | Civil time module coupled to the base movement | Astro.Civil, Astro.Plates | worked | plates and coupling are inferred |
 | 7 | Gregorian perpetual calendar | Astro.Calendar | worked | programme cam and grand lever are inferred |
 | 8 | Days of the week | Astro.Calendar | worked | |
 | 9 | Date | Astro.Calendar | worked | |
@@ -24,10 +24,10 @@ full mechanism, **partial** and **missing** are gaps. Every mechanism is a recon
 | 16 | Tide level | Astro.Calendar | partial | read from the moon's ring; no daily high and low water |
 | 17 | Spring and neap tides | Astro.Calendar | shown | same ring as 16 |
 | 18 | Seasons, equinoxes and solstices | Astro.Sun | worked | |
-| 19 | Position of the Sun | Astro.Sun | shown | the sapphire rings are not yet joined to their carriers |
-| 20 | Sunrise time | Astro.Sun | shown | same gap |
-| 21 | Sunset time | Astro.Sun | shown | same gap |
-| 22 | Length of the day | Astro.Sun | shown | same gap |
+| 19 | Position of the Sun | Astro.Sun | worked | sapphire rings on lugs through the flange; radii inferred |
+| 20 | Sunrise time | Astro.Sun | worked | sapphire rings on lugs through the flange; radii inferred |
+| 21 | Sunset time | Astro.Sun | worked | sapphire rings on lugs through the flange; radii inferred |
+| 22 | Length of the day | Astro.Sun | worked | sapphire rings on lugs through the flange; radii inferred |
 | 23 | Equation of time on a tropical gear | Astro.Sun | worked | |
 | 24 | Culmination time of the Sun | Astro.Sun | worked | |
 | 25 | Height of the Sun | Astro.Sun | worked | |

@@ -3,7 +3,7 @@ import { loadStage, project } from "./packed-stage.js";
 import { comparisonViews } from "./comparison.js";
 import { layerFlash, selectionEmission } from "./selection-glow.js";
 import { gestures, pickPart } from "./gestures.js";
-import { orientStack, stackTilt } from "./stack.js";
+import { orientStack, stackTilt, fitStack } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
 import { place as placePose } from "./pose.js";
@@ -30,7 +30,8 @@ function material(color, surface) {
 // {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
 // and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
 // the app before the meshes, for a movement's own ports. `deform(parts, message)`
-// may reshape parts, such as springs, on each animate message.
+// may reshape parts, such as springs, on each animate message. `fit` frames the
+// exploded stack by what it shows instead of by the assembled size.
 export async function viewer({
   surfaces = {},
   flip = "x",
@@ -38,6 +39,7 @@ export async function viewer({
   ready,
   connect,
   deform,
+  fit,
 } = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
@@ -159,6 +161,22 @@ export async function viewer({
               ? rubyIntensity
               : 1;
         }
+      }
+      if (stack && fit && !solo) {
+        // The parts' boxes, lifted as their pivots are.
+        const boxes = parts
+          .filter((p) => p.pivot.visible)
+          .map(({ bounds, entry }) =>
+            bounds
+              .clone()
+              .translate(
+                new T.Vector3(0, 0, lift * (entry.level - (low + high) / 2)),
+              ),
+          );
+        const framed = fitStack(boxes, root.quaternion, w, h);
+        project(camera, w, h, zoom * framed.scale, dx, dy);
+        const depth = root.position.z;
+        root.position.copy(framed.center).negate().setZ(depth);
       }
       light(stack, root.quaternion);
       finish(

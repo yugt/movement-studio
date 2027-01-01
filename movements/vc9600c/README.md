@@ -35,7 +35,7 @@ npm run build -w vc9600c
 ```
 
 `docs/EVIDENCE.md` and `docs/evidence.csv` say what every part rests on; remake them with `npm run evidence -w vc9600c`
-after a part changes (a test checks). `docs/COMPLICATIONS.md` lists the 41 complications and the gaps.
+after a part changes (a test checks); the same command updates the part count above. `docs/COMPLICATIONS.md` lists the 41 complications and the gaps.
 
 The page has Dial, Back, the exploded stack, the numbered tray and disassembly. Controls set the speed and the date
 (Geneva winter time), work the chronograph, strike the time (full or hours only, sound off by default), wind, and hide groups. Tapping a part in the exploded stack, or choosing it in the tray, shows its name, evidence
@@ -46,8 +46,8 @@ the deviations it accepts are listed with their cause in `tests/landmarks.test.m
 
 ## Cover
 
-Last, once the plates are in: `npm run build -w vc9600c && npm run cover -w vc9600c` renders `public/cover.webp`
-(920 x 920) from the page itself (`CHROMIUM_PATH` for another Chromium). Commit the file.
+`npm run build -w vc9600c && npm run cover -w vc9600c` renders `public/cover.webp` (920 x 920) from the page itself
+(`CHROMIUM_PATH` for another Chromium). Commit the file.
 
 ## Bake
 
