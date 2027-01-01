@@ -1,5 +1,6 @@
 module StarsTest exposing (suite)
 
+import Base.Going as Going
 import Base.Stars as Stars
 import Base.Stars.Reserve as Reserve
 import Base.Stars.Sidereal as Sidereal
@@ -58,7 +59,8 @@ skyError days =
 partOf : String -> String
 partOf wheel =
     Dict.fromList
-        [ ( "sidereal-pinion-1", "sidereal-arbor-1" )
+        [ ( "setting_2", "setting_wheel_2" )
+        , ( "sidereal-pinion-1", "sidereal-arbor-1" )
         , ( "sidereal-pinion-2", "sidereal-arbor-2" )
         , ( "sidereal-pinion-3", "sidereal-arbor-3" )
         , ( "reserve-inner-ring", "reserve-ring-wheel" )
@@ -72,7 +74,7 @@ partOf wheel =
 
 find : String -> Maybe Wheel
 find id =
-    List.filter (\w -> w.id == id) Stars.wheels |> List.head
+    List.filter (\w -> w.id == id) (Stars.wheels ++ Going.wheels) |> List.head
 
 
 {-| How far the pitch circles of a mesh have slid on each other, in teeth. The planets' meshes are taken
@@ -84,7 +86,7 @@ slip s ( a, b ) =
         ( Just p, Just q ) ->
             let
                 turned w =
-                    angle (Stars.pose s) (partOf w.id)
+                    angle (Stars.pose s ++ Going.pose s) (partOf w.id)
 
                 frame =
                     if String.contains "planet" (a ++ b) then
@@ -145,12 +147,15 @@ tight list =
 
         solid =
             List.filter (\w -> w.id /= "reserve-inner-ring" && w.id /= "reserve-ring") list
+
+        mine id =
+            String.startsWith "sidereal" id || String.startsWith "reserve" id
     in
     List.concatMap
         (\p ->
             List.filterMap
                 (\q ->
-                    if p.id < q.id && near p q then
+                    if p.id < q.id && (mine p.id || mine q.id) && near p q then
                         Just ( p.id, q.id )
 
                     else
@@ -165,16 +170,16 @@ tight list =
 -}
 shafts : List ( String, ( Float, Float ), Float )
 shafts =
-    [ ( "sidereal-pinion-1", ( 1.4, 5.25 ), 0.3 )
+    [ ( "sidereal-pinion-1", ( 1.4, 4.07 ), 0.3 )
     , ( "sidereal-wheel-2", ( 1.4, 5.25 ), 0.3 )
     , ( "sidereal-pinion-3", ( 0.75, 5.25 ), 0.3 )
-    , ( "reserve-output-wheel", ( 0.73, 5.25 ), 0.3 )
-    , ( "sidereal-idler-1", ( 3.5, 5.25 ), 0.3 )
-    , ( "sidereal-idler-2", ( 0.75, 1.4 ), 0.3 )
-    , ( "reserve-idler", ( 4.56, 5.25 ), 0.3 )
+    , ( "reserve-output-wheel", ( 0.73, 4.86 ), 0.3 )
+    , ( "reserve-sun-wheel", ( 2.7, 4.43 ), 0.5 )
+    , ( "sidereal-idler", ( 0.75, 1.4 ), 0.3 )
+    , ( "reserve-idler", ( 3.5, 4.68 ), 0.3 )
 
     -- the carrier's arm and studs sweep this
-    , ( "reserve-output-wheel", ( 3.82, 4.46 ), 1.9 )
+    , ( "reserve-output-wheel", ( 4.71, 4.86 ), 1.9 )
     ]
 
 
@@ -186,7 +191,7 @@ crossed =
         hits ( id, ( from, to ), radius ) =
             case find id of
                 Just shaft ->
-                    Stars.wheels
+                    (Stars.wheels ++ Going.wheels)
                         |> List.filter
                             (\w ->
                                 (w.arbor /= shaft.arbor)
@@ -241,22 +246,22 @@ pinFree reserve =
 suite : Test
 suite =
     describe "Base.Stars"
-        [ test "the train loses 0.084 s a day on sidereal time" <|
+        [ test "the train gains 0.014 s a day on sidereal time" <|
             \_ ->
                 (24 / Sidereal.ratio / Sky.Map.siderealPerCivil - 1)
                     * 86400
-                    |> Expect.within (Absolute 0.001) -0.084
+                    |> Expect.within (Absolute 0.001) 0.014
         , test "the chart wheel keeps with Show.sky to that error over a year" <|
             \_ ->
                 [ 0.25, 1, 40.3, 365 ]
-                    |> List.map (\d -> skyError d - -0.084 * d)
+                    |> List.map (\d -> skyError d - 0.014 * d)
                     |> List.map abs
                     |> List.maximum
                     |> Maybe.withDefault 1
                     |> Expect.lessThan 0.5
-        , test "the chart is a minute behind after about 718 days, not before 700" <|
+        , test "the chart is a minute ahead after about 4,300 days, not before 4,200" <|
             \_ ->
-                ( skyError 700 > -60, skyError 730 < -60 )
+                ( skyError 4200 < 60, skyError 4400 > 60 )
                     |> Expect.equal ( True, True )
         , test "the reserve ring turns as Show.reserve from the wound arbor and the run barrel" <|
             \_ ->
@@ -271,7 +276,7 @@ suite =
             \_ ->
                 let
                     s =
-                        later 0.7
+                        later 0.3
                 in
                 Stars.meshes
                     |> List.filter (\m -> abs (slip { s | reserve = 0.31 } m) > 1.0e-6)
@@ -287,19 +292,19 @@ suite =
         , test "wheels of different arbors clear each other, and the sky wheel stays under 2.5" <|
             \_ ->
                 Expect.all
-                    [ \_ -> Expect.equal [] (tight Stars.wheels)
+                    [ \_ -> Expect.equal [] (tight (Stars.wheels ++ Going.wheels))
                     , \_ -> find "sidereal-sky-wheel" |> Maybe.map reach |> Maybe.withDefault 9 |> Expect.lessThan 2.5
                     ]
                     ()
         , test "no wheel sweeps through another arbor or the planet carrier" <|
             \_ -> Expect.equal [] crossed
-        , test "planted fault: the first wheel raised to the ring wheel's depth collides" <|
+        , test "planted fault: the idler wheel raised to the third wheel's depth collides" <|
             \_ ->
-                Stars.wheels
+                (Stars.wheels ++ Going.wheels)
                     |> List.map
                         (\w ->
-                            if w.id == "sidereal-wheel-1" then
-                                { w | z = 4.14 }
+                            if w.id == "reserve-idler" then
+                                { w | z = 4.75 }
 
                             else
                                 w

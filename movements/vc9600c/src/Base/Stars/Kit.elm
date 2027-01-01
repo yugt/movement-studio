@@ -1,4 +1,4 @@
-module Base.Stars.Kit exposing (Gearing, arbor, between, part, phased, pinion, polar, spur, tau, wheel)
+module Base.Stars.Kit exposing (Gearing, arbor, part, phased, pinion, polar, spur, wheel)
 
 {-| What the sidereal train and the power reserve share.
 -}
@@ -12,31 +12,9 @@ type alias Gearing =
     { id : String, arbor : String, at : Point, teeth : Int, module_ : Float, z : Float, height : Float, phase : Float }
 
 
-tau : Float
-tau =
-    2 * pi
-
-
 polar : Float -> Float -> Point
 polar radius degrees_ =
     Gear.pointAt ( 0, 0 ) radius (degrees degrees_)
-
-
-{-| The point at `da` from `a` and `db` from `b`; `side` 1 is left of a to b.
--}
-between : Point -> Float -> Point -> Float -> Float -> Point
-between ( ax, ay ) da ( bx, by ) db side =
-    let
-        d =
-            sqrt ((bx - ax) ^ 2 + (by - ay) ^ 2)
-
-        along =
-            (da ^ 2 - db ^ 2 + d ^ 2) / (2 * d)
-
-        across =
-            side * sqrt (da ^ 2 - along ^ 2)
-    in
-    ( ax + (along * (bx - ax) - across * (by - ay)) / d, ay + (along * (by - ay) + across * (bx - ax)) / d )
 
 
 {-| `driven` with its teeth in the gaps of `driver`.

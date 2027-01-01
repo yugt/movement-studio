@@ -1,12 +1,14 @@
 module Base.Stars.Reserve exposing (arborAngle, barrelAngle, meshes, parts, pivots, pose, ringAngle, slot, stop, wheels)
 
-{-| The power reserve. A wheel on the barrel arbor turns the ring of an epicyclic differential, a wheel on
-the barrel turns its sun; the planet carrier gives their difference, the winding left in the spring. Its
-wheel of 52 teeth turns the ring of 234 internal teeth whose skirt carries the reserve disc: half a turn
-for six turns of the spring (72 h). A slot in the ring over a fixed pin stops it at both ends. All inferred.
+{-| The power reserve. A wheel on the barrel arbor turns the sun of an epicyclic differential, a wheel on
+the barrel turns its ring through an idler; the planet carrier gives their difference, the winding left in
+the spring. The carrier's wheel of 52 teeth turns the ring of 234 internal teeth whose skirt carries the
+reserve disc: half a turn for six turns of the spring (72 h). A slot in the ring over a fixed pin stops it
+at both ends. All inferred.
 -}
 
-import Base.Stars.Kit as Kit exposing (Gearing, tau)
+import Base.Going.Kit exposing (between, tau)
+import Base.Stars.Kit as Kit exposing (Gearing)
 import Cad.Solid exposing (Solid(..))
 import Finish
 import Gear exposing (Point)
@@ -28,12 +30,13 @@ arborAngle s =
     barrelAngle s - 6 * tau * (s.reserve - Model.rest.reserve)
 
 
-{-| Of the sun and the differential's ring, from the arbor and barrel.
+{-| Of the sun and the differential's ring: the arbor drives the sun directly, the barrel the ring through
+an idler.
 -}
 inputs : State -> { sun : Float, ring : Float }
 inputs s =
-    { sun = barrelAngle s * toFloat barrelWheel.teeth / toFloat sunWheel.teeth
-    , ring = -(arborAngle s) * toFloat arborWheel.teeth / toFloat ringWheel.teeth
+    { sun = -(arborAngle s) * toFloat arborWheel.teeth / toFloat sunWheel.teeth
+    , ring = barrelAngle s * toFloat barrelWheel.teeth / toFloat ringWheel.teeth
     }
 
 
@@ -77,11 +80,18 @@ outerModule =
     2 * 15.4 / toFloat outerTeeth
 
 
+{-| Degrees; turned towards the barrel until the sun wheel clears the first sidereal arbor.
+-}
+outputDirection : Float
+outputDirection =
+    27
+
+
 {-| On the line where the output wheel reaches the ring.
 -}
 axis : Point
 axis =
-    Kit.polar (outerModule * toFloat (outerTeeth - 52) / 2) 29.4
+    Kit.polar (outerModule * toFloat (outerTeeth - 52) / 2) outputDirection
 
 
 {-| Module of the arbor's mesh, from the distance to the barrel.
@@ -92,7 +102,7 @@ arborModule =
         ( ( ax, ay ), ( bx, by ) ) =
             ( Layout.barrelAxis, axis )
     in
-    sqrt ((bx - ax) ^ 2 + (by - ay) ^ 2) / ((36 + 72) / 2)
+    sqrt ((bx - ax) ^ 2 + (by - ay) ^ 2) / ((54 + 36) / 2)
 
 
 gearing : String -> String -> Point -> Int -> Float -> ( Float, Float ) -> Gearing
@@ -100,30 +110,45 @@ gearing id arbor at teeth module_ ( from, to ) =
     { id = "reserve-" ++ id, arbor = arbor, at = at, teeth = teeth, module_ = module_, z = from, height = to - from, phase = 0 }
 
 
+
+-- Depths: the arbor's mesh under the stem, between the ratchet and the winding wheels; the barrel's
+-- and the differential between the centre wheel of the train and the wheel above it.
+
+
+arborZ : ( Float, Float )
+arborZ =
+    ( 2.52, 2.72 )
+
+
+planetZ : ( Float, Float )
+planetZ =
+    ( 4.42, 4.68 )
+
+
 arborWheel : Gearing
 arborWheel =
-    gearing "arbor-wheel" "barrel-arbor" Layout.barrelAxis 36 arborModule ( 4.14, 4.44 )
+    gearing "arbor-wheel" "barrel-arbor" Layout.barrelAxis 54 arborModule arborZ
 
 
-ringWheel : Gearing
-ringWheel =
-    Kit.phased arborWheel (gearing "ring-wheel" "reserve-ring-wheel" axis 72 arborModule ( 4.14, 4.44 ))
+sunWheel : Gearing
+sunWheel =
+    Kit.phased arborWheel (gearing "sun-wheel" "reserve-sun" axis 36 arborModule arborZ)
 
 
 barrelWheel : Gearing
 barrelWheel =
-    gearing "barrel-wheel" "barrel" Layout.barrelAxis 36 0.12 ( 4.62, 4.92 )
+    gearing "barrel-wheel" "barrel" Layout.barrelAxis 28 0.12 planetZ
 
 
 idler : Gearing
 idler =
     Kit.phased barrelWheel
-        (gearing "idler" "reserve-idler" (Kit.between Layout.barrelAxis (0.12 * 34) axis (0.12 * 28) -1) 32 0.12 ( 4.62, 4.92 ))
+        (gearing "idler" "reserve-idler" (between Layout.barrelAxis (0.12 * 34) axis (0.12 * 48) 1) 40 0.12 planetZ)
 
 
-sunWheel : Gearing
-sunWheel =
-    Kit.phased idler (gearing "sun-wheel" "reserve-sun" axis 24 0.12 ( 4.62, 4.92 ))
+ringWheel : Gearing
+ringWheel =
+    Kit.phased idler (gearing "ring-wheel" "reserve-ring-wheel" axis 56 0.12 planetZ)
 
 
 planetModule : Float
@@ -133,7 +158,7 @@ planetModule =
 
 sunPinion : Gearing
 sunPinion =
-    gearing "sun-pinion" "reserve-sun" axis 12 planetModule ( 4.14, 4.44 )
+    gearing "sun-pinion" "reserve-sun" axis 12 planetModule planetZ
 
 
 planetAt : Float -> Point
@@ -143,7 +168,7 @@ planetAt a =
 
 planet : String -> Float -> Gearing
 planet id a =
-    Kit.phased sunPinion (gearing id ("reserve-" ++ id) (planetAt a) 12 planetModule ( 4.14, 4.44 ))
+    Kit.phased sunPinion (gearing id ("reserve-" ++ id) (planetAt a) 12 planetModule planetZ)
 
 
 planet1 : Gearing
@@ -163,7 +188,7 @@ inner : Gearing
 inner =
     let
         g =
-            gearing "inner-ring" "reserve-ring-wheel" axis ringTeeth planetModule ( 4.14, 4.44 )
+            gearing "inner-ring" "reserve-ring-wheel" axis ringTeeth planetModule planetZ
     in
     { g | phase = (planet1.phase * 12 / tau - 0.5) * tau / toFloat ringTeeth }
 
@@ -181,7 +206,7 @@ outer =
 
         -- the ring's phase that leaves the output wheel at phase 0
         line =
-            degrees 29.4
+            degrees outputDirection
 
         u =
             0.5 + line * toFloat output.teeth / tau
@@ -197,9 +222,9 @@ wheels =
 meshes : List Mesh
 meshes =
     List.map (\( a, b ) -> ( a.id, b.id ))
-        [ ( arborWheel, ringWheel )
+        [ ( arborWheel, sunWheel )
         , ( barrelWheel, idler )
-        , ( idler, sunWheel )
+        , ( idler, ringWheel )
         , ( sunPinion, planet1 )
         , ( sunPinion, planet2 )
         , ( planet1, inner )
@@ -298,10 +323,10 @@ parts =
         10
         (Gear.union
             [ Kit.wheel 0.25 5 output
-            , Kit.arbor axis 0.3 ( 0.73, 5.25 )
-            , Gear.lever { path = [ ( planet2.at, 0.9 ), ( axis, 1.4 ), ( planet1.at, 0.9 ) ], bores = [], z = 3.82, height = 0.28 }
-            , Kit.arbor ( px, py ) 0.2 ( 4.08, 4.46 )
-            , Kit.arbor ( qx, qy ) 0.2 ( 4.08, 4.46 )
+            , Kit.arbor axis 0.3 ( 0.73, 4.86 )
+            , Gear.lever { path = [ ( planet2.at, 0.9 ), ( axis, 1.4 ), ( planet1.at, 0.9 ) ], bores = [], z = 4.71, height = 0.15 }
+            , Kit.arbor ( px, py ) 0.2 ( 4.42, 4.73 )
+            , Kit.arbor ( qx, qy ) 0.2 ( 4.42, 4.73 )
             ]
         )
     , train "planet-1" "Planet pinion, first" Finish.steel 13 (Kit.pinion 0.22 planet1)
@@ -311,29 +336,29 @@ parts =
         Finish.brushedGold
         14
         (Gear.union
-            [ internal { inner | height = 0.35 } (Gear.toothOutline { teeth = ringWheel.teeth, module_ = ringWheel.module_, phase = ringWheel.phase } axis) []
-            , Gear.disc { at = axis, z = 4.47, height = 0.1, radius = 2.6, bore = 0.55 }
+            [ internal { inner | z = 4.4, height = 0.28 } (Gear.toothOutline { teeth = ringWheel.teeth, module_ = ringWheel.module_, phase = ringWheel.phase } axis) []
+            , Gear.disc { at = axis, z = 4.3, height = 0.11, radius = 2.6, bore = 0.55 }
             ]
         )
-    , train "arbor-wheel" "Reserve wheel on the barrel arbor" Finish.brushedGold 14 (Kit.wheel 1 4 arborWheel)
+    , train "arbor-wheel" "Reserve wheel on the barrel arbor" Finish.brushedGold 12 (Kit.wheel 0.55 5 arborWheel)
     , train "sun"
-        "Sun pinion, tube and wheel"
+        "Sun wheel, tube and pinion"
         Finish.steel
-        15
+        12
         (Gear.union
-            [ Kit.pinion 0.32 sunPinion
-            , Gear.disc { at = axis, z = 4.43, height = 0.21, radius = 0.5, bore = 0.32 }
-            , Kit.wheel 0.32 0 sunWheel
+            [ Kit.wheel 0.32 4 sunWheel
+            , Gear.disc { at = axis, z = 2.7, height = 1.73, radius = 0.5, bore = 0.32 }
+            , Kit.pinion 0.32 sunPinion
             ]
         )
-    , train "idler" "Reserve idler and stud" Finish.brushedGold 15 (Gear.union [ Kit.wheel 0.25 4 idler, Kit.arbor idler.at 0.3 ( 4.56, 5.25 ) ])
+    , train "idler" "Reserve idler and stud" Finish.brushedGold 14 (Gear.union [ Kit.wheel 0.25 4 idler, Kit.arbor idler.at 0.3 ( 3.5, 4.68 ) ])
     , train "barrel-wheel"
         "Reserve wheel and sleeve on the barrel"
         Finish.brushedGold
         15
         (Gear.union
-            [ Kit.wheel 1.05 4 barrelWheel
-            , Gear.disc { at = Layout.barrelAxis, z = 4.9, height = 0.13, radius = 1.35, bore = 1.05 }
+            [ Kit.wheel 1.05 0 barrelWheel
+            , Gear.disc { at = Layout.barrelAxis, z = 4.66, height = 0.39, radius = 1.35, bore = 1.05 }
             ]
         )
     ]
@@ -380,7 +405,7 @@ pivots =
             { id = "reserve-" ++ id, x = x, y = y, z = z, side = side, radius = radius, jewel = jewel }
     in
     [ end "carrier-back" axis 1.4 -1 0.3 True
-    , end "carrier-front" axis 5.25 1 0.3 True
-    , end "idler" idler.at 5.25 1 0.3 True
+    , end "sun-tube" axis 3.5 1 0.5 True
+    , end "idler" idler.at 3.5 -1 0.3 True
     , end "stop-pin" (Kit.polar stop.radius stop.at) 1.4 1 stop.pin False
     ]
