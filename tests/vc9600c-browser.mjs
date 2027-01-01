@@ -1,0 +1,110 @@
+// Exercise the actual CAD bundle shipped with the 9600C page.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { chromium } from "playwright";
+import { preview } from "vite";
+
+for (const [device, viewport] of [
+  ["desktop", { width: 1040, height: 760 }],
+  ["phone", { width: 390, height: 844 }],
+]) {
+  test("9600C page on a " + device, async (t) => {
+    const server = await preview({
+      configFile: false,
+      root: "movements/vc9600c",
+      build: { outDir: "dist/site" },
+      preview: { host: "127.0.0.1", port: 0 },
+    });
+    t.after(() => server.close());
+    const browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH,
+      args: ["--enable-unsafe-swiftshader"],
+    });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 0.6 });
+    page.setDefaultTimeout(60000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (e) => {
+      if (e.type() === "error" && /shader|WebGL/i.test(e.text()))
+        errors.push(e.text());
+    });
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const stage = async () => {
+      await page.waitForTimeout(600);
+      return page.locator("watch-stage canvas").screenshot();
+    };
+
+    const manifest = page.waitForResponse(/cad-nominal\.json/);
+    await page.goto(server.resolvedUrls.local[0] + "?tab=back");
+    const { parts } = await (await manifest).json();
+    const ids = new Set(parts.map((part) => part.id));
+    assert.ok(ids.size >= 373, "partial CAD bundle");
+    for (const id of [
+      "date-hand",
+      "back-sky-disc",
+      "case_pusher_upper",
+      "tourbillon-cage-pinion",
+      "chrono-coupling-1",
+      "astro.cal-date-arbor",
+    ])
+      assert.ok(ids.has(id), `missing ${id}`);
+    await page.waitForSelector("watch-stage canvas");
+    await button("Pause").click();
+    const date = page.getByLabel("Date and time in Geneva");
+    await date.fill("2030-01-01T12:00");
+    assert.equal(await date.inputValue(), "2030-01-01T12:00");
+    const winter = await stage();
+    await date.fill("2030-01-01T18:00");
+    assert.notDeepEqual(await stage(), winter, "the sky disc did not turn");
+
+    await button("Play").click();
+    await button("Chronograph start or stop").click();
+    await button("Split seconds").getByText("Split").waitFor();
+    await button("Split seconds").click();
+    await button("Split seconds").getByText("Release").waitFor();
+    const pusher = button("Chronograph start or stop");
+    await pusher.getByText("Stop").click();
+    await pusher.getByText("Reset").click();
+    await pusher.getByText("Start").waitFor();
+    await button("Split seconds").click();
+    await button("Split seconds").getByText("Split").waitFor();
+    await button("Hours only").click();
+    await button("Wind fully").click();
+    assert.equal(await button("Sound").getAttribute("aria-pressed"), "false");
+    await button("Sound").click();
+    await page.locator('[aria-label="Sound"][aria-pressed="true"]').waitFor();
+    await button("Strike the time").click();
+    await page.locator('[aria-label="Wind fully"]:disabled').waitFor();
+    await button("Pause").click();
+
+    await button("Dial").click();
+    await page.waitForURL("**?tab=dial");
+    if (device === "phone") await button("Toggle side panel").click();
+    await button("Hide Hands").click();
+    await button("Show Hands").click();
+    if (device === "phone") await button("Toggle side panel").click();
+    await button("Exploded").first().click();
+    await page.waitForURL("**?tab=exploded");
+    await page.getByLabel("Separation", { exact: true }).fill("45");
+    if (device === "phone")
+      await page
+        .locator(".assembly-switch button", { hasText: "tray" })
+        .click();
+    else
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Numbered tray" })
+        .click();
+    await page.locator("#labels .number").nth(1).click();
+    await page.waitForURL("**?tab=disassembly");
+    const step = page.getByLabel("Disassembly step", { exact: true });
+    assert.equal(await step.inputValue(), "2");
+    await button("Next part").click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[aria-label="Disassembly step"]').value === "3",
+    );
+    assert.deepEqual(errors, []);
+  });
+}
