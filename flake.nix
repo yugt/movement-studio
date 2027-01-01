@@ -62,7 +62,7 @@
               root = ./.;
               fileset = ./package-lock.json;
             };
-            hash = "sha256-8XHdva+d9MQf9uz7nftk3U5ZHJ9RuBRe97PJ/Hy1yUA=";
+            hash = "sha256-Nbo2pufwp6Tg0N8T0/c7fnUjMo6uAoUrcZzvLJ0x72w=";
           };
           prepare = cache: ''
             export ELM_HOME="$TMPDIR/elm-home"
