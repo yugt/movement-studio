@@ -114,7 +114,7 @@ chronograph : List Sample
 chronograph =
     let
         started =
-            Drive.chronoStartStop rest
+            Drive.chronoPush rest
 
         ran =
             Drive.advance 59 1 started
@@ -126,7 +126,7 @@ chronograph =
             Drive.chronoSplit (Drive.advance 7.3 1 split)
 
         stopped =
-            Drive.chronoStartStop (Drive.advance 1 1 released)
+            Drive.chronoPush (Drive.advance 1 1 released)
     in
     watch "start" 24 0.025 started
         ++ series "running, s" 130 (\t -> Drive.advance t 1 { started | press = Nothing }) 0.5017
@@ -134,7 +134,7 @@ chronograph =
         ++ watch "split" 24 0.025 split
         ++ watch "release" 24 0.025 released
         ++ watch "stop" 24 0.025 stopped
-        ++ watch "reset" 24 0.025 (Drive.chronoReset (Drive.advance 1 1 stopped))
+        ++ watch "reset" 24 0.025 (Drive.chronoPush (Drive.advance 1 1 stopped))
         ++ series "counter, minutes" 60 (\m -> { rest | chrono = m * 60, chronoOn = True }) 1.013
 
 
@@ -147,7 +147,7 @@ crown =
     [ ( "crown out", pulled ) ]
         ++ series "setting, minutes" 120 (\m -> { pulled | civil = rest.civil + m / 1440 }) 1.3
         ++ series "setting, hours" 48 (\h -> { pulled | civil = rest.civil + h / 24 }) 0.5031
-        ++ watch "winding" 125 0.0241 (Drive.wind { rest | reserve = 0.3 })
+        ++ watch "winding" 125 0.0671 (Drive.wind { rest | reserve = 0.3 })
 
 
 strikes : List Sample
@@ -186,6 +186,58 @@ sample ( label, state ) =
         [ ( "label", E.string label )
         , ( "poses", E.list E.float (Assembly.poses state) )
         , ( "rolls", E.list E.float (Assembly.rolls state) )
+        , ( "flexed", flexed (Assembly.flexed state) )
+        ]
+
+
+{-| As the page receives it through its port.
+-}
+flexed : Assembly.Flexed -> E.Value
+flexed { mainspring, hairspring } =
+    let
+        pack p =
+            E.object
+                [ ( "inner", E.float p.inner )
+                , ( "pitch", E.float p.pitch )
+                , ( "gap", E.float p.gap )
+                , ( "transfer", E.float p.transfer )
+                , ( "span", E.float p.span )
+                , ( "turns", E.float p.turns )
+                , ( "phase", E.float p.phase )
+                ]
+
+        rig r =
+            E.object
+                [ ( "inner", E.float r.inner )
+                , ( "outer", E.float r.outer )
+                , ( "start", E.float r.start )
+                , ( "curb", E.float r.curb )
+                , ( "active", E.float r.active )
+                , ( "sweep", E.float r.sweep )
+                , ( "bend", E.float r.bend )
+                , ( "direction", E.float r.direction )
+                ]
+    in
+    E.object
+        [ ( "mainspring"
+          , E.object
+                [ ( "part", E.string mainspring.part )
+                , ( "x", E.float mainspring.x )
+                , ( "y", E.float mainspring.y )
+                , ( "reference", pack mainspring.reference )
+                , ( "current", pack mainspring.current )
+                , ( "phase", E.float mainspring.phase )
+                ]
+          )
+        , ( "hairspring"
+          , E.object
+                [ ( "part", E.string hairspring.part )
+                , ( "x", E.float hairspring.x )
+                , ( "y", E.float hairspring.y )
+                , ( "angle", E.float hairspring.angle )
+                , ( "rig", rig hairspring.rig )
+                ]
+          )
         ]
 
 

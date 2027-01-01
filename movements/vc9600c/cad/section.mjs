@@ -1,40 +1,33 @@
 // Collisions between posed solids. Each part's tessellation is cut by planes and
 // the outlines of two parts are compared: a point of one outline deeper than the
 // limit inside the other is a collision. Used by the motion checks.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { inflateSync } from "node:zlib";
-import { unpackMeshes } from "../../../shared/cad/mesh-pack.mjs";
+import { solidKey } from "./lib.mjs";
 
 // Deeper than this is a collision; shallower is tessellation or a touching fit.
 export const tolerance = 0.02;
 const cell = 0.1; // grid of an outline's edges, mm
 const spacing = 0.03; // between sampled points of an outline, mm
 const reach = 6; // farthest depth looked for, in cells
-const maxPlanes = 9;
+const planeSpacing = 0.2; // at most, between two faces
+const maxPlanes = 12;
 
-// The meshes of a baked bundle, by part id.
-export function loadMeshes(directory) {
-  const saved = JSON.parse(
-    readFileSync(join(directory, "cad-nominal.json"), "utf8"),
-  );
-  const raw = unpackMeshes(
-    inflateSync(readFileSync(join(directory, "cad-nominal.bin"))),
-    saved.parts.flatMap((p) => p.pieces),
-  );
-  return new Map(
-    saved.parts.map((p) => {
-      const [q] = p.pieces;
-      return [
-        p.id,
-        {
-          module: p.module,
-          v: new Float32Array(raw, q.offset, q.positions),
-          i: new Uint32Array(raw, q.offset + 4 * q.positions, q.indices),
-        },
-      ];
-    }),
-  );
+// The meshes of the bake's cache, by part id; null if one is not built.
+export function loadMeshes(parts, cache) {
+  const found = new Map();
+  for (const { id, solid } of parts) {
+    const file = join(cache, solidKey(solid));
+    if (![".json", ".mesh"].every((kind) => existsSync(file + kind)))
+      return null;
+    const { positions, indices } = JSON.parse(readFileSync(file + ".json"));
+    const raw = Uint8Array.from(readFileSync(file + ".mesh")).buffer;
+    found.set(id, {
+      v: new Float32Array(raw, 0, positions),
+      i: new Uint32Array(raw, 4 * positions, indices),
+    });
+  }
+  return found;
 }
 
 const boundsOf = (v) => {
@@ -47,15 +40,49 @@ const boundsOf = (v) => {
   return { low, high };
 };
 
-// A pose is [angle, x, y, z, roll]: roll about the stem first (an axis parallel
-// to x at y 0, z stemZ), then the turn about the model's z axis, then the move.
-export const still = [0, 0, 0, 0, 0];
+// A pose is [angle, x, y, z, roll, shape]: a changed shape (a spring) and a roll
+// about the stem first (an axis parallel to x at y 0, z stemZ), then the turn
+// about the model's z axis, then the move.
+export const still = [0, 0, 0, 0, 0, ""];
 
-function rolled(mesh, roll, stemZ) {
-  const v = Float32Array.from(mesh.v);
+// Heights of the level faces: where a cross section can change abruptly.
+function faces(v, indices) {
+  const found = new Set();
+  for (let k = 0; k < indices.length; k += 3) {
+    const [a, b, c] = [0, 1, 2].map((n) => v[3 * indices[k + n] + 2]);
+    if (Math.abs(a - b) < 1e-4 && Math.abs(a - c) < 1e-4)
+      found.add(Math.round(a * 1000) / 1000);
+  }
+  return [...found];
+}
+
+// Heights to compare two parts at, between `from` and `to`.
+function heights(from, to, levels) {
+  const sorted = [from, ...levels.filter((z) => z > from && z < to), to].sort(
+    (a, b) => a - b,
+  );
+  const planes = sorted.slice(1).flatMap((high, i) => {
+    const low = sorted[i];
+    if (high - low <= 0.008) return [];
+    const n = Math.ceil((high - low) / planeSpacing);
+    return Array.from(
+      { length: n },
+      (_, k) => low + ((k + 0.5) * (high - low)) / n,
+    );
+  });
+  return planes.length <= maxPlanes
+    ? planes
+    : Array.from(
+        { length: maxPlanes },
+        (_, i) => planes[Math.floor(((i + 0.5) * planes.length) / maxPlanes)],
+      );
+}
+
+function rolled(mesh, from, roll, stemZ) {
+  const v = Float32Array.from(from);
   const [c, s] = [Math.cos(roll), Math.sin(roll)];
   for (let k = 0; k < v.length; k += 3) {
-    const [y, z] = [mesh.v[k + 1], mesh.v[k + 2] - stemZ];
+    const [y, z] = [from[k + 1], from[k + 2] - stemZ];
     v[k + 1] = y * c - z * s;
     v[k + 2] = stemZ + y * s + z * c;
   }
@@ -198,50 +225,46 @@ function enters(a, m, b, limit) {
 const same = (p, q) => p.every((value, i) => Math.abs(value - q[i]) < 1e-7);
 
 // `parts`: Map from id to mesh. `samples`: [{label, poses: Map id -> pose}].
+// `reshape(id, mesh, shape)` gives the vertices of a changed shape.
 // Returns the deepest overlap found for every pair of parts that collide.
 // Pairs that stand to each other as modelled are the bake's to check.
 export function collisions(parts, samples, options = {}) {
-  const { stemZ = 0, limit = () => tolerance, share = [0, 1] } = options;
+  const {
+    stemZ = 0,
+    reshape,
+    limit = () => tolerance,
+    share = [0, 1],
+  } = options;
   const ids = [...parts.keys()];
+  // One vertex array for each roll and shape a part takes.
+  const name = (id, pose) =>
+    id + " " + (pose[4] ? pose[4].toFixed(5) : "") + " " + (pose[5] ?? "");
+  const variants = new Map();
+  const variant = (id, pose) => {
+    const key = name(id, pose);
+    let found = variants.get(key);
+    if (!found) {
+      const mesh = parts.get(id);
+      let v = pose[5] ? reshape(id, mesh, pose[5]) : mesh.v;
+      if (pose[4]) v = rolled(mesh, v, pose[4], stemZ);
+      found = { key, v, i: mesh.i, ...boundsOf(v), faces: faces(v, mesh.i) };
+      variants.set(key, found);
+    }
+    return found;
+  };
   const sections = new Map();
-  const meshes = new Map();
-  const vertices = (id, roll) => {
-    const mesh = parts.get(id);
-    if (!roll) return mesh.v;
-    const key = id + " " + roll.toFixed(5);
-    if (!meshes.has(key)) meshes.set(key, rolled(mesh, roll, stemZ));
-    return meshes.get(key);
-  };
-  const bounds = new Map();
-  const boundsAt = (id, roll) => {
-    const key = roll ? id + " " + roll.toFixed(5) : id;
-    if (!bounds.has(key)) bounds.set(key, boundsOf(vertices(id, roll)));
-    return bounds.get(key);
-  };
-  const cut = (id, roll, z) => {
-    const key = id + " " + (roll || 0).toFixed(5) + " " + z.toFixed(4);
+  const cut = (shape, z) => {
+    const key = shape.key + " " + z.toFixed(4);
     if (!sections.has(key)) {
       if (sections.size > 4000) sections.clear();
-      sections.set(key, section(vertices(id, roll), parts.get(id).i, z));
+      sections.set(key, section(shape.v, shape.i, z));
     }
     return sections.get(key);
-  };
-  const faces = new Map();
-  const facesAt = (id, roll) => {
-    const key = roll ? id + " " + roll.toFixed(5) : id;
-    if (!faces.has(key)) {
-      const v = vertices(id, roll);
-      const set = new Set();
-      for (let k = 2; k < v.length; k += 3)
-        set.add(Math.round(v[k] * 100) / 100);
-      faces.set(key, [...set]);
-    }
-    return faces.get(key);
   };
 
   // World box of a posed part.
   const posed = (id, pose) => {
-    const { low, high } = boundsAt(id, pose[4]);
+    const { low, high } = variant(id, pose);
     const [angle, x, y, z] = pose;
     const c = Math.cos(angle),
       s = Math.sin(angle);
@@ -321,58 +344,26 @@ export function collisions(parts, samples, options = {}) {
         const u = dx * cb + dy * sb,
           w = -dx * sb + dy * cb;
         const lift = p[3] - q[3];
-        const key = [angle, u, w, lift, p[4], q[4]]
-          .map((value, i) =>
-            i === 0 || i > 3
-              ? Math.round((value % (2 * Math.PI)) * 1e4)
-              : Math.round(value * 1e3),
-          )
-          .join();
+        const first = variant(a, p),
+          second = variant(b, q);
+        const plain = !p[4] && !q[4] && !p[5] && !q[5];
+        if (plain && Math.abs(Math.sin(angle / 2)) < 1e-7 && !u && !w && !lift)
+          return;
+        const key = [
+          Math.round((angle % (2 * Math.PI)) * 1e4),
+          ...[u, w, lift].map((value) => Math.round(value * 1e3)),
+          first.key,
+          second.key,
+        ].join();
         if (seen.has(key)) return;
         seen.add(key);
-        if (
-          Math.abs(Math.sin(angle / 2)) < 1e-7 &&
-          !u &&
-          !w &&
-          !lift &&
-          !p[4] &&
-          !q[4]
-        )
-          return;
-        const from = Math.max(
-          boundsAt(a, p[4]).low[2] + lift,
-          boundsAt(b, q[4]).low[2],
-        );
-        const to = Math.min(
-          boundsAt(a, p[4]).high[2] + lift,
-          boundsAt(b, q[4]).high[2],
-        );
+        const from = Math.max(first.low[2] + lift, second.low[2]);
+        const to = Math.min(first.high[2] + lift, second.high[2]);
         if (to - from <= tolerance) return;
-        // Between any two faces of either part.
-        const levels = [
-          ...new Set([
-            from,
-            to,
-            ...facesAt(a, p[4]).map((z) => z + lift),
-            ...facesAt(b, q[4]),
-          ]),
-        ]
-          .filter((z) => z >= from && z <= to)
-          .sort((i, j) => i - j);
-        let planes = levels
-          .slice(1)
-          .flatMap((z, i) =>
-            z - levels[i] > 0.008 ? [[(z + levels[i]) / 2, z - levels[i]]] : [],
-          );
-        if (planes.length > maxPlanes)
-          planes = Array.from(
-            { length: maxPlanes },
-            (_, i) =>
-              planes[Math.floor(((i + 0.5) * planes.length) / maxPlanes)],
-          );
-        for (const [z] of planes) {
-          const sa = cut(a, p[4], z - lift),
-            sb2 = cut(b, q[4], z);
+        const levels = [...first.faces.map((z) => z + lift), ...second.faces];
+        for (const z of heights(from, to, levels)) {
+          const sa = cut(first, z - lift),
+            sb2 = cut(second, z);
           if (!sa.blocks.length || !sb2.blocks.length) continue;
           const ab = enters(sa, [c, s, u, w], sb2, tolerance);
           // The same point seen from a, for b's outline.

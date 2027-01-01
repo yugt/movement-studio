@@ -1,6 +1,7 @@
 // node cad/motion.mjs [--quick] [--only scenario[,scenario]]
 // Poses the whole watch through the states of tests/Motion.elm and looks for parts
-// that collide. Reads the full bake in public/ (npm run bake:cad first).
+// that collide. Meshes come from the bake's cache; if a solid is missing the
+// whole watch is baked first, which is the same as npm run bake:cad.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -13,19 +14,61 @@ import {
 } from "node:worker_threads";
 import { elmLoader } from "../../../shared/cad/elm.mjs";
 import { workerCount } from "../../../shared/cad/workers.mjs";
+import * as T from "three";
+import { springs } from "../src/springs.js";
 import { contacts } from "./contacts.mjs";
-import { bundleHash } from "./lib.mjs";
+import { bake } from "./lib.mjs";
 import { collisions, loadMeshes, tolerance } from "./section.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const cache = join(root, "elm-stuff/cad-cache");
 const pairKey = (a, b) => [a, b].sort().join("|");
 const limits = new Map(contacts.map(([a, b, limit]) => [pairKey(a, b), limit]));
 const limit = (a, b) => limits.get(pairKey(a, b)) ?? tolerance;
 
+// A spring bent as the page bends it (src/springs.js).
+function reshape(id, mesh, shape) {
+  const geometry = new T.BufferGeometry();
+  for (const [name, values] of [
+    ["position", Float32Array.from(mesh.v)],
+    ["normal", new Float32Array(mesh.v.length)],
+  ])
+    geometry.setAttribute(name, new T.BufferAttribute(values, 3));
+  const coil = new T.Mesh(geometry);
+  const part = { entry: { id }, pivot: { children: [{ children: [coil] }] } };
+  const idle = { part: "" };
+  springs([part], {
+    flexed: { mainspring: idle, hairspring: idle, ...JSON.parse(shape) },
+  });
+  return geometry.attributes.position.array;
+}
+
+// The shape of each spring in a state; none where it is as modelled. The balance
+// is rounded to 0.05 rad, which moves the coil by under 0.01 mm.
+function shapes({ mainspring, hairspring }) {
+  const angle = Math.round(hairspring.angle * 20) / 20;
+  const wound = mainspring.current.turns - mainspring.reference.turns;
+  return [
+    ...(Math.abs(wound) < 1e-8
+      ? []
+      : [[mainspring.part, JSON.stringify({ mainspring })]]),
+    ...(angle
+      ? [
+          [
+            hairspring.part,
+            JSON.stringify({ hairspring: { ...hairspring, angle } }),
+          ],
+        ]
+      : []),
+  ];
+}
+
 if (!isMainThread) {
-  const { samples, stemZ, share } = workerData;
-  const parts = loadMeshes(join(root, "public"));
-  parentPort.postMessage(collisions(parts, samples, { stemZ, limit, share }));
+  const { parts, samples, stemZ, share } = workerData;
+  const meshes = loadMeshes(parts, cache);
+  parentPort.postMessage(
+    collisions(meshes, samples, { stemZ, reshape, limit, share }),
+  );
 }
 
 async function states() {
@@ -46,34 +89,44 @@ async function states() {
 // Scenarios as lists of samples with a pose for every part that is not as modelled.
 function posed({ moving, rolling, scenarios }) {
   return scenarios.flatMap(({ name, samples }) =>
-    samples.map(({ label, poses, rolls }) => {
+    samples.map(({ label, poses, rolls, flexed }) => {
       const map = new Map();
+      const pose = (id) => {
+        if (!map.has(id)) map.set(id, [0, 0, 0, 0, 0, ""]);
+        return map.get(id);
+      };
       moving.forEach((id, i) => {
-        const pose = [...poses.slice(4 * i, 4 * i + 4), 0];
-        if (pose.some((value) => value !== 0)) map.set(id, pose);
+        const values = poses.slice(4 * i, 4 * i + 4);
+        if (values.some((value) => value !== 0))
+          pose(id).splice(0, 4, ...values);
       });
       rolling.forEach((id, i) => {
-        if (!rolls[i]) return;
-        const pose = map.get(id) ?? [0, 0, 0, 0, 0];
-        pose[4] = rolls[i];
-        map.set(id, pose);
+        if (rolls[i]) pose(id)[4] = rolls[i];
       });
+      for (const [id, shape] of shapes(flexed)) pose(id)[5] = shape;
       return { scenario: name, label: name + ": " + label, poses: map };
     }),
   );
 }
 
+// The watch's parts with their meshes built.
+export async function watch() {
+  const data = await elmLoader(root)("CadExport");
+  if (!loadMeshes(data.parts, cache))
+    await bake(data, { out: join(root, "public"), cache, log: () => {} });
+  return data;
+}
+
 // `stride` keeps every n-th sample of each scenario.
 export async function check({ only = null, stride = 1 } = {}) {
-  const data = await elmLoader(root)("CadExport");
-  const saved = JSON.parse(
-    readFileSync(join(root, "public/cad-nominal.json"), "utf8"),
-  );
-  if (saved.hash !== bundleHash(data))
-    throw Error("public/ is not the current full bake: npm run bake:cad");
-  const samples = posed(await states()).filter(
+  const data = await watch();
+  const all = await states();
+  const unknown = only?.filter((n) => !all.scenarios.some((s) => s.name === n));
+  if (unknown?.length) throw Error("No scenario " + unknown.join());
+  const samples = posed(all).filter(
     (s, i) => i % stride === 0 && (!only || only.includes(s.scenario)),
   );
+  const parts = data.parts.map(({ id, solid }) => ({ id, solid }));
   const threads = workerCount({ max: 4 });
   const results = await Promise.all(
     Array.from(
@@ -82,6 +135,7 @@ export async function check({ only = null, stride = 1 } = {}) {
         new Promise((done, fail) => {
           const worker = new Worker(new URL(import.meta.url), {
             workerData: {
+              parts,
               samples,
               stemZ: data.layout.stemZ,
               share: [i, threads],
