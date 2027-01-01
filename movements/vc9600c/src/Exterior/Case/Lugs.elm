@@ -2,7 +2,7 @@ module Exterior.Case.Lugs exposing (parts)
 
 {-| The four lugs, the strap bars and a short stub of strap at each end.
 
-A lug is its side profile extruded square to its outer face, so that the chamfer follows the curved top,
+A lug is its side profile extruded square to its outer face, so that the sharp bevel follows the curved top,
 then trimmed to the measured plan outline and to the case.
 
 -}
@@ -44,7 +44,8 @@ lug ( name, side, end ) =
                 { loop =
                     List.map (List.map p)
                         [ [ ( 12, 9.75 ), ( 18.5, 9.85 ), ( 23, 7.9 ) ]
-                        , [ ( 24.9, 4.4 ), ( 25.25, 3.5 ) ]
+                        -- the slanted end is one flat face, so that the bevel runs cleanly to the tip
+                        , [ ( 25.25, 3.8 ) ]
                         , [ ( 25.25, 2.3 ) ]
                         , [ ( 24.55, 1.0 ), ( 22.5, 1.6 ), ( 19, 2.1 ) ]
                         , [ ( 12, 2.1 ) ]
@@ -52,7 +53,7 @@ lug ( name, side, end ) =
                 , bores = []
                 , from = min (-17.65 * side) (-8.5 * side)
                 , to = max (-17.65 * side) (-8.5 * side)
-                , bevel = 0.75
+                , bevel = 0.5
                 }
 
         plan =
