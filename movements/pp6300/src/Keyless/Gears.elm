@@ -50,10 +50,10 @@ face o =
             in
             Kit.prism (span o.from o.to)
                 { outline =
-                    [ corner (Plan.facePitch - 0.2) -0.065
-                    , corner (Plan.facePitch + 0.1) -0.07
-                    , corner (Plan.facePitch + 0.1) 0.07
-                    , corner (Plan.facePitch - 0.2) 0.065
+                    [ corner (Plan.facePitch - 0.2) -0.055
+                    , corner (Plan.facePitch + 0.1) -0.06
+                    , corner (Plan.facePitch + 0.1) 0.06
+                    , corner (Plan.facePitch - 0.2) 0.055
                     ]
                 , windows = []
                 , holes = []

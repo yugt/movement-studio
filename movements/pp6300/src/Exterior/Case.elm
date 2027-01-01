@@ -188,7 +188,7 @@ flankCuts =
                     b.height / 2 + 0.15
             in
             [ cut b.side b.y 11 (box ( 22.7, 27 ) ( -w, w ) ( b.z - h, b.z + h ))
-            , cut b.side b.y 4 (radial { y = 0, z = b.z, from = 20.1, to = 23.1, radius = 0.975 })
+            , cut b.side b.y 4 (radial { y = 0, z = b.z, from = 19.7, to = 23.1, radius = 0.975 })
             ]
 
         well c =

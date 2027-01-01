@@ -90,7 +90,7 @@ settingAt =
 
 idlerB : Point
 idlerB =
-    Plan.between -1 idlerA 2.7 settingAt 2.85
+    Plan.between 1 idlerA 2.7 settingAt 2.85
 
 
 idlerA : Point
@@ -230,7 +230,9 @@ going =
     , to = to
     , via = around from to
     , radius = 0.9
-    , crank = square from to
+
+    -- a quarter turn off the line with the reserve at half
+    , crank = square from to + degrees 41
     , z = 9.3
     , turn = swing Display.GoingReserve
     , evidence = ours "driven by the difference of arbor and drum, which is not modelled"
@@ -252,7 +254,7 @@ strike =
     , to = to
     , via = around from to
     , radius = 0.9
-    , crank = square from to
+    , crank = square from to - degrees 41
     , z = 9.3
     , turn = swing Display.StrikeReserve
     , evidence = ours "driven by the difference of arbor and drum, which is not modelled"
@@ -274,9 +276,9 @@ position =
     , to = to
     , via = [ ( 13, -4.4 ) ]
     , radius = 0.8
-    , crank = square from to
+    , crank = square from to + degrees 20
     , z = 9.55
-    , turn = \values -> Stem.leverTurn (Plan.pull values.crown)
+    , turn = \values -> Stem.leverTurn (Plan.pull values.crown) - Stem.leverTurn 0
     , evidence = manual "the indicator follows the crown; the coupling is ours"
     }
 
@@ -436,7 +438,7 @@ isoPinion : Solid
 isoPinion =
     Kit.union
         [ spur camAxis 14 isoCamPhase isoZ 0.15 0
-        , Kit.disc camAxis (span 8.4 8.95) 0.25
+        , Kit.disc camAxis (span 8.42 8.95) 0.25
         ]
 
 
@@ -460,7 +462,7 @@ parts =
     , part "keyless-hand-stud" "Hand-setting wheel stud" Steel (ours "") handStud
     , part "keyless-rising-arbor" "Hand-setting arbor" Steel (ours "up through the plate") rising
     , part "keyless-setting-idler-1" "Setting idler" Steel (ours "") (idler idlerA idlerAPhase)
-    , part "keyless-setting-idler-1-post" "Setting idler post" Steel (ours "") (Kit.arbor idlerA [ { radius = 0.2, from = 9.5, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ])
+    , part "keyless-setting-idler-1-post" "Setting idler post" Steel (ours "") (Kit.arbor idlerA [ { radius = 0.2, from = 9.55, to = 9.8 }, { radius = 0.34, from = 9.8, to = 9.88 } ])
     , part "keyless-setting-cock" "Setting idler cock" Nickel (ours "over the strikework's rockers") settingCock
     , part "keyless-setting-idler-2" "Setting idler" Steel (ours "") (idler idlerB idlerBPhase)
     , part "keyless-setting-idler-2-post" "Setting idler post" Steel (ours "") (capped idlerB 9.8)

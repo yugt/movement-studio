@@ -1,4 +1,4 @@
-module Keyless.Stem exposing (leverPivot, leverTurn, parts, poses, seats)
+module Keyless.Stem exposing (leverPivot, leverTurn, parts, poses, room, seats)
 
 {-| The stem from the crown with the winding and sliding pinions, the setting
 lever that the stem moves, the yoke it drives through a slot, and the push rod
@@ -114,7 +114,7 @@ slidingPinion =
             ]
         )
         [ squareAlong 11.4 13 0.31
-        , along (Kit.tube ( 0, y ) (span 11.6 12) 0.95 0.5)
+        , along (Kit.tube ( 0, y ) (span 11.58 12.02) 0.95 0.5)
         , notch 0.56
         , notch -0.56
         ]
@@ -133,7 +133,11 @@ bearing =
             , Kit.disc ( 13.62, 2.3 ) (span 4.6 7.3) 0.35
             ]
         )
-        [ round_ 13.3 13.8 0.58, round_ 13.7 14.3 0.5 ]
+        [ round_ 13.3 13.8 0.58
+        , round_ 13.7 14.3 0.5
+        , Kit.prism (span 4 4.42)
+            { outline = [ ( 13.3, y - 1 ), ( 14.3, y - 1 ), ( 14.3, y + 1 ), ( 13.3, y + 1 ) ], windows = [], holes = [] }
+        ]
 
 
 
@@ -177,6 +181,11 @@ onLever =
 leverPin : Point
 leverPin =
     onLever ( 16.1, 1.6 - pinReach )
+
+
+leverElbow : Point
+leverElbow =
+    onLever ( 16, -2 )
 
 
 camPin : Point
@@ -233,6 +242,8 @@ yoke =
             ]
         )
         (Kit.disc yokePivot (span 4.7 5.1) 0.22
+            -- clear of the upper going barrel
+            :: Kit.disc ( 6.72, -7.73 ) (span 4.7 5.1) 5.93
             :: List.map2
                 (\a b -> Kit.prism (span 4.7 5.1) { outline = Kit.Lever.bar [ a, b ], windows = [], holes = [] })
                 slot
@@ -242,9 +253,18 @@ yoke =
 
 yokePost : Solid
 yokePost =
-    Kit.arbor yokePivot
-        [ { radius = 0.34, from = 4.72, to = 4.8 }
-        , { radius = 0.22, from = 4.8, to = 7.3 }
+    let
+        -- under the going drum's rim the post steps aside to its foot
+        foot =
+            ( 11.6, -2.3 )
+    in
+    Kit.union
+        [ Kit.arbor yokePivot
+            [ { radius = 0.34, from = 4.72, to = 4.8 }
+            , { radius = 0.22, from = 4.8, to = 6.7 }
+            ]
+        , Kit.Lever.lever (span 6.4 6.7) { path = [ ( yokePivot, 0.22 ), ( foot, 0.3 ) ], bosses = [], holes = [] }
+        , Kit.disc foot (span 6.4 7.3) 0.3
         ]
 
 
@@ -263,7 +283,8 @@ settingLever =
     Cut
         (Kit.union
             [ Kit.Lever.lever leverZ
-                { path = [ ( leverPin, 0.25 ), ( leverPivot, 0.45 ), ( camPin, 0.22 ) ], bosses = [ ( leverPivot, 0.55 ) ], holes = [] }
+                -- the cam arm goes round outside the stem's bearing and the winding pinion
+                { path = [ ( leverPin, 0.25 ), ( leverPivot, 0.45 ), ( leverElbow, 0.3 ), ( camPin, 0.22 ) ], bosses = [ ( leverPivot, 0.55 ) ], holes = [] }
             , Kit.disc leverPivot leverZ 1.25
             , Kit.disc leverPin (span 4.3 4.6) 0.12
             , Kit.disc camPin (span 4.3 5) 0.12
@@ -272,7 +293,7 @@ settingLever =
             , Kit.arbor leverPivot [ { radius = 0.28, from = 4.16, to = 9.4 }, { radius = 0.2, from = 9.4, to = 9.85 } ]
             ]
         )
-        (List.map (\a -> Kit.disc (detentNotch a) (span 4 4.5) 0.19) [ leverTurn 0, leverTurn 0.7, leverTurn 1.4 ])
+        (List.map (\a -> Kit.disc (detentNotch a) (span 4 4.5) 0.2) [ leverTurn 0, leverTurn 0.7, leverTurn 1.4 ])
 
 
 jumperFoot : Point
@@ -286,9 +307,35 @@ jumper : Solid
 jumper =
     Kit.union
         [ Kit.Lever.lever leverZ
-            { path = [ ( jumperFoot, 0.08 ), ( ( 15.2, 3.35 ), 0.07 ), ( ( 16.1, 2.88 ), 0.16 ) ], bosses = [ ( jumperFoot, 0.25 ) ], holes = [] }
+            { path = [ ( jumperFoot, 0.08 ), ( ( 15.2, 3.5 ), 0.07 ), ( ( 16.1, 3.4 ), 0.1 ), ( ( 16.1, 2.88 ), 0.16 ) ], bosses = [ ( jumperFoot, 0.25 ) ], holes = [] }
         , Kit.disc jumperFoot (span 4.16 7.3) 0.2
         ]
+
+
+{-| What the setting lever and the yoke sweep through, out of the going barrel
+bridge.
+-}
+room : List Solid
+room =
+    let
+        clear path =
+            Kit.Lever.lever (span 4 5.15) { path = List.map (\p -> ( p, 0.42 )) path, bosses = [], holes = [] }
+
+        at i =
+            1.4 * toFloat i / 6
+
+        lever pull p =
+            swung leverPivot (leverTurn pull - leverBuilt) p
+
+        yoked pull p =
+            swung yokePivot -(yokeLean pull - yokeLean 0) p
+    in
+    List.concatMap
+        (\i ->
+            clear [ leverPivot, lever (at i) leverElbow, lever (at i) camPin ]
+                :: List.map (\( p, _ ) -> clear [ yokePivot, yoked (at i) p ]) slot
+        )
+        (List.range 0 6)
 
 
 
@@ -307,8 +354,8 @@ finger : Solid
 finger =
     Kit.union
         [ Kit.disc ( 7.6, y ) (span 4.7 9.42) 0.2
-        , Kit.Lever.lever (span 9.3 9.42) { path = [ ( ( 7.6, y ), 0.2 ), ( ( 9.56, y ), 0.12 ) ], bosses = [], holes = [] }
-        , Kit.disc ( 9.56, y ) (span 9.17 9.35) 0.1
+        , Kit.Lever.lever (span 9.3 9.42) { path = [ ( ( 7.6, y ), 0.2 ), ( ( 9.565, y ), 0.12 ) ], bosses = [], holes = [] }
+        , Kit.disc ( 9.565, y ) (span 9.17 9.35) 0.1
         ]
 
 

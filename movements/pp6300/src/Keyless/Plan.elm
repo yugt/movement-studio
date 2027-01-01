@@ -121,6 +121,11 @@ ratchetTeeth =
     36
 
 
+strikeRatchetTeeth : Int
+strikeRatchetTeeth =
+    28
+
+
 handTeeth : Int
 handTeeth =
     28
@@ -210,7 +215,7 @@ goingIdler =
 
 strikeIdler : Point
 strikeIdler =
-    between -1 strikeEngaged (apart idlerTeeth strikeIdlerTeeth) strikeRatchet (apart strikeIdlerTeeth ratchetTeeth)
+    between -1 strikeEngaged (apart idlerTeeth strikeIdlerTeeth) strikeRatchet (apart strikeIdlerTeeth strikeRatchetTeeth)
 
 
 
@@ -249,7 +254,7 @@ strikeIdlerPhase =
 
 strikeRatchetPhase : Float
 strikeRatchetPhase =
-    meshed strikeIdler strikeIdlerPhase strikeIdlerTeeth strikeRatchet ratchetTeeth
+    meshed strikeIdler strikeIdlerPhase strikeIdlerTeeth strikeRatchet strikeRatchetTeeth
 
 
 
@@ -273,6 +278,11 @@ strikeTurns =
 windingRatio : Float
 windingRatio =
     toFloat (pinionTeeth * crownTeeth) / toFloat (faceTeeth * ratchetTeeth)
+
+
+strikeWindingRatio : Float
+strikeWindingRatio =
+    toFloat (pinionTeeth * crownTeeth) / toFloat (faceTeeth * strikeRatchetTeeth)
 
 
 minutesPerCrownTurn : Float

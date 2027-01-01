@@ -95,7 +95,7 @@ suite =
                     [ \_ -> right.reserve.going |> Expect.within (Expect.Absolute 1.0e-9) (0.75 + gain / 9)
                     , \_ -> right.reserve.strike |> Expect.within (Expect.Absolute 0) 0.75
                     , \_ -> left.reserve.going |> Expect.within (Expect.Absolute 0) 0.75
-                    , \_ -> left.reserve.strike |> Expect.within (Expect.Absolute 1.0e-9) (0.75 + gain / 11)
+                    , \_ -> left.reserve.strike |> Expect.within (Expect.Absolute 1.0e-9) (0.75 + 3 * Plan.strikeWindingRatio / 11)
                     , \_ -> (Turn.crown 100 s).reserve.going |> Expect.within (Expect.Absolute 0) 1
                     ]
                     ()

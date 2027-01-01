@@ -139,7 +139,7 @@ clickSwing ratchetTurn =
     in
     towards
         * Follow.settle { free = -0.45, deep = 0.25 }
-            (\s -> Follow.clearance outline (nose (towards * s)) (noseRadius + 0.012))
+            (\s -> Follow.clearance outline (nose (towards * s)) (noseRadius + 0.02))
 
 
 about : Float -> Point -> Point

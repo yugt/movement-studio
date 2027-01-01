@@ -55,7 +55,7 @@ plate =
 
 crownPillar : Point
 crownPillar =
-    ( 17.3, 3 )
+    ( 17.45, 3.15 )
 
 
 bridgeArms : List (List ( Point, Float ))
@@ -133,7 +133,7 @@ bar =
 
 strikeRatchet : Solid
 strikeRatchet =
-    Cut (Gears.spur { at = Plan.strikeRatchet, teeth = Plan.ratchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase, z = wheelZ, bore = 0.3 })
+    Cut (Gears.spur { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase, z = wheelZ, bore = 0.3 })
         -- over the lower jewel
         [ Kit.disc Plan.strikeRatchet (span 3.5 3.86) 1.12 ]
 
@@ -145,7 +145,7 @@ around r bearing from =
 
 clickPivot : Point
 clickPivot =
-    around 4.15 119 Plan.strikeRatchet
+    around 3.51 119 Plan.strikeRatchet
 
 
 nose : Float -> Point
@@ -174,7 +174,7 @@ clickSwing turn =
             Kit.add ( cx, cy ) (Kit.rotate turn ( x - cx, y - cy ))
 
         outline =
-            List.map about (Gears.outline { at = Plan.strikeRatchet, teeth = Plan.ratchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase })
+            List.map about (Gears.outline { at = Plan.strikeRatchet, teeth = Plan.strikeRatchetTeeth, mod = Plan.spurModule, phase = Plan.strikeRatchetPhase })
 
         towards =
             if Plan.distance (nose 0.2) Plan.strikeRatchet < Plan.distance (nose -0.2) Plan.strikeRatchet then
@@ -185,7 +185,7 @@ clickSwing turn =
     in
     towards
         * Follow.settle { free = -0.45, deep = 0.25 }
-            (\s -> Follow.clearance outline (nose (towards * s)) 0.112)
+            (\s -> Follow.clearance outline (nose (towards * s)) 0.12)
 
 
 springFoot : Point
@@ -293,7 +293,7 @@ goingRoom =
 -}
 strikeRoom : List Solid
 strikeRoom =
-    [ room (span 3.56 3.96) Plan.strikeRatchet (tip Plan.ratchetTeeth + 0.12)
+    [ room (span 3.56 3.96) Plan.strikeRatchet (tip Plan.strikeRatchetTeeth + 0.12)
     , room (span 3.56 3.99) Plan.strikeIdler (tip Plan.strikeIdlerTeeth + 0.12)
     , room (span 3.56 3.99) clickPivot 0.5
     , room (span 3.54 3.96) springFoot 0.25
@@ -316,9 +316,11 @@ parts =
     [ part "keyless-bridge" "Winding bridge" Nickel (ours "") bridge
     , part "keyless-crown-stud" "Crown wheel stud" Steel (ours "") crownStud
     , part "keyless-rocker" "Rocking bar of the winding idlers" Steel (ours "one crown, two barrel pairs") bar
+        |> Part.at (Pose.turn Plan.crownAxis -Plan.rock)
     , part "keyless-crown-wheel" "Crown wheel" Steel (ours "22 face teeth under the winding pinion and 28 spur teeth") crownWheel
     , part "keyless-idler-going" "Rocking idler, going side" Steel (ours "") (wheel Plan.goingEngaged Plan.idlerTeeth Plan.goingRockerPhase)
     , part "keyless-idler-strike" "Rocking idler, strikework side" Steel (ours "") (wheel Plan.strikeEngaged Plan.idlerTeeth Plan.strikeRockerPhase)
+        |> Part.at strikeIdlerStart
     , part "keyless-going-wheel" "Winding wheel, going barrels" Steel (ours "") (wheel Plan.goingIdler Plan.goingIdlerTeeth Plan.goingIdlerPhase)
     , part "keyless-going-wheel-stud" "Winding wheel stud, going side" Steel (ours "") (stud Plan.goingIdler 3.55)
     , part "keyless-strike-wheel" "Winding wheel, strikework barrels" Steel (official "the crown winds the strikework counterclockwise; the train is ours") (wheel Plan.strikeIdler Plan.strikeIdlerTeeth Plan.strikeIdlerPhase)
@@ -329,6 +331,15 @@ parts =
     , part "keyless-strike-click-spring" "Click spring, strikework" Steel (ours "shape") clickSpring |> Part.at (Pose.turn springFoot (springSwing (clickSwing 0)))
     , part "keyless-strike-click-post" "Click post, strikework" Steel (ours "") clickPost
     ]
+
+
+{-| The strikework's idler, carried out of mesh with the rocker leaning to the
+going side.
+-}
+strikeIdlerStart : Pose
+strikeIdlerStart =
+    Pose.turn Plan.strikeEngaged (-2 * Plan.rock * toFloat Plan.crownTeeth / toFloat Plan.idlerTeeth)
+        |> Pose.andThen (Pose.turn Plan.crownAxis (-2 * Plan.rock))
 
 
 poses : State -> List ( String, Pose )
@@ -364,11 +375,14 @@ poses state =
             clickSwing strike
     in
     [ ( "keyless-crown-wheel", Pose.turn Plan.crownAxis crown )
-    , ( "keyless-rocker", Pose.turn Plan.crownAxis lean )
+    , ( "keyless-rocker", Pose.turn Plan.crownAxis (lean + Plan.rock) )
     , ( "keyless-idler-going", idler Plan.goingEngaged -Plan.rock )
-    , ( "keyless-idler-strike", idler Plan.strikeEngaged Plan.rock )
+    , ( "keyless-idler-strike"
+      , Pose.turn (swung (-2 * Plan.rock) Plan.strikeEngaged) ((lean + Plan.rock) * ratio Plan.crownTeeth Plan.idlerTeeth - crown * ratio Plan.crownTeeth Plan.idlerTeeth)
+            |> Pose.andThen (Pose.turn Plan.crownAxis (lean + Plan.rock))
+      )
     , ( "keyless-going-wheel", Pose.turn Plan.goingIdler (-going * ratio Plan.ratchetTeeth Plan.goingIdlerTeeth) )
-    , ( "keyless-strike-wheel", Pose.turn Plan.strikeIdler (-strike * ratio Plan.ratchetTeeth Plan.strikeIdlerTeeth) )
+    , ( "keyless-strike-wheel", Pose.turn Plan.strikeIdler (-strike * ratio Plan.strikeRatchetTeeth Plan.strikeIdlerTeeth) )
     , ( "keyless-strike-ratchet", Pose.turn Plan.strikeRatchet strike )
     , ( "keyless-strike-click", Pose.turn clickPivot (swing - clickSwing 0) )
     , ( "keyless-strike-click-spring", Pose.turn springFoot (springSwing swing - springSwing (clickSwing 0)) )

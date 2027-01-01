@@ -13,6 +13,7 @@ lever, under the third wheel and on the time face for the intermediate arbor.
 import Cad.Solid exposing (Solid(..))
 import Going.Balance as Balance
 import Going.Gear as Gear
+import Keyless.Stem as Stem
 import Keyless.Winding as Winding
 import Kit exposing (Point, span)
 import Kit.Lever
@@ -102,7 +103,7 @@ headHeight =
 
 barrelFeet : List Foot
 barrelFeet =
-    [ ( 4.4, -0.95 ), ( 13.2, -2.9 ), ( 14.9, -6.9 ), ( 2.8, -15 ) ]
+    [ ( 4.4, -0.95 ), ( 14.9, -6.9 ), ( 2.8, -15 ) ]
 
 
 trainFeet : List Foot
@@ -165,6 +166,7 @@ barrelBridge =
                , Kit.disc (Kit.polar (at Layout.goingBarrel) 4.15 (degrees 128)) (span 3.45 3.6) 0.18
                ]
             ++ Winding.goingRoom
+            ++ Stem.room
         )
 
 

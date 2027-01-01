@@ -67,7 +67,7 @@ wind turns state =
     else if turns < 0 then
         let
             gained =
-                min (1 - reserve.strike) (ratchet / Plan.strikeTurns)
+                min (1 - reserve.strike) (abs turns * Plan.strikeWindingRatio / Plan.strikeTurns)
         in
         { state
             | reserve = { reserve | strike = reserve.strike + gained }
