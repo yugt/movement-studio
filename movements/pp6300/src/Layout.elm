@@ -6,6 +6,7 @@ module Layout exposing
     , Span
     , Spot
     , Wheel
+    , alarmDial
     , alarmSetting
     , alarmWheel
     , arbors
@@ -16,6 +17,7 @@ module Layout exposing
     , centrePinion
     , centreWheel
     , contacts
+    , crownPosition
     , date
     , dateWheel
     , dayNight
@@ -32,6 +34,7 @@ module Layout exposing
     , going
     , goingBarrel
     , goingDrum
+    , goingReserve
     , goingSprings
     , gongInnerRadius
     , governor
@@ -80,10 +83,13 @@ module Layout exposing
     , strikeBarrel
     , strikeDrum
     , strikeLifter
+    , strikeMode
+    , strikeReserve
     , strikeSprings
     , third
     , thirdPinion
     , thirdWheel
+    , timeDate
     , tipRadius
     , turned
     , weekday
@@ -632,7 +638,7 @@ governorDrum =
 
 moonDisc : Envelope
 moonDisc =
-    Envelope "moon-disc" moon 4.18 (deep 0.15 0.35) (designed "envelope")
+    Envelope "moon-disc" moon 4.26 (deep 0.15 0.35) (seen "EXT" "radius; the heights are ours")
 
 
 yearDiscLeft : Envelope

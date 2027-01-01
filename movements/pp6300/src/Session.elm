@@ -17,6 +17,7 @@ moves the watch is in `model.watch`; the rest is how it is being looked at.
 
 import Civil
 import Dict exposing (Dict)
+import Exterior.Lugs
 import Modules
 import Pose exposing (Pose)
 import Runtime
@@ -276,7 +277,7 @@ frame m =
         ( m, Cmd.none )
 
     else
-        ( { m | sent = now, sentTurn = m.watch.turn }, Runtime.move m.watch.turn moved )
+        ( { m | sent = now, sentTurn = m.watch.turn }, Runtime.move (Exterior.Lugs.swing m.watch.turn) moved )
 
 
 groupIds : Model -> List String
