@@ -282,9 +282,10 @@ settingLever : Solid
 settingLever =
     Cut
         (Kit.union
-            [ Kit.Lever.lever leverZ
+            [ Kit.Lever.lever leverZ { path = [ ( leverPin, 0.25 ), ( leverPivot, 0.45 ) ], bosses = [], holes = [] }
+            , Kit.Lever.lever leverZ
                 -- the cam arm goes round outside the stem's bearing and the winding pinion
-                { path = [ ( leverPin, 0.25 ), ( leverPivot, 0.45 ), ( leverElbow, 0.3 ), ( camPin, 0.22 ) ], bosses = [ ( leverPivot, 0.55 ) ], holes = [] }
+                { path = [ ( leverPivot, 0.45 ), ( leverElbow, 0.3 ), ( camPin, 0.22 ) ], bosses = [ ( leverPivot, 0.55 ) ], holes = [] }
             , Kit.disc leverPivot leverZ 1.25
             , Kit.disc leverPin (span 4.3 4.6) 0.12
             , Kit.disc camPin (span 4.3 5) 0.12
@@ -318,24 +319,30 @@ bridge.
 room : List Solid
 room =
     let
-        clear path =
-            Kit.Lever.lever (span 4 5.15) { path = List.map (\p -> ( p, 0.42 )) path, bosses = [], holes = [] }
+        -- each a hair wider than the last, so that no two cuts share a face
+        clear n path =
+            Kit.Lever.lever (span 4 (5.15 + 0.001 * toFloat n))
+                { path = List.map (\p -> ( p, 0.42 + 0.003 * toFloat n )) path, bosses = [], holes = [] }
 
         at i =
-            1.4 * toFloat i / 6
+            1.4 * toFloat i / 4
 
         lever pull p =
             swung leverPivot (leverTurn pull - leverBuilt) p
 
         yoked pull p =
             swung yokePivot -(yokeLean pull - yokeLean 0) p
+
+        paths =
+            List.concatMap
+                (\i ->
+                    [ lever (at i) leverPivot, lever (at i) leverElbow, lever (at i) camPin ]
+                        :: List.map (\( p, _ ) -> [ yokePivot, yoked (at i) p ])
+                            (List.filterMap identity [ List.head slot, List.head (List.drop 4 slot), List.head (List.reverse slot) ])
+                )
+                (List.range 0 4)
     in
-    List.concatMap
-        (\i ->
-            clear [ leverPivot, lever (at i) leverElbow, lever (at i) camPin ]
-                :: List.map (\( p, _ ) -> clear [ yokePivot, yoked (at i) p ]) slot
-        )
-        (List.range 0 6)
+    List.indexedMap clear paths
 
 
 
