@@ -1,4 +1,4 @@
-module Profile exposing (jewels, name, rate)
+module Profile exposing (jewels, modelledJewels, name, rate)
 
 
 name : String
@@ -14,3 +14,11 @@ jewels =
 rate : Int
 rate =
     25200
+
+
+{-| The official count is not all modelled: only the bearings, stones and
+rollers that the mechanism built here needs.
+-}
+modelledJewels : Int
+modelledJewels =
+    34

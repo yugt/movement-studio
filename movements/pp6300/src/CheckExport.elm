@@ -9,6 +9,7 @@ import Json.Encode as E
 import Modules
 import Part exposing (Study)
 import Pose
+import State
 
 
 port output : E.Value -> Cmd msg
@@ -38,6 +39,7 @@ main =
                         , ( "bearings"
                           , E.list (\b -> E.object [ ( "part", E.string b.part ), ( "on", E.string b.on ), ( "reason", E.string b.reason ) ]) Frame.Supports.bearings
                           )
+                        , ( "hidden", E.list E.string (Modules.hidden (State.initial 0)) )
                         ]
                     )
                 )

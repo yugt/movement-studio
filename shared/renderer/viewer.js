@@ -3,7 +3,7 @@ import { loadStage, project } from "./packed-stage.js";
 import { comparisonViews } from "./comparison.js";
 import { layerFlash, selectionEmission } from "./selection-glow.js";
 import { gestures, pickPart } from "./gestures.js";
-import { orientStack, stackTilt } from "./stack.js";
+import { frameStack, orientStack, stackTilt } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
 import { place as placePose } from "./pose.js";
@@ -41,6 +41,7 @@ function material(color, surface) {
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
 // A case that turns in its lugs names a point on that axis as `pivot`. `flags`
 // joins the Elm flags.
+// `fitStack` scales the exploded stack to what it shows, for a long one.
 // `finishes(entry, color)` may return a part's own material, and `ready` may
 // decorate the built parts. A movement whose Elm has an `animate` port sends
 // {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
@@ -53,6 +54,7 @@ export async function viewer({
   surfaces = {},
   flip = "x",
   pivot,
+  fitStack = false,
   flags = {},
   finishes = () => null,
   ready,
@@ -133,7 +135,7 @@ export async function viewer({
       const span = solo
         ? Math.max(...focus.getSize(new T.Vector3()).toArray())
         : size + (high - low) * lift;
-      const scale = tray
+      let scale = tray
         ? 1
         : (zoom * Math.min(w, h)) / ((solo ? 1.45 : 1.22) * span);
       project(camera, w, h, scale, tray ? 0 : dx, tray ? 0 : dy);
@@ -150,6 +152,28 @@ export async function viewer({
           .applyQuaternion(root.quaternion);
       const shown = new Set(visible),
         picked = new Set(chosen);
+      if (fitStack && stack && !solo) {
+        root.updateMatrixWorld(true);
+        const points = [];
+        for (const part of parts) {
+          if (!shown.has(part.entry.id)) continue;
+          const up = lift * (part.entry.level - (low + high) / 2);
+          for (let corner = 0; corner < 8; corner++) {
+            const { min, max } = part.bounds;
+            const point = new T.Vector3(
+              corner & 1 ? max.x : min.x,
+              corner & 2 ? max.y : min.y,
+              (corner & 4 ? max.z : min.z) + up,
+            ).applyMatrix4(root.matrixWorld);
+            points.push([point.x, point.y]);
+          }
+        }
+        if (points.length) {
+          const fit = frameStack(points, w, h);
+          scale = zoom * fit.scale;
+          project(camera, w, h, scale, zoom * fit.dx + dx, zoom * fit.dy + dy);
+        }
+      }
       for (const p of parts) {
         const { pivot, entry } = p;
         pivot.visible = solo ? picked.has(p) : shown.has(entry.id);

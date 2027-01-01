@@ -1,12 +1,15 @@
 module Strike exposing
     ( blows
     , fits
+    , halt
+    , heard
     , modeHandAngle
     , parts
     , pose
     , repeat
     , run
     , seats
+    , setMode
     , studies
     )
 
@@ -29,7 +32,7 @@ import Strike.Hammers as Hammers
 import Strike.Mode as Mode
 import Strike.Moment as Moment
 import Strike.Pieces as Pieces
-import Strike.Plan exposing (Blow)
+import Strike.Plan as Plan exposing (Blow)
 import Strike.Release as Release
 import Strike.Train as Train
 import Strike.Wheels as Wheels
@@ -55,6 +58,21 @@ run =
 repeat : State -> State
 repeat =
     Moment.repeat
+
+
+halt : State -> State
+halt =
+    Moment.halt
+
+
+setMode : StrikeMode -> State -> State
+setMode =
+    Moment.setMode
+
+
+heard : State -> State -> List { part : Float, hammer : Plan.Hammer }
+heard =
+    Moment.heard
 
 
 seats : List Solid
@@ -167,6 +185,28 @@ studies =
                     { state | slide = Just s }
                 )
                 (steps -1 1 24)
+      }
+    , { name = "button 86 on ramp 87"
+      , states =
+            List.concatMap
+                (\mode ->
+                    List.map
+                        (\t ->
+                            let
+                                state =
+                                    at 10 0 0
+                            in
+                            { state | mode = mode, seconds = state.seconds + t }
+                        )
+                        (steps -150 150 60)
+                )
+                [ Petite, Grande ]
+      }
+    , { name = "hour stop in petite sonnerie"
+      , states =
+            -- Withdrawn by pin 82, then passed by pin 35 on its way home.
+            List.map (striking Repeater Petite ( 3, 20 )) (steps 0 0.6 24)
+                ++ List.concatMap (\n -> List.map (striking Repeater Petite ( 3, 20 )) (steps (blow n) (blow (n + 1)) 12)) [ 1, 2 ]
       }
     , { name = "isolator"
       , states =

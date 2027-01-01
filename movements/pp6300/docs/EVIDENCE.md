@@ -3,7 +3,7 @@
 Generated from the parts by `npm run evidence -w pp6300`; do not edit. The class is that of the strongest claim
 the note makes; everything not named in a note is our design. Source keys are those of `CREDITS.md`.
 
-507 parts: 33 official, 132 photo, 72 patent, 1 report, 269 inferred.
+540 parts: 33 official, 132 photo, 72 patent, 1 report, 302 inferred.
 
 ## Case
 
@@ -135,6 +135,44 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `date-disc` | Date and leap year subdial | photo | EXT | radii, date figures, cross and cycle figures |
 | `calendar-dial` | Calendar dial | photo | EXT | opening, year window and print; thickness and height ours |
 
+## Frame
+
+| Part | Name | Class | Source | Note |
+| --- | --- | --- | --- | --- |
+| `dial-screw-time-1` | Time dial foot screw | inferred |  | place and size |
+| `dial-screw-time-2` | Time dial foot screw | inferred |  | place and size |
+| `dial-screw-time-3` | Time dial foot screw | inferred |  | place and size |
+| `dial-screw-calendar-1` | Calendar dial foot screw | inferred |  | place and size |
+| `dial-screw-calendar-2` | Calendar dial foot screw | inferred |  | place and size |
+| `dial-screw-calendar-3` | Calendar dial foot screw | inferred |  | place and size |
+| `dial-foot-time-1` | Time dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `dial-foot-time-2` | Time dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `dial-foot-time-3` | Time dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `dial-foot-calendar-1` | Calendar dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `dial-foot-calendar-2` | Calendar dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `dial-foot-calendar-3` | Calendar dial foot | inferred |  | every dial stands on feet; these places are ours |
+| `holder-screw-1` | Movement holder screw | inferred |  | place and size |
+| `holder-screw-2` | Movement holder screw | inferred |  | place and size |
+| `holder-screw-3` | Movement holder screw | inferred |  | place and size |
+| `movement-holder` | Movement holder ring | inferred |  | fills the 0.6 mm between plate and mid-case; form ours |
+| `calendar-plate-screw-1` | Calendar plate screw | inferred |  | place and size |
+| `calendar-plate-screw-2` | Calendar plate screw | inferred |  | place and size |
+| `calendar-plate-screw-3` | Calendar plate screw | inferred |  | place and size |
+| `calendar-plate-screw-4` | Calendar plate screw | inferred |  | place and size |
+| `calendar-plate-screw-5` | Calendar plate screw | inferred |  | place and size |
+| `pillar-screw-1` | Pillar screw | inferred |  | place and size |
+| `pillar-screw-2` | Pillar screw | inferred |  | place and size |
+| `pillar-screw-3` | Pillar screw | inferred |  | place and size |
+| `pillar-screw-4` | Pillar screw | inferred |  | place and size |
+| `pillar-screw-5` | Pillar screw | inferred |  | place and size |
+| `plate-pillar-1` | Calendar plate pillar | inferred |  | place and size |
+| `plate-pillar-2` | Calendar plate pillar | inferred |  | place and size |
+| `plate-pillar-3` | Calendar plate pillar | inferred |  | place and size |
+| `plate-pillar-4` | Calendar plate pillar | inferred |  | place and size |
+| `plate-pillar-5` | Calendar plate pillar | inferred |  | place and size |
+| `jewel-moon` | Moon tube jewel | inferred |  | size |
+| `main-plate` | Main plate | official | M63 | 37 mm overall and 10.7 mm high; plate thickness, outline and seats are ours |
+
 ## Year
 
 | Part | Name | Class | Source | Note |
@@ -195,36 +233,36 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `year-star-jumper-spring` | Year star jumper spring | patent | CH708001 | jumpers 20.1 and 30.7 to 30.10; shape is ours |
 | `year-star-jumper-spring-stud` | Year star jumper spring stud | patent | CH708001 | jumpers 20.1 and 30.7 to 30.10; shape is ours |
 | `year-forward-corrector` | Year + corrector lever | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
+| `year-forward-corrector-stud` | Year + corrector screw | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-forward-corrector-pawl` | Year + corrector pawl | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-forward-corrector-spring` | Year + corrector spring | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
-| `year-forward-corrector-stud` | Year + corrector screw | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-forward-corrector-spring-stud` | Year + corrector spring stud | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-back-corrector` | Year − corrector lever | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
+| `year-back-corrector-stud` | Year − corrector screw | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-back-corrector-pawl` | Year − corrector pawl | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-back-corrector-spring` | Year − corrector spring | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
-| `year-back-corrector-stud` | Year − corrector screw | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 | `year-back-corrector-spring-stud` | Year − corrector spring stud | patent | CH708001 | correctors 33 and 34; the case position is measured, the levers are ours |
 
 ## Calendar
 
 | Part | Name | Class | Source | Note |
 | --- | --- | --- | --- | --- |
-| `calendar-bridge-day` | Day bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
-| `calendar-bridge-day-jewel` | Day bridge jewel | photo | P300 | size is ours |
 | `calendar-bridge-day-screw-0` | Day bridge screw | inferred |  |  |
 | `calendar-bridge-day-screw-1` | Day bridge screw | inferred |  |  |
-| `calendar-bridge-hours` | 24-hour bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
-| `calendar-bridge-hours-jewel` | 24-hour bridge jewel | photo | P300 | size is ours |
+| `calendar-bridge-day` | Day bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
+| `calendar-bridge-day-jewel` | Day bridge jewel | photo | P300 | size is ours |
 | `calendar-bridge-hours-screw-0` | 24-hour bridge screw | inferred |  |  |
 | `calendar-bridge-hours-screw-1` | 24-hour bridge screw | inferred |  |  |
-| `calendar-bridge-month` | Month bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
-| `calendar-bridge-month-jewel` | Month bridge jewel | photo | P300 | size is ours |
+| `calendar-bridge-hours` | 24-hour bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
+| `calendar-bridge-hours-jewel` | 24-hour bridge jewel | photo | P300 | size is ours |
 | `calendar-bridge-month-screw-0` | Month bridge screw | inferred |  |  |
 | `calendar-bridge-month-screw-1` | Month bridge screw | inferred |  |  |
-| `calendar-bridge-date` | Date bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
-| `calendar-bridge-date-jewel` | Date bridge jewel | photo | P300 | size is ours |
+| `calendar-bridge-month` | Month bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
+| `calendar-bridge-month-jewel` | Month bridge jewel | photo | P300 | size is ours |
 | `calendar-bridge-date-screw-0` | Date bridge screw | inferred |  |  |
 | `calendar-bridge-date-screw-1` | Date bridge screw | inferred |  |  |
+| `calendar-bridge-date` | Date bridge | photo | P300 | flat bridges and jewels show on the movement's calendar face; these outlines are ours |
+| `calendar-bridge-date-jewel` | Date bridge jewel | photo | P300 | size is ours |
 | `calendar-pillar-0` | Bridge pillar | inferred |  |  |
 | `calendar-pillar-1` | Bridge pillar | inferred |  |  |
 | `calendar-pillar-2` | Bridge pillar | inferred |  |  |
@@ -295,24 +333,24 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `calendar-moon-disc-jumper-spring` | Moon disc jumper spring | inferred |  |  |
 | `calendar-moon-disc-jumper-spring-stud` | Moon disc jumper spring stud | inferred |  |  |
 | `calendar-day-corrector` | Day corrector lever | inferred |  | the case position is measured; the lever is ours |
+| `calendar-day-corrector-stud` | Day corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-day-corrector-pawl` | Day corrector pawl | inferred |  | the case position is measured; the lever is ours |
 | `calendar-day-corrector-spring` | Day corrector spring | inferred |  | the case position is measured; the lever is ours |
-| `calendar-day-corrector-stud` | Day corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-day-corrector-spring-stud` | Day corrector spring stud | inferred |  | the case position is measured; the lever is ours |
 | `calendar-date-corrector` | Date corrector lever | inferred |  | the case position is measured; the lever is ours |
+| `calendar-date-corrector-stud` | Date corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-date-corrector-pawl` | Date corrector pawl | inferred |  | the case position is measured; the lever is ours |
 | `calendar-date-corrector-spring` | Date corrector spring | inferred |  | the case position is measured; the lever is ours |
-| `calendar-date-corrector-stud` | Date corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-date-corrector-spring-stud` | Date corrector spring stud | inferred |  | the case position is measured; the lever is ours |
 | `calendar-month-corrector` | Month corrector lever | inferred |  | the case position is measured; the lever is ours |
+| `calendar-month-corrector-stud` | Month corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-month-corrector-pawl` | Month corrector pawl | inferred |  | the case position is measured; the lever is ours |
 | `calendar-month-corrector-spring` | Month corrector spring | inferred |  | the case position is measured; the lever is ours |
-| `calendar-month-corrector-stud` | Month corrector screw | inferred |  | the case position is measured; the lever is ours |
 | `calendar-month-corrector-spring-stud` | Month corrector spring stud | inferred |  | the case position is measured; the lever is ours |
 | `calendar-moon-corrector` | Moon corrector lever | inferred |  | the case position is measured; the lever is ours |
+| `calendar-moon-corrector-stud` | Moon corrector post | inferred |  | the case position is measured; the lever is ours |
 | `calendar-moon-corrector-pawl` | Moon corrector pawl | inferred |  | the case position is measured; the lever is ours |
 | `calendar-moon-corrector-spring` | Moon corrector spring | inferred |  | the case position is measured; the lever is ours |
-| `calendar-moon-corrector-stud` | Moon corrector post | inferred |  | the case position is measured; the lever is ours |
 | `calendar-moon-corrector-spring-stud` | Moon corrector spring post | inferred |  | the case position is measured; the lever is ours |
 | `calendar-plate` | Calendar module plate | inferred |  |  |
 
@@ -323,7 +361,7 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-minute-snail` | Minute snail, four arms of fourteen steps, on the centre tube | inferred |  | turns with the hands |
 | `strike-surprise` | Surprise piece | inferred |  | holds back the first minute of each quarter until the quarter begins |
 | `strike-quarter-snail` | Quarter snail | patent | CH706 | quarter snail 85 on the cannon pinion; steps are ours |
-| `strike-quarter-nut` | Quarter nut with four lifts and the hour finger | patent | CH706 | nut 3 with four lifts 5 |
+| `strike-quarter-nut` | Quarter nut with four lifts, button 86 and the hour finger | patent | CH706 | nut 3 with four lifts 5 |
 | `strike-hour-snail` | Hour snail of twelve steps on its star of twelve | patent | CH706 | hour snail 29 on hour star 30 |
 | `strike-hour-stud` | Hour star stud | inferred |  |  |
 | `strike-hour-jumper` | Hour star jumper | patent | CH706 | jumper 31 |
@@ -337,17 +375,17 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-repeater-post` | Repeater lever post | inferred |  |  |
 | `strike-manual-post` | Manual rocker post | inferred |  |  |
 | `strike-mode-lever` | Mode lever with slot and rack | patent | CH706 | control lever 36 with rack 38 |
+| `strike-mode-lever-post` | Mode lever post | inferred |  |  |
 | `strike-mode-slide-link` | Link from the case's slide to the mode lever | inferred |  | the way from the slide's tongue past the gongs to the lever |
 | `strike-mode-disc` | Mode disc with its cams | patent | CH706 | toothed disc 40 with cams 41 and 60; radii are ours |
+| `strike-mode-disc-post` | Mode disc post | inferred |  |  |
 | `strike-mode-jumper` | Mode jumper | patent | CH706 | jumper 45 |
+| `strike-mode-jumper-post` | Mode jumper post | inferred |  |  |
 | `strike-hour-stop` | Hour stop rocker | patent | CH706 | hour stop rocker 48 |
+| `strike-hour-stop-post` | Hour stop post | inferred |  |  |
 | `strike-isolation-rocker` | Isolation rocker | patent | CH704 | isolation rocker 61 pushed by lift 64 |
 | `strike-indicator-lever` | Mode hand lever | patent | CH706 | lever 57 with sector 56 and feeler 59 |
 | `strike-mode-arbor` | Mode hand arbor and pinion | patent | CH706 | indicator pinion 54 |
-| `strike-mode-disc-post` | Mode disc post | inferred |  |  |
-| `strike-mode-lever-post` | Mode lever post | inferred |  |  |
-| `strike-mode-jumper-post` | Mode jumper post | inferred |  |  |
-| `strike-hour-stop-post` | Hour stop post | inferred |  |  |
 | `strike-isolation-post` | Isolation rocker post | inferred |  |  |
 | `strike-indicator-post` | Mode hand lever post | inferred |  |  |
 | `strike-reserve-cam` | Isolator cam of the strike reserve | inferred |  | to be geared to the strike reserve |
@@ -359,11 +397,11 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-quarter-piece` | Quarter piece: high, low and middle lifting teeth | inferred |  | three rows of three teeth, one for each hammer |
 | `strike-minute-piece` | Minute piece | inferred |  | fourteen lifts at most |
 | `strike-hour-rocker` | Hour rocker with feeler and rack | patent | CH706 | hour rocker 26: feeler 28, rack 32 on the strike arbor's pinion |
-| `strike-quarter-rocker` | Quarter rocker | inferred |  | its feeler on the quarter snail; not drawn in the patent |
-| `strike-minute-rocker` | Minute rocker | inferred |  | its feeler on the minute snail; not drawn in the patent |
 | `strike-hour-rocker-post` | Hour rocker post | inferred |  |  |
-| `strike-minute-rocker-post` | Minute rocker post | inferred |  |  |
+| `strike-quarter-rocker` | Quarter rocker | inferred |  | its feeler on the quarter snail; not drawn in the patent |
 | `strike-quarter-rocker-post` | Quarter rocker post | inferred |  |  |
+| `strike-minute-rocker` | Minute rocker | inferred |  | its feeler on the minute snail; not drawn in the patent |
+| `strike-minute-rocker-post` | Minute rocker post | inferred |  |  |
 | `strike-arbor` | Strike arbor, pinion, first wheel and release ratchet | patent | CH706 | strike arbor 7 with release ratchet 6; teeth and sizes are ours |
 | `strike-hammer-low` | Hammer, low | photo | SJX | a polished sickle beside the governor; pivot and pin are ours |
 | `strike-spring-low` | Hammer spring, low | inferred |  |  |
@@ -401,7 +439,9 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-outer-race` | Bearing outer ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
 | `strike-retainer` | Bearing retaining ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
 | `strike-inner-race` | Bearing inner ring | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
-| `strike-sun-2` | Differential sun to the date repeater | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-sun-2` | Differential sun and output wheel to the date repeater | official | M63 | strikework differential: 7.2 mm, 19 parts, 7 balls of 0.3 mm officially; its wheels and stack are ours |
+| `strike-date-detent` | Detent of the date repeater output | inferred |  | lifted by the date repeater's release |
+| `strike-date-detent-post` | Detent post | inferred |  |  |
 | `strike-barrel` | Strikework barrels, twin | official | M63 | a double barrel; sizes are ours |
 | `strike-spring-lower` | Strikework mainspring, lower | inferred |  |  |
 | `strike-barrel-arbor` | Strikework barrel arbor | inferred |  |  |
@@ -415,20 +455,19 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `strike-governor-weight-b` | Governor weight | photo | SJX | two gold weights |
 | `strike-governor-spring-b` | Governor spring | photo | SJX | two straight wire springs |
 | `strike-governor-drum` | Governor drum | photo | P363 | a drum 3.7 mm in radius |
+| `strike-train-bridge-screw-1` | Strike train bridge screw | inferred |  |  |
+| `strike-train-bridge-screw-2` | Strike train bridge screw | inferred |  |  |
 | `strike-train-bridge` | Strike train bridge | inferred |  | the 36-750 bridges are under the calendar work and not visible piece by piece |
 | `strike-train-bridge-pillar-1` | Strike train bridge pillar | inferred |  |  |
-| `strike-train-bridge-screw-1` | Strike train bridge screw | inferred |  |  |
 | `strike-train-bridge-pillar-2` | Strike train bridge pillar | inferred |  |  |
-| `strike-train-bridge-screw-2` | Strike train bridge screw | inferred |  |  |
 | `strike-jewel-strike-lifter-lower` | Jewel, strike-lifter, bridge | inferred |  | size |
 | `strike-jewel-strike-2-lower` | Jewel, strike-2, bridge | inferred |  | size |
 | `strike-jewel-strike-3-lower` | Jewel, strike-3, bridge | inferred |  | size |
+| `strike-barrel-bridge-screw-1` | Strikework barrel bridge screw | inferred |  |  |
+| `strike-barrel-bridge-screw-2` | Strikework barrel bridge screw | inferred |  |  |
 | `strike-barrel-bridge` | Strikework barrel bridge | inferred |  | the 36-750 bridges are under the calendar work and not visible piece by piece |
 | `strike-barrel-bridge-pillar-1` | Strikework barrel bridge pillar | inferred |  |  |
-| `strike-barrel-bridge-screw-1` | Strikework barrel bridge screw | inferred |  |  |
 | `strike-barrel-bridge-pillar-2` | Strikework barrel bridge pillar | inferred |  |  |
-| `strike-barrel-bridge-screw-2` | Strikework barrel bridge screw | inferred |  |  |
-| `strike-jewel-strike-barrel-lower` | Jewel, strike-barrel, bridge | inferred |  | size |
 | `strike-jewel-strike-2-upper` | Jewel, strike-2, plate | inferred |  | size |
 | `strike-jewel-strike-3-upper` | Jewel, strike-3, plate | inferred |  | size |
 | `strike-jewel-strike-4-upper` | Jewel, strike-4, plate | inferred |  | size |
@@ -494,8 +533,8 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `banking-pin-2` | Banking pin | inferred |  |  |
 | `going-ratchet` | Ratchet wheel, going barrels | inferred |  | teeth and module |
 | `going-click` | Click | inferred |  | shape |
-| `going-click-spring` | Click spring | inferred |  | shape |
 | `going-click-post` | Click post | inferred |  |  |
+| `going-click-spring` | Click spring | inferred |  | shape |
 | `barrel-upper-cover` | Upper going barrel cover | inferred |  |  |
 | `mainspring-upper-half-wound` | Mainspring, upper barrel, half wound | inferred |  | section, coils and states |
 | `mainspring-upper-unwound` | Mainspring, upper barrel, unwound | inferred |  | section, coils and states |
@@ -511,29 +550,29 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `screw-barrel-bridge-2` | Bridge screw | inferred |  |  |
 | `screw-barrel-bridge-3` | Bridge screw | inferred |  |  |
 | `screw-barrel-bridge-4` | Bridge screw | inferred |  |  |
-| `jewel-barrel-bridge` | Jewel, going barrel arbor | inferred |  | size |
 | `barrel-bridge` | Going barrel bridge | photo | P363 | the large striped bridge; its outline and the split from the strike side are ours |
-| `screw-balance-cock-1` | Bridge screw | inferred |  |  |
-| `screw-balance-cock-2` | Bridge screw | inferred |  |  |
+| `jewel-barrel-bridge` | Jewel, going barrel arbor | inferred |  | size |
 | `shock-spring` | Shock spring | photo | SJX | spring over the balance jewel; shape simplified |
 | `endstone-balance` | Endstone, balance | inferred |  | size |
-| `jewel-balance-cock` | Jewel, balance | inferred |  | size |
+| `screw-balance-cock-1` | Bridge screw | inferred |  |  |
+| `screw-balance-cock-2` | Bridge screw | inferred |  |  |
 | `balance-cock` | Balance cock | photo | P363 | bridge across the balance on two feet |
+| `jewel-balance-cock` | Jewel, balance | inferred |  | size |
 | `screw-escape-cock-1` | Bridge screw | inferred |  |  |
-| `jewel-escape-cock` | Jewel, escape wheel | inferred |  | size |
 | `escape-cock` | Escape cock | photo | P363 | jewelled cock beside the balance |
+| `jewel-escape-cock` | Jewel, escape wheel | inferred |  | size |
 | `screw-train-bridge-1` | Bridge screw | inferred |  |  |
 | `screw-train-bridge-2` | Bridge screw | inferred |  |  |
+| `train-bridge` | Train bridge | photo | P363 | chain of train jewels on curved bridges; outline is ours |
 | `jewel-centre-bridge` | Jewel, centre arbor | inferred |  | size |
 | `jewel-third-bridge` | Jewel, third wheel | inferred |  | size |
 | `jewel-fourth-bridge` | Jewel, fourth wheel | inferred |  | size |
-| `train-bridge` | Train bridge | photo | P363 | chain of train jewels on curved bridges; outline is ours |
 | `screw-pallet-cock-1` | Bridge screw | inferred |  |  |
-| `jewel-pallet-cock` | Jewel, pallet staff | inferred |  | size |
 | `pallet-cock` | Pallet cock | inferred |  | between balance and lever |
+| `jewel-pallet-cock` | Jewel, pallet staff | inferred |  | size |
 | `screw-intermediate-cock-1` | Bridge screw | inferred |  |  |
-| `jewel-intermediate-cock` | Jewel, intermediate arbor | inferred |  | size |
 | `intermediate-cock` | Intermediate cock | inferred |  | under the third wheel |
+| `jewel-intermediate-cock` | Jewel, intermediate arbor | inferred |  | size |
 | `screw-upper-cock` | Cock screw | inferred |  |  |
 | `jewel-intermediate-plate` | Jewel, intermediate arbor | inferred |  | size |
 | `intermediate-upper-cock` | Intermediate upper cock | inferred |  | on the time face of the plate |
@@ -545,9 +584,3 @@ the note makes; everything not named in a note is our design. Source keys are th
 | `jewel-balance` | Jewel, balance | inferred |  | size |
 | `endstone-balance-plate` | Endstone, balance | inferred |  | size |
 | `jewel-barrel` | Bushing, going barrel arbor | inferred |  | size |
-
-## Frame
-
-| Part | Name | Class | Source | Note |
-| --- | --- | --- | --- | --- |
-| `main-plate` | Main plate | official | M63 | 37 mm overall and 10.7 mm high; plate thickness and seats are ours |

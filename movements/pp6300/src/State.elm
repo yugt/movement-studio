@@ -11,6 +11,7 @@ module State exposing
     , Striking
     , advance
     , date
+    , detent
     , initial
     , pushSeconds
     , secondsOfDay
@@ -199,5 +200,40 @@ advance d state =
                             Nothing
                     )
         , striking = Maybe.map (\s -> { s | elapsed = s.elapsed + d.watch }) state.striking
+        , slide = Maybe.andThen (travel (d.real / 0.35) state.mode) state.slide
         , press = Maybe.map (\p -> { p | elapsed = p.elapsed + d.real }) state.press
     }
+
+
+{-| The strike slide on its way to the mode's detent, at most `step` of it; none
+once it is there.
+-}
+travel : Float -> StrikeMode -> Float -> Maybe Float
+travel step mode from =
+    let
+        to =
+            detent mode
+
+        next =
+            from + clamp -step step (to - from)
+    in
+    if next == to then
+        Nothing
+
+    else
+        Just next
+
+
+{-| Where the slide rests in each mode: -1 silence, 0 grande, 1 petite.
+-}
+detent : StrikeMode -> Float
+detent mode =
+    case mode of
+        Silent ->
+            -1
+
+        Grande ->
+            0
+
+        Petite ->
+            1

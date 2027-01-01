@@ -66,6 +66,7 @@ view m =
                 [ spec "Case / movement" "47.7 / 37 mm"
                 , spec "Movement height" "10.7 mm"
                 , spec "Modelled parts" (String.fromInt (List.length m.parts))
+                , spec "Jewels, official / modelled" (String.fromInt Profile.jewels ++ " / " ++ String.fromInt Profile.modelledJewels)
                 , p [ class "desc" ] [ text "A kinematic study. What each part's shape and place rest on is listed with the part; most hidden dimensions are estimates." ]
                 ]
 
@@ -158,6 +159,7 @@ controls m =
     in
     div [ class "watch-controls" ]
         [ row "STRIKE" [ mode Silent "Silence", mode Grande "Grande", mode Petite "Petite" ]
+        , row "REPEATER" [ btn "" Repeat "Press the repeater pusher in the crown" [ text "Strike the time" ] ]
         , row "CROWN" [ crown Winding "R", crown AlarmSetting "A", crown HandSetting "H" ]
         , row ("SECOND ZONE +" ++ String.fromInt m.watch.zoneHours ++ " h") [ btn "" (Zone -1) "Second zone back an hour" [ text "−" ], btn "" (Zone 1) "Second zone on an hour" [ text "+" ] ]
         , row "ADVANCE" [ btn "" (Jump 3600) "Advance an hour" [ text "1 h" ], btn "" (Jump 86400) "Advance a day" [ text "1 day" ], btn "" (Jump (28 * 86400)) "Advance four weeks" [ text "4 weeks" ] ]

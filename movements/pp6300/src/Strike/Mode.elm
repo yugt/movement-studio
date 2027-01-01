@@ -17,8 +17,10 @@ import Pose exposing (Pose)
 import Strike.Follow as Follow
 import Strike.Moment as Moment exposing (Moment)
 import Strike.Pieces as Pieces
+import Strike.Release as Release
 import Strike.Shape exposing (arcPoints, part, patent, post, prism, strip, z)
 import Strike.Snails as Snails
+import Strike.Stop as Stop exposing (apart, cam, discAxis, discTurn, follow, onDisc, plateau)
 import Watch.Cycloid as Cycloid
 
 
@@ -45,11 +47,6 @@ gear at teeth mate phase =
         |> List.map (Kit.rotate phase >> Kit.add at)
 
 
-discAxis : Point
-discAxis =
-    ( -9, -6 )
-
-
 leverAxis : Point
 leverAxis =
     polar discAxis 3.47 (degrees 130)
@@ -60,50 +57,13 @@ discPhase =
     Cycloid.meshPhase { line = Follow.angleOf leverAxis discAxis, phase = 0, n = 30, m = 16 }
 
 
-{-| The disc turns 45 degrees between detents; the lever 24.
--}
-discTurn : Float -> Float
-discTurn slide =
-    degrees 45 * slide
-
-
 leverTurn : Float -> Float
 leverTurn slide =
     -(discTurn slide) * 16 / 30
 
 
-{-| A cam about the disc's axis: its radius at each bearing of the disc.
--}
-cam : (Float -> Float) -> List Point
-cam radius =
-    List.map (\i -> polar discAxis (radius (toFloat i * 3)) (degrees (toFloat i * 3))) (List.range 0 119)
-
-
-{-| Degrees from `a` to `b`, between -180 and 180.
--}
-apart : Float -> Float -> Float
-apart a b =
-    let
-        d =
-            b - a
-    in
-    d - 360 * toFloat (floor ((d + 180) / 360))
-
-
-{-| 1 within `half` degrees, falling to 0 over `ramp` more.
--}
-plateau : Float -> Float -> Float -> Float
-plateau half ramp off =
-    clamp 0 1 ((half + ramp - abs off) / ramp)
-
-
 {-| Bearings from the disc's axis of the three followers.
 -}
-stopBearing : Float
-stopBearing =
-    110
-
-
 isolationBearing : Float
 isolationBearing =
     100
@@ -112,13 +72,6 @@ isolationBearing =
 indicatorBearing : Float
 indicatorBearing =
     -20
-
-
-{-| Lift 46: low only before the stop's follower in petite sonnerie.
--}
-stopCam : List Point
-stopCam =
-    cam (\a -> 2.2 - 1.2 * plateau 14 14 (apart (stopBearing - 45) a))
 
 
 {-| Lift 64: high but for the notch silence turns before the isolation feeler,
@@ -189,7 +142,7 @@ disc =
     Cut
         (Kit.union
             [ prism (z 8.12 8.3) (gear discAxis 16 30 discPhase) []
-            , prism (z 8.3 8.48) stopCam []
+            , prism (z 8.3 8.48) Stop.stopCam []
             , Kit.disc discAxis (z 8.48 8.66) 0.5
             , prism (z 8.66 8.78) indicatorCam []
             , Kit.disc discAxis (z 8.78 9.18) 0.45
@@ -290,11 +243,11 @@ slideLink =
                 }
     in
     Kit.union
-        [ block ( -19, -18.3 ) ( -1.38, 0.8 ) 4.35 5.85
-        , block ( -19.5, -19 ) ( -1.38, -1.29 ) 4.35 5.85
-        , block ( -19.5, -19 ) ( 0.71, 0.8 ) 4.35 5.85
-        , block ( -19, -18.3 ) ( -1.38, -1.29 ) 4.35 5.85
-        , block ( -19, -18.3 ) ( 0.71, 0.8 ) 4.35 5.85
+        [ block ( -19, -18.3 ) ( -1.69, 1.11 ) 4.35 5.85
+        , block ( -19.5, -19 ) ( -1.69, -1.29 ) 4.35 5.85
+        , block ( -19.5, -19 ) ( 0.71, 1.11 ) 4.35 5.85
+        , block ( -19, -18.3 ) ( -1.69, -1.29 ) 4.35 5.85
+        , block ( -19, -18.3 ) ( 0.71, 1.11 ) 4.35 5.85
         , block ( -18.3, -17.95 ) ( -0.79, 0.21 ) 4.35 8.45
         , strip (z 8.3 8.45) [ ( ( -18.1, -0.29 ), 0.25 ), ( pinAt, 0.3 ) ]
         , Kit.disc pinAt (z 8.12 8.45) 0.2
@@ -356,26 +309,6 @@ jumper =
         (Kit.drill (z 8.12 8.3) [ ( jumperAxis, 0.2 ) ])
 
 
-{-| A follower pressed from `press` radians toward its cam, then lifted until
-its pin is clear.
--}
-follow : { pivot : Point, pin : Point, radius : Float, inward : Float, press : Float } -> List Point -> Float
-follow o outline =
-    let
-        pressed =
-            o.inward * o.press
-    in
-    pressed
-        + Follow.lift
-            { pivot = o.pivot, pin = Follow.spin o.pivot pressed o.pin, radius = o.radius, limit = -o.inward * (o.press + 0.35) }
-            [ outline ]
-
-
-onDisc : Float -> List Point -> List Point
-onDisc slide =
-    List.map (Follow.spin discAxis (discTurn slide))
-
-
 jumperAngle : Float -> Float
 jumperAngle slide =
     follow { pivot = jumperAxis, pin = jumperTip, radius = 0.11, inward = jumperInward, press = 0.1 }
@@ -386,88 +319,30 @@ jumperAngle slide =
 -- Hour stop
 
 
-{-| The way the hour rocker's pin starts when the rocker falls.
--}
-fallWay : Point
-fallWay =
-    let
-        p =
-            Pieces.stopPin
-
-        q =
-            Follow.spin Snails.hourRocker.pivot 0.1 p
-
-        d =
-            Follow.dist p q
-    in
-    ( (Tuple.first q - Tuple.first p) / d, (Tuple.second q - Tuple.second p) / d )
-
-
-along : Float -> Point -> Point
-along k p =
-    Kit.add p ( k * Tuple.first fallWay, k * Tuple.second fallWay )
-
-
-{-| The stop's end where it stands against the pin, in petite sonnerie.
--}
-stopEngaged : Point
-stopEngaged =
-    along 0.31 Pieces.stopPin
-
-
-stopAxis : Point
-stopAxis =
-    along 3.5 stopEngaged
-
-
-{-| As it stands in grande sonnerie, withdrawn by the cam.
--}
-stopEnd : Point
-stopEnd =
-    Follow.spin stopAxis -(stopInward * 0.18) stopEngaged
-
-
-stopRoller : Point
-stopRoller =
-    polar discAxis 2.355 (degrees stopBearing)
-
-
 stopRocker : Solid
 stopRocker =
+    let
+        -- Under the racks to a riser that carries ramp 87 over the quarter
+        -- nut.
+        riser =
+            ( -3.9, 0 )
+    in
     Cut
         (Kit.union
-            [ strip (z 8.3 8.48) [ ( stopAxis, 0.35 ), ( stopEnd, 0.15 ) ]
-            , strip (z 8.3 8.48) [ ( stopAxis, 0.35 ), ( ( -8, -2 ), 0.18 ), ( stopRoller, 0.15 ) ]
-            , Kit.disc stopAxis (z 8.3 8.48) 0.45
+            [ strip (z 8.3 8.48) [ ( Stop.axis, 0.35 ), ( Stop.end, 0.15 ) ]
+            , strip (z 8.3 8.48) [ ( Stop.axis, 0.35 ), ( ( -8, -2 ), 0.18 ), ( Stop.roller, 0.15 ) ]
+            , Kit.disc Stop.axis (z 8.3 8.7) 0.45
+            , strip (z 8.56 8.7) [ ( Stop.axis, 0.3 ), ( riser, 0.15 ) ]
+            , Kit.disc riser (z 8.56 9.5) 0.15
+            , strip (z 9.4 9.5) [ ( riser, 0.15 ), ( polar ( 0, 0 ) 3.2 (degrees 195), 0.15 ) ]
+            , prism (z 9.4 9.5) Stop.ramp []
+
+            -- The tail with pin 82.
+            , strip (z 8.3 8.48) [ ( Stop.axis, 0.35 ), ( Stop.pin82, 0.18 ) ]
+            , Kit.disc Stop.pin82 (z 8.3 8.9) Stop.pinRadius
             ]
         )
-        (Kit.drill (z 8.3 8.48) [ ( stopAxis, 0.2 ) ])
-
-
-{-| The stop as the cam leaves it: in the way of the pin only with its follower
-in the notch. At the hour in petite sonnerie it is pushed out again.
--}
-stopAngle : Moment -> Float
-stopAngle m =
-    let
-        cammed =
-            follow { pivot = stopAxis, pin = stopRoller, radius = 0.15, inward = stopInward, press = 0.18 }
-                (onDisc m.slide stopCam)
-    in
-    if Maybe.map (\s -> s.counts.hours > 0) m.sounding == Just True then
-        0
-
-    else
-        cammed
-
-
-stopInward : Float
-stopInward =
-    if Follow.dist (Follow.spin stopAxis 0.05 stopRoller) discAxis < Follow.dist stopRoller discAxis then
-        1
-
-    else
-        -1
+        (Kit.drill (z 8.3 8.7) [ ( Stop.axis, 0.2 ) ])
 
 
 
@@ -659,7 +534,7 @@ reserveOutline =
             Follow.angleOf flagCamAxis flagNose * 180 / pi
     in
     List.map
-        (\i -> polar flagCamAxis (1.2 - 0.5 * plateau 31 14 (apart (nose + 19) (toFloat i * 4))) (degrees (toFloat i * 4)))
+        (\i -> polar flagCamAxis (1.2 - 0.5 * plateau 29 8 (apart (nose + 21) (toFloat i * 4))) (degrees (toFloat i * 4)))
         (List.range 0 89)
 
 
@@ -712,7 +587,7 @@ parts =
     , part "strike-mode-disc-post" "Mode disc post" Steel (inferred "") (post discAxis (z 8.1 9.28) 0.25)
     , part "strike-mode-lever-post" "Mode lever post" Steel (inferred "") (post leverAxis (z 8.1 8.32) 0.25)
     , part "strike-mode-jumper-post" "Mode jumper post" Steel (inferred "") (post jumperAxis (z 8.1 8.32) 0.2)
-    , part "strike-hour-stop-post" "Hour stop post" Steel (inferred "") (post stopAxis (z 8.1 8.5) 0.2)
+    , part "strike-hour-stop-post" "Hour stop post" Steel (inferred "") (post Stop.axis (z 8.1 8.7) 0.2)
     , part "strike-isolation-post" "Isolation rocker post" Steel (inferred "") (post isolationAxis (z 8.1 9.28) 0.2)
     , part "strike-indicator-post" "Mode hand lever post" Steel (inferred "") (post indicatorAxis (z 8.1 8.8) 0.2)
     , part "strike-reserve-cam" "Isolator cam of the strike reserve" Steel (inferred "to be geared to the strike reserve") reserveCam
@@ -742,7 +617,7 @@ pose m o =
     , ( "strike-mode-slide-link", Pose.move 0 (slideTravel m.slide) 0 )
     , ( "strike-mode-disc", Pose.turn discAxis (discTurn m.slide) )
     , ( "strike-mode-jumper", Pose.turn jumperAxis (jumperAngle m.slide) )
-    , ( "strike-hour-stop", Pose.turn stopAxis (stopAngle m) )
+    , ( "strike-hour-stop", Pose.turn Stop.axis (Stop.angle { slide = m.slide, seconds = m.seconds, press = Release.press m, fallen = -m.hourPiece }) )
     , ( "strike-isolation-rocker", Pose.turn isolationAxis (isolationAngle m.slide) )
     , ( "strike-indicator-lever", Pose.turn indicatorAxis (indicatorAngle m.slide) )
     , ( "strike-mode-arbor", Pose.turn handAxis (handAngle m.slide) )
