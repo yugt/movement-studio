@@ -164,10 +164,10 @@ const CASE = '<path d="M10 5.2V3.6a2 2 0 0 1 4 0v1.6"/><circle cx="12" cy="13.5"
 if (!Q.has('bare')) {
   const bar = document.createElement('div'); bar.id = 'panel'; bar.setAttribute('role', 'toolbar'); document.body.append(bar);
   const dress = (b, icon, name, on) => { if (b.name_ !== icon) { b.name_ = icon; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`; } if (b.title !== name) { b.title = name; b.setAttribute('aria-label', name); } if (on !== undefined) b.setAttribute('aria-pressed', on); }, B = fn => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { fn(); draw(); }; bar.append(b); return b; };
-  const V = [['front', '正面'], ['back', '背面'], ['tourbillon', '陀飞轮']].map(([k, n]) => [B(() => look(k)), k, n]), bell = B(() => { live = true; look('strike'); if (!audible()) toggle(true); strike(Date.now()); });
+  const V = [['front', 'Front'], ['back', 'Back'], ['tourbillon', 'Tourbillon']].map(([k, n]) => [B(() => look(k)), k, n]), bell = B(() => { live = true; look('strike'); if (!audible()) toggle(true); strike(Date.now()); });
   const gap = bar.appendChild(document.createElement('i')), o = B(() => { open = !open; if (open && where !== 'tourbillon') look('inside'); else if (!open && (where === 'inside' || where === 'strike')) look('front'); }), s = B(() => { live = !live; }), a = B(() => { toggle(); });
-  const apart = bar.appendChild(document.createElement('a')); apart.href = './parts.html'; dress(apart, 'parts', '零件分解');
-  const draw = () => { for (const [b, k, n] of V) dress(b, k, n, where === k); dress(bell, 'strike', '报时', where === 'strike'); dress(o, 'open', open ? '合上' : '开壳', open); dress(s, live ? 'pause' : 'play', live ? '定格' : '继续走时'); dress(a, audible() ? 'loud' : 'mute', audible() ? '静音' : '声音'); }; draw();
+  const apart = bar.appendChild(document.createElement('a')); apart.href = './parts.html'; dress(apart, 'parts', 'Part by part');
+  const draw = () => { for (const [b, k, n] of V) dress(b, k, n, where === k); dress(bell, 'strike', 'Strike the time', where === 'strike'); dress(o, 'open', open ? 'Close the case' : 'Open the case', open); dress(s, live ? 'pause' : 'play', live ? 'Pause' : 'Resume'); dress(a, audible() ? 'loud' : 'mute', audible() ? 'Mute' : 'Sound'); }; draw();
 }
 if (!TEST) addEventListener('resize', () => { fit(); look(where, true); }); $('#load')?.remove();
 let ft = performance.now() + 3000, fn = 0; document.addEventListener('visibilitychange', () => { ft = performance.now() + 2000; });
