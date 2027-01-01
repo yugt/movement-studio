@@ -152,14 +152,9 @@ mobileWheelPhase =
     into Plan.zone Plan.ringOutside 0 Plan.mobileAxis Plan.mobileWheel
 
 
-cityIdlerPhase : Float
-cityIdlerPhase =
-    into Plan.mobileAxis Plan.mobilePinion 0 Plan.cityIdlerAxis Plan.cityIdler
-
-
 cityWheelPhase : Float
 cityWheelPhase =
-    into Plan.cityIdlerAxis Plan.cityIdler cityIdlerPhase Plan.zone Plan.cityWheel
+    into Plan.mobileAxis Plan.mobilePinion 0 Plan.zone Plan.cityWheel
 
 
 wheels : List Wheel
@@ -186,7 +181,6 @@ wheels =
     , w "zone-ring-outside" "zone-ring" Plan.zone Plan.ringOutside Plan.differentialLevel
     , w "zone-mobile-wheel" "zone-mobile" Plan.mobileAxis Plan.mobileWheel Plan.differentialLevel
     , w "zone-mobile-pinion" "zone-mobile" Plan.mobileAxis Plan.mobilePinion Plan.cityLevel
-    , w "city-idler" "city-idler" Plan.cityIdlerAxis Plan.cityIdler Plan.cityLevel
     , w "city-wheel" "city-wheel" Plan.zone Plan.cityWheel Plan.cityLevel
     ]
 
@@ -453,18 +447,19 @@ correction =
         rocker =
             Gear.union
                 [ lever Plan.cityLevel [ ( pin, 0.3 ), ( Plan.rockerStud, 0.6 ) ] [ ( Plan.rockerStud, 0.14 ) ]
-                , lever Plan.cityLevel [ ( Plan.rockerStud, 0.6 ), ( ( 17.3, -4.5 ), 0.4 ) ] [ ( Plan.rockerStud, 0.14 ) ]
+                , lever Plan.cityLevel [ ( Plan.rockerStud, 0.6 ), ( Plan.rockerButton, 0.4 ) ] [ ( Plan.rockerStud, 0.14 ) ]
+
+                -- Down to the height of the corrector.
+                , rod Plan.rockerButton 8.65 (Tuple.second Plan.cityLevel) 0.35
                 , rod pin (Tuple.first Plan.cityLevel) (Tuple.second Plan.starLevel) 0.1
                 ]
 
         spring =
             lever Plan.cityLevel
-                [ ( Plan.springStud, 0.45 ), ( ( 16.05, -3.5 ), 0.18 ), ( ( 15.8, -4.13 ), 0.16 ) ]
+                [ ( Plan.springStud, 0.45 ), ( ( 15.3, 2.2 ), 0.18 ), ( ( 15.92, 1.647 ), 0.16 ) ]
                 [ ( Plan.springStud, 0.14 ) ]
     in
     [ zoneTime (part "zone-mobile" "Correction mobile with star" Finish.steel 27 arbor)
-    , stud "city-idler-stud" "City idler stud" Plan.cityIdlerAxis 9.74
-    , part "city-idler" "City disc idler" Finish.brushedGold 27 (gear Plan.cityIdlerAxis Plan.cityIdler Plan.cityLevel cityIdlerPhase 0.15 0)
     , stud "zone-jumper-stud" "Star jumper stud" Plan.jumperStud (Tuple.second Plan.starLevel)
     , zoneTime (part "zone-jumper" "Star jumper" Finish.steel 29 jumper)
     , stud "zone-brake-stud" "Brake lever stud" Plan.brakeStud 9.95

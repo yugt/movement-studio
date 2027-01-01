@@ -58,8 +58,7 @@ meshes =
     , ( "zone-minute-pinion", "zone-local-wheel" )
     , ( "zone-local-pinion", "zone-input" )
     , ( "zone-ring-outside", "zone-mobile-wheel" )
-    , ( "zone-mobile-pinion", "city-idler" )
-    , ( "city-idler", "city-wheel" )
+    , ( "zone-mobile-pinion", "city-wheel" )
     ]
 
 
@@ -93,7 +92,6 @@ pivots =
             , ( "zone-idler-2-stud", Plan.idler2Axis )
             , ( "zone-idler-3-stud", Plan.idler3Axis )
             , ( "zone-local-stud", Plan.localAxis )
-            , ( "city-idler-stud", Plan.cityIdlerAxis )
             , ( "zone-jumper-stud", Plan.jumperStud )
             , ( "zone-brake-stud", Plan.brakeStud )
             , ( "zone-rocker-stud", Plan.rockerStud )
@@ -163,11 +161,8 @@ pose s =
         planet =
             carrier + (input - carrier) * ratio Plan.sun Plan.planet
 
-        cityIdler =
-            mobile * ratio Plan.mobilePinion Plan.cityIdler
-
         city =
-            cityIdler * ratio Plan.cityIdler Plan.cityWheel
+            mobile * ratio Plan.mobilePinion Plan.cityWheel
 
         stroke =
             ride steps
@@ -190,7 +185,6 @@ pose s =
     , ( "astro.zone-planet", Model.compose (spin Plan.zone carrier) (spin Plan.planetAxis (planet - carrier)) )
     , ( "astro.zone-carrier", spin Plan.zone carrier )
     , ( "astro.zone-mobile", spin Plan.mobileAxis mobile )
-    , ( "astro.city-idler", spin Plan.cityIdlerAxis cityIdler )
     , ( "astro.city-wheel", spin Plan.zone city )
     , ( "astro.disc-city", spin Plan.zone city )
 

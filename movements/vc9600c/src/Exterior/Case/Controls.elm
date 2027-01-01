@@ -53,11 +53,12 @@ slides =
 
 
 {-| (angle, height) of the correctors. Five are seen in the three-quarter views, three are placed by guess.
+Heights are estimates; the one at 79 degrees stands at the second-zone rocker (Astro.Civil).
 -}
 correctors : List ( Float, Float, Evidence )
 correctors =
     [ ( 49, 7.6, Photo )
-    , ( 79, 7.6, Photo )
+    , ( 79, 8.8, Photo )
     , ( 265, 6.8, Photo )
     , ( 281, 6.8, Photo )
     , ( 289, 6.6, Photo )

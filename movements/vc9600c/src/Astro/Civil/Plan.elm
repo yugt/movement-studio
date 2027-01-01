@@ -109,17 +109,12 @@ mobileWheel =
 
 mobilePinion : Train
 mobilePinion =
-    { teeth = 12, module_ = 0.1 }
-
-
-cityIdler : Train
-cityIdler =
-    { teeth = 16, module_ = 0.1 }
+    { teeth = 12, module_ = 0.128 }
 
 
 cityWheel : Train
 cityWheel =
-    { teeth = 48, module_ = 0.1 }
+    { teeth = 48, module_ = 0.128 }
 
 
 starPoints : Int
@@ -176,11 +171,6 @@ planetAxis =
 mobileAxis : Gear.Point
 mobileAxis =
     Gear.pointAt zone (distance ringOutside mobileWheel) (degrees 35)
-
-
-cityIdlerAxis : Gear.Point
-cityIdlerAxis =
-    crossing zone (distance cityWheel cityIdler) mobileAxis (distance mobilePinion cityIdler) -1
 
 
 distance : Train -> Train -> Float
@@ -311,7 +301,14 @@ rockerStud =
 
 springStud : Gear.Point
 springStud =
-    ( 16.2, -2.8 )
+    ( 14.6, 2.4 )
+
+
+{-| The corrector's button: radius 17.5 towards the corrector at 79 degrees from 12.
+-}
+rockerButton : Gear.Point
+rockerButton =
+    Gear.pointAt centre 17.5 (degrees 11)
 
 
 {-| Turn of the brake lever and the rocker, in radians, at the middle of a corrector stroke.
