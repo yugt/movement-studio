@@ -59,7 +59,7 @@ repeat =
 
 seats : List Solid
 seats =
-    Bridges.seats
+    Mode.linkSlot :: Bridges.seats
 
 
 {-| From its place in grande sonnerie, counter-clockwise seen from the time side.

@@ -100,7 +100,7 @@ high =
     , pinLevel = z 8.51 8.77
     , bearing = Pieces.pinBearing.high
     , end = 284
-    , spring = { stud = ( -11.13, 9.01 ), along = 2.2 }
+    , spring = { stud = ( -11.05, 9.28 ), along = 2.2 }
     , counter = { stud = ( -13.88, 4.85 ), along = 2 }
     }
 
@@ -295,7 +295,7 @@ spring s side =
             Follow.sub (Follow.spin s.staff (-(sense s) * 0.01) on) on
 
         off =
-            side * (armHalf + 0.12) / sqrt (mx * mx + my * my)
+            side * (armHalf + 0.14) / sqrt (mx * mx + my * my)
     in
     { anchor = o.stud, tip = ( Tuple.first on - off * mx, Tuple.second on - off * my ) }
 

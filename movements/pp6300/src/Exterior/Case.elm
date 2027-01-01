@@ -15,6 +15,8 @@ import Kit exposing (span)
 import Part exposing (Finish(..), Fit, Part, Study)
 import Pose exposing (Pose)
 import State exposing (Crown(..), State, StrikeKind(..), StrikeMode(..))
+import Strike.Mode
+import Strike.Moment
 
 
 seen : String -> Part.Evidence
@@ -456,19 +458,6 @@ pressed state =
             False
 
 
-slidePlace : StrikeMode -> Float
-slidePlace mode =
-    case mode of
-        Grande ->
-            0
-
-        Petite ->
-            2.3
-
-        Silent ->
-            -2.3
-
-
 pose : State -> List ( String, Pose )
 pose state =
     let
@@ -484,7 +473,7 @@ pose state =
     in
     ( "crown", Pose.move out 0 0 )
         :: ( "repeater-pusher", Pose.move (out + push) 0 0 )
-        :: ( "slide", Pose.move 0 (slidePlace state.mode) 0 )
+        :: ( "slide", Pose.move 0 (Strike.Mode.slideTravel (Strike.Moment.slide state)) 0 )
         :: Lugs.pose state
 
 

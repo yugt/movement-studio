@@ -17,6 +17,7 @@ over.
 
 import Civil exposing (Date)
 import State exposing (Crown(..), State, StrikeMode(..))
+import Strike.Mode
 
 
 type Hand
@@ -95,15 +96,8 @@ angle hand v =
             188.5 + clamp 0 1 v.strikeReserve * 164
 
         StrikeModeHand ->
-            case v.mode of
-                Silent ->
-                    244
-
-                Grande ->
-                    223
-
-                Petite ->
-                    205
+            -- The mechanism's cam sets the hand: 223 is grande sonnerie.
+            223 - Strike.Mode.handAngle (slideOf v.mode) * 180 / pi
 
         CrownPositionHand ->
             case v.crown of
@@ -133,6 +127,19 @@ angle hand v =
 
         LeapYear ->
             90 * (toFloat (leapCycle v.date.year - 1) + (toFloat v.date.month - 0.5) / 12)
+
+
+slideOf : StrikeMode -> Float
+slideOf mode =
+    case mode of
+        Silent ->
+            -1
+
+        Grande ->
+            0
+
+        Petite ->
+            1
 
 
 {-| 31 places, with 31 at the top.

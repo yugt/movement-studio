@@ -72,7 +72,7 @@ minuteRocker =
 -}
 quarterRocker : Rocker
 quarterRocker =
-    Rocker ( 3.324, -4.305 ) ( 0, 0 ) 4.452 2.7 144 9 (degrees_ 84)
+    Rocker ( 3.324, -4.305 ) ( 0, 0 ) 4.452 2.7 144 9 (degrees_ 79)
 
 
 hourRocker : Rocker

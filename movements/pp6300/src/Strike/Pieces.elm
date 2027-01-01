@@ -344,7 +344,7 @@ beak r level margin =
             start - Snails.step r * toFloat r.steps - margin
 
         inner =
-            r.arm + 0.003
+            r.arm + 0.006
 
         samples =
             24
@@ -353,7 +353,7 @@ beak r level margin =
             List.map (\i -> start + (back - start) * toFloat i / toFloat samples) (List.range 0 samples)
 
         width a =
-            0.07 + 0.2 * min 1 ((start - a) / degrees 20)
+            0.04 + 0.23 * min 1 ((start - a) / degrees 30)
 
         outline =
             List.map (polar r.pivot inner) angles

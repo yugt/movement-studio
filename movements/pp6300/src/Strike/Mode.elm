@@ -1,4 +1,4 @@
-module Strike.Mode exposing (handAngle, isolatorPusher, parts, pose)
+module Strike.Mode exposing (handAngle, isolatorPusher, linkSlot, parts, pose, slideTravel)
 
 {-| The mode selection of CH 706 080 and the isolation of CH 704 950: the lever
 the case slide moves, the toothed disc with its cams, its jumper, the stop that
@@ -52,7 +52,7 @@ discAxis =
 
 leverAxis : Point
 leverAxis =
-    polar discAxis 3.47 (degrees 200)
+    polar discAxis 3.47 (degrees 130)
 
 
 discPhase : Float
@@ -106,7 +106,7 @@ stopBearing =
 
 isolationBearing : Float
 isolationBearing =
-    20
+    100
 
 
 indicatorBearing : Float
@@ -126,21 +126,62 @@ whose spring then drives the pusher up.
 -}
 isolationCam : List Point
 isolationCam =
-    cam (\a -> 1.05 - 0.45 * plateau 27 15 (apart (isolationBearing + 62) a))
+    cam (\a -> 1.05 - 0.3 * plateau 27 15 (apart (isolationBearing + 62) a))
 
 
-{-| Three radii for the mode hand: silence, grande, petite.
+{-| The mode hand's turn at each detent, from the dial: positive is
+counter-clockwise from its place in grande sonnerie.
+-}
+dwellHand : { silent : Float, petite : Float }
+dwellHand =
+    { silent = degrees -21, petite = degrees 18 }
+
+
+{-| Where a cam must hold the feeler for a detent: the radius and the bearing on
+the disc at which the lever stands so that the hand does.
+-}
+dwell : Float -> Float -> { radius : Float, bearing : Float }
+dwell slide hand =
+    let
+        p =
+            Follow.spin indicatorAxis (-hand * 8 / 22) indicatorRoller
+    in
+    { radius = Follow.dist discAxis p - 0.12
+    , bearing = (Follow.angleOf discAxis p - discTurn slide) * 180 / pi
+    }
+
+
+{-| Three dwells for the mode hand, silence, grande and petite, with ramps
+between them.
 -}
 indicatorCam : List Point
 indicatorCam =
-    cam
-        (\a ->
+    let
+        s =
+            dwell -1 dwellHand.silent
+
+        g =
+            dwell 0 0
+
+        p =
+            dwell 1 dwellHand.petite
+
+        -- From one dwell to the next, each flat for 9 degrees about its centre.
+        ramp from to t =
+            from.radius + (to.radius - from.radius) * clamp 0 1 t
+
+        radius a =
             let
                 off =
-                    apart indicatorBearing a
+                    apart g.bearing a
             in
-            1.05 - 0.25 * clamp -1 1 (off / 45) * clamp 0 1 ((150 - abs off) / 60)
-        )
+            if off >= 0 then
+                ramp g s ((off - 9) / (apart g.bearing s.bearing - 18))
+
+            else
+                ramp g p ((-off - 9) / (apart p.bearing g.bearing - 18))
+    in
+    List.map (\i -> polar discAxis (radius (toFloat i)) (degrees (toFloat i))) (List.range 0 359)
 
 
 disc : Solid
@@ -182,7 +223,7 @@ sectorOf at middle half outline =
     List.filter within (turned outline [])
 
 
-{-| Lever 36: the fork takes the slide's pin, the rack turns the disc.
+{-| Lever 36: the slot takes the pin of the slide's link, the rack turns the disc.
 -}
 slideLever : Solid
 slideLever =
@@ -201,25 +242,70 @@ slideLever =
                 (teeth ++ List.reverse (arcPoints leverAxis (radius - 0.5) (toDisc - degrees 38) (toDisc + degrees 38) 12))
                 []
 
-        fork =
-            degrees 166
-
-        end =
-            polar leverAxis 3.6 fork
-
-        prong side =
-            strip (z 8.12 8.3) [ ( polar end 0.35 (fork + side * pi / 2), 0.16 ), ( polar (polar end 0.35 (fork + side * pi / 2)) 0.8 fork, 0.16 ) ]
+        slot r =
+            polar leverAxis r pi
     in
     Cut
         (Kit.union
             [ sector
             , strip (z 8.12 8.3) [ ( polar leverAxis (radius - 0.35) (toDisc - degrees 28), 0.2 ), ( leverAxis, 0.5 ), ( polar leverAxis (radius - 0.35) (toDisc + degrees 28), 0.2 ) ]
-            , strip (z 8.12 8.3) [ ( leverAxis, 0.5 ), ( end, 0.45 ) ]
-            , prong 1
-            , prong -1
+            , strip (z 8.12 8.3) [ ( leverAxis, 0.5 ), ( slot 6.05, 0.4 ) ]
             ]
         )
-        (Kit.drill (z 8.12 8.3) [ ( leverAxis, 0.25 ) ])
+        (Kit.drill (z 8.12 8.3) [ ( leverAxis, 0.25 ) ]
+            ++ [ strip (z 8.1 8.32) [ ( slot 4.95, 0.201 ), ( slot 5.85, 0.201 ) ] ]
+        )
+
+
+{-| From the lever's pivot to the line the link's pin travels, so that the
+detents 24 degrees each way put the case's slide 2.3 out.
+-}
+pinReach : Float
+pinReach =
+    2.3 / tan (degrees 24)
+
+
+{-| How far the slide stands from the middle, toward twelve.
+-}
+slideTravel : Float -> Float
+slideTravel slide =
+    pinReach * tan -(leverTurn slide)
+
+
+{-| The link from the slide's tongue to the lever. It takes the tongue in a fork,
+passes over the gongs and through a slot in the plate, and carries the pin.
+-}
+slideLink : Solid
+slideLink =
+    let
+        pinAt =
+            polar leverAxis pinReach pi
+
+        block x y low high =
+            Kit.prism (z low high)
+                { outline =
+                    [ ( Tuple.first x, Tuple.first y ), ( Tuple.second x, Tuple.first y ), ( Tuple.second x, Tuple.second y ), ( Tuple.first x, Tuple.second y ) ]
+                , windows = []
+                , holes = []
+                }
+    in
+    Kit.union
+        [ block ( -19, -18.3 ) ( -1.38, 0.8 ) 4.35 5.85
+        , block ( -19.5, -19 ) ( -1.38, -1.29 ) 4.35 5.85
+        , block ( -19.5, -19 ) ( 0.71, 0.8 ) 4.35 5.85
+        , block ( -19, -18.3 ) ( -1.38, -1.29 ) 4.35 5.85
+        , block ( -19, -18.3 ) ( 0.71, 0.8 ) 4.35 5.85
+        , block ( -18.3, -17.95 ) ( -0.79, 0.21 ) 4.35 8.45
+        , strip (z 8.3 8.45) [ ( ( -18.1, -0.29 ), 0.25 ), ( pinAt, 0.3 ) ]
+        , Kit.disc pinAt (z 8.12 8.45) 0.2
+        ]
+
+
+{-| The way the link takes through the plate.
+-}
+linkSlot : Solid
+linkSlot =
+    strip (z 7.2 8.2) [ ( ( -18.125, -3 ), 0.23 ), ( ( -18.125, 2.42 ), 0.23 ) ]
 
 
 {-| The disc's tooth space below it, where jumper 45 holds it.
@@ -406,7 +492,7 @@ isolationRocker =
     Cut
         (Kit.union
             [ strip (z 9.16 9.27) [ ( isolationAxis, 0.35 ), ( isolationRoller, 0.13 ) ]
-            , strip (z 9.16 9.27) [ ( isolationAxis, 0.35 ), ( pusherEnd, 0.15 ) ]
+            , strip (z 9.16 9.27) [ ( isolationAxis, 0.35 ), ( ( -8.4, 0.2 ), 0.16 ), ( pusherEnd, 0.15 ) ]
             , Kit.disc isolationAxis (z 9.16 9.27) 0.45
             ]
         )
@@ -515,7 +601,7 @@ handAngle slide =
 handArbor : Solid
 handArbor =
     Kit.union
-        [ Kit.arbor handAxis [ { radius = 0.25, from = 8.1, to = 10.7 } ]
+        [ Kit.arbor handAxis [ { radius = 0.25, from = 8.1, to = 10.7 }, { radius = 0.2, from = 10.7, to = 11.07 } ]
         , prism (z 8.66 8.78) (gear handAxis 8 22 handPhase) []
         ]
 
@@ -611,7 +697,8 @@ flagPiece side =
 
 parts : List Part
 parts =
-    [ part "strike-mode-lever" "Mode lever with fork and rack" Steel (patent "control lever 36 with rack 38") slideLever
+    [ part "strike-mode-lever" "Mode lever with slot and rack" Steel (patent "control lever 36 with rack 38") slideLever
+    , part "strike-mode-slide-link" "Link from the case's slide to the mode lever" Steel (inferred "the way from the slide's tongue past the gongs to the lever") slideLink
     , part "strike-mode-disc" "Mode disc with its cams" Steel (patent "toothed disc 40 with cams 41 and 60; radii are ours") disc
     , part "strike-mode-jumper" "Mode jumper" Steel (patent "jumper 45") jumper
     , part "strike-hour-stop" "Hour stop rocker" Steel (patent "hour stop rocker 48") stopRocker
@@ -648,6 +735,7 @@ pose m o =
             Pose.turn flagAxis flag
     in
     [ ( "strike-mode-lever", Pose.turn leverAxis (leverTurn m.slide) )
+    , ( "strike-mode-slide-link", Pose.move 0 (slideTravel m.slide) 0 )
     , ( "strike-mode-disc", Pose.turn discAxis (discTurn m.slide) )
     , ( "strike-mode-jumper", Pose.turn jumperAxis (jumperAngle m.slide) )
     , ( "strike-hour-stop", Pose.turn stopAxis (stopAngle m) )

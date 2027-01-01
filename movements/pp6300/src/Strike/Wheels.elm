@@ -60,7 +60,7 @@ postTarget : Point
 postTarget =
     Follow.spin origin
         (degrees (6 * (0.5 - Snails.slack)))
-        (Snails.tip Snails.quarterRocker (8.7 * Snails.step Snails.quarterRocker))
+        (Snails.tip Snails.quarterRocker (9.6 * Snails.step Snails.quarterRocker))
 
 
 surpriseRadius : Float
@@ -153,9 +153,9 @@ jumper =
         (Kit.union
             [ strip (z 9.28 9.39)
                 [ ( jumperPivot, 0.3 )
-                , ( polar jumperTip 0.75 (Follow.angleOf hourAxis jumperTip), 0.1 )
+                , ( polar jumperTip 0.95 (Follow.angleOf hourAxis jumperTip), 0.1 )
                 , ( polar jumperTip 0.25 (Follow.angleOf hourAxis jumperTip), 0.09 )
-                , ( jumperTip, 0.12 )
+                , ( jumperTip, 0.115 )
                 ]
             , Kit.disc jumperPivot (z 9.28 9.39) 0.4
             ]
