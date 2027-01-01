@@ -19,12 +19,34 @@ function material(color, surface) {
     mat.userData.isRuby = true;
     return mat;
   }
+  if (surface === "matte")
+    return new T.MeshStandardMaterial({
+      color,
+      metalness: 0.08,
+      roughness: 0.45,
+    });
+  if (surface === "glass")
+    return new T.MeshStandardMaterial({
+      color,
+      roughness: 0.05,
+      transparent: true,
+      opacity: 0.14,
+      depthWrite: false,
+    });
   return new T.MeshStandardMaterial({ color, metalness: 0.74, roughness: 0.3 });
 }
 
 // `flip` is the axis of the half turn between back and dial. A wristwatch movement
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
-export async function viewer({ surfaces = {}, flip = "x" } = {}) {
+// A working model adds an Elm port `pose` (see `gather`), which then also says
+// how far round the movement is. `decorate` sees each part once it is built.
+export async function viewer({
+  surfaces = {},
+  flip = "x",
+  flags = {},
+  decorate,
+} = {}) {
+  const finishes = new Map();
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
     app,
@@ -38,11 +60,18 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
     camera,
     root,
     finish,
+    motion,
   } = await loadStage({
-    describe: ({ pieces, ...entry }) => entry,
-    flags: (parts) => ({ parts }),
-    metal: (id, color) => material(color, surfaces[id]),
+    describe: ({ pieces, ...entry }) => {
+      finishes.set(entry.id, surfaces[entry.id] ?? entry.surface);
+      return entry;
+    },
+    flags: (parts) => ({ ...flags, parts }),
+    metal: (id, color) => material(color, finishes.get(id)),
   });
+  if (decorate) parts.forEach(decorate);
+  const byId = new Map(parts.map((p) => [p.entry.id, p]));
+  let turn;
   const pivots = parts.map((p) => p.pivot);
   const flash = layerFlash();
   const bounds = new T.Box3();
@@ -91,16 +120,19 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
       if (tray) camera.position.z = 1500;
       if (stack) orientStack(root, stackTilt(w, h), rx, ry);
       else root.rotation.set(tray ? 0 : rx, tray ? 0 : ry, 0);
-      if (!tray && dial) root.rotateOnAxis(axis, Math.PI);
+      const swing = turn ?? (dial ? 1 : 0);
+      if (!tray && swing) root.rotateOnAxis(axis, swing * Math.PI);
       if (tray) root.position.setScalar(0);
       else
         root.position
           .copy(solo ? focus.getCenter(new T.Vector3()) : center)
           .negate()
           .applyQuaternion(root.quaternion);
+      const shown = new Set(visible),
+        picked = new Set(chosen);
       for (const p of parts) {
         const { pivot, entry } = p;
-        pivot.visible = solo ? chosen.includes(p) : visible.includes(entry.id);
+        pivot.visible = solo ? picked.has(p) : shown.has(entry.id);
         if (!pivot.visible) continue;
         pivot.rotation.set(0, 0, 0);
         pivot.scale.setScalar(1);
@@ -113,7 +145,7 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
               ? mesh.userData.illustration
               : mesh.userData.metal;
           mesh.material = mat;
-          const highlight = !solo && chosen.includes(p);
+          const highlight = !solo && picked.has(p);
           const active = pulse && layer === entry.id;
           mat.emissive.setHex(
             highlight
@@ -171,6 +203,19 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
     schedule();
   });
   app.ports.camera.subscribe(magnify);
+  // Each part's meshes hang from one group, so a motion replaces that group's
+  // placement and leaves the layout around it alone.
+  motion?.subscribe((moved, angle) => {
+    for (const [id, pose] of moved) {
+      const part = byId.get(id);
+      if (!part) continue;
+      const model = part.pivot.children[0];
+      model.quaternion.fromArray(pose);
+      model.position.fromArray(pose, 4).sub(part.center);
+    }
+    turn = angle;
+    schedule();
+  });
   gestures(host, {
     zoom: magnify,
     drag(x, y, pan) {

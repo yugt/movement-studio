@@ -1,3 +1,31 @@
 .tray-mode :is(#labels, watch-stage) {
   min-height: 100%;
 }
+
+.watch-time {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.watch-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.part-list button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  text-align: left;
+}
+
+.part-list .class {
+  opacity: 0.55;
+}

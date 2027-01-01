@@ -33,6 +33,6 @@ export async function loadMeshes(meta, progress = () => {}) {
   ).arrayBuffer();
   return unpackMeshes(
     new Uint8Array(bytes),
-    meta.parts.flatMap((p) => p.pieces),
+    (meta.shapes ?? meta.parts).flatMap((p) => p.pieces),
   );
 }

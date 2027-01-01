@@ -51,3 +51,5 @@ Consulted for the case, dials, hands and controls (`docs/EXTERIOR.md`, `measurem
 - Patek Philippe, Grandmaster Chime press booklet: https://patek-res.cloudinary.com/media/191215/10061/pp-panoplie-6300g-010.pdf — reversing case and lugs, complications.
 - 6300G-010 press pictures as published by https://www.timeandwatches.com/2019/06/patek-philippe-grandmaster-chime-ref.html and https://swisswatches-magazine.com/patek-philippe-grandmaster-chime-rare-handcrafts-ref-6300g-010-baselworld-2019/ — colours, dial print, cross-check of positions.
 - SJX, photographs of the 6300A-010: https://watchesbysjx.com/2019/10/patek-philippe-grandmaster-chime-only-watch-6300a-steel.html — independent views of both dials and the case.
+
+Key EXT: the exterior references above, as combined in `docs/EXTERIOR.md` and `measurements/exterior.json`.

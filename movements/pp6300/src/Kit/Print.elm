@@ -3,7 +3,8 @@ module Kit.Print exposing (Face(..), Mark(..), Print, arcOfTicks, encode, mirror
 {-| Dial and disc print. Marks are flat ink on a face of a part, drawn by the
 renderer from these outlines, so they stay sharp and add no solids. Positions
 are millimetres in the part's own x and y, as seen from the time side, on both
-faces; letters read correctly from the side that is printed.
+faces; letters read correctly from the side that is printed, and `turn` is
+counter-clockwise as that reader sees it.
 
 A calendar-face layout is written as seen from the calendar side and passed
 through `mirrored`.
@@ -40,7 +41,7 @@ mirrored marks =
         mark m =
             case m of
                 Text t ->
-                    Text { t | at = flip t.at, turn = -t.turn }
+                    Text { t | at = flip t.at }
 
                 Line l ->
                     Line { l | points = List.map flip l.points }

@@ -3,12 +3,13 @@
 Generated from the parts by `npm run evidence -w pp6300`; do not edit. The class is that of the strongest claim
 the note makes; everything not named in a note is our design. Source keys are those of `CREDITS.md`.
 
-18 parts: 1 official, 1 photo, 0 patent, 0 report, 16 inferred.
+19 parts: 1 official, 2 photo, 0 patent, 0 report, 16 inferred.
 
 ## Time dial
 
 | Part | Name | Class | Source | Note |
 | --- | --- | --- | --- | --- |
+| `minute-track` | Minute track | photo | EXT | track radii; the ring that carries it is ours |
 | `minute-hand` | Minute hand | inferred |  | placeholder shape |
 | `hour-hand` | Hour hand | inferred |  | placeholder shape |
 

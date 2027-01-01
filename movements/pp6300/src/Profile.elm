@@ -1,6 +1,16 @@
-module Profile exposing (name)
+module Profile exposing (jewels, name, rate)
 
 
 name : String
 name =
-    "pp6300"
+    "Patek Philippe 6300"
+
+
+jewels : Int
+jewels =
+    108
+
+
+rate : Int
+rate =
+    25200

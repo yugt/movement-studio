@@ -5,8 +5,11 @@ import { mountLoader } from "./loader.js";
 import { loadMeshes, pieceGeometry } from "./meshes.js";
 import { prepareContactPass } from "./contact.js";
 import { lightStudio } from "./lighting.js";
+import { gather } from "./motion.js";
 
-function buildPart(entry, pieces, buffer, metal) {
+// Parts listed with a `shape` share that shape's geometry and say where they
+// rest as `at`: [qx, qy, qz, qw, x, y, z].
+function buildPart(entry, pieces, buffer, metal, geometries) {
   const pivot = new T.Group(),
     model = new T.Group();
   pivot.add(model);
@@ -14,8 +17,8 @@ function buildPart(entry, pieces, buffer, metal) {
     center = new T.Vector3();
   for (const [piece, part] of pieces.entries()) {
     const { color } = part;
-    const geo = pieceGeometry(buffer, part);
-    box.union(geo.boundingBox);
+    let geo = geometries.get(part.offset);
+    if (!geo) geometries.set(part.offset, (geo = pieceGeometry(buffer, part)));
     const mesh = new T.Mesh(
       geo,
       metal(entry.id, color, geo.boundingBox, piece, entry.turnings),
@@ -28,6 +31,12 @@ function buildPart(entry, pieces, buffer, metal) {
       roughness: 0.93,
       metalness: 0.04,
     });
+    if (entry.at) {
+      mesh.quaternion.fromArray(entry.at);
+      mesh.position.fromArray(entry.at, 4);
+      mesh.updateMatrix();
+      box.union(geo.boundingBox.clone().applyMatrix4(mesh.matrix));
+    } else box.union(geo.boundingBox);
     model.add(mesh);
   }
   box.getCenter(center);
@@ -61,6 +70,7 @@ export async function loadStage({ describe, metal, flags }) {
   const app = mount(flags(entries, meta));
   const render = latest(app.ports.render);
   const animate = app.ports.animate && latest(app.ports.animate);
+  const motion = app.ports.pose && gather(app.ports.pose);
   const host = document.querySelector("#viewport"),
     labels = document.querySelector("#labels");
   const loader = mountLoader(host);
@@ -70,9 +80,11 @@ export async function loadStage({ describe, metal, flags }) {
       loadMeshes(meta, (part) => loader.update(part)),
       createStudio(),
     ]);
-    const parts = entries.map((entry, i) =>
-      buildPart(entry, meta.parts[i].pieces, buffer, metal),
-    );
+    const geometries = new Map();
+    const parts = entries.map((entry, i) => {
+      const { pieces } = meta.shapes?.[meta.parts[i].shape] ?? meta.parts[i];
+      return buildPart(entry, pieces, buffer, metal, geometries);
+    });
     const { renderer, scene, light } = studio;
     const camera = new T.OrthographicCamera(),
       root = new T.Group();
@@ -86,6 +98,7 @@ export async function loadStage({ describe, metal, flags }) {
       meta,
       render,
       animate,
+      motion,
       host,
       labels,
       renderer,
