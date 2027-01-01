@@ -361,7 +361,7 @@ case_crown,Crown,Exterior.Case,photo,"aBlogtoWatch WW25-4, -7: diameter 6.7, Mal
 case_pusher_upper,Upper push-piece,Exterior.Case,photo,"aBlogtoWatch WW25-4, -5; stem inferred"
 case_pusher_lower,Lower push-piece,Exterior.Case,photo,"aBlogtoWatch WW25-4, -5; stem inferred"
 case_selector_hm,Strike selector (H / M),Exterior.Case,photo,letters in aBlogtoWatch WW25-5; its role is inferred
-case_repeater_slide,Repeater slide,Exterior.Case,photo,pointed lever in aBlogtoWatch WW25-9; its role is inferred
+case_repeater_slide,Repeater slide,Exterior.Case,photo,"lever with its point beside the lower right lug, aBlogtoWatch WW25-4, -9; its role is inferred"
 case_corrector_1,Corrector 1,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
 case_corrector_2,Corrector 2,Exterior.Case,photo,a corrector is seen here; it works the second-zone rocker
 case_corrector_3,Corrector 3,Exterior.Case,photo,case correctors in the three-quarter views; serves nothing in the model
@@ -396,17 +396,17 @@ case_lug_lower_left,Lug lower left,Exterior.Case,photo,outline from aBlogtoWatch
 case_lug_lower_right,Lug lower right,Exterior.Case,photo,outline from aBlogtoWatch WW25-4; side curve from the three-quarter views
 case_strap_bar_top,Strap bar top,Exterior.Case,inferred,holds the strap
 case_strap_bar_bottom,Strap bar bottom,Exterior.Case,inferred,holds the strap
-case_strap_top,Strap end top,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_top_outer_left,Strap stitching top outer left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_top_inner_left,Strap stitching top inner left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_top_outer_right,Strap stitching top outer right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_top_inner_right,Strap stitching top inner right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_strap_bottom,Strap end bottom,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_bottom_outer_left,Strap stitching bottom outer left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_bottom_inner_left,Strap stitching bottom inner left,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_bottom_outer_right,Strap stitching bottom outer right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_stitch_bottom_inner_right,Strap stitching bottom inner right,Exterior.Case,photo,"press pictures: black textile, green stitching; length cut short"
-case_bezel,Bezel,Exterior.Case,photo,aBlogtoWatch WW25-4: polished from radius 20.5 to 22.5
+case_strap_top,Strap end top,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_top_outer_left,Strap stitching top outer left,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_top_inner_left,Strap stitching top inner left,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_top_outer_right,Strap stitching top outer right,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_top_inner_right,Strap stitching top inner right,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_strap_bottom,Strap end bottom,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_bottom_outer_left,Strap stitching bottom outer left,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_bottom_inner_left,Strap stitching bottom inner left,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_bottom_outer_right,Strap stitching bottom outer right,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_stitch_bottom_inner_right,Strap stitching bottom inner right,Exterior.Case,photo,"press pictures: black woven textile, green stitching; length cut short"
+case_bezel,Bezel,Exterior.Case,photo,"aBlogtoWatch WW25-4, -9: polished from radius 20.5 to 22.5, a groove inside its outer lip"
 case_gasket_front,Front crystal gasket,Exterior.Case,inferred,a crystal needs a seal
 case_crystal_front,Front sapphire crystal,Exterior.Case,inferred,domed to reach the published 14.99 mm
 back-chrono-hand,Chronograph seconds hand and pinion pipe,Exterior.Back,photo,press picture; section inferred
