@@ -18,7 +18,7 @@ function buildPart(entry, pieces, buffer, metal) {
     box.union(geo.boundingBox);
     const mesh = new T.Mesh(
       geo,
-      metal(entry.id, color, geo.boundingBox, piece, entry.turnings),
+      metal(entry.id, color, geo.boundingBox, piece, entry.turnings, entry),
     );
     mesh.userData.preview = geo;
     mesh.userData.part = entry;
@@ -53,12 +53,13 @@ function latest(port) {
   };
 }
 
-export async function loadStage({ describe, metal, flags }) {
+export async function loadStage({ describe, metal, flags, connect }) {
   const response = await fetch("./cad-nominal.json");
   if (!response.ok) throw Error("Missing CAD metadata");
   const meta = await response.json();
   const entries = meta.parts.map(describe);
   const app = mount(flags(entries, meta));
+  connect?.(app);
   const render = latest(app.ports.render);
   const animate = app.ports.animate && latest(app.ports.animate);
   const host = document.querySelector("#viewport"),

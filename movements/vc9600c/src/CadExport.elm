@@ -49,6 +49,9 @@ layout =
     let
         axis ( x, y ) =
             E.list E.float [ x, y ]
+
+        band b =
+            E.object [ ( "from", E.float b.from ), ( "to", E.float b.to ) ]
     in
     E.object
         [ ( "caseRadius", E.float Layout.caseRadius )
@@ -62,6 +65,26 @@ layout =
         , ( "moonAxis", axis Layout.moonAxis )
         , ( "front", Exterior.Front.layout )
         , ( "windows", Exterior.Discs.encode )
+        , ( "counterAxis", axis Layout.counterAxis )
+        , ( "tourbillonAxis", axis Layout.tourbillonAxis )
+        , ( "barrelAxis", axis Layout.barrelAxis )
+        , ( "strikeBarrelAxis", axis Layout.strikeBarrelAxis )
+        , ( "stemZ", E.float Layout.stemZ )
+        , ( "chronoModule", E.float Layout.chronoModule )
+        , ( "backCrystal", band Layout.backCrystal )
+        , ( "backHands", band Layout.backHands )
+        , ( "backDiscs", band Layout.backDiscs )
+        , ( "backRings", band Layout.backRings )
+        , ( "base", band Layout.base )
+        , ( "moduleDiscs", band Layout.moduleDiscs )
+        , ( "dial", band Layout.dial )
+        , ( "frontHands", band Layout.frontHands )
+        , ( "frontCrystal", band Layout.frontCrystal )
+        , ( "cageDriveZ", band Layout.cageDriveZ )
+        , ( "cagePinionZ", band Layout.cagePinionZ )
+        , ( "hourDrive"
+          , E.object [ ( "teeth", E.int Layout.hourDrive.teeth ), ( "module", E.float Layout.hourDrive.module_ ), ( "from", E.float Layout.hourDrive.from ), ( "to", E.float Layout.hourDrive.to ) ]
+          )
         ]
 
 
