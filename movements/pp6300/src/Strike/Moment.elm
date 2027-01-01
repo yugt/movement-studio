@@ -4,8 +4,11 @@ module Strike.Moment exposing
     , at
     , blocked
     , blows
+    , halt
+    , heard
     , repeat
     , run
+    , setMode
     , slide
     , sounding
     )
@@ -54,15 +57,7 @@ slide state =
             s
 
         Nothing ->
-            case state.mode of
-                Silent ->
-                    -1
-
-                Grande ->
-                    0
-
-                Petite ->
-                    1
+            State.detent state.mode
 
 
 reserveLifts : Float
@@ -75,7 +70,7 @@ longest strike.
 -}
 blocked : State -> Bool
 blocked state =
-    state.isolated || state.reserve.strike * reserveLifts < 35
+    state.isolated || state.reserve.strike * reserveLifts < 66
 
 
 sounding : State -> Maybe Sounding
@@ -182,19 +177,9 @@ run before state =
             let
                 done =
                     sounding state == Nothing
-
-                used =
-                    Maybe.map .lifts (sounding { state | striking = Just { striking | elapsed = 0 } })
-                        |> Maybe.withDefault 0
-
-                reserve =
-                    state.reserve
             in
             if done then
-                { state
-                    | striking = Nothing
-                    , reserve = { reserve | strike = max 0 (reserve.strike - toFloat used / reserveLifts) }
-                }
+                halt state
 
             else
                 state
@@ -212,6 +197,87 @@ run before state =
 
             else
                 state
+
+
+{-| What the strike in progress would sound, whether or not it is over.
+-}
+whole : State -> List Blow
+whole state =
+    case state.striking of
+        Just striking ->
+            blows
+                { state
+                    | seconds = state.seconds - striking.elapsed
+                    , striking = Just { striking | elapsed = 0 }
+                }
+
+        Nothing ->
+            []
+
+
+{-| Put the strike away, taking from the strike barrels the blows it has
+struck.
+-}
+halt : State -> State
+halt state =
+    case state.striking of
+        Just striking ->
+            let
+                struck =
+                    List.length (List.filter (\b -> b.at <= striking.elapsed) (whole state))
+
+                reserve =
+                    state.reserve
+            in
+            { state
+                | striking = Nothing
+                , reserve = { reserve | strike = max 0 (reserve.strike - toFloat struck / reserveLifts) }
+            }
+
+        Nothing ->
+            state
+
+
+{-| The case's slide moved to another mode: a sonnerie under way stops, and the
+slide starts from where it stands.
+-}
+setMode : StrikeMode -> State -> State
+setMode mode state =
+    if mode == state.mode then
+        state
+
+    else
+        let
+            stopped =
+                if Maybe.map .kind state.striking == Just Sonnerie then
+                    halt state
+
+                else
+                    state
+        in
+        { stopped | mode = mode, slide = Just (slide state) }
+
+
+{-| The blows struck between two moments, each with how far through the interval
+it falls, from 0 to 1.
+-}
+heard : State -> State -> List { part : Float, hammer : Plan.Hammer }
+heard before after =
+    case after.striking of
+        Just striking ->
+            let
+                from =
+                    Maybe.map .elapsed before.striking |> Maybe.withDefault 0
+
+                span =
+                    striking.elapsed - from
+            in
+            whole after
+                |> List.filter (\b -> b.at > from && b.at <= striking.elapsed)
+                |> List.map (\b -> { part = (b.at - from) / span, hammer = b.hammer })
+
+        Nothing ->
+            []
 
 
 {-| The pusher in the crown: a minute repeater, if nothing is striking.

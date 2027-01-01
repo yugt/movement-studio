@@ -296,6 +296,83 @@ suite =
                 , surprise held == turned (Snails.surpriseAt day)
                 )
                     |> Expect.equal ( True, False )
+        , test "the flag is red exactly when the reserve blocks the strike" <|
+            \_ ->
+                let
+                    at reserve =
+                        let
+                            state =
+                                State.initial day
+
+                            low =
+                                { state | reserve = { going = 1, strike = reserve } }
+
+                            red =
+                                Strike.pose { low | isolated = True }
+
+                            flag =
+                                List.filter (Tuple.first >> (==) "strike-isolator-red")
+                        in
+                        ( (Strike.repeat low).striking == Nothing, flag (Strike.pose low) == flag red )
+                in
+                Expect.equal (List.map at [ 0, 0.049, 0.07, 0.75 ]) [ ( True, True ), ( True, True ), ( False, False ), ( False, False ) ]
+        , test "a strike takes the blows it has struck from the reserve, read where it was let off" <|
+            \_ ->
+                let
+                    -- 12:59 repeated, put away long after the hands have moved on.
+                    done =
+                        after Repeater Grande (12 * 3600 + 59 * 60 + 50) 30
+
+                    cut =
+                        after Repeater Grande (12 * 3600 + 59 * 60 + 50) 2
+
+                    used state =
+                        round ((0.75 - (Strike.halt state).reserve.strike) * 1320)
+                in
+                Expect.equal ( used (Strike.run done.seconds done), used cut ) ( 35, List.length (List.filter (\b -> b.at <= 2) (Strike.blows cut)) )
+        , test "only the blows of the frame are heard, once each, and none after a jump" <|
+            \_ ->
+                let
+                    start =
+                        Strike.repeat (State.initial (day + 12 * 3600 + 59 * 60))
+
+                    frames n state =
+                        if n == 0 then
+                            []
+
+                        else
+                            let
+                                next =
+                                    State.advance { real = 0.1, watch = 0.1 } state
+
+                                run =
+                                    Strike.run state.seconds next
+                            in
+                            List.map .hammer (Strike.heard state next) ++ frames (n - 1) run
+
+                    jumped =
+                        State.initial (day + 900.5)
+                in
+                Expect.equal ( List.length (frames 300 start), Strike.heard (State.initial day) jumped ) ( 35, [] )
+        , test "the slide travels to its detent, and silence stops a sonnerie" <|
+            \_ ->
+                let
+                    state =
+                        State.initial (day + 900.02)
+
+                    struck =
+                        Strike.run (day + 899.9) { state | mode = Grande }
+
+                    silenced =
+                        Strike.setMode Silent (State.advance { real = 2, watch = 2 } struck)
+
+                    half =
+                        State.advance { real = 0.175, watch = 0 } silenced
+                in
+                ( ( silenced.striking, silenced.slide, half.slide )
+                , (State.advance { real = 1, watch = 0 } half).slide
+                )
+                    |> Expect.equal ( ( Nothing, Just 0, Just -0.5 ), Nothing )
         , test "planted: a feeler stopped short does not touch" <|
             \_ -> touching (7 * 3600 + 40 * 60) 0.02 |> List.all (\g -> abs g > 0.003) |> Expect.equal True
         , test "the teeth lift and drop each hammer once for each of its blows, just before it sounds" <|

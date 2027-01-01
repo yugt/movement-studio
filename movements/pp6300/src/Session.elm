@@ -22,6 +22,8 @@ import Modules
 import Pose exposing (Pose)
 import Runtime
 import State exposing (Crown, Side(..), State, StrikeMode(..))
+import Strike
+import Strike.Plan exposing (Hammer(..))
 import Studio.Exploded as Exploded
 import Studio.Layers as Layers
 import Studio.Navigation as Navigation
@@ -83,6 +85,7 @@ type Msg
     | Beat
     | Jump Float
     | Mode StrikeMode
+    | Repeat
     | SetCrown Crown
     | Zone Int
     | Section Exploded.Section
@@ -195,7 +198,7 @@ sideOf page =
 
 running : Model -> Bool
 running m =
-    m.playing || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
+    m.playing || m.watch.slide /= Nothing || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
 
 
 refresh : Cmd Msg
@@ -353,6 +356,54 @@ withWatch f m =
     frame { m | watch = f m.watch }
 
 
+{-| The strikework after the clock has run from `before`: a quarter passed lets
+off the sonnerie, and the blows struck in this frame of `real` seconds are
+queued for the speaker.
+-}
+strike : Float -> Model -> State -> ( Model, Cmd Msg )
+strike real m before =
+    let
+        watch =
+            if m.watch.seconds == before.seconds then
+                m.watch
+
+            else
+                Strike.run before.seconds m.watch
+
+        hit blow =
+            { clip =
+                case blow.hammer of
+                    Low ->
+                        8
+
+                    Middle ->
+                        9
+
+                    High ->
+                        10
+            , delay = real * blow.part
+            , gain = 0.7
+            }
+    in
+    frame { m | watch = watch, sound = Sound.play (List.map hit (Strike.heard before m.watch)) m.sound }
+
+
+{-| Set the clock to another time. Nothing is struck for the quarters jumped
+over, and a strike under way is put away.
+-}
+setClock : Float -> State -> State
+setClock seconds watch =
+    if abs (seconds - watch.seconds) > 5 then
+        let
+            halted =
+                Strike.halt watch
+        in
+        { halted | seconds = seconds }
+
+    else
+        { watch | seconds = seconds }
+
+
 {-| Leaving the local time behind: by pausing, jumping or changing speed.
 -}
 adrift : Model -> Model
@@ -420,7 +471,7 @@ update msg m =
                         }
                         m.watch
             in
-            frame
+            strike real
                 { m
                     | lastFrame = Just now
                     , watch =
@@ -430,18 +481,14 @@ update msg m =
                         else
                             watch
                 }
+                m.watch
 
         Clock zone now ->
             if m.live then
                 frame
                     { m
                         | zone = zone
-                        , watch =
-                            let
-                                watch =
-                                    m.watch
-                            in
-                            { watch | seconds = localSeconds zone now }
+                        , watch = setClock (localSeconds zone now) m.watch
                     }
 
             else
@@ -460,13 +507,19 @@ update msg m =
             ( adrift { m | speed = speed, playing = True }, Cmd.none )
 
         Beat ->
-            withWatch (State.advance { real = 0, watch = 3600 / toFloat 25200 }) (adrift { m | playing = False })
+            strike 0
+                (adrift { m | playing = False, watch = State.advance { real = 0, watch = 3600 / toFloat 25200 } m.watch })
+                m.watch
 
         Jump seconds ->
-            withWatch (\w -> { w | seconds = w.seconds + seconds }) (adrift m)
+            withWatch (\w -> setClock (w.seconds + seconds) w) (adrift m)
 
         Mode mode ->
-            withWatch (\w -> { w | mode = mode }) m
+            withWatch (Strike.setMode mode) m
+
+        Repeat ->
+            -- The strike needs the clock running.
+            withWatch Strike.repeat { m | playing = True, lastFrame = Nothing }
 
         SetCrown crown ->
             withWatch (\w -> { w | crown = crown }) m

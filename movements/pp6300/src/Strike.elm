@@ -1,12 +1,15 @@
 module Strike exposing
     ( blows
     , fits
+    , halt
+    , heard
     , modeHandAngle
     , parts
     , pose
     , repeat
     , run
     , seats
+    , setMode
     , studies
     )
 
@@ -29,7 +32,7 @@ import Strike.Hammers as Hammers
 import Strike.Mode as Mode
 import Strike.Moment as Moment
 import Strike.Pieces as Pieces
-import Strike.Plan exposing (Blow)
+import Strike.Plan as Plan exposing (Blow)
 import Strike.Release as Release
 import Strike.Train as Train
 import Strike.Wheels as Wheels
@@ -55,6 +58,21 @@ run =
 repeat : State -> State
 repeat =
     Moment.repeat
+
+
+halt : State -> State
+halt =
+    Moment.halt
+
+
+setMode : StrikeMode -> State -> State
+setMode =
+    Moment.setMode
+
+
+heard : State -> State -> List { part : Float, hammer : Plan.Hammer }
+heard =
+    Moment.heard
 
 
 seats : List Solid

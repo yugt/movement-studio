@@ -659,7 +659,7 @@ reserveOutline =
             Follow.angleOf flagCamAxis flagNose * 180 / pi
     in
     List.map
-        (\i -> polar flagCamAxis (1.2 - 0.5 * plateau 31 14 (apart (nose + 19) (toFloat i * 4))) (degrees (toFloat i * 4)))
+        (\i -> polar flagCamAxis (1.2 - 0.5 * plateau 29 8 (apart (nose + 21) (toFloat i * 4))) (degrees (toFloat i * 4)))
         (List.range 0 89)
 
 
