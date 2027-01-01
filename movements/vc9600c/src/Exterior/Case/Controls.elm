@@ -1,4 +1,4 @@
-module Exterior.Case.Controls exposing (Slide, correctors, parts, passages, pockets, pose, selectorPocket, slides)
+module Exterior.Case.Controls exposing (Serves(..), Slide, correctors, parts, passages, pockets, pose, selectorPocket, slides)
 
 {-| Crown, pushers, the two selectors, the repeater slide and the eight correctors.
 

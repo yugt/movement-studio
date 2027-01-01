@@ -8,6 +8,8 @@ import Astro.Sun
 import Astro.Sun.Parts as SunParts
 import Base.Plates as BasePlates
 import Expect
+import Exterior.Case.Links as Links
+import Exterior.Case.Shape exposing (polar)
 import Gear exposing (Point)
 import Layout
 import Model exposing (Pivot, State)
@@ -198,6 +200,27 @@ suite =
                     |> Expect.equal []
         , test "a pillar planted on the year wheel is found" <|
             \_ -> fouled 0.55 Layout.sunAxis |> Expect.notEqual []
+        , test "the corrector's passage takes the pin's whole travel and breaks into no pivot or screw" <|
+            \_ ->
+                let
+                    ( x, y ) =
+                        polar 1 Plates.passage.bearing
+
+                    broken =
+                        Kit.bores Plates.modulePlate (List.map (\p -> ( p, Kit.Inside { from = 0, to = 0 } )) (List.filter (\p -> p.side < 0) Plates.served))
+                            |> List.filter
+                                (\( at, r ) ->
+                                    gap at ( x * Plates.passage.inner, y * Plates.passage.inner ) ( x * 18, y * 18 )
+                                        < Plates.passage.half
+                                        + r
+                                        + 0.2
+                                )
+                in
+                Expect.all
+                    [ \_ -> Expect.equal [] broken
+                    , \_ -> Plates.passage.inner |> Expect.lessThan (18 - Links.zoneTravel 0.5 - 0.1)
+                    ]
+                    ()
         , test "the plate keeps inside the case" <|
             \_ -> Plates.plateRadius |> Expect.lessThan Layout.movementRadius
         ]
