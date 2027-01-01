@@ -143,9 +143,9 @@ for (const [device, viewport] of [
     assert.equal(await step.inputValue(), "2");
     await button("Next part").click();
     await page.waitForFunction(
-      () => document.querySelector(".step-controls strong")?.textContent,
+      () =>
+        document.querySelector('[aria-label="Disassembly step"]').value === "3",
     );
-    assert.equal(await step.inputValue(), "3");
     assert.deepEqual(errors, []);
   });
 }
