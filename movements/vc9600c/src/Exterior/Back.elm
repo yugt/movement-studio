@@ -82,7 +82,8 @@ splitHand =
 -- Rings
 
 
-{-| Holes of the skeleton, at their places when the counter stands at 0 (photo).
+{-| Holes of the skeleton, at their places when the counter stands at 0 (photo). It stays under
+`Layout.backRings`, where the base turns its toothed rings.
 -}
 counterDisc : Solid
 counterDisc =
@@ -97,8 +98,8 @@ counterDisc =
         { outline = Gear.circle axis 4.54 120
         , holes = List.map hole [ 11, 101, 191, 281 ]
         , bores = [ ( axis, 0.5 ) ]
-        , z = 0.75
-        , height = 0.15
+        , z = 0.5
+        , height = 0.16
         }
 
 
