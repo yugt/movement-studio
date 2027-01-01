@@ -9,8 +9,11 @@ import Civil
 import Display
 import Expect
 import Exterior.Case
+import Going
+import Keyless
 import Keyless.Plan as Plan
 import Keyless.Turn as Turn
+import Pose
 import State exposing (Corrector(..), Crown(..), State)
 import Test exposing (Test, describe, test)
 
@@ -39,6 +42,24 @@ dateShown s =
 setBy : Float -> State -> State
 setBy hours s =
     crowned HandSetting s |> Turn.setHands (hours * 3600)
+
+
+{-| How far a part turns between two states, in radians.
+-}
+rotated : (State -> List ( String, Pose.Pose )) -> String -> State -> State -> Float
+rotated pose id a b =
+    let
+        angle s =
+            pose s
+                |> List.filter (Tuple.first >> (==) id)
+                |> List.head
+                |> Maybe.map (\( _, p ) -> 2 * atan2 p.qz p.qw)
+                |> Maybe.withDefault 0
+
+        d =
+            angle b - angle a
+    in
+    d - 2 * pi * toFloat (round (d / (2 * pi)))
 
 
 suite : Test
@@ -76,6 +97,26 @@ suite =
                         at 14 23 0
                 in
                 dateShown { s | seconds = s.seconds + 7200 } |> Expect.notEqual (dateShown s)
+        , test "the setting idler keeps pace with Going's setting wheel, tooth for tooth" <|
+            \_ ->
+                let
+                    s =
+                        at 14 10 0
+
+                    later =
+                        setBy (1 / 60) s
+
+                    wheel =
+                        rotated Going.pose "setting-wheel" s later
+
+                    idler =
+                        rotated Keyless.pose "keyless-setting-idler-2" s later
+                in
+                Expect.all
+                    [ \_ -> abs wheel |> Expect.greaterThan 0.05
+                    , \_ -> 20 * wheel + 18 * idler |> Expect.within (Expect.Absolute 1.0e-6) 0
+                    ]
+                    ()
         , test "clockwise winds only the going barrels, counterclockwise only the strikework's" <|
             \_ ->
                 let

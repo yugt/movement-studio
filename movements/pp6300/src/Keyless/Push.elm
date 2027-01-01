@@ -66,10 +66,10 @@ rodSolid o c =
         end =
             contact o.bearing (noseAt c)
                 + (if c.level == 51 then
-                    0.2
+                    0.23
 
                    else
-                    0.13
+                    0.15
                   )
 
         bar z a b =

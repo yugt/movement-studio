@@ -205,7 +205,7 @@ goingEngaged =
 
 strikeEngaged : Point
 strikeEngaged =
-    polar crownAxis (apart crownTeeth idlerTeeth) (degrees 124)
+    polar crownAxis (apart crownTeeth idlerTeeth) (degrees 121)
 
 
 goingIdler : Point
@@ -294,8 +294,9 @@ minutesPerCrownTurn =
 -}
 settingTurnsPerHour : Float
 settingTurnsPerHour =
-    -- an hour turns the setting wheel 12 teeth in 20, the top wheel 20 to 13 with it
-    12 / 20 * 20 / 13
+    -- The cannon pinion turns once an hour; through the minute wheel the setting
+    -- wheel passes as many teeth. The idlers hand those to the 13-leaf pinion.
+    toFloat Layout.cannonPinion.teeth / 13
 
 
 {-| Hours the hands gain for one clockwise turn of the crown.

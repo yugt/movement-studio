@@ -134,7 +134,7 @@ settingCock =
 
 cockFoot2 : Point
 cockFoot2 =
-    ( 1.75, 3.75 )
+    ( 5.4, 2.3 )
 
 
 {-| An idler's stud standing on the cock.
@@ -220,7 +220,7 @@ around from to =
         out r bow centre direction =
             polar (polar centre r direction) bow (along + pi / 2)
     in
-    [ out 0.5 1.5 from along, out 2.3 0.2 from along, out 2.3 0.2 to (along + pi), out 0.5 1.5 to (along + pi) ]
+    [ out 0.5 1.5 from along, out 2.3 0.55 from along, out 2.3 0.55 to (along + pi), out 0.5 1.5 to (along + pi) ]
 
 
 {-| A crank direction that keeps a swing either way clear of the dead points.
@@ -322,7 +322,7 @@ rodOf c =
             pin c c.from :: c.via ++ [ pin c c.to ]
     in
     Cut
-        (Kit.Lever.lever (span (c.z + 0.17) (c.z + 0.32))
+        (Kit.Lever.lever (span (c.z + 0.22) (c.z + 0.3))
             { path = List.map (\p -> ( p, 0.14 )) path
             , bosses = [ ( pin c c.from, 0.3 ), ( pin c c.to, 0.3 ) ]
             , holes = []
@@ -372,12 +372,19 @@ couplingParts c =
 
 goingSource : Solid
 goingSource =
-    capped going.from 9.45
+    reserveStud going.from
 
 
 strikeSource : Solid
 strikeSource =
-    capped strike.from 9.45
+    reserveStud strike.from
+
+
+{-| A crank's stud; its cap ends under the coupling rod.
+-}
+reserveStud : Point -> Solid
+reserveStud centre =
+    Kit.arbor centre [ { radius = 0.2, from = plate, to = 9.45 }, { radius = 0.34, from = 9.45, to = 9.515 } ]
 
 
 {-| An arbor standing on the plate up into a hand's pipe, turned with the hand.

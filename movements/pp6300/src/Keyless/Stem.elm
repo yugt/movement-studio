@@ -237,11 +237,13 @@ yoke : Solid
 yoke =
     Cut
         (Kit.union
-            [ Kit.Lever.lever yokeZ { path = [ ( yokePivot, 0.35 ), ( fork, 0.09 ) ], bosses = [ ( yokePivot, 0.45 ) ], holes = [] }
+            [ Kit.Lever.lever yokeZ { path = [ ( yokePivot, 0.35 ), ( fork, 0.09 ) ], bosses = [ ( yokePivot, 0.39 ) ], holes = [] }
             , Kit.Lever.lever yokeZ { path = ( yokePivot, 0.35 ) :: List.map (Tuple.mapSecond (always 0.32)) slot, bosses = [], holes = [] }
             ]
         )
         (Kit.disc yokePivot (span 4.7 5.1) 0.22
+            -- clear of the sliding pinion's teeth with the stem right out
+            :: Kit.prism (span 4.7 5.1) { outline = [ ( 11.8, -1.41 ), ( 12.24, -1.82 ), ( 12.6, -1.43 ), ( 12.155, -1.03 ) ], windows = [], holes = [] }
             -- clear of the upper going barrel
             :: Kit.disc ( 6.72, -7.73 ) (span 4.7 5.1) 6.01
             :: List.map2
