@@ -83,6 +83,7 @@ module Layout exposing
     , strikeBarrel
     , strikeDrum
     , strikeLifter
+    , strikeLifterWaist
     , strikeMode
     , strikeReserve
     , strikeSprings
@@ -248,7 +249,7 @@ goingBarrel =
 
 strikeBarrel : Arbor
 strikeBarrel =
-    Arbor "strike-barrel" 6 7.26 1.2 (seen "P363" "barrel-upper")
+    Arbor "strike-barrel" 6 7.26 0.6 (seen "P363" "barrel-upper")
 
 
 intermediate : Arbor
@@ -480,6 +481,13 @@ escapePinion =
     Wheel "escape-pinion" escape 8 0.082 (deep 3.65 4) (designed "count and module")
 
 
+{-| The strike arbor is waisted where the strike barrel drum's teeth pass.
+-}
+strikeLifterWaist : { radius : Float, z : Span }
+strikeLifterWaist =
+    { radius = 0.4, z = deep 3.4 3.95 }
+
+
 strikeDrum : Wheel
 strikeDrum =
     Wheel "strike-drum" strikeBarrel 80 0.158 (deep 3.55 3.85) (designed "count and module")
@@ -492,12 +500,12 @@ lifterPinion =
 
 lifterWheel : Wheel
 lifterWheel =
-    Wheel "lifter-wheel" strikeLifter 72 0.1519 (deep 3.05 3.3) (designed "count and module")
+    Wheel "lifter-wheel" strikeLifter 72 0.1519 (deep 3.22 3.4) (designed "count and module")
 
 
 strike2Pinion : Wheel
 strike2Pinion =
-    Wheel "strike2-pinion" strike2 8 0.1519 (deep 3 3.35) (designed "count and module")
+    Wheel "strike2-pinion" strike2 8 0.1519 (deep 3.2 3.45) (designed "count and module")
 
 
 strike2Wheel : Wheel

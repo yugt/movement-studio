@@ -196,29 +196,17 @@ ratchetTurn m =
     m.arbor * pi / 6
 
 
-lifterWheel : Layout.Wheel
-lifterWheel =
-    let
-        w =
-            Layout.lifterWheel
-    in
-    -- Thinner than Layout's, to pass under the going train's minute post.
-    { w | z = z 7.3 7.48 }
-
-
 arbor : Solid
 arbor =
     Kit.union
         [ Kit.arbor centre
             [ { radius = 0.25, from = 3.45, to = 3.9 }
-            , { radius = staff, from = 3.9, to = 6.75 }
-
-            -- Waisted where the barrel drum's teeth pass.
-            , { radius = 0.4, from = 6.75, to = 7.3 }
-            , { radius = staff, from = 7.3, to = 9.39 }
+            , { radius = staff, from = 3.9, to = Layout.strikeLifterWaist.z.low }
+            , { radius = Layout.strikeLifterWaist.radius, from = Layout.strikeLifterWaist.z.low, to = Layout.strikeLifterWaist.z.high }
+            , { radius = staff, from = Layout.strikeLifterWaist.z.high, to = 9.39 }
             ]
         , Kit.Wheel.wheel { bore = 0 } Layout.lifterPinion
-        , Kit.Wheel.spoked { bore = 0, spokes = 5, hub = 0.9, arm = 0.4, rim = 0.45 } lifterWheel
+        , Kit.Wheel.spoked { bore = 0, spokes = 5, hub = 0.9, arm = 0.4, rim = 0.45 } Layout.lifterWheel
         , prism (z 9.28 9.39) ratchet []
         ]
 

@@ -42,23 +42,6 @@ barrelAxis =
     at Layout.strikeBarrel
 
 
-{-| The radius of the barrel arbor: Layout's 1.2 is the room it takes, which the
-differential's tube must share.
--}
-barrelStaff : Float
-barrelStaff =
-    0.6
-
-
-strike2Pinion : Wheel
-strike2Pinion =
-    let
-        w =
-            Layout.strike2Pinion
-    in
-    { w | z = z 7.25 7.5 }
-
-
 {-| The turn of each arbor from the strike arbor's lifts.
 -}
 wheelTurns : Float -> { arbor : Float, drum : Float, two : Float, three : Float, four : Float, governor : Float }
@@ -103,7 +86,7 @@ barrelBox : Solid
 barrelBox =
     Kit.union
         [ Kit.tube barrelAxis (z 3.92 6.84) 5.9 5.6
-        , Kit.tube barrelAxis (z 3.92 4.05) 5.7 barrelStaff
+        , Kit.tube barrelAxis (z 3.92 4.05) 5.7 Layout.strikeBarrel.staff
         ]
 
 
@@ -124,7 +107,7 @@ barrelArbor : Solid
 barrelArbor =
     Kit.arbor barrelAxis
         [ { radius = 0.3, from = 3.45, to = 3.9 }
-        , { radius = barrelStaff, from = 3.9, to = 7.3 }
+        , { radius = Layout.strikeBarrel.staff, from = 3.9, to = 7.3 }
         , { radius = 0.3, from = 7.3, to = 7.95 }
         ]
 
@@ -296,7 +279,7 @@ secondArbor =
         0.3
         3.45
         7.65
-        [ Kit.Wheel.wheel { bore = 0 } strike2Pinion
+        [ Kit.Wheel.wheel { bore = 0 } Layout.strike2Pinion
         , Kit.Wheel.spoked { bore = 0, spokes = 4, hub = 0.6, arm = 0.3, rim = 0.35 } Layout.strike2Wheel
         ]
 
