@@ -851,13 +851,13 @@ yearWheel =
 yearStud : Part
 yearStud =
     part "sun-year-stud" "Year wheel stud, bored for the Earth's pin" Finish.steel Plan.l0 Inferred "ours" <|
-        Cut (Gear.disc { at = Plan.sun, z = 8.62, height = 9.39 - 8.62, radius = Plan.studRadius, bore = 0 })
+        Cut (Gear.disc { at = Plan.sun, z = Plan.arborBack, height = 9.39 - Plan.arborBack, radius = Plan.studRadius, bore = 0 })
             [ Gear.disc { at = Plan.sun, z = 9.2, height = 0.3, radius = 0.11, bore = 0 } ]
 
 
 leverStuds : List ( String, Point, Float )
 leverStuds =
-    ( "front", Plan.frontPivot, Plan.arborFront )
+    ( "front", Plan.frontPivot, 9.95 )
         :: List.map (\( t, _, _ ) -> ( t.name, t.pivot, 8.98 )) backs
 
 
@@ -1025,7 +1025,7 @@ pivots =
             )
             rings
         ++ List.map (\( name, p, _ ) -> at ("sun-" ++ name ++ "-stud") p Plan.arborBack -1 0.25 False) leverStuds
-        ++ [ at "sun-year-stud" Plan.sun 8.62 -1 Plan.studRadius False
+        ++ [ at "sun-year-stud" Plan.sun Plan.arborBack -1 Plan.studRadius False
            , at "sun-height-pipe-front" Plan.sun 10.36 1 0.47 True
            , at "sun-zodiac-boss" Plan.sun (Tuple.first Plan.zodiacRim) 1 Plan.zodiacRadii.inner False
            ]
@@ -1114,4 +1114,4 @@ bodies s =
         ++ List.concatMap leverBodies levers
         ++ List.concatMap pipeBodies pipeList
         ++ List.map (\( name, at, top ) -> round_ ("sun-" ++ name ++ "-stud") ( Plan.arborBack, top ) at 0.25) leverStuds
-        ++ [ round_ "sun-year-stud" ( 8.62, 9.39 ) Plan.sun Plan.studRadius ]
+        ++ [ round_ "sun-year-stud" ( Plan.arborBack, 9.39 ) Plan.sun Plan.studRadius ]
