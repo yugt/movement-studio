@@ -35,6 +35,35 @@ A module exposes `parts : List Part`, `pose : State -> List ( String, Pose )`, `
 a name, a group, a solid, where it rests, a finish, an evidence class with a source key, the arbor or pivot it belongs
 to, and any print. `Kit` holds the shapes modules share; `Modules` joins the lists, and every module is already in it.
 
+## Who holds which space
+
+z in millimetres from the calendar face. A module may pass a shaft through another's space only where this table says
+so; two modules that must meet do so at a part named here.
+
+| Space | Holder |
+|---|---|
+| z 9.4-10.7, within 7 mm of the centre and the right half to x 9 | `Going`: motion work, second zone, day/night |
+| z 9.4-10.7, within 4.6 mm of (0, -8.6) | `Calendar`: moon disc and its corrector, date hand shaft |
+| z 9.4-10.7, y above 5 outside the centre circle | `Alarm` |
+| z 9.4-10.7, sectors at x beyond 9 mm either side and the two small hands at (-6.1, -6.15), (6.1, -6.15) | `Keyless`: reserves, crown position; `Strike`: mode hand |
+| z 8.1-9.4 (snails and racks) | `Strike`, except: y above 9.5 and x below 3 for `Alarm`; within 2 mm of (0, -8.6) for the date shaft; x beyond 9.5 and y within 4.5 for `Keyless` |
+| z 7.3-8.1 | `Frame`: main plate. Each module gives its openings in the plate as a list of solids, `seats`, which `Frame` cuts |
+| z 4.1-7.3, trains and barrels | `Going` and `Strike` at the arbors in `Layout`; gongs beyond radius 16.95; stem along +x at z 4.9, y -0.3, from x 9 outward: `Keyless` |
+| z 3.2-4.1 | bridges (`Frame`), governor drum and hammers (`Strike`) |
+| z 0-3.2 | `Calendar`; its two lowest tenths-of-a-millimetre layers, z 0.3-0.9 within the year discs, and z 0.9-1.6 above y 0 near them: `Year`; y below -2 and x between 4 and 12 at z 1.6-3.2: `DateRepeater` |
+
+Meeting points:
+
+- **Centre arbor** (`Going`): turns with the hands, reaches z 2.9; the centre wheel and pinion drive it through a friction
+  fit, so that setting the hands moves the arbor and everything driven from it while the train stands. `Calendar` drives
+  the 24-hour subdial from its lower end.
+- **Date shaft** at (0, -8.6), radius 0.2, z 0.9 to 11 (`Calendar`): passes between the going barrel and the balance and
+  carries the time-side date hand.
+- **Strike release**: the quarter nut and the quarter, minute and hour snails belong to `Strike` and sit on the centre
+  arbor's tube and on an hour star.
+- **Racks and hammers**: `Alarm` and `DateRepeater` let fall and gather pieces of `Strike`, or their own pieces on the same
+  strike arbor; the hammers are common.
+
 ## Motion
 
 `State` is plain data: running time in seconds, calendar date, second-zone offset, strike mode, isolation, alarm setting,
