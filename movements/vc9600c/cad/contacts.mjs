@@ -31,10 +31,4 @@ export const contacts = [
     0.11,
     "spring, drawn rigid",
   ],
-  [
-    "astro.cal-leap-jumper",
-    "astro.cal-leap-spring",
-    0.03,
-    "spring, drawn rigid",
-  ],
 ];
