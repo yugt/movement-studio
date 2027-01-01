@@ -57,7 +57,7 @@ gearModule =
 
 idlerTeeth : Int
 idlerTeeth =
-    72
+    68
 
 
 gearLevel : Layout.Span
@@ -200,7 +200,7 @@ spring a =
 
         -- it bears on the boss
         touch =
-            polar f.pivot 0.5 (Follow.angleOf f.pivot from - 1.3)
+            polar f.pivot 0.51 (Follow.angleOf f.pivot from - 1.3)
     in
     Cut (Kit.Lever.lever a.level { path = [ ( from, 0.08 ), ( touch, 0.05 ) ], bosses = [ ( from, 0.25 ) ], holes = [] })
         (Kit.drill a.level [ ( from, 0.12 ) ])
@@ -252,7 +252,7 @@ parts : List Part
 parts =
     [ part "date-repeater-snails" "Tens and units snails of 31 days, and their pinion" Steel (official "tens sounded as high-low pairs, units as single blows; the snails' form and place are ours") snails
     , part "date-repeater-snail-stud" "Snail stud" Steel (ours "") (stud snailAt 1.72 3.2 0.2)
-    , part "date-repeater-idler" "Idler from the date star's gear" Brass (ours "72 teeth") idler
+    , part "date-repeater-idler" "Idler from the date star's gear" Brass (ours "68 teeth") idler
     , part "date-repeater-idler-stud" "Idler stud" Steel (ours "") (stud idlerAxis 2.28 2.85 0.3)
     ]
         ++ [ part "date-repeater-take-off" "Take-off pinion on the differential's second output" Steel (ours "8 teeth; its train to the feelers' racks is not modelled") takeOff

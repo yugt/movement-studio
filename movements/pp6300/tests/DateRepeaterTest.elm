@@ -3,6 +3,7 @@ module DateRepeaterTest exposing (suite)
 {-| The date as the snails give it, against arithmetic on every date.
 -}
 
+import Calendar
 import Civil
 import DateRepeater
 import DateRepeater.Reading as Reading
@@ -20,7 +21,7 @@ on day =
 
 turn : Int -> Float
 turn day =
-    -2 * pi * toFloat (day - 1) / 31
+    Reading.snailTurn (on day)
 
 
 expected : Int -> List Hammer
@@ -41,6 +42,26 @@ suite =
                 List.range 1 31
                     |> List.map (\d -> Strike.blows (DateRepeater.press (on d)) |> List.map .hammer)
                     |> Expect.equalLists (List.map expected (List.range 1 31))
+        , test "the snails turn the way the date star turns" <|
+            \_ ->
+                let
+                    -- the turn about z of a part
+                    about id pose =
+                        pose
+                            |> List.filter (\( name, _ ) -> name == id)
+                            |> List.map (\( _, p ) -> 2 * atan2 p.qz p.qw)
+
+                    state =
+                        on 9
+                in
+                Expect.all
+                    (List.map2
+                        (\snail star -> \_ -> sin ((snail - star) / 2) |> Expect.within (Expect.Absolute 1.0e-6) 0)
+                        (about "date-repeater-snails" (DateRepeater.pose state))
+                        (about "calendar-date-arbor" (Calendar.pose state))
+                        |> (::) (\_ -> List.length (about "calendar-date-arbor" (Calendar.pose state)) |> Expect.equal 1)
+                    )
+                    ()
         , test "a snail with one day cut wrong is caught" <|
             \_ ->
                 let

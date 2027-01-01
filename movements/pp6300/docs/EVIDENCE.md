@@ -322,7 +322,7 @@ the note makes; everything not named in a note is our design. Source keys are th
 | --- | --- | --- | --- | --- |
 | `date-repeater-snails` | Tens and units snails of 31 days, and their pinion | official | M63 | tens sounded as high-low pairs, units as single blows; the snails' form and place are ours |
 | `date-repeater-snail-stud` | Snail stud | inferred |  |  |
-| `date-repeater-idler` | Idler from the date star's gear | inferred |  | 72 teeth |
+| `date-repeater-idler` | Idler from the date star's gear | inferred |  | 68 teeth |
 | `date-repeater-idler-stud` | Idler stud | inferred |  |  |
 | `date-repeater-take-off` | Take-off pinion on the differential's second output | inferred |  | 8 teeth; its train to the feelers' racks is not modelled |
 | `date-repeater-take-off-stud` | Take-off pinion stud | inferred |  |  |

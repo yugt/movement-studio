@@ -190,7 +190,7 @@ cock =
 
 cockFoot : Point
 cockFoot =
-    ( 1.8, 10.8 )
+    ( 0.5, 12.8 )
 
 
 {-| From the same post up and round to the stud the hour wheel's idler hangs on.
@@ -200,7 +200,7 @@ topCock =
     Kit.union
         [ post cockFoot (z 9.39 10.45) 0.3
         , Kit.Lever.lever (z 10.31 10.45)
-            { path = [ ( cockFoot, 0.3 ), ( ( 1.7, 7 ), 0.25 ), ( ( 1.2, 5 ), 0.25 ), ( carrierIdlerAxis, 0.3 ) ], bosses = [], holes = [] }
+            { path = [ ( cockFoot, 0.3 ), ( ( 1.7, 10 ), 0.25 ), ( ( 1.7, 7 ), 0.25 ), ( ( 1.2, 5 ), 0.25 ), ( carrierIdlerAxis, 0.3 ) ], bosses = [], holes = [] }
         , post carrierIdlerAxis (z 9.95 10.31) 0.2
         ]
 
@@ -213,7 +213,10 @@ arbor =
         [ Kit.arbor axis
             [ { radius = 0.15, from = 9.27, to = 9.39 }
             , { radius = 0.45, from = 9.39, to = 9.43 }
-            , { radius = 0.3, from = 9.43, to = 11.2 }
+            , { radius = 0.3, from = 9.43, to = 10.75 }
+
+            -- through the hand's pipe and bore
+            , { radius = 0.2, from = 10.75, to = 11.2 }
             ]
         , prism (z 9.76 9.9) (gear axis planetModule teeth.sunIn teeth.planetA 0) []
         ]

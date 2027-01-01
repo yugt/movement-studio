@@ -115,17 +115,19 @@ outline f digit =
         turned a =
             Follow.spin f.snail a
 
-        -- The sector of day k + 1 comes to the feeler after k days.
+        -- The snail turns counter-clockwise, so each day's sector lies
+        -- clockwise of the one before: sector k, counted counter-clockwise, is
+        -- that of the day 31 - k days on from the first.
         sector k =
             let
                 a =
                     2 * pi * toFloat k / 31
 
                 here =
-                    level (k + 1)
+                    level (modBy 31 (31 - k) + 1)
 
                 next =
-                    level (modBy 31 (k + 1) + 1)
+                    level (modBy 31 (30 - k) + 1)
 
                 on =
                     tip f here
@@ -231,4 +233,4 @@ blows state =
 -}
 snailTurn : State -> Float
 snailTurn state =
-    -2 * pi * ((Calendar.Motion.motion state).date - 1) / 31
+    2 * pi * ((Calendar.Motion.motion state).date - 1) / 31

@@ -63,12 +63,12 @@ noseRadius =
 
 cam : { outer : Float, floor : Float, bearing : Float }
 cam =
-    { outer = 2.9, floor = 2.65, bearing = degrees -60 }
+    { outer = 2.9, floor = 2.65, bearing = degrees -100 }
 
 
 star : { low : Float, high : Float, bearing : Float }
 star =
-    { low = 1.1, high = 1.35, bearing = degrees 220 }
+    { low = 0.95, high = 1.18, bearing = degrees 220 }
 
 
 noseA : Point
@@ -206,8 +206,13 @@ triggerWheel =
 
 quarterStar : Solid
 quarterStar =
-    Cut (Kit.union [ prism (z 10.2 10.3) starOutline [], Kit.disc starAxis (z 10.2 10.3) 0.5 ])
-        (Kit.drill (z 10.2 10.3) [ ( starAxis, Layout.minute.staff ) ])
+    Cut
+        (Kit.union
+            -- The teeth ride above the second zone's jumper, on a hub that
+            -- sits on the minute wheel.
+            [ prism (z 10.245 10.31) starOutline [], Kit.disc starAxis (z 10.2 10.31) 0.5 ]
+        )
+        (Kit.drill (z 10.2 10.31) [ ( starAxis, Layout.minute.staff ) ])
 
 
 lever : Solid
@@ -218,21 +223,16 @@ lever =
             , strip (z 10.32 10.45) [ ( pivot, 0.25 ), ( noseB, 0.14 ) ]
             , Kit.disc pivot (z 10.32 10.45) 0.45
             , Kit.disc noseA (z 9.56 10.32) noseRadius
-            , Kit.disc noseB (z 10.21 10.32) noseRadius
+            , Kit.disc noseB (z 10.25 10.32) noseRadius
             ]
         )
         (Kit.drill (z 10.32 10.45) [ ( pivot, 0.2 ) ])
 
 
-{-| A leaf from its stud that presses the lever's boss side onto the cams.
+{-| A point `along` the lever's arm to the star and `off` to its side.
 -}
-springStud : Point
-springStud =
-    ( -8.4, 4.6 )
-
-
-springTip : Point
-springTip =
+beside : Float -> Float -> Point
+beside along off =
     let
         ( px, py ) =
             pivot
@@ -243,11 +243,22 @@ springTip =
         d =
             Follow.dist pivot noseB
 
-        -- a third of the way to the star, clear of the arm's edge
         ( ux, uy ) =
             ( (bx - px) / d, (by - py) / d )
     in
-    ( px + 2 * ux + 0.3 * uy, py + 2 * uy - 0.3 * ux )
+    ( px + along * ux - off * uy, py + along * uy + off * ux )
+
+
+{-| A leaf from its stud that presses the lever's boss side onto the cams.
+-}
+springStud : Point
+springStud =
+    beside -0.6 1.26
+
+
+springTip : Point
+springTip =
+    beside 2 0.36
 
 
 spring : Solid
@@ -299,7 +310,7 @@ sector from to =
         arc r a b =
             List.map (\i -> polar flagPivot r (a + (b - a) * toFloat i / 8)) (List.range 0 8)
     in
-    arc 4.9 from to ++ arc 2.6 to from
+    arc 4.7 from to ++ arc 2.6 to from
 
 
 flag : Solid
@@ -351,7 +362,7 @@ rod =
         { outline = [ ( x - 0.4, rodY - 0.35 ), ( 12, rodY - 0.35 ), ( 12, rodY + 0.35 ), ( x - 0.4, rodY + 0.35 ) ]
         , windows =
             [ [ ( x - 0.121, rodY - 0.13 ), ( x + 0.121, rodY - 0.13 ), ( x + 0.121, rodY + 0.2 ), ( x - 0.121, rodY + 0.2 ) ] ]
-                ++ List.map (\( g, _ ) -> slot g travel 0 0.151) guides
+                ++ List.map (\( g, _ ) -> slot g travel 0 0.16) guides
         , holes = []
         }
 
