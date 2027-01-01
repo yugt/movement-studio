@@ -48,7 +48,7 @@ async function meshes(data) {
     }));
     await bake(
       { parts, fits: [] },
-      { out, cache: join(root, "elm-stuff/cad-cache"), log: () => {} },
+      { out, cache: join(root, "elm-stuff/civil-motion-cache"), log: () => {} },
     );
     const saved = JSON.parse(readFileSync(join(out, "cad-nominal.json")));
     const raw = unpackMeshes(

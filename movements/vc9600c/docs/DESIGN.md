@@ -66,6 +66,11 @@ In plan (front view), what each module may use, besides its own arbors passing t
 The centre arbor of the going train turns once an hour and ends in a coupling at z 8.10 to 8.16. Strike snails are driven
 from it (quarter and minute snails on it, hour star stepped by it).
 
+Taken outside these regions, by agreement: the sidereal train starts on Going's `setting_wheel_2`, which turns with the
+centre arbor, because no height is free on the arbor itself; the reserve output wheel (radius 3.55 at (10.7, 5.4),
+z 0.73 to 1.00) lies under the back bridge; reserve wheels stand on the barrel axis at z 2.52 to 2.72 and 4.42 to 4.68.
+The idler of the calendar's 24-hour train reaches to 2.9 from the centre.
+
 On the centre, from the inside: chronograph arbor (radius 0.30), split tube (0.38 to 0.55), pipe of the sky chart (0.62 to 0.85).
 
 ## Module works
