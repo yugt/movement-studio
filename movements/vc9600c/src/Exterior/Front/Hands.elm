@@ -1,8 +1,9 @@
 module Exterior.Front.Hands exposing (pieces)
 
 {-| All hands of the civil face, modelled pointing to 12 with their axis at the origin, then set to `Model.rest`.
-Each is one solid with its pipe, which reaches down to the back of the dial (z 10.96) for the arbor of its module.
-Pipes on one axis nest with 0.01 to 0.03 mm between them.
+The central and second-zone hands are bored to sit on the pipes of Astro.Civil (`hourPipe`, `minutePipe`,
+`zoneHourPipe`, `zoneMinutePipe`). The calendar hands and the needles carry their own pipes, which reach down to
+the back of the dial (z 10.96) for the arbors of their modules and nest with 0.01 to 0.03 mm between them.
 -}
 
 import Cad.Solid exposing (Solid(..))
@@ -26,7 +27,7 @@ blade profile =
         ++ List.map (\( y, w ) -> ( -w, y )) (List.reverse profile)
 
 
-{-| A hand: blade and hub at height `z`, thick `t`, on a tube of radius `pipe` and hole `bore`.
+{-| A hand on its own pipe: blade and hub at height `z`, thick `t`, the pipe of radius `pipe` below, hole `bore`.
 -}
 hand : { z : Float, t : Float, hub : Float, pipe : Float, bore : Float } -> Solid -> List Solid -> Solid
 hand h body more =
@@ -46,6 +47,13 @@ hand h body more =
         )
 
 
+{-| A hand without a pipe: its hub is bored for the pipe the module brings up.
+-}
+collet : { z : Float, t : Float, hub : Float, bore : Float } -> Solid -> Solid
+collet h body =
+    Cut (Fuse [ body, rod ( 0, 0 ) h.z h.t h.hub 0 ]) [ rod ( 0, 0 ) Layout.dial.from 2 h.bore 0 ]
+
+
 faceted : Float -> Float -> Float -> List ( Float, Float ) -> Solid
 faceted bevel z t profile =
     chamfered z t bevel (blade profile)
@@ -59,26 +67,22 @@ piece axis angle id name color =
 central : List Piece
 central =
     [ piece ( 0, 0 ) Show.hour "hour-hand" "Hour hand" whiteGold <|
-        hand { z = 11.66, t = 0.12, hub = 1.08, pipe = 0.75, bore = 0.55 }
+        collet { z = 11.66, t = 0.12, hub = 1.08, bore = 0.55 }
             (faceted 0.09 11.66 0.12 [ ( 0.7, 0.3 ), ( 1.9, 0.3 ), ( 2.5, 0.61 ), ( 9.2, 0.48 ), ( 10.96, 0.14 ) ])
-            []
     , piece ( 0, 0 ) Show.minute "minute-hand" "Minute hand" whiteGold <|
-        hand { z = 11.86, t = 0.12, hub = 0.9, pipe = 0.53, bore = 0.3 }
-            (faceted 0.09 11.86 0.12 [ ( 0.6, 0.27 ), ( 1.95, 0.27 ), ( 2.55, 0.52 ), ( 14.6, 0.4 ), ( 16.06, 0.12 ) ])
-            []
+        collet { z = 11.9, t = 0.12, hub = 0.9, bore = 0.3 }
+            (faceted 0.09 11.9 0.12 [ ( 0.6, 0.27 ), ( 1.95, 0.27 ), ( 2.55, 0.52 ), ( 14.6, 0.4 ), ( 16.06, 0.12 ) ])
     ]
 
 
 zone : List Piece
 zone =
     [ piece Layout.zoneAxis Show.zoneHour "zone-hour-hand" "Second zone hour hand" whiteGold <|
-        hand { z = 11.25, t = 0.1, hub = 0.55, pipe = 0.36, bore = 0.24 }
-            (faceted 0.03 11.25 0.1 [ ( 0.3, 0.12 ), ( 1.5, 0.28 ), ( 3.46, 0.04 ) ])
-            []
+        collet { z = 11.25, t = 0.1, hub = 0.62, bore = 0.4 }
+            (faceted 0.03 11.25 0.1 [ ( 0.45, 0.14 ), ( 1.5, 0.28 ), ( 3.46, 0.04 ) ])
     , piece Layout.zoneAxis Show.zoneMinute "zone-minute-hand" "Second zone minute hand" whiteGold <|
-        hand { z = 11.4, t = 0.1, hub = 0.5, pipe = 0.22, bore = 0 }
+        collet { z = 11.4, t = 0.1, hub = 0.5, bore = 0.2 }
             (faceted 0.03 11.4 0.1 [ ( 0.3, 0.2 ), ( 4.73, 0.07 ) ])
-            []
     ]
 
 
