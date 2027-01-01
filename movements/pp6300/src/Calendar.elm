@@ -796,6 +796,9 @@ bored =
     , ( Parts.springAt monthSpring, 0.18 )
     , ( Motion.hour, 0.25 )
     , ( Motion.month, 0.3 )
+
+    -- the strike's fourth wheel runs its lower pivot in this plate
+    , ( ( -Layout.strike4.x, Layout.strike4.y ), 0.25 )
     ]
         ++ List.concatMap Parts.jumperStuds [ jumpers.day, jumpers.date, jumpers.month, jumpers.moonStar ]
         ++ List.concatMap Corrector.studs correctors
