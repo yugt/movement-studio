@@ -161,36 +161,63 @@ disc at radius bore from to =
     Gear.disc { at = at, z = from, height = to - from, radius = radius, bore = bore }
 
 
-{-| How far a boss's endstone reaches from its end: no deeper than the gap to the plate.
+{-| End shake between an arbor and the endstone over it.
 -}
-stoneHeight : Piece -> Pivot -> Float
-stoneHeight p pivot =
-    min stone (max (pivot.z - p.face.to) (p.face.from - pivot.z))
+shake : Float
+shake =
+    0.04
 
 
-{-| From the nearer face of the piece to `z`, or short of it by an endstone.
+{-| The endstone of a boss, from the arbor's end towards the piece; nothing for a pivot within the shake of its face.
+-}
+stoneSpan : Piece -> Pivot -> Span
+stoneSpan p pivot =
+    if pivot.z > p.face.to then
+        let
+            end =
+                max p.face.to (pivot.z - shake)
+        in
+        { from = max p.face.to (end - stone), to = end }
+
+    else
+        let
+            end =
+                min p.face.from (pivot.z + shake)
+        in
+        { from = end, to = min p.face.from (end + stone) }
+
+
+{-| A post or hub from the nearer face of the piece to the arbor's end, or to the back of its endstone.
 -}
 bossSolid : Piece -> Pivot -> List Solid
 bossSolid p pivot =
     let
-        at =
-            ( pivot.x, pivot.y )
-
-        radius =
-            max 0.28 pivot.radius
-
         end =
             if pivot.jewel then
-                stoneHeight p pivot
+                stoneSpan p pivot
 
             else
-                0
-    in
-    if pivot.z > p.face.to + end then
-        [ disc at radius 0 p.face.to (pivot.z - end) ]
+                { from = pivot.z, to = pivot.z }
 
-    else if pivot.z < p.face.from - end then
-        [ disc at radius 0 (pivot.z + end) p.face.from ]
+        ( from, to ) =
+            if pivot.z > p.face.to then
+                ( p.face.to, end.from )
+
+            else
+                ( end.to, p.face.from )
+    in
+    if to - from > 0.001 then
+        [ disc ( pivot.x, pivot.y )
+            (if pivot.jewel then
+                max 0.28 pivot.radius
+
+             else
+                pivot.radius
+            )
+            0
+            from
+            to
+        ]
 
     else
         []
@@ -332,17 +359,10 @@ bearingParts p =
 
                     Boss ->
                         let
-                            height =
-                                stoneHeight p pivot
-
-                            from =
-                                if pivot.z > p.face.to then
-                                    pivot.z - height
-
-                                else
-                                    pivot.z
+                            span =
+                                stoneSpan p pivot
                         in
-                        made (disc at (max 0.28 pivot.radius) 0 from (from + height))
+                        made (disc at (max 0.28 pivot.radius) 0 span.from span.to)
         )
 
 

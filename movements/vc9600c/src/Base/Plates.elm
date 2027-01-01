@@ -175,7 +175,7 @@ trainPieces =
         [ cage
 
         -- the setting wheel at the stem and the contrate teeth of the crown wheel turn in sinks
-        , disc (at "setting_corner") 1.25 0.55 3.28 4
+        , disc (at "setting_corner") 1.25 0 3.28 4
         , disc (at "crown_wheel") 1.2 0.8 3 3.66
 
         -- the stem's pinions
@@ -209,6 +209,7 @@ frontPieces =
     , { centre | cuts = [ disc ( 0, 0 ) 1.05 0 couplingFloor 9 ] }
     , frontPiece "front-strike" "Repeater bridge" Plan.frontStrikeOutline Plan.frontStrikeScrews
     ]
+        |> List.map (\p -> { p | holes = studHoles frontFace.from p })
 
 
 pieces : List Piece
@@ -242,21 +243,13 @@ mainPlate =
             , opening 188 352
             , disc (at "intermediate_front") 1.05 0 4.9 intermediateFloor
             , hammerSlot1
-            , prism 4.9 5.8 [ ( -13.38, -6.54 ), ( -13.18, -6.61 ), ( -12.97, -7.08 ), ( -13.05, -7.28 ), ( -16.11, -8.7 ), ( -16.3, -8.63 ), ( -16.54, -8.17 ), ( -16.47, -7.97 ) ]
+            , prism 4.9 5.8 Plan.gongNotch
             ]
         , holes =
             holesFrom (trainPieces ++ frontPieces) p
                 ++ clearances p [ "centre_front", "strike_shaft_front", "strike_hammer_4_back" ]
                 ++ List.map (\c -> ( clampScrew c, 0.22 )) clampAngles
-                ++ List.filterMap
-                    (\s ->
-                        if s.base == mainFace.to then
-                            Just ( s.at, s.radius )
-
-                        else
-                            Nothing
-                    )
-                    studs
+                ++ studHoles mainFace.to p
     }
 
 
@@ -277,12 +270,12 @@ couplingFloor =
 
 hammerSlot1 : Solid
 hammerSlot1 =
-    prism 3 5.8 [ ( -14.57, -7.39 ), ( -14.97, -6.76 ), ( -15.08, -6.39 ), ( -14.99, -6.21 ), ( -12.46, -5.31 ), ( -11.97, -5.46 ), ( -11.87, -5.81 ), ( -12.05, -6.11 ) ]
+    prism 3 5.8 Plan.hammerSlot1
 
 
 hammerSlot4 : Solid
 hammerSlot4 =
-    prism 3 4 [ ( -10.14, 7.06 ), ( -13.02, 8.82 ), ( -13.06, 9.03 ), ( -12.51, 9.82 ), ( -12.3, 9.84 ), ( -9.78, 7.82 ), ( -9.66, 7.55 ), ( -9.71, 7.31 ) ]
+    prism 3 4 Plan.hammerSlot4
 
 
 prism : Float -> Float -> List Point -> Solid
@@ -303,6 +296,15 @@ holesFrom above p =
         |> List.filter (\( point, _ ) -> Kit.inside point p.outline)
 
 
+{-| The holes for the studs pressed into the face of `p` at depth `face`.
+-}
+studHoles : Float -> Piece -> List ( Point, Float )
+studHoles face p =
+    studs
+        |> List.filter (\s -> s.base == face && Kit.inside s.at p.outline)
+        |> List.map (\s -> ( s.at, s.radius ))
+
+
 {-| Holes where an arbor borne elsewhere crosses `p`.
 -}
 clearances : Piece -> List String -> List ( Point, Float )
@@ -318,7 +320,28 @@ clearances p ids =
 
 declared : List Pivot
 declared =
-    Base.Chrono.pivots ++ Base.Strike.pivots ++ Base.Stars.pivots ++ Base.Tourbillon.pivots ++ Base.Going.pivots
+    counterArborBack :: Base.Chrono.pivots ++ Base.Strike.pivots ++ Base.Stars.pivots ++ Base.Tourbillon.pivots ++ Base.Going.pivots
+
+
+{-| The minute-counter arbor runs on through its cock to carry a disc, so no module declares this bearing.
+-}
+counterArborBack : Pivot
+counterArborBack =
+    { id = "counter_arbor_back"
+    , x = Tuple.first Layout.counterAxis
+    , y = Tuple.second Layout.counterAxis
+    , z = 1.43
+    , side = -1
+    , radius = 0.5
+    , jewel = True
+    }
+
+
+{-| Arbors that reach their bearing in the plate itself or run on past it: jewelled or bored there, not capped.
+-}
+through : List String
+through =
+    [ "chrono-split-tube-back", "barrel_back", "barrel_front", "setting_corner", "strike_hammer_3_back", "tourbillon-cock-screw-1", "tourbillon-cock-screw-2" ]
 
 
 at : String -> Point
@@ -382,7 +405,7 @@ studs =
         , down "all_or_nothing" "all-or-nothing piece" 7.14
         , up "cam" "cam" 7.29
         , up "bell_crank" "bell crank" frontFace.from
-        , down "flange" "flange" 7.31
+        , down "flange" "flange" 7.46
         ]
 
 
@@ -482,7 +505,7 @@ bearing face pivot =
             else
                 0.001
     in
-    if pivot.z < face.from - slack || pivot.z > face.to + slack then
+    if not (List.member pivot.id through) && (pivot.z < face.from - slack || pivot.z > face.to + slack) then
         Boss
 
     else if pivot.id == "strike_shaft_back" then
