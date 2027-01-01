@@ -1,104 +1,36 @@
+// node cad/bake.mjs [--ensure] [--only Group[,Module]] [--step]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import { deflateSync } from "node:zlib";
-import initOC from "replicad-opencascadejs";
-import { canonicalJson } from "../../../shared/cad/canonical.mjs";
-import {
-  kernelSource,
-  verificationSource,
-} from "../../../shared/cad/opencascade.mjs";
+import { join, resolve } from "node:path";
 import { elmLoader } from "../../../shared/cad/elm.mjs";
-import {
-  boundingBox,
-  buildSolid,
-  exportStep,
-  measureVolume,
-  tessellateShape,
-} from "../../../shared/cad/kernel.mjs";
-import { interference } from "../../../shared/cad/verification.mjs";
-import { packMeshes } from "../../../shared/cad/mesh-pack.mjs";
+import { bake, bundleHash, isCurrent, solidKey } from "./lib.mjs";
 
-const load = elmLoader(process.cwd());
-const parts = await load("CadExport");
-const digest = (data) => createHash("sha256").update(data).digest("hex");
-const hash = digest(
-  kernelSource +
-    verificationSource +
-    readFileSync(import.meta.filename, "utf8") +
-    readFileSync("../../shared/cad/mesh-pack.mjs", "utf8") +
-    canonicalJson(parts),
-);
+process.chdir(resolve(import.meta.dirname, ".."));
+const data = await elmLoader(process.cwd())("CadExport");
+const option = process.argv.indexOf("--only");
+const only = option > 0 ? process.argv[option + 1]?.split(",") : null;
+if (option > 0 && !only) throw Error("--only needs a group or module name");
 
-function current() {
-  try {
-    const saved = JSON.parse(readFileSync("public/cad-nominal.json", "utf8"));
-    return (
-      saved.hash === hash &&
-      saved.dataHash === digest(readFileSync("public/cad-nominal.bin"))
-    );
-  } catch (error) {
-    if (error.code === "ENOENT" || error instanceof SyntaxError) return false;
-    throw error;
-  }
-}
-
-if (process.argv.includes("--ensure") && current()) {
+if (
+  process.argv.includes("--ensure") &&
+  isCurrent(bundleHash(data), "public")
+) {
   console.log("CAD up to date");
-  process.exit(0);
-}
-
-const oc = await initOC();
-const built = [];
-const buffers = [];
-let offset = 0;
-
-const entries = parts.map(({ solid, ...part }, i) => {
-  const shape = buildSolid(oc, solid);
-  const box = boundingBox(oc, shape);
-  const volume = measureVolume(oc, shape);
-  if (!new oc.BRepCheck_Analyzer(shape).IsValid() || !(volume > 0))
-    throw Error("Invalid solid: " + part.id);
-  for (const other of built) {
-    if (interference(oc, [{ shape, box }], [other]).volume > 1e-8)
-      throw Error("Overlap: " + part.id + " and " + other.id);
+} else {
+  const cache = "elm-stuff/cad-cache";
+  const { problems, parts } = await bake(data, { out: "public", cache, only });
+  if (problems.length) process.exitCode = 1;
+  if (process.argv.includes("--step")) {
+    const { default: initOC } = await import("replicad-opencascadejs");
+    const { readBrep } = await import("../../../shared/cad/brep.mjs");
+    const { exportStep } = await import("../../../shared/cad/kernel.mjs");
+    const oc = await initOC();
+    const ids = new Set(parts.map((p) => p.id));
+    const shapes = data.parts
+      .filter((p) => ids.has(p.id))
+      .map((p) =>
+        readBrep(oc, readFileSync(join(cache, solidKey(p.solid) + ".brep"))),
+      );
+    mkdirSync("dist", { recursive: true });
+    writeFileSync("dist/vc9600c.step", exportStep(oc, shapes));
   }
-  built.push({ id: part.id, shape, box });
-  const { positions, indices } = tessellateShape(oc, shape);
-  const piece = {
-    offset,
-    positions: positions.length,
-    indices: indices.length,
-    volume,
-    color: part.color,
-  };
-  buffers.push(Buffer.from(positions.buffer), Buffer.from(indices.buffer));
-  offset += positions.byteLength + indices.byteLength;
-  return { ...part, number: i + 1, pieces: [piece] };
-});
-
-const raw = Uint8Array.from(Buffer.concat(buffers)).buffer;
-const bin = deflateSync(
-  packMeshes(
-    raw,
-    entries.flatMap((p) => p.pieces),
-  ),
-);
-const dataHash = digest(bin);
-mkdirSync("public", { recursive: true });
-writeFileSync("public/cad-nominal.bin", bin);
-writeFileSync(
-  "public/cad-nominal.json",
-  JSON.stringify({ hash, size: bin.length, dataHash, parts: entries }),
-);
-console.log(entries.length + " valid components · static clearance checked");
-
-if (process.argv.includes("--step")) {
-  mkdirSync("dist", { recursive: true });
-  writeFileSync(
-    "dist/vc9600c.step",
-    exportStep(
-      oc,
-      built.map((p) => p.shape),
-    ),
-  );
 }
