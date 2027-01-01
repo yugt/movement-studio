@@ -29,5 +29,6 @@ suite =
         , near "height" 1 52.913 (Show.height now)
         , near "sunrise" 2 (15 * (5.909 - 12)) (Show.sunrise now)
         , near "sunset" 2 (15 * (19.327 - 12)) (Show.sunset now)
+        , near "second zone" 3 (15 * 9.173) (Show.zoneHour now)
         , near "star counter" 0.1 21.052 (Show.starHours picture)
         ]
