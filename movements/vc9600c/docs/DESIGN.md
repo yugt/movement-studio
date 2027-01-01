@@ -39,6 +39,47 @@ module; stay 0.03 or more inside it. Constants are in `Layout`.
 The movement's works stay within radius 18. The case middle is bored to 18.1 between z 0 and 10.9, with the recesses
 that the gongs (radius 18.2 to 19.6, z 4 to 6.5) and the outer rings need.
 
+## Base works
+
+Measured arbors come from `measurements/movement.json`, the trains from `measurements/architecture.py` (inferred). In z:
+
+| z | Holds |
+|---|---|
+| 1.10 to 1.75 | back bridges and cocks (`Base.Plates`) |
+| 1.80 to 3.15 | chronograph, winding wheels, back pair of hammers |
+| 3.20 to 3.75 | train bridge (`Base.Plates`) |
+| 3.80 to 4.95 | going train, sidereal train, stem (axis y 0, z 4.20) |
+| 5.00 to 5.70 | main plate (`Base.Plates`), open at the barrels and the tourbillon |
+| 5.75 to 7.50 | barrels (from 5.05, through the plate), racks, snails, strike train, front pair of hammers |
+| 7.55 to 8.13 | front bridges (`Base.Plates`) |
+
+In plan (front view), what each module may use, besides its own arbors passing through a plate:
+
+| Module | Region |
+|---|---|
+| `Base.Tourbillon` | radius 5.3 round (0, -12.35), z 1.3 to 6.9 |
+| `Base.Going` | going barrel, radius 6.3 round (11.3, 0), z 5.05 to 7.50; the train at z 3.80 to 4.95; winding and setting work x over 3.5, y -4.5 to 4.5, z 1.80 to 4.95 outside what the train takes |
+| `Base.Stars` | sidereal train and power reserve: x over 3, y over 4.7, z 1.80 to 4.95, and toothed rings at z 0.70 to 1.03 that turn the sky disc (radius 10.6 to 11.45) and the reserve ring (radius 15.3 to 17) |
+| `Base.Chrono` | z 1.80 to 3.15: radius 4.6 round the centre; the strip to the tourbillon; x under 3 and y over 4 as far as the minute counter; the left lower quarter with the column wheel at (-10.4, -7.7) |
+| `Base.Strike` | z 5.75 to 7.50 everywhere except the going barrel, the tourbillon and radius 2 round the centre below z 6; strike barrel at (-11.84, 0), z 3.20 to 7.50; back hammers near (-12.4, 9.2) and (-14, -6) in the chronograph band outside radius 12; gongs in the case recess |
+
+The centre arbor of the going train turns once an hour and ends in a coupling at z 8.10 to 8.16. Strike snails are driven
+from it (quarter and minute snails on it, hour star stepped by it).
+
+## Module works
+
+The module carries its own motion work, as the maker lists a "civil time display module coupled to the base". Its plate
+is z 8.16 to 8.60, its works 8.63 to 9.95, its bridges 9.98 to 10.36, its discs 10.40 to 10.93.
+
+| Module | Region |
+|---|---|
+| `Astro.Civil` | centre (radius 3.4) with cannon, minute wheel and hour wheel; right side x over 3.4: second zone and city disc |
+| `Astro.Calendar` | y over 3.2 and left side: calendar at 12, day, month, year, weekday number, leap year, week, moon and tide at 9 |
+| `Astro.Sun` | y under -3.2: year wheel with cams, equation, culmination, height, declination, zodiac; rings outside radius 16.9 (sun, day length, sunrise, sunset) |
+
+The hour wheel carries `Layout.hourDrive` (60 teeth, module 0.10, two turns a day): the 24-hour wheels of the calendar
+and the sun works mesh with it. No module uses another's arbor otherwise.
+
 ## Displays
 
 `Show.elm` gives the angle of every display. Hands and discs are posed from it. A mechanism computes its own angle from
@@ -52,11 +93,14 @@ its report and works around it until then.
 
 | Module | Holds |
 |---|---|
-| `Base.Going` | barrel, train, tourbillon, balance, keyless work, motion work, power reserve |
-| `Base.Chrono` | chronograph, split seconds, two column wheels, isolator, minute counter, star tracker |
+| `Base.Going` | barrel, train to the cage, winding and setting work |
+| `Base.Tourbillon` | cage, balance, spring, lever, escape wheel, fixed wheel |
+| `Base.Stars` | sidereal train to the sky disc, power-reserve differential |
+| `Base.Chrono` | chronograph, split seconds, two column wheels, isolator, drive of the minute counter |
 | `Base.Strike` | repeater slide, strike barrel, racks, snails, four hammers, gongs, governor, hour-only selector |
+| `Astro.Civil` | motion work, second zone, world time |
 | `Astro.Calendar` | perpetual calendar, four-digit year, week, moon, tide |
-| `Astro.Sun` | sun-time train, equation, culmination, height, declination, zodiac, sunrise, sunset, day length, world time, second zone |
+| `Astro.Sun` | sun-time train, equation, culmination, height, declination, zodiac, sunrise, sunset, day length |
 | `Sky` | the arithmetic of sun, moon, sidereal time and calendar; no geometry |
 | `Exterior.Case` | case, lugs, crown, pushers, slide, correctors, crystals |
 | `Exterior.Front` | dial, applied markers, apertures, hands, printed rings of the civil face |

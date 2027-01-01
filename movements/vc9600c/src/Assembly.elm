@@ -5,12 +5,15 @@ then the case, then the back, from the outside in. Within one level a module kee
 -}
 
 import Astro.Calendar
+import Astro.Civil
 import Astro.Plates
 import Astro.Sun
 import Base.Chrono
 import Base.Going
 import Base.Plates
+import Base.Stars
 import Base.Strike
+import Base.Tourbillon
 import Dict
 import Exterior.Back
 import Exterior.Case
@@ -36,6 +39,7 @@ sections =
     [ ( FromFront, [ Module "Exterior.Front" Exterior.Front.parts Exterior.Front.pose Exterior.Front.pivots Exterior.Front.wheels Exterior.Front.meshes ] )
     , ( FromFront
       , [ Module "Astro.Sun" Astro.Sun.parts Astro.Sun.pose Astro.Sun.pivots Astro.Sun.wheels Astro.Sun.meshes
+        , Module "Astro.Civil" Astro.Civil.parts Astro.Civil.pose Astro.Civil.pivots Astro.Civil.wheels Astro.Civil.meshes
         , Module "Astro.Calendar" Astro.Calendar.parts Astro.Calendar.pose Astro.Calendar.pivots Astro.Calendar.wheels Astro.Calendar.meshes
         , Module "Astro.Plates" Astro.Plates.parts Astro.Plates.pose Astro.Plates.pivots Astro.Plates.wheels Astro.Plates.meshes
         ]
@@ -45,6 +49,8 @@ sections =
     , ( FromBack
       , [ Module "Base.Chrono" Base.Chrono.parts Base.Chrono.pose Base.Chrono.pivots Base.Chrono.wheels Base.Chrono.meshes
         , Module "Base.Strike" Base.Strike.parts Base.Strike.pose Base.Strike.pivots Base.Strike.wheels Base.Strike.meshes
+        , Module "Base.Stars" Base.Stars.parts Base.Stars.pose Base.Stars.pivots Base.Stars.wheels Base.Stars.meshes
+        , Module "Base.Tourbillon" Base.Tourbillon.parts Base.Tourbillon.pose Base.Tourbillon.pivots Base.Tourbillon.wheels Base.Tourbillon.meshes
         , Module "Base.Going" Base.Going.parts Base.Going.pose Base.Going.pivots Base.Going.wheels Base.Going.meshes
         , Module "Base.Plates" Base.Plates.parts Base.Plates.pose Base.Plates.pivots Base.Plates.wheels Base.Plates.meshes
         ]

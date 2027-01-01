@@ -110,3 +110,63 @@ frontCrystal =
 counterAxis : Axis
 counterAxis =
     ( 0, 12.09 )
+
+
+
+-- Base arbors: photo where noted in measurements/movement.json, else inferred
+
+
+tourbillonAxis : Axis
+tourbillonAxis =
+    ( 0, -12.35 )
+
+
+barrelAxis : Axis
+barrelAxis =
+    ( 11.3, 0 )
+
+
+strikeBarrelAxis : Axis
+strikeBarrelAxis =
+    ( -11.84, 0 )
+
+
+{-| The stem lies along x at y 0.
+-}
+stemZ : Float
+stemZ =
+    4.2
+
+
+{-| The chronograph wheel's drive and the cage's: 100 teeth each, joined by two coupling wheels of 38.
+The cage's stands at the very back of the cage, behind the cross arms, as in the photograph.
+-}
+chronoModule : Float
+chronoModule =
+    0.078
+
+
+cageDriveZ : { from : Float, to : Float }
+cageDriveZ =
+    { from = 1.85, to = 2.1 }
+
+
+{-| The pinion of 12 on the cage, meshing with the third wheel.
+-}
+cagePinionZ : { from : Float, to : Float }
+cagePinionZ =
+    { from = 4.3, to = 4.9 }
+
+
+{-| Hour wheel of the module at the centre, two turns a day.
+-}
+hourDrive : { teeth : Int, module_ : Float, from : Float, to : Float }
+hourDrive =
+    { teeth = 60, module_ = 0.1, from = 9.1, to = 9.35 }
+
+
+{-| Discs and rings of the back face turned by the base.
+-}
+backRings : { from : Float, to : Float }
+backRings =
+    { from = 0.7, to = 1.03 }
