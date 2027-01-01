@@ -20,4 +20,13 @@ test("a posed pivot turns its part about the model origin, then moves it", () =>
   );
   place(pivot, center, null);
   assert.deepEqual(pivot.position.toArray(), [2, 0, 1]);
+  // A quarter roll about the x axis at z 4 first, then a quarter turn.
+  corner.position.set(3, 0, 5);
+  place(pivot, center, [Math.PI / 2, 0, 0, 0], 0, Math.PI / 2, { z: 4 });
+  pivot.updateMatrixWorld(true);
+  corner.getWorldPosition(at);
+  assert.deepEqual(
+    at.toArray().map((v) => Math.round(v * 1e6) / 1e6),
+    [1, 3, 4],
+  );
 });

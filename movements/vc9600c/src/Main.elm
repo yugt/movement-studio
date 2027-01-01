@@ -6,6 +6,7 @@ import Drive
 import Html exposing (Html, button, div, h1, input, text)
 import Html.Attributes exposing (attribute, class, value)
 import Html.Events exposing (onClick, onInput)
+import Layout
 import Model exposing (State)
 import Profile
 import Studio.Disassembly as Guide
@@ -20,10 +21,10 @@ import Time
 import Watch.Disassembly as Plan
 
 
-port render : { mode : String, dial : Bool, spread : Int, metal : Bool, visible : List String, selected : List String, layer : String, moving : List String } -> Cmd msg
+port render : { mode : String, dial : Bool, spread : Int, metal : Bool, visible : List String, selected : List String, layer : String, moving : List String, rolling : List String, stemZ : Float } -> Cmd msg
 
 
-port animate : List Float -> Cmd msg
+port animate : { poses : List Float, rolls : List Float } -> Cmd msg
 
 
 port chime : List { seconds : Float, gong : Int } -> Cmd msg
@@ -104,7 +105,7 @@ type Msg
     | AskNow
     | Now Time.Posix
     | Date String
-    | Press (State -> State)
+    | Work (State -> State)
     | Strike
     | HoursOnly Bool
     | Sound
@@ -185,13 +186,15 @@ send m =
         , selected = List.map .id selected
         , layer = m.layers.selection
         , moving = Assembly.moving
+        , rolling = Assembly.rolling
+        , stemZ = Layout.stemZ
         }
     )
 
 
 move : Model -> ( Model, Cmd Msg )
 move m =
-    ( m, animate (Assembly.poses m.watch) )
+    ( m, animate { poses = Assembly.poses m.watch, rolls = Assembly.rolls m.watch } )
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -305,7 +308,7 @@ update msg m =
                 Nothing ->
                     ( m, Cmd.none )
 
-        Press change ->
+        Work change ->
             move { m | watch = change m.watch }
 
         Strike ->
@@ -391,7 +394,7 @@ controls m =
         ]
     , div [ class "card watch-keys" ]
         [ key "Chronograph start or stop"
-            (Press Drive.chronoStartStop)
+            (Work Drive.chronoStartStop)
             (if s.chronoOn then
                 "Stop"
 
@@ -399,14 +402,14 @@ controls m =
                 "Start"
             )
         , key "Split seconds"
-            (Press Drive.chronoSplit)
+            (Work Drive.chronoSplit)
             (if s.split == Nothing then
                 "Split"
 
              else
                 "Rejoin"
             )
-        , key "Reset chronograph" (Press Drive.chronoReset) "Reset"
+        , key "Reset chronograph" (Work Drive.chronoReset) "Reset"
         , Html.span [ class "rule" ] []
         , button [ class "key", onClick Strike, attribute "aria-label" "Strike the time", attribute "data-sound" "" ] [ text "Strike" ]
         , Ui.choices "segmented" s.hoursOnly HoursOnly [ ( False, "Full" ), ( True, "Hours only" ) ]
@@ -419,7 +422,7 @@ controls m =
                     "VolumeX"
                 )
             ]
-        , key "Wind fully" (Press Drive.wind) "Wind"
+        , key "Wind fully" (Work Drive.wind) "Wind"
         ]
     ]
 
@@ -555,7 +558,7 @@ init destination flags =
 
 running : Model -> Bool
 running m =
-    m.playing || m.watch.strike /= Nothing
+    m.playing || m.watch.strike /= Nothing || m.watch.press /= Nothing
 
 
 main : Program Flags Model Msg

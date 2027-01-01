@@ -1,4 +1,4 @@
-module Model exposing (Evidence(..), Mesh, Part, Pivot, Pose, State, Strike, Wheel, compose, lift, rest, shift, still, turn)
+module Model exposing (Evidence(..), Mesh, Part, Pivot, Pose, Press, State, Strike, Wheel, compose, lift, rest, shift, still, turn)
 
 {-| The types every module shares. See docs/DESIGN.md.
 -}
@@ -56,6 +56,12 @@ type alias Strike =
     { seconds : Float, hours : Int, quarters : Int, minutes : Int, full : Bool }
 
 
+{-| A control being worked: `button` is "start", "split" or "wind" (the crown), `seconds` since it was pushed.
+-}
+type alias Press =
+    { button : String, seconds : Float }
+
+
 {-| `running` is seconds the balance has run. `civil` is civil time of the reference city in days since
 2000-01-01 00:00 (winter time all year). `chrono` and `split` are elapsed seconds; `split` is held when `Just`.
 `zone` is the second time zone in hours from the reference. `reserve` runs from 0 to 1. `crown` is 0 in, 1 out.
@@ -71,6 +77,7 @@ type alias State =
     , crown : Int
     , strike : Maybe Strike
     , hoursOnly : Bool
+    , press : Maybe Press
     }
 
 
@@ -88,6 +95,7 @@ rest =
     , crown = 0
     , strike = Nothing
     , hoursOnly = False
+    , press = Nothing
     }
 
 

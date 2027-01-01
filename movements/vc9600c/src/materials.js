@@ -72,6 +72,9 @@ const finishes = {
   0xdcdbd6: (c) => standard(c, 0.3, 0.55),
   0x5a5368: (c) => standard(c, 0.5, 0.2),
   0x8d9096: (c) => standard(c, 0.6, 0.45),
+  0xe4e2da: (c) => standard(c, 0.95, 0.16),
+  0x2db486: (c) => standard(c, 0.1, 0.14),
+  0x2a2d31: (c) => clear(c, 0.45, 0.06),
 };
 
 export function finish(entry, color) {

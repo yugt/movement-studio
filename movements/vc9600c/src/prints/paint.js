@@ -10,12 +10,17 @@ const drawings = Object.values(files).flatMap((file) => file.default);
 // Fine enough for lettering of 0.5 mm at close zoom, within the device's textures.
 const perMillimetre = 56;
 
-function patch(drawing, part, layout, limit, anisotropy) {
+function patch(drawing, part, layout, limits, anisotropy) {
   const [width, height] = drawing.box ?? [
     2 * drawing.radius,
     2 * drawing.radius,
   ];
-  const density = Math.min(perMillimetre, limit / Math.max(width, height));
+  // A drawing's `resolution` (pixels per mm) may exceed the usual size, up to the device's.
+  const density = Math.min(
+    drawing.resolution ?? perMillimetre,
+    (drawing.resolution ? limits.device : limits.usual) /
+      Math.max(width, height),
+  );
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(width * density);
   canvas.height = Math.ceil(height * density);
@@ -51,13 +56,14 @@ function patch(drawing, part, layout, limit, anisotropy) {
 export async function prints(parts, { renderer, meta }) {
   await document.fonts.load('400 100px "Jost Variable"');
   const byId = new Map(parts.map((p) => [p.entry.id, p]));
-  const limit = Math.min(2048, renderer.capabilities.maxTextureSize);
+  const device = renderer.capabilities.maxTextureSize;
+  const limits = { device, usual: Math.min(2048, device) };
   const anisotropy = renderer.capabilities.getMaxAnisotropy();
   for (const drawing of drawings) {
     const part = byId.get(drawing.part);
     if (part)
       part.pivot.children[0].add(
-        patch(drawing, part, meta.layout, limit, anisotropy),
+        patch(drawing, part, meta.layout, limits, anisotropy),
       );
   }
 }

@@ -27,7 +27,8 @@ function material(color, surface) {
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
 // `finishes(entry, color)` may return a part's own material, and `ready` may
 // decorate the built parts. A movement whose Elm has an `animate` port sends
-// [angle, x, y, z] for each id in the render message's `moving`. `connect` gets
+// {poses, rolls}: [angle, x, y, z] for each id in the render message's `moving`,
+// and an angle for each id in `rolling` about the x axis at height `stemZ`. `connect` gets
 // the app before the meshes, for a movement's own ports.
 export async function viewer({
   surfaces = {},
@@ -60,7 +61,7 @@ export async function viewer({
   });
   await ready?.(parts, { renderer, meta });
   const pivots = parts.map((p) => p.pivot);
-  let poses;
+  let poses, rolls;
   const flash = layerFlash();
   const bounds = new T.Box3();
   for (const part of parts) bounds.union(part.bounds);
@@ -81,8 +82,9 @@ export async function viewer({
   function draw() {
     queued = false;
     if (!frame || !width || !height) return;
-    const { mode, selected, visible, dial, layer, moving = [] } = frame;
-    const posed = new Map(moving.map((id, i) => [id, 4 * i]));
+    const { mode, selected, visible, dial, layer, stemZ } = frame;
+    const posed = new Map(frame.moving?.map((id, i) => [id, 4 * i]));
+    const rolled = new Map(frame.rolling?.map((id, i) => [id, i]));
     const tray = mode === "tray",
       stack = mode === "stack";
     const pulse = flash(layer);
@@ -122,7 +124,14 @@ export async function viewer({
         if (!pivot.visible) continue;
         pivot.scale.setScalar(1);
         const at = posed.get(entry.id);
-        placePose(pivot, p.center, tray || at === undefined ? null : poses, at);
+        placePose(
+          pivot,
+          p.center,
+          tray || at === undefined ? null : poses,
+          at,
+          tray ? 0 : rolls?.[rolled.get(entry.id)],
+          { z: stemZ },
+        );
         if (tray) slot(pivot, entry.number - 1, p.size, false);
         else pivot.position.z += lift * (entry.level - (low + high) / 2);
         for (const mesh of pivot.children[0].children) {
@@ -189,7 +198,7 @@ export async function viewer({
     schedule();
   });
   animate?.subscribe((next) => {
-    poses = next;
+    ({ poses, rolls } = next);
     schedule();
   });
   app.ports.camera.subscribe(magnify);

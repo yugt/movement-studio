@@ -7,6 +7,7 @@ module Drive exposing
     , dateText
     , fromPosix
     , parseDate
+    , stemAngle
     , strikeDuration
     , struck
     , wind
@@ -32,7 +33,18 @@ advance dt speed s =
             Maybe.map (\k -> { k | seconds = k.seconds + dt }) s.strike
     in
     { s
-        | running = s.running + t
+        | press =
+            s.press
+                |> Maybe.map (\p -> { p | seconds = p.seconds + dt })
+                |> Maybe.andThen
+                    (\p ->
+                        if p.seconds < held p.button then
+                            Just p
+
+                        else
+                            Nothing
+                    )
+        , running = s.running + t
         , civil = s.civil + t / 86400
         , chrono =
             if s.chronoOn then
@@ -55,35 +67,75 @@ advance dt speed s =
     }
 
 
+{-| How long a control stays worked, in seconds.
+-}
+held : String -> Float
+held button =
+    if button == "wind" then
+        3
+
+    else
+        0.4
+
+
+push : String -> State -> State
+push button s =
+    { s | press = Just { button = button, seconds = 0 } }
+
+
+{-| Winds fully, turning the crown for a few seconds.
+-}
 wind : State -> State
 wind s =
-    { s | reserve = 1 }
+    push "wind" { s | reserve = 1 }
+
+
+{-| Turn of the stem about its axis: two turns a second while winding, ending on a whole turn.
+-}
+stemAngle : State -> Float
+stemAngle s =
+    case s.press of
+        Just p ->
+            if p.button == "wind" then
+                4 * pi * p.seconds
+
+            else
+                0
+
+        Nothing ->
+            0
 
 
 chronoStartStop : State -> State
 chronoStartStop s =
-    { s | chronoOn = not s.chronoOn }
+    push "start" { s | chronoOn = not s.chronoOn }
 
 
 {-| Only a stopped chronograph returns to zero.
 -}
 chronoReset : State -> State
 chronoReset s =
-    if s.chronoOn then
-        s
+    push "start"
+        (if s.chronoOn then
+            s
 
-    else
-        { s | chrono = 0, split = Nothing }
+         else
+            { s | chrono = 0, split = Nothing }
+        )
 
 
 chronoSplit : State -> State
 chronoSplit s =
-    case s.split of
-        Just _ ->
-            { s | split = Nothing }
+    push "split"
+        { s
+            | split =
+                case s.split of
+                    Just _ ->
+                        Nothing
 
-        Nothing ->
-            { s | split = Just s.chrono }
+                    Nothing ->
+                        Just s.chrono
+        }
 
 
 {-| Starts a strike of the time shown, unless one is sounding.
