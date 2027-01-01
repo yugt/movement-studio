@@ -10,7 +10,7 @@ import Kit.Print exposing (Mark(..), Print)
 
 gilt : Int
 gilt =
-    0x00B88A2E
+    0x00946A14
 
 
 line : Float -> Float -> Float -> String -> Mark

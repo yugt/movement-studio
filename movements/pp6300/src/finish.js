@@ -28,16 +28,16 @@ const shaders = {
     return 0.84 + 0.22 * sin(3.14159 * band) + 0.05 * brushed;`,
   // Overlapping grained spots, row by row.
   perlage: `
-    float pitch = 1.15;
-    float shade = 1.0;
+    float pitch = 1.5;
+    float shade = 0.97;
     for (int j = -1; j <= 1; j++)
       for (int i = -1; i <= 1; i++) {
         vec2 cell = floor(p / pitch) + vec2(float(i), float(j));
         vec2 d = p - (cell + 0.5) * pitch;
         float r = length(d);
-        if (r < 0.8 * pitch)
-          shade = 0.9 + 0.14 * sin(2.0 * atan(d.y, d.x) + 9.0 * r)
-            + 0.06 * sin(38.0 * r) - 0.08 * smoothstep(0.6, 0.8, r / pitch);
+        if (r < 0.78 * pitch)
+          shade = 0.97 + 0.045 * sin(2.0 * atan(d.y, d.x) + 5.0 * r)
+            + 0.015 * sin(22.0 * r) - 0.05 * smoothstep(0.62, 0.78, r / pitch);
       }
     return shade;`,
   // Fine rings about the wheel's own centre.
