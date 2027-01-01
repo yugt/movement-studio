@@ -1,5 +1,5 @@
 """Clearance of the whole watch on exact solids.  python -B cad/check.py [-j N] [--only A,T] [--accept]
-Every pair of parts that comes nearer than NEAR in any sampled pose: smallest distance, largest common volume. Poses: gear pairs 8 phases of a tooth, parts on their own axis 12 angles,
+Every pair of parts that comes nearer than NEAR in any sampled pose: smallest distance, largest common volume. Poses: gear pairs 8 phases of a tooth, the winding train 48 places of a turn of the stem, parts on their own axis 12 angles,
 the tourbillon 24 times of its three axes, the escapement 60 times of a swing, the split-seconds lever 36 places of its cam. Not covered: the strike in motion (blender/B_strike/strike_clash.py), levers in mid-swing.
 Classes: gear, running (they move against each other), seat (declared, at rest: screws and feet are modelled without their holes, so common volume is expected), apart (nothing declared, at rest)."""
 import argparse, itertools, json, math, os, sys, time
@@ -19,6 +19,13 @@ import running; from C_chrono import clamp_kin
 chain = lambda p: getattr(p, 'chain', None); HANDS = S.json.loads((S.ROOT/'params.json').read_text())['hands']; TURNS = set(f'E:{h}' for h in HANDS)|{k for k in P if k.split(':')[1] in {s for h in HANDS.values() for s in h['shaft']}}|{'E:sky_disc'}
 TURNS -= {f'E:{h}' for h, v in HANDS.items() if v['law'] == 'set'}|{k for k in P if k.split(':')[1] in {s for v in HANDS.values() if v['law'] == 'set' for s in v['shaft']}}      # moved by hand only
 moves = lambda k: bool(P[k].rate or k in TURNS) and P[k].axis is not None
+HAND = {k: v.hand for k, v in P.items() if getattr(v, 'hand', None)}; WOUND = {k for k in HAND if not k.split(':')[1].startswith(('ratchet_', 'click_'))}      # turned by the crown: (turns per turn of the stem, axis, centre); the winding wheels and the click work they carry are held, the clicks' rise is checks/linkage.py's
+CROWN = {frozenset((f'{m.key}:{x}', f'{m.key}:{y}')) for m in MODS for x, y in getattr(m, 'crown', ())}
+def wound(k, phi):
+    """place of a part with the stem turned by phi degrees about +y"""
+    if k not in HAND: return None
+    r, ax, c = HAND[k]; o = (*c, 0) if ax == 'z' else (c[0], 0, c[1])
+    return S.b.Location(o)*S.b.Location((0, 0, 0), (0, 0, 1) if ax == 'z' else (0, 1, 0), r*phi)*S.b.Location(tuple(-v for v in o))
 LOG = Path(os.environ['CADLOG']) if os.environ.get('CADLOG') else None          # one small file per worker with the pair it is at
 C = {}
 def pieces(k):
@@ -55,6 +62,9 @@ def flat(L):
 def reach(k):
     """box of everything the part can occupy"""
     c = np.concatenate([corners(s) for s in pieces(k)])
+    if k in WOUND:
+        _, ax, o = HAND[k]; lo, hi = c.min(0), c.max(0); i, j = (0, 1) if ax == 'z' else (0, 2); r = np.hypot(c[:, i]-o[0], c[:, j]-o[1]).max()
+        lo[i], lo[j], hi[i], hi[j] = o[0]-r, o[1]-r, o[0]+r, o[1]+r; return np.concatenate([lo, hi])
     if chain(P[k]): o = np.array(P[k].chain[0][0]); r = 11.5; return np.array([*(o-r), *(o+r)])
     lo, hi = c.min(0), c.max(0)
     if k in ('C:clamp_lever62', 'C:clamp_spring64'): return np.array([-5, -5, lo[2], 5, 5, hi[2]])
@@ -83,6 +93,8 @@ def poses(x, y):
             if k not in LEV: return None
             c = P[k].axis if LEV[k] == 0 else clamp_kin.table()['spring_root']; return S.b.Location((*c[:2], 0))*S.b.Location((0, 0, 0), (0, 0, 1), clamp_kin.pose(a)[LEV[k]])*S.b.Location((-c[0], -c[1], 0))
         return [(cam(x, a), cam(y, a)) for a in range(0, 360, 10)]
+    if x in HAND and HAND.get(y) == HAND[x]: return [(None, None)]                                      # fixed to one another: they turn as one
+    if x in WOUND or y in WOUND: return [(wound(x, 7.5*i), wound(y, 7.5*i)) for i in range(48)]      # a turn of the stem; wheels geared together stay in step
     mx, my = moves(x), moves(y)
     if f in MESH and p.rate:
         z = next(g['teeth'] for g in p.teeth); m = [mm for M in MODS for mm in M.meshes if {f'{M.key}:{mm[0]}', f'{M.key}:{mm[1]}'} == f]
@@ -118,7 +130,7 @@ def judge(pair):
             if w > vol[3]: vol = (vol[0], int(i), int(j), w)
         if max(tot.values()) > vol[0]: vol = (max(tot.values()), *vol[1:])
     if best[0] > NEAR: return None
-    f = frozenset((x, y)); still = len(J) == 1; c = 'gear' if f in MESH else ('seat' if f in FIT else 'apart') if still else 'running'
+    f = frozenset((x, y)); still = len(J) == 1; c = 'gear' if f in MESH|CROWN else ('seat' if f in FIT else 'apart') if still else 'running'
     return dict(a=x, b=y, cls=c, declared=f in FIT or f in MESH, gap=round(best[0], 4), volume=round(vol[0], 5), at=[best[1:], vol[1:3]], poses=len(J), s=round(time.time()-t0, 1))
 def info(k): L = pieces(k); return k, dict(solids=len(L), volume=round(sum(s.vol for s in L), 5), mass_mg=round(sum(s.vol*S.DENSITY[s.mat] for s in L), 4), valid=all(s.shape.is_valid for s in L)), list(map(float, reach(k))) if L else None
 if __name__ == '__main__':

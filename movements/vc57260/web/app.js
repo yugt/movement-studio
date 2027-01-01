@@ -4,7 +4,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { build, pack } from './bvh.js';
 import { clock, hebrew, iso, abroad, raw, pose, twist, balance } from './motion.js';
-import { BACK_WINDOWS } from './params.js';
+import { BACK_WINDOWS, FRONT_WINDOWS, TOURBILLON } from './params.js';
 import { sound, toggle, audible, log } from './sound.js';
 import { strike, joints, clockwork, DRAWN_AT, state, striking } from './strike.js';
 
@@ -39,8 +39,7 @@ function word(t, font, x, y, z, cap, wide) {                              // t f
 }
 // the back dial is written as seen from the back and then turned over
 const flat = (l, m) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(l.map(q => new THREE.Vector2(...q))), 1), m); o.userData.quick = 0; return o; };
-const rear = new THREE.Group(); rear.rotation.y = Math.PI; face1.add(rear); const lines = (cx, cy, r0, r1, list) => { for (const [a, w, r = r0] of list) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), h = w * .625, at = (q, v) => [cx + s * q + c * v, cy + c * q - s * v], o = flat([at(r, h), at(r, -h), at(r1, -h), at(r1, h)], ink); o.position.z = 17.66; rear.add(o); } };
-for (const sx of [-1, 1]) { const m = a => sx > 0 ? a : 360 - a; lines(11 * sx, -10.5, 12.33, 13.34, Array.from({ length: 38 }, (_, i) => [m(95 + 1.6 * i), i % 6 ? .09 : .16])); lines(11 * sx, -10.5, 6.6, 7.36, Array.from({ length: 23 }, (_, i) => [m(97 + 2.5 * i), i % 6 ? .09 : .16])); }
+const rear = new THREE.Group(); rear.rotation.y = Math.PI; face1.add(rear);
 let shade = null, shaded = -1; const night = mats[J.mats.findIndex(m => m.name === 'navy')];
 function daylight(h) {                                                    // gold by day, dark by night, the edge crossing the round window from 5 to 7 and from 17 to 19
   const f = Math.round(60 * (h < 12 ? Math.min(1, Math.max(0, (7 - h) / 2)) : Math.min(1, Math.max(0, (h - 17) / 2)))) / 60; if (f === shaded) return; shaded = f; if (shade) { rear.remove(shade); shade.geometry.dispose(); shade = null; } if (!f) return;
@@ -49,7 +48,8 @@ function daylight(h) {                                                    // gol
 let numbers = null;
 function windows(j, d) {
   daylight(abroad(+d)); const key = d.toDateString(); if (key === written) return; written = key; if (words) { face1.remove(words); for (const o of words.children) o.geometry.dispose(); rear.remove(numbers); for (const o of numbers.children) o.geometry.dispose(); } numbers = new THREE.Group(); rear.add(numbers); numbers.add(word(String(iso(d).day), glyphs.B, ...BACK_WINDOWS.day, 17.75, 1.6, 2), word(String(d.getFullYear() % 4 || 4), glyphs.B, ...BACK_WINDOWS.leap, 17.75, 1.6, 2)); words = new THREE.Group(); face1.add(words); const turn = s => [...s].reverse().join('');
-  words.add(word(turn(j.day), glyphs.H, -25.7, -15.4, 17.62, 1.95, 5.8), word(turn(j.month), glyphs.H, 25.7, -15.4, 17.62, 1.95, 5.8)); [...String(j.year)].forEach((c, i) => words.add(word(c, glyphs.R, -3.6 + 2.4 * i, -28.15, 17.68, 2.25, 2)));
+  const { hebrew: { at: [hx, hy], size: [hw] }, year: { at: [yx, yy], size: [cw] } } = FRONT_WINDOWS;
+  words.add(word(turn(j.day), glyphs.H, -hx, hy, 17.62, 1.6, hw - .8), word(turn(j.month), glyphs.H, hx, hy, 17.62, 1.6, hw - .8)); [...String(j.year)].forEach((c, i) => words.add(word(c, glyphs.R, yx + cw * (i - 1.5), yy, 17.68, 2.25, 2)));
 }
 const packed = pack(trees); info.buildMs = Math.round(performance.now() - t0); info.tris = packed.tris;
 const tex = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; }, nodeTex = tex(packed.nd, packed.W, packed.nh), triTex = tex(packed.td, packed.W, packed.th), at = (t, i) => textureLoad(t, ivec2(i.mod(packed.W), i.div(packed.W)));
@@ -144,7 +144,7 @@ function fit() {
 wire(); fit();
 
 // ---- looking around: the studio stands still, the watch is turned in it, as in the film
-const VIEWS = { front: { yaw: -18, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, back: { yaw: 162, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, tourbillon: { yaw: 186, pitch: 12, at: [0, -18.6, -14], h: 16, w: 16 }, inside: { yaw: -20, pitch: 14, at: [0, 0, 0], h: 54, w: 52 }, strike: { yaw: 30, pitch: 21, at: [-4, -13, -4], h: 29, w: 37 } };
+const VIEWS = { front: { yaw: -18, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, back: { yaw: 162, pitch: 8, at: [0, 15, 0], h: 84, w: 57 }, tourbillon: { yaw: 186, pitch: 12, at: [...TOURBILLON, -14], h: 16, w: 16 }, inside: { yaw: -20, pitch: 14, at: [0, 0, 0], h: 54, w: 52 }, strike: { yaw: 30, pitch: 21, at: [-4, -13, -4], h: 29, w: 37 } };
 const f = Math.tan(camera.fov * Math.PI / 360), far = v => Math.max(v.h / f, v.w / (f * camera.aspect)), go = { yaw: 0, pitch: 0, D: 400, at: [0, 0, 0] }, now = { yaw: 0, pitch: 0, D: 400, at: [0, 0, 0] }; let bare = Q.get('hide') ||'', open = Q.get('open') === '1', where = 'front', live = true, held = Date.now();
 function look(n, jump) { where = n; const v = VIEWS[n]; let y = v.yaw; while (y - go.yaw > 180) y -= 360; while (y - go.yaw < -180) y += 360; Object.assign(go, { yaw: y, pitch: v.pitch, D: far(v), at: [...v.at] }); if (jump) Object.assign(now, go, { at: [...go.at] }); }
 if (TEST) { const [yaw, pitch, D, ...a] = (Q.get('cam') || '-18,8,450,0,8,0').split(',').map(Number); Object.assign(go, { yaw, pitch, D, at: a }); Object.assign(now, go, { at: [...a] }); } else look(VIEWS[Q.get('view')] ? Q.get('view') : 'front', true);
@@ -164,10 +164,10 @@ const CASE = '<path d="M10 5.2V3.6a2 2 0 0 1 4 0v1.6"/><circle cx="12" cy="13.5"
 if (!Q.has('bare')) {
   const bar = document.createElement('div'); bar.id = 'panel'; bar.setAttribute('role', 'toolbar'); document.body.append(bar);
   const dress = (b, icon, name, on) => { if (b.name_ !== icon) { b.name_ = icon; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`; } if (b.title !== name) { b.title = name; b.setAttribute('aria-label', name); } if (on !== undefined) b.setAttribute('aria-pressed', on); }, B = fn => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { fn(); draw(); }; bar.append(b); return b; };
-  const V = [['front', '正面'], ['back', '背面'], ['tourbillon', '陀飞轮']].map(([k, n]) => [B(() => look(k)), k, n]), bell = B(() => { live = true; look('strike'); if (!audible()) toggle(true); strike(Date.now()); });
+  const V = [['front', 'Front'], ['back', 'Back'], ['tourbillon', 'Tourbillon']].map(([k, n]) => [B(() => look(k)), k, n]), bell = B(() => { live = true; look('strike'); if (!audible()) toggle(true); strike(Date.now()); });
   const gap = bar.appendChild(document.createElement('i')), o = B(() => { open = !open; if (open && where !== 'tourbillon') look('inside'); else if (!open && (where === 'inside' || where === 'strike')) look('front'); }), s = B(() => { live = !live; }), a = B(() => { toggle(); });
-  const apart = bar.appendChild(document.createElement('a')); apart.href = './parts.html'; dress(apart, 'parts', '零件分解');
-  const draw = () => { for (const [b, k, n] of V) dress(b, k, n, where === k); dress(bell, 'strike', '报时', where === 'strike'); dress(o, 'open', open ? '合上' : '开壳', open); dress(s, live ? 'pause' : 'play', live ? '定格' : '继续走时'); dress(a, audible() ? 'loud' : 'mute', audible() ? '静音' : '声音'); }; draw();
+  const apart = bar.appendChild(document.createElement('a')); apart.href = './parts.html'; dress(apart, 'parts', 'Part by part');
+  const draw = () => { for (const [b, k, n] of V) dress(b, k, n, where === k); dress(bell, 'strike', 'Strike the time', where === 'strike'); dress(o, 'open', open ? 'Close the case' : 'Open the case', open); dress(s, live ? 'pause' : 'play', live ? 'Pause' : 'Resume'); dress(a, audible() ? 'loud' : 'mute', audible() ? 'Mute' : 'Sound'); }; draw();
 }
 if (!TEST) addEventListener('resize', () => { fit(); look(where, true); }); $('#load')?.remove();
 let ft = performance.now() + 3000, fn = 0; document.addEventListener('visibilitychange', () => { ft = performance.now() + 2000; });

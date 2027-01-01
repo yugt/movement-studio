@@ -1,0 +1,33 @@
+.tray-mode :is(#labels, watch-stage) {
+  min-height: 100%;
+}
+
+.card:is(.watch-time, .watch-keys) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  max-width: 100%;
+}
+
+:is(.watch-time, .watch-keys) .key {
+  padding: 4px 10px;
+}
+
+.watch-time input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  color-scheme: dark light;
+}
+
+.watch-keys .rule {
+  width: 1px;
+  align-self: stretch;
+  background: currentcolor;
+  opacity: 0.2;
+}

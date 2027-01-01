@@ -73,10 +73,14 @@ def audit():
         d, g = interface(P[a], P[b])
         if d > CENTER or g > GAP: found.append((F if b == 'D:back_input' else R)(f'drives {a} -> {b}: disconnected, axis error {d:.5f} mm (limit {CENTER}), axial gap {g:.5f} mm (limit {GAP})'))
         else: edge(graph, a, b, 1.)
+    for M in mods.values():                                     # hand winding: one arbor, and the right angle (its geometry is judged by linkage.py)
+        for a, b in getattr(M, 'rigid', ()): edge(graph, 'A:'+a, 'A:'+b, 1.)
+        for a, b in getattr(M, 'crown', ()): edge(graph, 'A:'+a, 'A:'+b, P['A:'+b].hand[0]/P['A:'+a].hand[0])
+    if 'A:winding_pinion' in P: edge(graph, 'E:winding_stem', 'A:winding_pinion', 1.)
     goals = {'A:barrel_great': ['T:cage_outer', 'T:cage_middle', 'T:cage_inner', 'T:escape_wheel', 'B:snail_arbor', 'C:clamp_chrono']+
                                [n for n, p in P.items() if n.startswith('E:hand_') and p.rate],
              'A:barrel_small': ['A:strike_governor', 'B:rack_gear', 'B:fly'],
-             'A:keyless_wheel_2': ['A:winding_wheel', 'A:ratchet_ring_great', 'A:ratchet_ring_small']}
+             'E:winding_stem': ['A:winding_wheel', 'A:ratchet_ring_great', 'A:ratchet_ring_small']}
     for start, sinks in goals.items():
         rates, bad = propagate(graph, start, P[start].rate or 1.)
         found += [R('drives '+s) for s in bad]
