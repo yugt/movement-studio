@@ -1,0 +1,63 @@
+// Lays every drawing of src/prints on its part as a textured patch.
+import * as T from "three";
+import "@fontsource-variable/jost";
+
+const files = import.meta.glob(["./*.js", "!./kit.js", "!./paint.js"], {
+  eager: true,
+});
+const drawings = Object.values(files).flatMap((file) => file.default);
+
+// Fine enough for lettering of 0.5 mm at close zoom, within the device's textures.
+const perMillimetre = 56;
+
+function patch(drawing, part, layout, limit, anisotropy) {
+  const [width, height] = drawing.box ?? [
+    2 * drawing.radius,
+    2 * drawing.radius,
+  ];
+  const density = Math.min(perMillimetre, limit / Math.max(width, height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(width * density);
+  canvas.height = Math.ceil(height * density);
+  const ctx = canvas.getContext("2d");
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.scale(density, -density);
+  drawing.draw(ctx, layout);
+  const map = new T.CanvasTexture(canvas);
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = anisotropy;
+  const material = new T.MeshStandardMaterial({
+    map,
+    transparent: true,
+    depthWrite: false,
+    roughness: 0.55,
+    metalness: 0.1,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+  });
+  const mesh = new T.Mesh(new T.PlaneGeometry(width, height), material);
+  const front = (drawing.side ?? 1) > 0;
+  const { bounds } = part;
+  const lift = drawing.z ?? 0.01;
+  const [x, y] = drawing.center ?? [0, 0];
+  mesh.position.set(x, y, front ? bounds.max.z + lift : bounds.min.z - lift);
+  // Half a turn about y reads correctly from the back.
+  if (!front) mesh.rotation.y = Math.PI;
+  mesh.userData.metal = mesh.userData.illustration = material;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
+export async function prints(parts, { renderer, meta }) {
+  await document.fonts.load('400 100px "Jost Variable"');
+  const byId = new Map(parts.map((p) => [p.entry.id, p]));
+  const limit = Math.min(2048, renderer.capabilities.maxTextureSize);
+  const anisotropy = renderer.capabilities.getMaxAnisotropy();
+  for (const drawing of drawings) {
+    const part = byId.get(drawing.part);
+    if (part)
+      part.pivot.children[0].add(
+        patch(drawing, part, meta.layout, limit, anisotropy),
+      );
+  }
+}

@@ -1,0 +1,286 @@
+module Drive exposing
+    ( advance
+    , blows
+    , chronoReset
+    , chronoSplit
+    , chronoStartStop
+    , dateText
+    , fromPosix
+    , parseDate
+    , strikeDuration
+    , struck
+    , wind
+    )
+
+{-| What the controls do to the State. Modules turn the State into motion; the arithmetic of a strike or a
+chronograph press is here, one function each.
+-}
+
+import Model exposing (State, Strike)
+import Time
+
+
+{-| `dt` seconds pass on screen, `speed` times as many on the watch. A strike sounds in real time.
+-}
+advance : Float -> Float -> State -> State
+advance dt speed s =
+    let
+        t =
+            dt * speed
+
+        strike =
+            Maybe.map (\k -> { k | seconds = k.seconds + dt }) s.strike
+    in
+    { s
+        | running = s.running + t
+        , civil = s.civil + t / 86400
+        , chrono =
+            if s.chronoOn then
+                s.chrono + t
+
+            else
+                s.chrono
+        , reserve = max 0 (s.reserve - t / (72 * 3600))
+        , strike =
+            case strike of
+                Just k ->
+                    if k.seconds < strikeDuration k then
+                        strike
+
+                    else
+                        Nothing
+
+                Nothing ->
+                    Nothing
+    }
+
+
+wind : State -> State
+wind s =
+    { s | reserve = 1 }
+
+
+chronoStartStop : State -> State
+chronoStartStop s =
+    { s | chronoOn = not s.chronoOn }
+
+
+{-| Only a stopped chronograph returns to zero.
+-}
+chronoReset : State -> State
+chronoReset s =
+    if s.chronoOn then
+        s
+
+    else
+        { s | chrono = 0, split = Nothing }
+
+
+chronoSplit : State -> State
+chronoSplit s =
+    case s.split of
+        Just _ ->
+            { s | split = Nothing }
+
+        Nothing ->
+            { s | split = Just s.chrono }
+
+
+{-| Starts a strike of the time shown, unless one is sounding.
+-}
+struck : State -> State
+struck s =
+    case s.strike of
+        Just _ ->
+            s
+
+        Nothing ->
+            let
+                minutes =
+                    floor ((s.civil - toFloat (floor s.civil)) * 1440 + 1.0e-6)
+            in
+            { s
+                | strike =
+                    Just
+                        { seconds = 0
+                        , hours = modBy 12 (minutes // 60 + 11) + 1
+                        , quarters = modBy 60 minutes // 15
+                        , minutes = modBy 15 minutes
+                        , full = not s.hoursOnly
+                        }
+            }
+
+
+
+-- The Westminster phrases as gongs 0 (B, lowest), 1 (E), 2 (F sharp), 3 (G sharp).
+
+
+phrases : Int -> List (List Int)
+phrases quarters =
+    case quarters of
+        1 ->
+            [ [ 3, 2, 1, 0 ] ]
+
+        2 ->
+            [ [ 1, 3, 2, 0 ], [ 1, 2, 3, 1 ] ]
+
+        3 ->
+            [ [ 3, 1, 2, 0 ], [ 0, 2, 3, 1 ], [ 3, 2, 1, 0 ] ]
+
+        _ ->
+            []
+
+
+{-| (seconds from the start, gong) of every hammer blow.
+-}
+blows : Strike -> List ( Float, Int )
+blows k =
+    let
+        row start step gongs =
+            List.indexedMap (\i g -> ( start + step * toFloat i, g )) gongs
+
+        after list start =
+            List.reverse list |> List.head |> Maybe.map (Tuple.first >> (+) 1.4) |> Maybe.withDefault start
+
+        hours =
+            row 0.3 1.1 (List.repeat k.hours 0)
+
+        quarters =
+            List.foldl
+                (\phrase done -> done ++ row (after done (after hours 0)) 0.55 phrase)
+                []
+                (phrases k.quarters)
+
+        minutes =
+            row (after quarters (after hours 0)) 0.7 (List.repeat k.minutes 3)
+    in
+    if k.full then
+        hours ++ quarters ++ minutes
+
+    else
+        hours
+
+
+strikeDuration : Strike -> Float
+strikeDuration k =
+    (List.reverse (blows k) |> List.head |> Maybe.map Tuple.first |> Maybe.withDefault 0) + 2
+
+
+
+-- Civil time
+
+
+{-| Civil time of Geneva without summer time (UTC+1), in days since 2000-01-01 00:00.
+-}
+fromPosix : Time.Posix -> Float
+fromPosix now =
+    (toFloat (Time.posixToMillis now) / 1000 - 946684800 + 3600) / 86400
+
+
+
+-- Days since 2000-01-01 of a Gregorian date, and back (H. Hinnant's era arithmetic).
+
+
+fromDate : Int -> Int -> Int -> Int
+fromDate year month day =
+    let
+        y =
+            if month <= 2 then
+                year - 1
+
+            else
+                year
+
+        era =
+            y // 400
+
+        yoe =
+            y - era * 400
+
+        doy =
+            (153 * modBy 12 (month + 9) + 2) // 5 + day - 1
+    in
+    era * 146097 + yoe * 365 + yoe // 4 - yoe // 100 + doy - 730425
+
+
+toDate : Int -> ( Int, Int, Int )
+toDate days =
+    let
+        z =
+            days + 730425
+
+        era =
+            z // 146097
+
+        doe =
+            z - era * 146097
+
+        yoe =
+            (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
+
+        doy =
+            doe - (365 * yoe + yoe // 4 - yoe // 100)
+
+        mp =
+            (5 * doy + 2) // 153
+
+        month =
+            if mp < 10 then
+                mp + 3
+
+            else
+                mp - 9
+
+        year =
+            yoe + era * 400
+    in
+    ( if month <= 2 then
+        year + 1
+
+      else
+        year
+    , month
+    , doy - (153 * mp + 2) // 5 + 1
+    )
+
+
+{-| "2025-08-29T10:10", as a datetime-local field writes it. Years 1600 to 9999.
+-}
+dateText : Float -> String
+dateText civil =
+    let
+        minutes =
+            floor (civil * 1440 + 1.0e-6)
+
+        days =
+            floor (toFloat minutes / 1440)
+
+        ( y, m, d ) =
+            toDate days
+
+        of_ n =
+            String.padLeft 2 '0' (String.fromInt n)
+
+        left =
+            minutes - days * 1440
+    in
+    String.fromInt y ++ "-" ++ of_ m ++ "-" ++ of_ d ++ "T" ++ of_ (left // 60) ++ ":" ++ of_ (modBy 60 left)
+
+
+parseDate : String -> Maybe Float
+parseDate value =
+    case String.split "T" value of
+        [ date, time ] ->
+            case ( List.filterMap String.toInt (String.split "-" date), List.filterMap String.toInt (List.take 2 (String.split ":" time)) ) of
+                ( [ y, m, d ], [ hour, minute ] ) ->
+                    if y >= 1600 && y <= 9999 then
+                        Just (toFloat (fromDate y m d) + toFloat (hour * 60 + minute) / 1440)
+
+                    else
+                        Nothing
+
+                _ ->
+                    Nothing
+
+        _ ->
+            Nothing

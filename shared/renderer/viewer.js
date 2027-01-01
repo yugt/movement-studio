@@ -6,6 +6,7 @@ import { gestures, pickPart } from "./gestures.js";
 import { orientStack, stackTilt } from "./stack.js";
 import { trayLayout } from "./tray.js";
 import { rubies, rubyBlend, rubyEmission, rubyIntensity } from "./ruby.js";
+import { place as placePose } from "./pose.js";
 
 function material(color, surface) {
   const ruby = rubies[surface];
@@ -24,12 +25,24 @@ function material(color, surface) {
 
 // `flip` is the axis of the half turn between back and dial. A wristwatch movement
 // is turned over its stem; "y" keeps the pendant of a pocket watch at the top.
-export async function viewer({ surfaces = {}, flip = "x" } = {}) {
+// `finishes(entry, color)` may return a part's own material, and `ready` may
+// decorate the built parts. A movement whose Elm has an `animate` port sends
+// [angle, x, y, z] for each id in the render message's `moving`. `connect` gets
+// the app before the meshes, for a movement's own ports.
+export async function viewer({
+  surfaces = {},
+  flip = "x",
+  finishes = () => null,
+  ready,
+  connect,
+} = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
     app,
     parts,
+    meta,
     render,
+    animate,
     host,
     labels,
     renderer,
@@ -41,14 +54,18 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
   } = await loadStage({
     describe: ({ pieces, ...entry }) => entry,
     flags: (parts) => ({ parts }),
-    metal: (id, color) => material(color, surfaces[id]),
+    connect,
+    metal: (id, color, box, piece, turnings, entry) =>
+      finishes(entry, color) ?? material(color, surfaces[id]),
   });
+  await ready?.(parts, { renderer, meta });
   const pivots = parts.map((p) => p.pivot);
+  let poses;
   const flash = layerFlash();
   const bounds = new T.Box3();
   for (const part of parts) bounds.union(part.bounds);
   const center = bounds.getCenter(new T.Vector3());
-  const size = Math.max(...bounds.getSize(new T.Vector3()).toArray());
+  const size = Math.max(1, ...bounds.getSize(new T.Vector3()).toArray());
   const levels = parts.map((p) => p.entry.level);
   const low = Math.min(...levels),
     high = Math.max(...levels);
@@ -64,12 +81,13 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
   function draw() {
     queued = false;
     if (!frame || !width || !height) return;
-    const { mode, selected, visible, dial, layer } = frame;
+    const { mode, selected, visible, dial, layer, moving = [] } = frame;
+    const posed = new Map(moving.map((id, i) => [id, 4 * i]));
     const tray = mode === "tray",
       stack = mode === "stack";
     const pulse = flash(layer);
     if (pulse) schedule();
-    const place = tray ? trayLayout(labels, parts.length, width, height) : null;
+    const slot = tray ? trayLayout(labels, parts.length, width, height) : null;
     if (!tray) {
       labels.style.gridTemplateColumns = "";
       labels.style.gridTemplateRows = "";
@@ -102,10 +120,10 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
         const { pivot, entry } = p;
         pivot.visible = solo ? chosen.includes(p) : visible.includes(entry.id);
         if (!pivot.visible) continue;
-        pivot.rotation.set(0, 0, 0);
         pivot.scale.setScalar(1);
-        pivot.position.copy(p.center);
-        if (tray) place(pivot, entry.number - 1, p.size, false);
+        const at = posed.get(entry.id);
+        placePose(pivot, p.center, tray || at === undefined ? null : poses, at);
+        if (tray) slot(pivot, entry.number - 1, p.size, false);
         else pivot.position.z += lift * (entry.level - (low + high) / 2);
         for (const mesh of pivot.children[0].children) {
           const mat =
@@ -114,7 +132,7 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
               : mesh.userData.metal;
           mesh.material = mat;
           const highlight = !solo && chosen.includes(p);
-          const active = pulse && layer === entry.id;
+          const active = pulse && (layer === entry.id || layer === entry.group);
           mat.emissive.setHex(
             highlight
               ? selectionEmission
@@ -168,6 +186,10 @@ export async function viewer({ surfaces = {}, flip = "x" } = {}) {
   render.subscribe((next) => {
     if (frame?.mode !== next.mode || frame?.dial !== next.dial) reset();
     frame = next;
+    schedule();
+  });
+  animate?.subscribe((next) => {
+    poses = next;
     schedule();
   });
   app.ports.camera.subscribe(magnify);
