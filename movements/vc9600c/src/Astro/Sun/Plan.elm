@@ -166,12 +166,12 @@ sunModule =
 
 sunIdler1 : Point
 sunIdler1 =
-    ( 3.2205, -7.7252 )
+    ( 3.3762, -7.6921 )
 
 
 sunIdler2 : Point
 sunIdler2 =
-    ( 3.0345, -13.0019 )
+    ( 3.0689, -12.9632 )
 
 
 sunShaft : Point

@@ -1,4 +1,4 @@
-module Astro.Sun.Parts exposing (arborAngle, meshes, parts, pipes, pivots, pose, wheels)
+module Astro.Sun.Parts exposing (Body, bodies, meshes, parts, pipes, pivots, pose, wheels)
 
 import Array
 import Astro.Sun.Cam as Cam exposing (Track)
@@ -201,7 +201,7 @@ yearArbors =
         Plan.zodiacA
         (\s -> -(yearTurn s) * 97 / 12)
         [ Cog "sun-za-1" 12 0.12 Plan.p1 zodiacAPhase, Cog "sun-za-2" 12 0.12 Plan.p2 0 ]
-        (fromPlate Plan.arborFront 0.2)
+        (rod 9.1 Plan.arborFront 0.2)
         Finish.steel
         ourTrain
         Inferred
@@ -398,21 +398,12 @@ sectorRoot l =
     Gear.pointAt l.pivot (pitchRadius l - 1.35 * l.module_ - 0.2) (sectorMiddle l)
 
 
-{-| Where the post between the height lever's two sectors stands, on its finger arm.
+{-| Where the post between the height lever's two sectors stands: off to the side of the sector, so that it
+stays clear of the equation lever on the same stud as both swing.
 -}
 postAt : Lever -> Point
 postAt l =
-    let
-        ( px, py ) =
-            l.pivot
-
-        ( fx, fy ) =
-            Cam.fingerAt l.track.follower (restLever l.track)
-
-        k =
-            2 / sqrt ((fx - px) ^ 2 + (fy - py) ^ 2)
-    in
-    ( px + k * (fx - px), py + k * (fy - py) )
+    Gear.pointAt l.pivot 4 (sectorMiddle l - degrees 20)
 
 
 leverSolid : Lever -> Solid
@@ -441,7 +432,8 @@ leverSolid l =
         second =
             case l.upper of
                 Just high ->
-                    [ Gear.disc { at = postAt l, z = from, height = Tuple.second high - from, radius = 0.2, bore = 0 }
+                    [ arm l.level l.pivot (postAt l)
+                    , Gear.disc { at = postAt l, z = from, height = Tuple.second high - from, radius = 0.2, bore = 0 }
                     , arm high (postAt l) (sectorRoot l)
                     , sector l high
                     ]
@@ -606,17 +598,6 @@ ringPart r =
 arbors : List Arbor
 arbors =
     yearArbors ++ List.concatMap backArbors backs ++ List.concatMap rollerArbors rings
-
-
-{-| An arbor's turn since rest, for the tests.
--}
-arborAngle : String -> State -> Float
-arborAngle id s =
-    arbors
-        |> List.filter (\a -> a.id == id)
-        |> List.head
-        |> Maybe.map (\a -> a.angle s - a.angle Model.rest)
-        |> Maybe.withDefault 0
 
 
 
@@ -987,3 +968,89 @@ pivots =
            , at "sun-height-pipe-front" Plan.sun 10.36 1 0.47 True
            , at "sun-zodiac-boss" Plan.sun (Tuple.first Plan.zodiacRim) 1 Plan.zodiacRadii.inner False
            ]
+
+
+
+-- Clearance
+
+
+{-| A round-ended bar in plan between two depths: what one moving or fixed piece fills at an instant. Wheels
+are taken at their tip radius.
+-}
+type alias Body =
+    { owner : String, from : Float, to : Float, a : Point, b : Point, radius : Float }
+
+
+{-| The works behind and in front of the year wheel, with the levers where they stand at `s`. The year wheel,
+the rings and the disc are left out: they turn on their own axes in their own depths.
+-}
+bodies : State -> List Body
+bodies s =
+    let
+        round_ owner ( from, to ) at radius =
+            Body ("astro." ++ owner) from to at at radius
+
+        cogBody owner at c =
+            round_ owner c.level at (c.module_ * (toFloat c.teeth / 2 + 0.95))
+
+        arborBodies a =
+            round_ a.id ( a.rod.from, a.rod.to ) a.at a.rod.radius :: List.map (cogBody a.id a.at) a.cogs
+
+        bar l ( from, to ) a b radius =
+            Body ("astro." ++ l.id) from to a b radius
+
+        leverBodies l =
+            let
+                turned =
+                    swing l.track s
+
+                move =
+                    Model.turn l.pivot turned
+
+                moved ( x, y ) =
+                    ( move.x + x * cos turned - y * sin turned, move.y + x * sin turned + y * cos turned )
+
+                finger =
+                    Cam.fingerAt l.track.follower (Motion.lever l.track s)
+
+                middle =
+                    sectorMiddle l + turned
+
+                half =
+                    degrees 9 + 3 * 2 * pi / toFloat l.teeth
+
+                tip =
+                    pitchRadius l + 0.95 * l.module_
+
+                rim i =
+                    Gear.pointAt l.pivot (tip - 0.2) (middle - half + 2 * half * toFloat i / 6)
+
+                plate level =
+                    bar l level l.pivot (moved (sectorRoot l)) 0.25
+                        :: List.map (\i -> bar l level (rim i) (rim (i + 1)) 0.2) (List.range 0 5)
+
+                ( from_, to_ ) =
+                    l.level
+            in
+            bar l l.level l.pivot finger 0.25
+                :: bar l ( min to_ l.fingerTo, max from_ l.fingerTo ) finger finger Plan.fingerRadius
+                :: plate l.level
+                ++ (case l.upper of
+                        Just high ->
+                            bar l l.level l.pivot (moved (postAt l)) 0.25
+                                :: bar l ( from_, Tuple.second high ) (moved (postAt l)) (moved (postAt l)) 0.2
+                                :: bar l high (moved (postAt l)) (moved (sectorRoot l)) 0.25
+                                :: plate high
+
+                        Nothing ->
+                            []
+                   )
+
+        pipeBodies p =
+            [ round_ p.id p.level Plan.sun (0.1 * (toFloat p.teeth / 2 + 0.95)), round_ p.id ( p.from, 10.96 ) Plan.sun p.radius ]
+    in
+    List.concatMap arborBodies arbors
+        ++ List.concatMap leverBodies levers
+        ++ List.concatMap pipeBodies pipeList
+        ++ List.map (\( name, at, top ) -> round_ ("sun-" ++ name ++ "-stud") ( Plan.arborBack, top ) at 0.25) leverStuds
+        ++ [ round_ "sun-year-stud" ( 8.62, 9.39 ) Plan.sun Plan.studRadius ]
