@@ -1,4 +1,4 @@
-module Going.Motion exposing (dayNightTurn, fingerAt, parts, poses, step, zoneTurn)
+module Going.Motion exposing (dayNightTurn, fingerAt, parts, poses, step, tailEnd, zoneTurn)
 
 {-| Motion work, second time zone and its day and night.
 
@@ -849,3 +849,40 @@ poses shown state =
     ]
         ++ pusherPoses zone state plus
         ++ pusherPoses zone state minus
+
+
+{-| Where the end of a pusher lever's tail is, with the hands at `shown` beats:
+the case's push rod rests on it.
+-}
+tailEnd : Bool -> Float -> State -> Point
+tailEnd ahead shown state =
+    let
+        p =
+            if ahead then
+                plus
+
+            else
+                minus
+
+        end =
+            List.reverse p.tail |> List.head |> Maybe.withDefault p.pivot
+
+        swing =
+            case state.push of
+                Just press ->
+                    if press.ahead == ahead then
+                        (carried p (fingerAt ahead (zoneTurn state (Gear.turn Layout.rate.hour shown)) (press.elapsed / State.pushSeconds))).swing
+
+                    else
+                        0
+
+                Nothing ->
+                    0
+
+        ( px, py ) =
+            p.pivot
+
+        ( x, y ) =
+            end
+    in
+    Kit.add p.pivot (Kit.rotate swing ( x - px, y - py ))

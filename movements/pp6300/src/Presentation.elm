@@ -7,7 +7,8 @@ import Html.Events exposing (onClick)
 import Html.Lazy exposing (lazy2)
 import Profile
 import Session exposing (Entry, Model, Msg(..), groupIds, running, selected)
-import State exposing (Crown(..), StrikeMode(..))
+import State exposing (Corrector(..), Crown(..), StrikeMode(..))
+import Studio.Crown as Crown
 import Studio.Disassembly as Guide
 import Studio.Exploded as Exploded
 import Studio.Format exposing (two)
@@ -155,11 +156,34 @@ controls m =
 
         crown value label =
             choice (m.watch.crown == value) label (SetCrown value)
+
+        percent k =
+            String.fromInt (round (100 * k)) ++ " %"
+
+        -- What turning the crown does in each of its positions.
+        turning =
+            case m.watch.crown of
+                Winding ->
+                    row ("WIND · movement " ++ percent m.watch.reserve.going ++ " · strike " ++ percent m.watch.reserve.strike)
+                        [ btn "" (Wind -3) "Turn the crown counterclockwise: winds the strikework" [ text "↺ strike" ]
+                        , btn "" (Wind 3) "Turn the crown clockwise: winds the movement" [ text "↻ movement" ]
+                        ]
+
+                AlarmSetting ->
+                    row "SET THE ALARM" (Crown.adjust Adjust [ -60, -15, 15, 60 ])
+
+                HandSetting ->
+                    row "SET THE TIME" (Crown.adjust Adjust [ -60, -1, 1, 60 ])
+
+        correct which label =
+            btn "" (Correct which) ("Corrector: " ++ label) [ text label ]
     in
     div [ class "watch-controls" ]
         [ row "STRIKE" [ mode Silent "Silence", mode Grande "Grande", mode Petite "Petite" ]
         , row "CROWN" [ crown Winding "R", crown AlarmSetting "A", crown HandSetting "H" ]
+        , turning
         , row ("SECOND ZONE +" ++ String.fromInt m.watch.zoneHours ++ " h") [ btn "" (Zone -1) "Second zone back an hour" [ text "−" ], btn "" (Zone 1) "Second zone on an hour" [ text "+" ] ]
+        , row "CORRECTORS" [ correct DayCorrector "Day", correct DateCorrector "Date", correct MonthCorrector "Month", correct MoonCorrector "Moon", correct YearBack "Year −", correct YearForward "Year +" ]
         , row "ADVANCE" [ btn "" (Jump 3600) "Advance an hour" [ text "1 h" ], btn "" (Jump 86400) "Advance a day" [ text "1 day" ], btn "" (Jump (28 * 86400)) "Advance four weeks" [ text "4 weeks" ] ]
         ]
 

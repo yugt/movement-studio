@@ -671,11 +671,12 @@ reserveCam =
     Cut (prism (z 8.2 8.4) reserveOutline []) (Kit.drill (z 8.2 8.4) [ ( flagCamAxis, 0.25 ) ])
 
 
-{-| The reserve turns the cam through 270 degrees from empty to full.
+{-| The reserve turns the cam through 269 degrees from empty to full.
 -}
 reserveTurn : Float -> Float
 reserveTurn reserve =
-    degrees 270 * reserve
+    -- geared 23 to 14 to the reserve hand's arbor by the keyless work
+    degrees (164 * 23 / 14) * reserve
 
 
 flagLever : Solid

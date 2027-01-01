@@ -8,15 +8,20 @@ the two lugs. Radii, heights and the controls' places are read from the renders
 -}
 
 import Cad.Solid exposing (Solid(..))
+import Calendar.Corrector
 import Exterior.Lugs as Lugs
 import Exterior.Outline as Outline
 import Exterior.Tools exposing (alongX, alongY, box, radial, sawtooth)
+import Keyless.Plan as Plan
+import Keyless.Push as Push
+import Keyless.Turn as Turn
 import Kit exposing (span)
 import Part exposing (Finish(..), Fit, Part, Study)
 import Pose exposing (Pose)
 import State exposing (Crown(..), State, StrikeKind(..), StrikeMode(..))
 import Strike.Mode
 import Strike.Moment
+import Strike.Release
 
 
 seen : String -> Part.Evidence
@@ -182,12 +187,12 @@ flankCuts =
                 h =
                     b.height / 2 + 0.15
             in
-            [ cut b.side b.y 11 (box ( 22.95, 27 ) ( -w, w ) ( b.z - h, b.z + h ))
-            , cut b.side b.y 4 (radial { y = 0, z = b.z, from = 20.1, to = 23.1, radius = 1 })
+            [ cut b.side b.y 11 (box ( 22.7, 27 ) ( -w, w ) ( b.z - h, b.z + h ))
+            , cut b.side b.y 4 (radial { y = 0, z = b.z, from = 20.1, to = 23.1, radius = 0.975 })
             ]
 
         well c =
-            cut c.side c.y 3 (radial { y = 0, z = c.z, from = 20.4, to = 26, radius = 0.88 })
+            cut c.side c.y 3 (radial { y = 0, z = c.z, from = 19.75, to = 26, radius = 0.88 })
 
         -- The crown's tube, the slide's bed and the way for its tongue.
         fixed angle reach tool =
@@ -228,8 +233,54 @@ lugSeat s =
     ]
 
 
+{-| The correctors with the calendar's levers they press, and the second-zone
+pushers with theirs.
+-}
+corrected : Corrector -> List ( String, Calendar.Corrector.Corrector )
+corrected c =
+    List.filter (\( id, _ ) -> id == c.id) Push.correctors
+
+
+zoned : Button -> List Bool
+zoned b =
+    List.filter (\( id, _ ) -> id == b.id) Push.zones |> List.map Tuple.second
+
+
+{-| What the push rods need bored through the inside of the mid-case.
+-}
+rodWays : List Solid
+rodWays =
+    List.concatMap
+        (\c ->
+            List.concatMap
+                (\( _, lever ) -> Push.bores { bearing = bearing c.side c.y, height = c.z } lever)
+                (corrected c)
+        )
+        correctors
+        ++ List.concatMap
+            (\b ->
+                List.concatMap (Push.zoneBores { bearing = bearing b.side b.y, height = b.z }) (zoned b)
+            )
+            buttons
+
+
 midCase : Solid
 midCase =
+    Kit.union (bored :: List.map bush correctors)
+
+
+{-| A thin bush in a corrector's well that its pin slides in.
+-}
+bush : Corrector -> Solid
+bush c =
+    turned (bearing c.side c.y)
+        (Cut (radial { y = 0, z = c.z, from = 20.3, to = 22.9, radius = 0.9 })
+            [ radial { y = 0, z = c.z, from = 20, to = 24, radius = 0.86 } ]
+        )
+
+
+bored : Solid
+bored =
     Cut
         (Kit.revolve ( 0, 0 )
             [ ( 18.6, 0 )
@@ -246,7 +297,7 @@ midCase =
             , ( 18.6, 10.7 )
             ]
         )
-        (List.map (\c -> c.tool 0) flankCuts ++ lugSeats)
+        (List.map (\c -> c.tool 0) flankCuts ++ lugSeats ++ rodWays)
 
 
 {-| The Clous de Paris flank: points left between upright grooves and rings, in
@@ -349,8 +400,8 @@ crown =
             radial { y = crownY, z = crownZ, from = 21, to = 24.1, radius = 2.2 }
     in
     Cut (Kit.union [ teeth, tube ])
-        [ radial { y = crownY, z = crownZ, from = 20, to = 24.2, radius = 0.6 }
-        , radial { y = crownY, z = crownZ, from = 24.2, to = 27.5, radius = 1.2 }
+        [ radial { y = crownY, z = crownZ, from = 20, to = 24.2, radius = 0.5 }
+        , radial { y = crownY, z = crownZ, from = 24.2, to = 27.5, radius = 1.175 }
         ]
 
 
@@ -398,14 +449,23 @@ parts =
     ]
         ++ List.map
             (\c ->
-                gold { id = c.id, name = c.name, evidence = seen "place and size; inside ours" } (correctorPin c)
+                gold { id = c.id, name = c.name, evidence = seen "place and size; inside and push rod ours" }
+                    (Kit.union
+                        (correctorPin c
+                            :: List.map (\( _, lever ) -> Push.rodSolid { bearing = bearing c.side c.y, height = c.z, from = 20.5 } lever) (corrected c)
+                        )
+                    )
                     |> Part.step "correctors"
             )
             correctors
         ++ List.map
             (\b ->
                 gold { id = b.id, name = b.name, evidence = seen "place and size; engraving left out, inside ours" }
-                    (turned (bearing b.side b.y) (button b))
+                    (Kit.union
+                        (turned (bearing b.side b.y) (button b)
+                            :: List.map (Push.zoneRod { bearing = bearing b.side b.y, height = b.z, from = 20.2 }) (zoned b)
+                        )
+                    )
                     |> Part.step "pushers"
             )
             buttons
@@ -430,50 +490,41 @@ parts =
            ]
 
 
-{-| How far out the crown stands: pushed home, one step and two.
+{-| The correctors and second-zone pushers, in as far as their levers let them.
 -}
-crownPull : Crown -> Float
-crownPull position =
-    case position of
-        Winding ->
-            0
-
-        AlarmSetting ->
-            0.7
-
-        HandSetting ->
-            1.4
-
-
-{-| The repeater's pusher stays in for the first third of a second of the
-strike it started.
--}
-pressed : State -> Bool
-pressed state =
-    case state.striking of
-        Just s ->
-            s.kind == Repeater && s.elapsed < 0.3
-
-        Nothing ->
-            False
+pushed : State -> List ( String, Pose )
+pushed state =
+    let
+        inward id angle travel =
+            ( id, Pose.move (-travel * cos angle) (-travel * sin angle) 0 )
+    in
+    List.concatMap
+        (\c ->
+            List.map
+                (\( _, lever ) -> inward c.id (bearing c.side c.y) (Push.correctorTravel (bearing c.side c.y) lever state))
+                (corrected c)
+        )
+        correctors
+        ++ List.concatMap
+            (\b ->
+                List.map (\ahead -> inward b.id (bearing b.side b.y) (Push.zoneTravel (bearing b.side b.y) ahead state)) (zoned b)
+            )
+            buttons
 
 
 pose : State -> List ( String, Pose )
 pose state =
     let
         out =
-            crownPull state.crown
+            Plan.pull state.crown
 
         push =
-            if pressed state then
-                -0.8
-
-            else
-                0
+            -(Turn.press (Strike.Release.press (Strike.Moment.at state)))
     in
-    ( "crown", Pose.move out 0 0 )
+    ( "crown", Pose.turnAbout ( 0, crownY, crownZ ) ( 1, 0, 0 ) (Plan.stemAngle state) |> Pose.andThen (Pose.move out 0 0) )
         :: ( "repeater-pusher", Pose.move (out + push) 0 0 )
-        :: ( "slide", Pose.move 0 (Strike.Mode.slideTravel (Strike.Moment.slide state)) 0 )
+        :: pushed state
+        ++ ( "slide", Pose.move 0 (Strike.Mode.slideTravel (Strike.Moment.slide state)) 0 )
         :: Lugs.pose state
 
 

@@ -7,6 +7,7 @@ to the other side.
 -}
 
 import Cad.Solid exposing (Solid(..))
+import Keyless.Winding as Winding
 import Kit exposing (Point)
 import Layout exposing (Arbor)
 import Part exposing (Finish(..), Part)
@@ -96,6 +97,7 @@ bridgeSolid b =
             (List.map (\( arbor, size ) -> ( at arbor, size.radius )) b.bearings
                 ++ List.map (\p -> ( p, 0.3 )) b.pillars
             )
+            ++ Winding.strikeRoom
         )
 
 

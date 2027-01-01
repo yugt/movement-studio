@@ -18,10 +18,12 @@ moves the watch is in `model.watch`; the rest is how it is being looked at.
 import Civil
 import Dict exposing (Dict)
 import Exterior.Lugs
+import Keyless.Plan as Gearing
+import Keyless.Turn as Turn
 import Modules
 import Pose exposing (Pose)
 import Runtime
-import State exposing (Crown, Side(..), State, StrikeMode(..))
+import State exposing (Corrector, Crown, Side(..), State, StrikeMode(..))
 import Studio.Exploded as Exploded
 import Studio.Layers as Layers
 import Studio.Navigation as Navigation
@@ -86,6 +88,9 @@ type Msg
     | Mode StrikeMode
     | SetCrown Crown
     | Zone Int
+    | Wind Float
+    | Adjust Int
+    | Correct Corrector
     | Section Exploded.Section
     | Select String
     | Hide String
@@ -197,7 +202,7 @@ sideOf page =
 
 running : Model -> Bool
 running m =
-    m.playing || m.watch.push /= Nothing || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
+    m.playing || m.watch.push /= Nothing || Maybe.withDefault False (Maybe.map (\p -> p.elapsed < 0.8) m.watch.press) || (m.watch.turn /= 0 && m.watch.side == TimeSide) || (m.watch.turn /= 1 && m.watch.side == CalendarSide)
 
 
 refresh : Cmd Msg
@@ -485,6 +490,19 @@ update msg m =
 
         SetCrown crown ->
             withWatch (\w -> { w | crown = crown }) m
+
+        Wind turns ->
+            withWatch (Turn.crown turns) m
+
+        Adjust minutes ->
+            if m.watch.crown == State.HandSetting then
+                withWatch (Turn.setHands (60 * toFloat minutes)) (adrift m)
+
+            else
+                withWatch (Turn.crown (toFloat minutes / Gearing.minutesPerCrownTurn)) m
+
+        Correct which ->
+            withWatch (Turn.correct which) m
 
         Zone by ->
             withWatch (\w -> { w | zoneHours = modBy 24 (w.zoneHours + by), push = Just { ahead = by > 0, elapsed = 0 } }) m

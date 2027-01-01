@@ -7,6 +7,7 @@ module Frame exposing (fits, parts, pose, studies)
 import Cad.Solid exposing (Solid(..))
 import Calendar
 import Going
+import Keyless
 import Kit exposing (span)
 import Layout
 import Part exposing (Finish(..), Fit, Part, Study)
@@ -23,7 +24,7 @@ plateZ =
 plate : Solid
 plate =
     Cut (Kit.disc ( 0, 0 ) plateZ Layout.plateRadius)
-        (Going.seats ++ Strike.seats ++ Calendar.seats)
+        (Going.seats ++ Strike.seats ++ Calendar.seats ++ Keyless.seats)
 
 
 parts : List Part

@@ -1,4 +1,4 @@
-module Year exposing (digits, fits, parts, pose, studies, studs, wheelCount)
+module Year exposing (correctors, digits, fits, parts, pose, studies, studs, wheelCount)
 
 {-| The four-digit year of CH 708 001: a click on the trigger rocker steps the
 year star on 31 December, and a train of wheels turns two pairs of concentric

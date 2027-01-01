@@ -1,4 +1,4 @@
-module Strike.Release exposing (nutOutline, parts, pose)
+module Strike.Release exposing (nutOutline, parts, pose, press)
 
 {-| The release: the trigger rocker 8 with its pawl on the arbor's ratchet,
 lifted and dropped by the quarter nut and held clear of it in silence; and the

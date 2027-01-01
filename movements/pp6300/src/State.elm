@@ -111,6 +111,7 @@ type alias State =
     , calendar : Setting
     , press : Maybe Press
     , slide : Maybe Float -- the strike slide between its detents: -1 silence, 0 grande, 1 petite
+    , winding : { way : Int, strike : Float } -- the side wound last, 1 going and -1 strike; turns wound on the strike ratchet
     }
 
 
@@ -131,6 +132,7 @@ initial seconds =
     , calendar = setTrue seconds
     , press = Nothing
     , slide = Nothing
+    , winding = { way = 1, strike = 0 }
     }
 
 

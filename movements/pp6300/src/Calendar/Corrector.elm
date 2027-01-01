@@ -1,4 +1,4 @@
-module Calendar.Corrector exposing (Corrector, parts, poses, studs)
+module Calendar.Corrector exposing (Corrector, parts, poses, springOf, studs)
 
 {-| A corrector: a lever from the flank of the case, sprung back, whose pawl
 steps a star by one tooth when the stylus pushes the lever in.
@@ -152,7 +152,7 @@ parts evidence c =
 
                 Just from ->
                     [ post c.pivot 0.2 from z.high Steel (c.id ++ "-stud") (c.name ++ " post") evidence
-                    , post (Parts.springAt s) 0.16 from z.high Steel (c.id ++ "-spring-stud") (c.name ++ " spring post") evidence
+                    , post (Parts.springAt s) 0.198 from z.high Steel (c.id ++ "-spring-stud") (c.name ++ " spring post") evidence
                     ]
     in
     [ new "" " lever" Steel (Kit.union (lever :: riser ++ tail))

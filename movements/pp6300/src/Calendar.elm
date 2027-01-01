@@ -1,4 +1,4 @@
-module Calendar exposing (Hands, fits, hands, parts, pose, seats, studies)
+module Calendar exposing (Hands, correctors, fits, hands, parts, pose, seats, studies)
 
 {-| The perpetual calendar's module: the drive of the 24-hour subdial, the
 trigger, the grand lever on its programme cams, the day, date and month stars,
@@ -800,6 +800,18 @@ bored =
         ++ List.map (\p -> ( p, 0.35 )) pillars
 
 
+plateBody : Layout.Span -> List Point -> Solid
+plateBody z window =
+    Cut (Kit.disc ( 0, 0 ) z 18.3)
+        (Plan.prism (span (z.low - 0.1) (z.high + 0.1)) window []
+            :: Kit.drill z
+                (( ( 0, 0 ), 0.5 )
+                    :: ( Plan.at Motion.moon, 0.5 )
+                    :: List.map (\( p, r ) -> ( Plan.at p, r )) bored
+                )
+        )
+
+
 plate : Solid
 plate =
     let
@@ -810,14 +822,24 @@ plate =
         window =
             [ ( -12, -2 ), ( -4, -2 ), ( -4, -17 ), ( -12, -13.5 ) ]
     in
-    Cut (Kit.disc ( 0, 0 ) z 18.3)
-        (Plan.prism (span (z.low - 0.1) (z.high + 0.1)) window []
-            :: Kit.drill z
-                (( ( 0, 0 ), 0.5 )
-                    :: ( Plan.at Motion.moon, 0.5 )
-                    :: List.map (\( p, r ) -> ( Plan.at p, r )) bored
-                )
-        )
+    Kit.union
+        [ plateBody z window
+
+        -- a tongue into the window for the date corrector's spring stud
+        , Plan.bar z
+            { path = [ ( dateSpringAt, 0.4 ), ( ( -3.6, Tuple.second dateSpringAt ), 0.4 ) ]
+            , bosses = []
+            , holes = []
+            }
+        ]
+
+
+dateSpringAt : Point
+dateSpringAt =
+    List.filter (\c -> c.which == State.DateCorrector) correctors
+        |> List.head
+        |> Maybe.map (Corrector.springOf >> Parts.springAt)
+        |> Maybe.withDefault ( 0, 0 )
 
 
 {-| The main plate's openings for the module: the date shaft with the moon's
