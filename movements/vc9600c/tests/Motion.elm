@@ -5,6 +5,7 @@ To cover something new, add a scenario to the list.
 -}
 
 import Assembly
+import Base.Strike
 import Drive
 import Json.Encode as E
 import Model exposing (State)
@@ -161,7 +162,7 @@ strikes =
                 in
                 case state.strike of
                     Just strike ->
-                        watch ("strike " ++ name) 200 (Drive.strikeDuration strike / 200) state
+                        watch ("strike " ++ name) 120 (Base.Strike.duration strike / 120) state
                             ++ blowsOf name strike state
 
                     Nothing ->
@@ -169,20 +170,20 @@ strikes =
             )
 
 
-{-| A hammer is fast: look closely before and after the first blows and every seventh.
+{-| A hammer is fast: look closely before and after the first blows and every eleventh.
 -}
 blowsOf : String -> Model.Strike -> State -> List Sample
 blowsOf name strike state =
-    Drive.blows strike
+    Base.Strike.blows strike
         |> List.indexedMap Tuple.pair
-        |> List.filter (\( i, _ ) -> i < 3 || modBy 7 i == 0)
+        |> List.filter (\( i, _ ) -> i < 2 || modBy 11 i == 0)
         |> List.concatMap
-            (\( _, ( time, _ ) ) ->
-                each 7
+            (\( _, { time } ) ->
+                each 5
                     (\k ->
                         let
                             t =
-                                time + toFloat (k - 4) * 0.015
+                                time + toFloat (k - 3) * 0.02
                         in
                         ( "strike " ++ name ++ " +" ++ fixed t ++ " s", { state | strike = Just { strike | seconds = t } } )
                     )

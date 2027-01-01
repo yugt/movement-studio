@@ -12,7 +12,9 @@ const spacing = 0.03; // between sampled points of an outline, mm
 const reach = 6; // farthest depth looked for, in cells
 const planeSpacing = 0.2; // at most, between two faces
 const maxPlanes = 12;
-const cached = 1.5e6; // outline points kept by one thread
+const cached = 3e5; // outline points kept by one thread
+const shapes = 200; // rolled or bent meshes kept by one thread
+const turnStep = 0.01; // rolls are rounded to this, under 0.02 mm at the crown's rim
 
 // The meshes of the bake's cache, by part id; null if one is not built.
 export function loadMeshes(parts, cache) {
@@ -79,7 +81,7 @@ function heights(from, to, levels) {
       );
 }
 
-function rolled(mesh, from, roll, stemZ) {
+function rolled(from, roll, stemZ) {
   const v = Float32Array.from(from);
   const [c, s] = [Math.cos(roll), Math.sin(roll)];
   for (let k = 0; k < v.length; k += 3) {
@@ -248,21 +250,40 @@ export function collisions(parts, samples, options = {}) {
     share = [0, 1],
   } = options;
   const ids = [...parts.keys()];
-  // One vertex array for each roll and shape a part takes.
-  const name = (id, pose) =>
-    id + " " + (pose[4] ? pose[4].toFixed(5) : "") + " " + (pose[5] ?? "");
+  // One vertex array for each roll and shape a part takes, the oldest forgotten.
   const variants = new Map();
   const variant = (id, pose) => {
-    const key = name(id, pose);
+    const roll =
+      Math.round((pose[4] % (2 * Math.PI)) / turnStep) * turnStep || 0;
+    const key = id + " " + roll.toFixed(2) + " " + pose[5];
     let found = variants.get(key);
     if (!found) {
       const mesh = parts.get(id);
       let v = pose[5] ? reshape(id, mesh, pose[5]) : mesh.v;
-      if (pose[4]) v = rolled(mesh, v, pose[4], stemZ);
+      if (roll) v = rolled(v, roll, stemZ);
       found = { key, v, i: mesh.i, ...boundsOf(v), faces: faces(v, mesh.i) };
+      if (variants.size >= shapes)
+        variants.delete(variants.keys().next().value);
       variants.set(key, found);
     }
     return found;
+  };
+  // The box of a part's own frame at a pose, found without bending its mesh:
+  // a roll turns the corners, and a spring stays inside its modelled box.
+  const own = new Map(ids.map((id) => [id, boundsOf(parts.get(id).v)]));
+  const frame = (id, roll) => {
+    const { low, high } = own.get(id);
+    if (!roll) return { low, high };
+    const corners = new Float32Array(
+      [low[1], high[1]].flatMap((y) =>
+        [low[2], high[2]].flatMap((z) => [low[0], y, z]),
+      ),
+    );
+    const turned = boundsOf(rolled(corners, roll, stemZ));
+    return {
+      low: [low[0], turned.low[1], turned.low[2]],
+      high: [high[0], turned.high[1], turned.high[2]],
+    };
   };
   const sections = new Map();
   let held = 0;
@@ -284,7 +305,7 @@ export function collisions(parts, samples, options = {}) {
 
   // World box of a posed part.
   const posed = (id, pose) => {
-    const { low, high } = variant(id, pose);
+    const { low, high } = frame(id, pose[4]);
     const [angle, x, y, z] = pose;
     const c = Math.cos(angle),
       s = Math.sin(angle);
