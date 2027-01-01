@@ -31,12 +31,16 @@ function patch(drawing, part, layout, limits, anisotropy) {
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = anisotropy;
-  const material = new T.MeshStandardMaterial({
+  // Paint, not metal: hardly any sheen, which would grey the black, and a lift
+  // so that white lettering stays white.
+  const material = new T.MeshPhysicalMaterial({
     map,
+    color: new T.Color().setScalar(1.25),
     transparent: true,
     depthWrite: false,
-    roughness: 0.55,
-    metalness: 0.1,
+    roughness: 0.8,
+    specularIntensity: 0.15,
+    metalness: 0,
     polygonOffset: true,
     polygonOffsetFactor: -2,
   });

@@ -1,6 +1,6 @@
 import { viewer } from "../../../shared/renderer/viewer.js";
 import { gongs } from "./chime.js";
-import { finish } from "./materials.js";
+import { finish, polish } from "./materials.js";
 import { prints } from "./prints/paint.js";
 import { springs } from "./springs.js";
 import "./style.css";
@@ -8,7 +8,10 @@ import "./style.css";
 viewer({
   flip: "y",
   finishes: finish,
-  ready: prints,
+  ready: (parts, stage) => {
+    polish(parts, stage);
+    return prints(parts, stage);
+  },
   connect: gongs,
   deform: springs,
 }).catch((error) => {
