@@ -57,7 +57,7 @@ for (const [device, viewport] of [
     };
 
     const manifest = page.waitForResponse(/cad-nominal\.json/);
-    await page.goto(server.resolvedUrls.local[0] + "?tab=back");
+    await page.goto(server.resolvedUrls.local[0]);
     const { parts } = await (await manifest).json();
     const ids = new Set(parts.map((part) => part.id));
     assert.ok(ids.size >= 854, "partial CAD bundle");
@@ -70,6 +70,17 @@ for (const [device, viewport] of [
       "astro.cal-date-arbor",
     ])
       assert.ok(ids.has(id), `missing ${id}`);
+    await page.waitForSelector("watch-stage canvas");
+    await button("Pause").click();
+    assert.equal(await page.locator("aside").isVisible(), false);
+    const bounds = await page.locator("watch-stage").boundingBox();
+    assert.ok(
+      bounds.width >= viewport.width - 2 &&
+        bounds.height >= viewport.height - 80,
+    );
+    await button("Back").click();
+    await page.getByRole("link", { name: "Part by part" }).click();
+    await page.waitForURL("**/parts.html?tab=back");
     await page.waitForSelector("watch-stage canvas");
     await button("Pause").click();
     const date = page.getByLabel("Date and time in Geneva");

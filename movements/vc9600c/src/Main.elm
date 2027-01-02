@@ -51,7 +51,7 @@ type alias Entry =
 
 
 type alias Flags =
-    { parts : List Entry, tab : String }
+    { parts : List Entry, tab : String, showcase : Bool }
 
 
 type alias Step =
@@ -69,6 +69,7 @@ type Mode
 -}
 type alias Model =
     { parts : List Entry
+    , showcase : Bool
     , steps : List Step
     , mode : Mode
     , layers : Layers.State
@@ -444,6 +445,51 @@ facts part =
     ]
 
 
+showcaseBar : Model -> Html Msg
+showcaseBar m =
+    let
+        audio glyph label action enabled =
+            button [ class "tool", onClick action, attribute "aria-label" label, Html.Attributes.title label, attribute "data-sound" "", Ui.pressed enabled ] [ Ui.icon glyph ]
+
+        playback =
+            if m.playing then
+                "Pause"
+
+            else
+                "Play"
+    in
+    div [ class "showcase-bar", attribute "role" "group", attribute "aria-label" "Watch controls" ]
+        [ Html.a [ class "tool", Html.Attributes.href "../", Html.Attributes.title "All movements", attribute "aria-label" "All movements" ] [ Ui.icon "ArrowLeft" ]
+        , Ui.toggleTool "Watch" "Front" (m.mode == Face False) (Go (Face False))
+        , Ui.toggleTool "Orbit" "Back" (m.mode == Face True) (Go (Face True))
+        , Ui.tool playback playback Play
+        , audio "Clock3" "Strike the time" Strike (m.watch.strike /= Nothing)
+        , audio
+            (if m.soundOn then
+                "Volume2"
+
+             else
+                "VolumeX"
+            )
+            "Sound"
+            Sound
+            m.soundOn
+        , Html.a
+            [ class "tool"
+            , Html.Attributes.href
+                (if m.mode == Face True then
+                    "./parts.html?tab=back"
+
+                 else
+                    "./parts.html"
+                )
+            , Html.Attributes.title "Part by part"
+            , attribute "aria-label" "Part by part"
+            ]
+            [ Ui.icon "Layers" ]
+        ]
+
+
 controls : Model -> List (Html Msg)
 controls m =
     let
@@ -573,13 +619,23 @@ view m =
     { select = modeFor m.steps >> Go
     , playing = m.playing
     , comparing = False
-    , header = { masthead = Ui.masthead [ h1 [] [ text "Solaria 9600C" ], div [ class "facts" ] [ text "Vacheron Constantin · calibre 3655" ] ], sidebar = Sidebar, notes = Notes, manual = Nothing, repository = Nothing }
-    , panel = panel
+    , header = { masthead = Html.a [ class "masthead", Html.Attributes.href "./", attribute "aria-label" "Running watch" ] [ Ui.icon "ArrowLeft", div [] [ h1 [] [ text "Solaria 9600C" ], div [ class "facts" ] [ text "Vacheron Constantin · calibre 3655" ] ] ], sidebar = Sidebar, notes = Notes, manual = Nothing, repository = Nothing }
+    , panel =
+        if m.showcase then
+            text ""
+
+        else
+            panel
     , stage = Shell.packedStage (page m.mode) m.parts Hover Inspect
-    , hud = []
+    , hud =
+        if m.showcase then
+            [ showcaseBar m ]
+
+        else
+            []
     , picker = text ""
     , tools =
-        if m.mode == Tray then
+        if m.showcase || m.mode == Tray then
             text ""
 
         else
@@ -594,7 +650,12 @@ view m =
                 )
                 Flip
                 (Camera 0)
-    , dock = dock
+    , dock =
+        if m.showcase then
+            []
+
+        else
+            dock
     , extras =
         if m.notes then
             [ Ui.notes Profile.name
@@ -618,6 +679,7 @@ init destination flags =
         ( model, shown ) =
             send
                 { parts = flags.parts
+                , showcase = flags.showcase
                 , steps = steps
                 , mode = modeFor steps destination
                 , layers = Layers.initial

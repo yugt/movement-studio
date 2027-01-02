@@ -39,3 +39,43 @@
   font-size: 13px;
   opacity: 0.75;
 }
+
+.showcase-bar,
+.showcase .app > :not(main),
+.showcase main > :not(#stage, .showcase-bar) {
+  display: none;
+}
+.showcase .app,
+.showcase .app main {
+  display: block;
+  height: 100dvh;
+  padding: 0;
+  background: #12171e;
+}
+.showcase .app main #stage {
+  inset: 0 0 calc(60px + env(safe-area-inset-bottom));
+}
+.showcase .showcase-bar {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(2px, 1.4vw, 6px);
+}
+.showcase-bar .tool {
+  display: grid;
+  place-items: center;
+  width: min(12vw, 40px);
+  height: 40px;
+  border-radius: 8px;
+  background: #23272f;
+  color: #e8e6e0;
+}
+.showcase-bar .tool:hover {
+  background: #323843;
+}
+.showcase-bar .tool[aria-pressed="true"] {
+  background: #3a4250;
+  color: #e6c777;
+}

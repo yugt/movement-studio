@@ -3,6 +3,9 @@
 An independent, partial study of the Vacheron Constantin Les Cabinotiers Solaria Ultra Grand Complication, La Première
 (reference 9600C, calibre 3655). `docs/DESIGN.md` distinguishes published facts, measurements and inferences.
 
+The gallery opens the running watch at `/vc9600c/`. Drag to rotate or use the bottom controls to switch faces.
+Choose **Part by part** to open the layers, exploded view and disassembly at `/vc9600c/parts.html`.
+
 ## Scope of the model
 
 The case and dials surround a running tourbillon, going and winding work, split-seconds chronograph, calendar,
