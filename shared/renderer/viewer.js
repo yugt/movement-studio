@@ -45,6 +45,8 @@ export async function viewer({
   fit,
   cull,
   minPixelRatio,
+  initialZoom = 1,
+  flags = (parts) => ({ parts }),
 } = {}) {
   const axis = new T.Vector3(+(flip === "x"), +(flip === "y"), 0);
   const {
@@ -63,7 +65,7 @@ export async function viewer({
     finish,
   } = await loadStage({
     describe: ({ pieces, ...entry }) => entry,
-    flags: (parts) => ({ parts }),
+    flags,
     connect,
     minPixelRatio,
     metal: (id, color, box, piece, turnings, entry) =>
@@ -121,7 +123,7 @@ export async function viewer({
   }
   function reset() {
     rx = ry = dx = dy = 0;
-    zoom = 1;
+    zoom = initialZoom;
   }
   function draw() {
     queued = false;

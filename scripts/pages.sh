@@ -24,7 +24,7 @@ GALLERY_SLUGS="${sites[*]}" npm run build:gallery -- --outDir "$out"
 git rev-parse HEAD >"$out/version.txt"
 for site in "${sites[@]}"; do
   grep -Fq "href=\"./$site/\"" "$out/index.html"
-  for file in index.html cover.webp elm.js cad-nominal.json cad-nominal.bin; do
+  for file in index.html parts.html cover.webp elm.js cad-nominal.json cad-nominal.bin; do
     test -s "$out/$site/$file" || { echo "Missing $site/$file" >&2; exit 1; }
   done
   printf '/%s/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n' "$site" >>"$out/_headers"
